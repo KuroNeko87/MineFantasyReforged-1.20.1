@@ -70,11 +70,16 @@ dependencies {
     }
     // Other optional mods in the dev client: set e.g. dev_farmersdelight=<Modrinth version number> in
     // gradle.properties (the "Version number" on the mod's Modrinth version page). Unset = not loaded.
-    ['farmersdelight': 'farmers-delight', 'lso': 'legendary-survival-overhaul'].each { prop, slug ->
+    // Better Combat also needs its libraries: dev_playeranimator and dev_clothconfig (only used with dev_bettercombat).
+    ['farmersdelight': 'farmers-delight', 'lso': 'legendary-survival-overhaul', 'bettercombat': 'better-combat'].each { prop, slug ->
         def ver = project.findProperty("dev_${prop}")
         if (ver) {
             runtimeOnly fg.deobf("maven.modrinth:${slug}:${ver}")
         }
+    }
+    if (project.findProperty('dev_bettercombat')) {
+        runtimeOnly fg.deobf("maven.modrinth:playeranimator:${project.findProperty('dev_playeranimator')}")
+        runtimeOnly fg.deobf("maven.modrinth:cloth-config:${project.findProperty('dev_clothconfig')}")
     }
 }
 

@@ -314,6 +314,8 @@ Plan:
 ### 6.6 Better Combat (I5)
 
 Findings from source:
+- *(Corrected in I5: the fallback only applies to items with a default attack-damage attribute: MFR weapons
+  and digging tools, not crafting tools. See integration/07.)*
 - BC also auto-assigns by **id regex** (`FallbackConfig`), and several hits on MFR names are **wrong**:
   `waraxe` → `double_axe` (two-handed; MFR's waraxe is one-handed), `battleaxe` → `axe` (one-handed;
   MFR's is two-handed), the *crafting* `standard_hammer` → `mace`, `scythe` tools → weapon scythe,
@@ -326,7 +328,7 @@ Findings from source:
   `allowsOffhand`.
 - Weapon range in BC is `attack_range` in the JSON; MFR adds reach through `ENTITY_REACH`. To avoid
   stacking, BC JSON ranges are set from MFR's reach and MFR's reach modifier stays (BC reads entity
-  reach as its base: **(unverified)**, to be checked in I5 before choosing).
+  reach as its base: **checked in I5: it does not**, so MFR reach is folded into `attack_range`).
 
 Plan (**Native**): `weapon_attributes/<item>.json` for every weapon with a preset per section 7,
 `two_handed` from MFR stats, range from MFR reach, plus "no attributes" entries for crafting tools that

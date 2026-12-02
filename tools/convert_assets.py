@@ -2957,6 +2957,53 @@ def gen_compat_lso():
                                                       "damage_distribution": "ALL"})
 
 
+# Better Combat presets per MineFantasy weapon type (I5; presets checked against Better Combat 1.9.0)
+BETTER_COMBAT_PRESET = {
+    "SWORD": "sword", "WARAXE": "axe", "MACE": "mace", "DAGGER": "dagger", "SPEAR": "spear", "GREATSWORD": "claymore",
+    "BATTLEAXE": "heavy_axe", "WARHAMMER": "hammer", "KATANA": "katana", "HALBEARD": "halberd", "LANCE": "lance",
+}
+
+
+def weapon_type_stats():
+    """Reach and two-handedness per WeaponType, read from the Java enum (the one source of truth)"""
+    java = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "java", "minefantasy", "mfr",
+                             "weapon", "WeaponType.java"), encoding="utf-8").read()
+    stats = {}
+    for name, body in re.findall(r"^\t([A-Z]+)\(new Stats\(\)(.*?)\)[,;]?\s*$(?=\s*(?:\t[A-Z]+\(new Stats|;|/\*\*))",
+                                 java, re.M | re.S):
+        reach = re.search(r"\.reach\(([\d.]+)F\)", body)
+        stats[name] = {"reach": float(reach.group(1)) if reach else 0.0, "two_handed": ".twoHanded()" in body,
+                       "shield_offhand": ".shieldOffhand()" in body}
+    return stats
+
+
+def mfr_weapons():
+    java = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "java", "minefantasy", "mfr",
+                             "init", "MFRItems.java"), encoding="utf-8").read()
+    return re.findall(r'weapon\("([a-z_]+)", WeaponType\.([A-Z]+)', java)
+
+
+def gen_compat_bettercombat():
+    """I5: Better Combat weapon attributes. Better Combat's fallback can't see MineFantasy weapons (their damage is
+    per stack), so without these files they swing like vanilla. Range: Better Combat ignores entity reach, so the
+    weapon's MineFantasy reach goes into attack_range instead (no stacking): 2.5 + half of MineFantasy's reach bonus
+    (which is reach + 1 blocks, see WeaponItem), daggers keep Better Combat's 2.0."""
+    out = os.path.join(DATA, MODID, "weapon_attributes")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    stats = weapon_type_stats()
+    missing = {t for _, t in mfr_weapons()} - set(stats)
+    if missing:
+        raise SystemExit(f"WeaponType stats not found for {missing}")
+    for name, wtype in mfr_weapons():
+        st = stats[wtype]
+        bonus = st["reach"] + 1 if st["reach"] > 0 else 0
+        attack_range = 2.0 if wtype == "DAGGER" else 2.5 + bonus / 2
+        write_json(os.path.join(out, name + ".json"), {
+            "parent": f"bettercombat:{BETTER_COMBAT_PRESET[wtype]}",
+            "attributes": {"attack_range": attack_range, "two_handed": st["two_handed"]}})
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -2995,6 +3042,7 @@ def main():
     gen_worldgen()
     gen_compat_farmersdelight()
     gen_compat_lso()
+    gen_compat_bettercombat()
     java_root = os.path.join(sys.argv[1], "src", "main", "java", "minefantasy", "mfr")
     convert_knowledge(java_root)
     convert_sounds(src)

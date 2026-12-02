@@ -15,3 +15,7 @@ Status: grows with each milestone
 - Farmer's Delight tags can't follow the config switch (Forge tags have no conditions in 1.20.1).
 - Legendary Survival Overhaul: armour insulation follows the design, not the metal (LSO's item data is per item).
   The bloomery gives no heat (it has no lit state).
+- Better Combat: ranges are MineFantasy reach squeezed into Better Combat's scale (2.5 + half the reach bonus), a
+  judgement call; tune with a datapack. MineFantasy's `*_axe` and `*_scythe` digging tools take Better Combat's
+  axe/scythe guesses.
+- Better Combat dual wield: MineFantasy's off-hand penalty applies per main-hand swing, not per off-hand swing.

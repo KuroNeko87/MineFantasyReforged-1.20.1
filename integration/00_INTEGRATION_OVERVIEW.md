@@ -15,8 +15,8 @@ The plan, findings and approved decisions are in [`../INTEGRATION_ROADMAP.md`](.
 | I1 | Scaffolding: `compat` packages, `[compat]` config, optional `mods.toml` entries, Gradle repos, these docs | built and started with and without JEI (user, 2026-12-02) |
 | I2 | JEI | built (user, 2026-12-02, after fix1/fix2) |
 | I3 | Farmer's Delight | built and tested (user, 2026-12-02, after fix1/fix2) |
-| I4 | Legendary Survival Overhaul | delivered, needs a build |
-| I5 | Better Combat | not started |
+| I4 | Legendary Survival Overhaul | built; no crash reported after the version-range fix (user, 2026-12-02) |
+| I5 | Better Combat | delivered, needs a build |
 | I6 | Epic Fight | not started |
 | I7 | Ponder (I7a progression + smithing, I7b multiblocks, I7c the rest) | not started |
 | I8 | Progression audit, matrices, final audit | not started |

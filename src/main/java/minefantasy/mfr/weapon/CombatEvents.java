@@ -185,6 +185,8 @@ public final class CombatEvents {
 		Player player = event.getEntity();
 		if (player.level().isClientSide || !(player.getMainHandItem().getItem() instanceof WeaponItem item))
 			return;
+		if (!SwingGuard.first(player, SwingGuard.Kind.SWING))
+			return;
 		if (!item.allowsOffhand(player.getOffhandItem()))
 		{
 			Balance.throwOffOneHanded((net.minecraft.server.level.ServerPlayer) player);
@@ -634,11 +636,12 @@ public final class CombatEvents {
 		if (user == null)
 			return;
 		ItemStack weapon = user.getMainHandItem();
-		if (user instanceof Player player)
+		boolean firstHit = SwingGuard.first(user, SwingGuard.Kind.HIT);
+		if (user instanceof Player player && firstHit)
 			Stamina.onHit(player, highGround(target, user, 1.5F));
 		if (weapon.getItem() instanceof WeaponItem item)
 		{
-			if (item.isHeavy())
+			if (item.isHeavy() && firstHit)
 				Balance.throwOff(user, item.getBalance(user));
 			weaponEffects(item, weapon, user, target, damage);
 			float knockback = item.getType().stats().knockback;

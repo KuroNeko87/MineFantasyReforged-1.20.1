@@ -42,7 +42,8 @@ public final class CompatConfig {
 				"knives are made at the anvil from hot bars instead of at the crafting table. Takes effect on /reload or restart")
 				.define("farmersDelightProgression", false);
 		EPIC_FIGHT = common.comment("Epic Fight: movesets for MineFantasy weapons and armour weights").define("epicFight", true);
-		BETTER_COMBAT = common.comment("Better Combat: swing attributes for MineFantasy weapons").define("betterCombat", true);
+		BETTER_COMBAT = common.comment("Better Combat: one stamina charge and one balance throw per swing, however many targets it hits.",
+				"(The weapon attribute files are data and stay either way; override them with a datapack.)").define("betterCombat", true);
 		common.pop();
 	}
 
