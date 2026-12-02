@@ -26,7 +26,6 @@ public final class CompatConfig {
 	public static ForgeConfigSpec.BooleanValue PONDER;
 	public static ForgeConfigSpec.BooleanValue FARMERS_DELIGHT;
 	public static ForgeConfigSpec.BooleanValue FD_PROGRESSION;
-	public static ForgeConfigSpec.BooleanValue EPIC_FIGHT;
 	public static ForgeConfigSpec.BooleanValue BETTER_COMBAT;
 
 	private CompatConfig() {}
@@ -41,8 +40,7 @@ public final class CompatConfig {
 		FD_PROGRESSION = common.comment("Progression enforcement, off by default: Farmer's Delight's skillet, cooking pot, stove and iron and golden",
 				"knives are made at the anvil from hot bars instead of at the crafting table. Takes effect on /reload or restart")
 				.define("farmersDelightProgression", false);
-		EPIC_FIGHT = common.comment("Epic Fight: movesets for MineFantasy weapons and armour weights").define("epicFight", true);
-		BETTER_COMBAT = common.comment("Better Combat: one stamina charge and one balance throw per swing, however many targets it hits.",
+		BETTER_COMBAT = common.comment("Better Combat (and Epic Fight, if installed): one stamina charge and one balance throw per swing, however many targets it hits.",
 				"(The weapon attribute files are data and stay either way; override them with a datapack.)").define("betterCombat", true);
 		common.pop();
 	}

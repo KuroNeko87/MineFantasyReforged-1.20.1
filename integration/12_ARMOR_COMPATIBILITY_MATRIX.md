@@ -1,6 +1,6 @@
 # Armour compatibility matrix
 
-Status: filled in I4/I6
+Status: to be filled in I8 (LSO insulation data comes from I4; I6 dropped)
 
 To be written in its milestone.
 ## Legendary Survival Overhaul (I4)

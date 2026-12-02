@@ -163,7 +163,7 @@ Every change below is labelled with one of:
 | I3 | Farmer's Delight (6.2) | I1 | M |
 | I4 | Legendary Survival Overhaul (6.3) | I1 | M |
 | I5 | Better Combat (6.6) | I1 | M |
-| I6 | Epic Fight (6.5) | I1, I5 lessons | L |
+| I6 | Epic Fight (6.5): **dropped 2026-12-02** | I1, I5 lessons | L |
 | I7 | Ponder (6.4) | I2 (shared text), I3/I4 for their scenes | XL |
 | I8 | Progression audit, coverage matrices, final integration audit, `integration/00..19` docs | all | M |
 
@@ -285,6 +285,9 @@ resistance and per-body-part resistance, so MFR armour can contribute *stack-dep
 
 ### 6.5 Epic Fight (I6)
 
+> **Dropped 2026-12-02**: MineFantasy supports one combat mod, Better Combat. Kept as research for datapack
+> authors; see integration/06.
+
 Findings from source:
 - EF assigns capabilities **automatically by item id regex** (`.*_sword`, `.*_greatsword`,
   `.*_dagger`, `.*_spear`, `.*_axe`, `.*_katana` → uchigatana, `.*_bow`, ...) and by exact class
@@ -363,6 +366,8 @@ No invented weapon types: MFR has no longsword, tachi, glaive, rapier etc.
 
 ### With Epic Fight
 
+> Not used: I6 dropped.
+
 | Mechanic | Owner | How duplicates are prevented |
 |---|---|---|
 | Animations, combos, attack timing | EF | MFR attack speed stays the vanilla attribute EF reads |
@@ -433,5 +438,5 @@ strictly to what was actually run and by whom.
 | D7 | Git checkpoints: the brief asks for them, the project folder isn't a repo | `git init` in `C:\Modding\Minecraft\MFR` and commit each milestone |
 | D8 | Forge heat for LSO: add a `lit`/heat blockstate to the forge, or an LSO modifier in Java | Blockstate (I4: the forge already had `lit`; a 0-3 `heat` state was added) |
 | D9 | Hot items and LSO: no extra temperature effect while carrying hot metal | Agree (avoid double penalty) |
-| D10 | Stamina with Epic Fight | (b): EF stamina for EF skills, MFR for attacks, parries and everything else, plus a config switch to (a) |
+| D10 | Stamina with Epic Fight | (b): EF stamina for EF skills, MFR for attacks, parries and everything else, plus a config switch to (a) (void: I6 dropped) |
 | D11 | Brief asks for 20 docs under `integration/`. Write them as milestones land (I8 completes them)? | Yes |

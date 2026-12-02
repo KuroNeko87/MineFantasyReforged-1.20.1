@@ -1,6 +1,6 @@
 # Combat ownership matrix
 
-Status: Better Combat column confirmed in I5; Epic Fight in I6
+Status: Better Combat column confirmed in I5; Epic Fight not supported (see 06)
 
 | Concern | MineFantasy alone | With Better Combat |
 |---|---|---|

@@ -627,5 +627,7 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
       - weapon/SwingGuard: with Better Combat (or Epic Fight) loaded, swing/hit stamina and balance are charged once
         per swing instead of once per target hit. [compat] betterCombat switches the guard.
       - dev_bettercombat (+ dev_playeranimator, dev_clothconfig) in gradle.properties.
+- [x] I6: Epic Fight dropped (one combat mod: Better Combat). Only detection stays (SwingGuard);
+      the epicFight switch and the mods.toml entry are gone. integration/06 explains what happens if installed.
 - [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
 - Integration milestones I3-I8: see integration/00_INTEGRATION_OVERVIEW.md.

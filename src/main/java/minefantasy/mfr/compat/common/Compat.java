@@ -28,7 +28,8 @@ public final class Compat {
 		/** Data only (LSO's own formats), so there is no switch: override the files with a datapack to change them */
 		LEGENDARY_SURVIVAL("legendarysurvivaloverhaul", () -> true),
 		PONDER("ponder", () -> CompatConfig.PONDER.get()),
-		EPIC_FIGHT("epicfight", () -> CompatConfig.EPIC_FIGHT.get()),
+		/** Not supported (I6 dropped): only detected, so one swing through several targets costs once (SwingGuard) */
+		EPIC_FIGHT("epicfight", () -> true),
 		BETTER_COMBAT("bettercombat", () -> CompatConfig.BETTER_COMBAT.get());
 
 		private final String modId;

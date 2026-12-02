@@ -1,6 +1,6 @@
 # Weapon compatibility matrix
 
-Status: Better Combat column filled in I5 (generated data); Epic Fight in I6
+Status: Better Combat column filled in I5 (generated data); no Epic Fight column (I6 dropped, see 06)
 
 | Item | Type | Hands (MFR) | MFR reach bonus | Better Combat preset | BC attack_range | BC two_handed |
 |---|---|---|---|---|---|---|

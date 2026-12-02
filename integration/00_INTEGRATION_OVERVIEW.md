@@ -2,7 +2,7 @@
 
 Status: living document; updated every milestone
 
-MineFantasy Reforged integrates with six optional mods. **None of them is required**: MineFantasy runs on its own,
+MineFantasy Reforged integrates with five optional mods (Epic Fight dropped in I6, see 06). **None of them is required**: MineFantasy runs on its own,
 client and dedicated server, with any subset installed. JEI in particular is compiled against as an API only and
 declared `mandatory=false` in `mods.toml`. (NEI never existed for 1.20.1; JEI is its successor.)
 
@@ -16,8 +16,8 @@ The plan, findings and approved decisions are in [`../INTEGRATION_ROADMAP.md`](.
 | I2 | JEI | built (user, 2026-12-02, after fix1/fix2) |
 | I3 | Farmer's Delight | built and tested (user, 2026-12-02, after fix1/fix2) |
 | I4 | Legendary Survival Overhaul | built; no crash reported after the version-range fix (user, 2026-12-02) |
-| I5 | Better Combat | delivered, needs a build |
-| I6 | Epic Fight | not started |
+| I5 | Better Combat | built and tested (user, 2026-12-02) |
+| I6 | Epic Fight | dropped (2026-12-02): one combat mod, Better Combat; see 06 |
 | I7 | Ponder (I7a progression + smithing, I7b multiblocks, I7c the rest) | not started |
 | I8 | Progression audit, matrices, final audit | not started |
 
@@ -27,8 +27,7 @@ D1 JEI moves here; advancements, Metallurgy and repair kits become a separate M9
 only when a `ponder` mod is present, never bundled. D4 JEI shows unknown-research recipes with a lock, hiding is a
 client option. D5 one JEI stack per item plus a material subtype interpreter. D6 Farmer's Delight progression
 enforcement built, off by default. D7 Git checkpoints per milestone (see below). D8 the forge gets a lit/heat
-blockstate. D9 no extra survival temperature effect from carrying hot metal. D10 Epic Fight stamina for Epic Fight
-skills, MineFantasy stamina for everything else, switchable. D11 these docs are filled in as milestones land.
+blockstate. D9 no extra survival temperature effect from carrying hot metal. D10 (void: I6 dropped). D11 these docs are filled in as milestones land.
 
 ## Layout in the code
 
