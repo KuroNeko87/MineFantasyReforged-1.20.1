@@ -1,0 +1,43 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"adamantium\"}}"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"mithril\"}}"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:ender_pearl"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:ender_eye"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 2,
+  "crucible_tier": 3,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"ender\"}}"
+  },
+  "research": "smelt_ender",
+  "skill": "artisanry",
+  "skill_xp": 5,
+  "vanilla_xp": 1.0
+}

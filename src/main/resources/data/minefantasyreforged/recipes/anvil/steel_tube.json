@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "ER R",
+    "MMMM"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:steel_tube"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 56,
+  "hot_output": true,
+  "research": "engineering_components",
+  "skill": "engineering",
+  "vanilla_xp": 0.3
+}

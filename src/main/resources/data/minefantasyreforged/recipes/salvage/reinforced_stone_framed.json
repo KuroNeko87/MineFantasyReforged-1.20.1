@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:reinforced_stone_framed"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:reinforced_stone"
+    }
+  ]
+}

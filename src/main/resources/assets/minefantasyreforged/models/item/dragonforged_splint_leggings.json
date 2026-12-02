@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/dragonforged_splint_leggings",
+    "layer1": "minefantasyreforged:item/dragonforged_splint_leggings_detail"
+  }
+}

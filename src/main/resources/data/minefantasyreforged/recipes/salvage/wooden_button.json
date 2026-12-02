@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:oak_button"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_planks"
+    }
+  ]
+}

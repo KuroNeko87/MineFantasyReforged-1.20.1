@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "hammer",
+  "input": [
+    {
+      "item": "minefantasyreforged:clay_wall"
+    }
+  ],
+  "result": "minefantasyreforged:clay_wall_cross",
+  "consumables": [
+    {
+      "item": "minefantasyreforged:nail"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2
+    }
+  ],
+  "max_progress": 2,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

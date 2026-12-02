@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bomb_casing_arrow"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"refined_wood\"}}"
+    },
+    {
+      "item": "minefantasyreforged:fletching"
+    },
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2
+    }
+  ]
+}

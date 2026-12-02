@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:tungsten_gears",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:schematic_crossbow",
+      "required": false
+    }
+  ]
+}

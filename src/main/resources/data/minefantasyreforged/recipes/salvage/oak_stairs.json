@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:oak_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_slab"
+    }
+  ]
+}

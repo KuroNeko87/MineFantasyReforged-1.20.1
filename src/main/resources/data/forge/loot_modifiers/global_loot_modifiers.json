@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "entries": [
+    "minefantasyreforged:inject_abandoned_mineshaft",
+    "minefantasyreforged:inject_desert_pyramid",
+    "minefantasyreforged:inject_jungle_temple",
+    "minefantasyreforged:inject_simple_dungeon",
+    "minefantasyreforged:inject_stronghold_corridor",
+    "minefantasyreforged:inject_stronghold_crossing",
+    "minefantasyreforged:inject_stronghold_library",
+    "minefantasyreforged:inject_village_weaponsmith",
+    "minefantasyreforged:inject_village_toolsmith",
+    "minefantasyreforged:inject_village_armorer"
+  ]
+}

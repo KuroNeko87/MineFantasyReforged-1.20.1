@@ -1,0 +1,9 @@
+{
+  "tool": "handpick",
+  "block": "minecraft:netherrack",
+  "drop": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "chance": 0.01,
+  "harvest_level": -1
+}

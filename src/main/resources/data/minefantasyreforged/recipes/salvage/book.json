@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:book"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:paper",
+      "count": 3
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:end_stone_bricks"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:end_stone"
+    }
+  ]
+}

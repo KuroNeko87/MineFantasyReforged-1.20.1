@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:chainmail_leggings"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4
+    }
+  ]
+}

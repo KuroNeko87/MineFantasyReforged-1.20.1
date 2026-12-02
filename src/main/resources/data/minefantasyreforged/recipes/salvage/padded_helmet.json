@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:padded_helmet"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:rough_leather_helmet"
+    },
+    {
+      "item": "minecraft:white_wool"
+    }
+  ]
+}

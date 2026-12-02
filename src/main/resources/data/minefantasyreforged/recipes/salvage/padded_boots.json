@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:padded_boots"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 3
+    },
+    {
+      "item": "minecraft:white_wool"
+    },
+    {
+      "item": "minefantasyreforged:rough_leather_boots"
+    }
+  ]
+}

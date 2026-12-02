@@ -1,0 +1,13 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:scale_mesh"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

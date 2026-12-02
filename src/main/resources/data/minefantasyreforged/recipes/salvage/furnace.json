@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:furnace"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 8
+    }
+  ]
+}

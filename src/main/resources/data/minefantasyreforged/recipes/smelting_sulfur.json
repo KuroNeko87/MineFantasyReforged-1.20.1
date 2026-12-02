@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:sulfur_ore"
+  },
+  "result": {
+    "item": "minefantasyreforged:sulfur",
+    "count": 4
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

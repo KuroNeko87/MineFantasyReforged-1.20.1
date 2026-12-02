@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:schematic_forge",
+      "required": false
+    }
+  ]
+}

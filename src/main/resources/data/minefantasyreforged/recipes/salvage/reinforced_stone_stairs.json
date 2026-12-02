@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:reinforced_stone_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:reinforced_stone_slab"
+    }
+  ]
+}

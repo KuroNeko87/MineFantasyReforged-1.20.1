@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:anvil_blue_steel",
+    "minefantasyreforged:anvil_red_steel",
+    "minefantasyreforged:black_steel_bars",
+    "minefantasyreforged:black_steel_block",
+    "minefantasyreforged:blue_steel_bars",
+    "minefantasyreforged:blue_steel_block",
+    "minefantasyreforged:red_steel_bars",
+    "minefantasyreforged:red_steel_block",
+    "minefantasyreforged:tungsten_ore"
+  ]
+}

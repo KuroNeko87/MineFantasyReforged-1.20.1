@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:clay_wall_slab",
+    "minefantasyreforged:cobble_brick_slab",
+    "minefantasyreforged:cobblestone_road_block_slab",
+    "minefantasyreforged:ebony_planks_slab",
+    "minefantasyreforged:firebricks_slab",
+    "minefantasyreforged:ironbark_planks_slab",
+    "minefantasyreforged:limestone_brick_slab",
+    "minefantasyreforged:limestone_cobble_slab",
+    "minefantasyreforged:limestone_road_block_slab",
+    "minefantasyreforged:limestone_slab",
+    "minefantasyreforged:mud_brick_slab",
+    "minefantasyreforged:mud_road_block_slab",
+    "minefantasyreforged:nailed_planks_slab",
+    "minefantasyreforged:refined_planks_slab",
+    "minefantasyreforged:reinforced_stone_bricks_cracked_slab",
+    "minefantasyreforged:reinforced_stone_bricks_mossy_slab",
+    "minefantasyreforged:reinforced_stone_bricks_slab",
+    "minefantasyreforged:reinforced_stone_slab",
+    "minefantasyreforged:thatch_slab",
+    "minefantasyreforged:yew_planks_slab"
+  ]
+}

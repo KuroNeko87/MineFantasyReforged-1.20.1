@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:block_cogwork_legs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:cogwork_shaft",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:iron_frame",
+      "count": 5
+    }
+  ]
+}

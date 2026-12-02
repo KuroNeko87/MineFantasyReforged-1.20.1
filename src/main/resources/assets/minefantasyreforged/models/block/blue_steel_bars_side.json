@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side",
+  "textures": {
+    "particle": "minefantasyreforged:block/blue_steel_bars",
+    "bars": "minefantasyreforged:block/blue_steel_bars",
+    "edge": "minefantasyreforged:block/blue_steel_bars"
+  },
+  "render_type": "minecraft:cutout"
+}

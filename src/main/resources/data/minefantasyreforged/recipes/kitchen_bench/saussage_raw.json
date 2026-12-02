@@ -1,0 +1,39 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    " G ",
+    "EEE",
+    "BCS"
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:breadcrumbs"
+    },
+    "C": {
+      "item": "minecraft:egg"
+    },
+    "S": {
+      "item": "minefantasyreforged:salt"
+    },
+    "E": {
+      "item": "minefantasyreforged:generic_meat_mince_uncooked"
+    },
+    "G": {
+      "item": "minefantasyreforged:guts"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:saussage_raw",
+    "count": 4
+  },
+  "tool": "knife",
+  "tool_tier": 2,
+  "kitchen_tier": -1,
+  "time": 30,
+  "dirt": 7,
+  "sound": "minecraft:block.wood.hit",
+  "research": "sausage",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

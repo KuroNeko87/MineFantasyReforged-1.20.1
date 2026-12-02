@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "D"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:diamond_shards"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 12,
+  "hot_output": false,
+  "vanilla_xp": 0.1
+}

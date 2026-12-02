@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "T T",
+    "L L"
+  ],
+  "key": {
+    "T": {
+      "item": "minefantasyreforged:thread"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:rough_leather_boots"
+  },
+  "tool": "needle",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 20,
+  "sound": "minecraft:block.wool.step",
+  "research": "craft_armour_basic",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

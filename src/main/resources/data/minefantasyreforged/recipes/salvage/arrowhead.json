@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:arrowhead"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    }
+  ]
+}

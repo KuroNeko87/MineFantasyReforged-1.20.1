@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "dragonforged",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_plate_helmet"
+  },
+  "catalyst": {
+    "tag": "minefantasyreforged:dragon_hearts"
+  },
+  "result": {
+    "item": "minefantasyreforged:dragonforged_plate_helmet"
+  },
+  "research": "smelt_dragonforged"
+}

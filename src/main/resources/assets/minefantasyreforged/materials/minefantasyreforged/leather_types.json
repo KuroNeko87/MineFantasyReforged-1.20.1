@@ -1,0 +1,89 @@
+{
+  "mod": "minefantasyreforged",
+  "leather_material": [
+    {
+      "name": "leather",
+      "materialIngredient": null,
+      "properties": {
+        "tier": 0,
+        "hardness": 1.0,
+        "durability": 0.4,
+        "flexibility": 1.2,
+        "sharpness": 0.5,
+        "resistance": 0,
+        "density": 0.1,
+        "rarity": "COMMON",
+        "enchantability": 15,
+        "craft_tier": 0
+      },
+      "color": {
+        "red": 198,
+        "green": 92,
+        "blue": 53
+      }
+    },
+    {
+      "name": "hard_leather",
+      "materialIngredient": null,
+      "properties": {
+        "tier": 1,
+        "hardness": 1.5,
+        "durability": 0.8,
+        "flexibility": 1.0,
+        "sharpness": 0.5,
+        "resistance": 0,
+        "density": 0.2,
+        "rarity": "UNCOMMON",
+        "enchantability": 20,
+        "craft_tier": 1
+      },
+      "color": {
+        "red": 154,
+        "green": 72,
+        "blue": 41
+      }
+    },
+    {
+      "name": "minotaur_skin",
+      "materialIngredient": null,
+      "properties": {
+        "tier": 2,
+        "hardness": 2.0,
+        "durability": 1.5,
+        "flexibility": 0.8,
+        "sharpness": 1.0,
+        "resistance": 0,
+        "density": 0.5,
+        "rarity": "RARE",
+        "enchantability": 25,
+        "craft_tier": 2
+      },
+      "color": {
+        "red": 118,
+        "green": 69,
+        "blue": 48
+      }
+    },
+    {
+      "name": "dragon_skin",
+      "materialIngredient": null,
+      "properties": {
+        "tier": 3,
+        "hardness": 3.0,
+        "durability": 2.0,
+        "flexibility": 1.0,
+        "sharpness": 1.2,
+        "resistance": 0,
+        "density": 0.75,
+        "rarity": "EPIC",
+        "enchantability": 30,
+        "craft_tier": 3
+      },
+      "color": {
+        "red": 154,
+        "green": 72,
+        "blue": 41
+      }
+    }
+  ]
+}

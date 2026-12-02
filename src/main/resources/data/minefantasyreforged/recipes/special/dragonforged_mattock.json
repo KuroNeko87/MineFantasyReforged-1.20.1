@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "dragonforged",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_mattock"
+  },
+  "catalyst": {
+    "tag": "minefantasyreforged:dragon_hearts"
+  },
+  "result": {
+    "item": "minefantasyreforged:dragonforged_mattock"
+  },
+  "research": "smelt_dragonforged"
+}

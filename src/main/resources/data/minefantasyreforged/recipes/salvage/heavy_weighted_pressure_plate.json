@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    }
+  ]
+}

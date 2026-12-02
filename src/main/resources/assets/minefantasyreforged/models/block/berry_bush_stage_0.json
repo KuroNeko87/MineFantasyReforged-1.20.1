@@ -1,0 +1,7 @@
+{
+  "parent": "minefantasyreforged:block/berry_bush_base",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "minefantasyreforged:block/berry_bush_stage_0"
+  }
+}

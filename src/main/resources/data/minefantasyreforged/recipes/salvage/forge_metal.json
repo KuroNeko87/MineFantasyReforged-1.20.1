@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:forge_metal"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone_block",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:iron_frame",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "feature": "minefantasyreforged:berry_bush_patch",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 6
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minefantasyreforged:climate",
+      "min_temperature": 0.2,
+      "max_temperature": 1.0,
+      "min_downfall": 0.3,
+      "max_downfall": 1.0
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

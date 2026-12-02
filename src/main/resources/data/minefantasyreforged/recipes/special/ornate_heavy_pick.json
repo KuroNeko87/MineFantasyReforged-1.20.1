@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "ornate",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_heavy_pick"
+  },
+  "catalyst": {
+    "item": "minefantasyreforged:ornate_items"
+  },
+  "result": {
+    "item": "minefantasyreforged:ornate_heavy_pick"
+  },
+  "research": "craft_ornate"
+}

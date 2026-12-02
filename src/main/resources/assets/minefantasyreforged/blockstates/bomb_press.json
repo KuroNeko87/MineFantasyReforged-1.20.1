@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/bomb_press"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/bomb_press"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/bomb_press"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/bomb_press"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minefantasyreforged:item/world_gen_ancient_forge"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "minefantasyreforged:block/log_ebony"
+    },
+    "axis=z": {
+      "model": "minefantasyreforged:block/log_ebony_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "minefantasyreforged:block/log_ebony_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

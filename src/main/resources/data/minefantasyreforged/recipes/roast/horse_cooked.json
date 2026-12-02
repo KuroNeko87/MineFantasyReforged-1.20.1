@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:horse_raw"
+  },
+  "result": {
+    "item": "minefantasyreforged:horse_cooked"
+  },
+  "oven": false,
+  "min_temperature": 100,
+  "max_temperature": 200,
+  "cook_time": 15,
+  "can_burn": true,
+  "burn_time": 60,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_food"
+  },
+  "research": "wild_meat",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

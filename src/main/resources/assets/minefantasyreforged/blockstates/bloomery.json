@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bloom=false": {
+      "model": "minefantasyreforged:block/bloomery_normal"
+    },
+    "bloom=true": {
+      "model": "minefantasyreforged:block/bloomery_bloom"
+    }
+  }
+}

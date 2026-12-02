@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:adamantium_block",
+    "minefantasyreforged:enderforge_block",
+    "minefantasyreforged:ignotumite_block",
+    "minefantasyreforged:mithium_block",
+    "minefantasyreforged:mithril_block",
+    "minefantasyreforged:mythic_ore"
+  ]
+}

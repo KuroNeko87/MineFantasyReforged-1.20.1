@@ -1,0 +1,172 @@
+/*==============================================================================
+ = This file is part of MineFantasy Reforged (1.20.1 port)
+ = Original source: https://github.com/TeamMFR/MineFantasyReforged
+ = Original authors: AnonymousProductions (MineFantasy 2), TeamMFR
+ = This code is licensed under GNU GPLv3
+ =============================================================================*/
+
+package minefantasy.mfr.heating;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import minefantasy.mfr.MineFantasyReforged;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.GsonHelper;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Datapack smithing data, replacing the 1.12.2 hard coded registries:
+ * <ul>
+ * <li>{@code data/<ns>/minefantasyreforged/forge_fuels/*.json} (1.12.2 MineFantasyFuels.addForgeFuel):
+ * {@code {"ingredient": {...}, "duration": 900, "temperature": 1500, "lights": false}}. Duration is in forge fuel
+ * units (a stone forge holds 6000 and burns 4 a second), temperature in Celsius; "lights" fuels set the forge alight.</li>
+ * <li>{@code data/<ns>/minefantasyreforged/heatables/*.json} (1.12.2 setHeatableStats):
+ * {@code {"ingredient": {...}, "workable": 1000, "unstable": 2000}} or {@code {"ingredient": {...}, "from_material": true}}
+ * for items whose NBT material decides (bars, hunks). Anything a metal material is made from is heatable anyway.</li>
+ * <li>{@code data/<ns>/minefantasyreforged/carbon/*.json} (1.12.2 MineFantasyFuels.addCarbon): bloomery carbon,
+ * {@code {"ingredient": {...}, "uses": 1}}: one item smelts that many ores.</li>
+ * <li>{@code data/<ns>/minefantasyreforged/blast_fuels/*.json} (1.12.2 AdvancedFuelHandler): blast furnace heater
+ * fuel, {@code {"ingredient": {...}, "burn_time": 1200}} in furnace ticks (the heater burns a quarter of that).</li>
+ * </ul>
+ */
+@Mod.EventBusSubscriber(modid = MineFantasyReforged.MOD_ID)
+public final class SmithingData {
+
+	private static final Gson GSON = new GsonBuilder().create();
+
+	/** @param refined refined fuels (coke, magma cream) also run a cogwork suit */
+	public record ForgeFuel(Ingredient ingredient, float duration, int temperature, boolean lights, boolean refined) {}
+
+	public record HeatableEntry(Ingredient ingredient, boolean fromMaterial, int workable, int unstable) {}
+
+	/** Carbon for the bloomery (and later the blast furnace): how many items one carbon item smelts */
+	public record Carbon(Ingredient ingredient, int uses) {}
+
+	public record BlastFuel(Ingredient ingredient, int burnTime) {}
+
+	private static List<ForgeFuel> fuels = List.of();
+	private static List<HeatableEntry> heatables = List.of();
+	private static List<Carbon> carbon = List.of();
+	private static List<BlastFuel> blastFuels = List.of();
+
+	private SmithingData() {}
+
+	@SubscribeEvent
+	public static void addReloadListeners(AddReloadListenerEvent event)
+	{
+		event.addListener(new Loader("forge_fuels"));
+		event.addListener(new Loader("heatables"));
+		event.addListener(new Loader("carbon"));
+		event.addListener(new Loader("blast_fuels"));
+	}
+
+	/** Blast furnace fuel burn time in furnace ticks, 0 when it isn't one */
+	public static int getBlastBurnTime(ItemStack stack)
+	{
+		if (stack.isEmpty())
+			return 0;
+		for (BlastFuel fuel : blastFuels)
+			if (fuel.ingredient().test(stack))
+				return fuel.burnTime();
+		return 0;
+	}
+
+	@Nullable
+	public static ForgeFuel getFuel(ItemStack stack)
+	{
+		if (stack.isEmpty())
+			return null;
+		for (ForgeFuel fuel : fuels)
+			if (fuel.ingredient().test(stack))
+				return fuel;
+		return null;
+	}
+
+	@Nullable
+	public static HeatableEntry getHeatable(ItemStack stack)
+	{
+		for (HeatableEntry entry : heatables)
+			if (entry.ingredient().test(stack))
+				return entry;
+		return null;
+	}
+
+	/** Items one piece of this carbon smelts, 0 when it isn't carbon */
+	public static int getCarbonUses(ItemStack stack)
+	{
+		if (stack.isEmpty())
+			return 0;
+		for (Carbon entry : carbon)
+			if (entry.ingredient().test(stack))
+				return entry.uses();
+		return 0;
+	}
+
+	public static List<ForgeFuel> getFuels()
+	{
+		return fuels;
+	}
+
+	private static final class Loader extends SimpleJsonResourceReloadListener {
+
+		private final String kind;
+
+		Loader(String kind)
+		{
+			super(GSON, MineFantasyReforged.MOD_ID + "/" + kind);
+			this.kind = kind;
+		}
+
+		@Override
+		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		{
+			List<ForgeFuel> newFuels = new ArrayList<>();
+			List<HeatableEntry> newHeatables = new ArrayList<>();
+			List<Carbon> newCarbon = new ArrayList<>();
+			List<BlastFuel> newBlastFuels = new ArrayList<>();
+			files.forEach((id, element) -> {
+				try
+				{
+					JsonObject json = GsonHelper.convertToJsonObject(element, kind);
+					Ingredient ingredient = Ingredient.fromJson(json.get("ingredient"));
+					if (kind.equals("forge_fuels"))
+						newFuels.add(new ForgeFuel(ingredient, GsonHelper.getAsFloat(json, "duration"),
+								GsonHelper.getAsInt(json, "temperature"), GsonHelper.getAsBoolean(json, "lights", false),
+								GsonHelper.getAsBoolean(json, "refined", false)));
+					else if (kind.equals("blast_fuels"))
+						newBlastFuels.add(new BlastFuel(ingredient, GsonHelper.getAsInt(json, "burn_time")));
+					else if (kind.equals("carbon"))
+						newCarbon.add(new Carbon(ingredient, GsonHelper.getAsInt(json, "uses", 1)));
+					else
+						newHeatables.add(new HeatableEntry(ingredient, GsonHelper.getAsBoolean(json, "from_material", false),
+								GsonHelper.getAsInt(json, "workable", 0), GsonHelper.getAsInt(json, "unstable", 0)));
+				}
+				catch (RuntimeException e)
+				{
+					MineFantasyReforged.LOG.error("Skipping {} {}: {}", kind, id, e.getMessage());
+				}
+			});
+			switch (kind)
+			{
+				case "forge_fuels" -> fuels = List.copyOf(newFuels);
+				case "carbon" -> carbon = List.copyOf(newCarbon);
+				case "blast_fuels" -> blastFuels = List.copyOf(newBlastFuels);
+				default -> heatables = List.copyOf(newHeatables);
+			}
+		}
+	}
+}

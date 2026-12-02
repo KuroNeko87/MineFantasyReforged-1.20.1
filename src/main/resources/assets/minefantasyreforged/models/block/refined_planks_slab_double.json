@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "minefantasyreforged:block/refined_planks",
+    "top": "minefantasyreforged:block/refined_planks",
+    "bottom": "minefantasyreforged:block/refined_planks"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minecraft:raw_copper"
+  },
+  "chance": 4.0,
+  "harvest_level": 0,
+  "min_y": -16,
+  "max_y": 32
+}

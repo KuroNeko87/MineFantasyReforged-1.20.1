@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/crate_basic"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/crate_basic"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/crate_basic"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/crate_basic"
+    }
+  }
+}

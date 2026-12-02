@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " C ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_casing_uncooked",
+    "count": 2
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 2,
+  "sound": "minecraft:block.wood.step",
+  "research": "bomb_ceramic",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.5
+}

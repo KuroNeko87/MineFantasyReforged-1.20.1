@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "J",
+    "F"
+  ],
+  "key": {
+    "F": {
+      "item": "minefantasyreforged:flour"
+    },
+    "J": {
+      "item": "minefantasyreforged:jug_water"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:dough"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 10,
+  "dirt": 5,
+  "sound": "minecraft:block.wood.step",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

@@ -1,0 +1,11 @@
+{
+  "tool": "trow",
+  "block": "minecraft:dirt",
+  "drop": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "chance": 2.0,
+  "harvest_level": -1,
+  "min_y": -64,
+  "max_y": 320
+}

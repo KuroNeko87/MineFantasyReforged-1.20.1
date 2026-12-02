@@ -1,0 +1,48 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"black_steel\"}}"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"silver\"}}"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:lapis_lazuli"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:blaze_powder"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minefantasyreforged:flux_strong"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 1,
+  "crucible_tier": 1,
+  "result": {
+    "item": "minefantasyreforged:blue_steel_weak_ingot"
+  },
+  "research": "smelt_blue_steel",
+  "skill": "artisanry",
+  "skill_xp": 3,
+  "vanilla_xp": 0.75
+}

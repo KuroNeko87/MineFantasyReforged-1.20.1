@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "minecraft:blaze_powder"
+  },
+  "duration": 200,
+  "temperature": 3000,
+  "lights": true
+}

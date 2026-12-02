@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:quern",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:flux"
+    }
+  ],
+  "pot": [
+    {
+      "item": "minefantasyreforged:clay_pot"
+    }
+  ],
+  "consume_pot": true,
+  "result": {
+    "item": "minefantasyreforged:flux_pot"
+  },
+  "research": "coal_flux",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

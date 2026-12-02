@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:ender_chest"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:obsidian",
+      "count": 8
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ]
+}

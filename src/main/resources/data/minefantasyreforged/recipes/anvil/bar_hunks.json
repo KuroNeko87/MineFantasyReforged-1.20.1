@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "MM",
+    "MM"
+  ],
+  "key": {
+    "M": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bar"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "anvil_tier": 0,
+  "time": 2,
+  "hot_output": true,
+  "custom_material": true,
+  "skill": "artisanry",
+  "vanilla_xp": 0.1
+}

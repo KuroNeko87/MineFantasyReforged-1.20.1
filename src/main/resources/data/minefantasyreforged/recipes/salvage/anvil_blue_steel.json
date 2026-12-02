@@ -1,0 +1,13 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:anvil_blue_steel"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"blue_steel\"}}",
+      "count": 6
+    }
+  ]
+}

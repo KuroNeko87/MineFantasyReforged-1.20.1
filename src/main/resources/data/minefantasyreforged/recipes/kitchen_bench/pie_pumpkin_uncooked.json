@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "SPS",
+    "SAS",
+    " E "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:pumpkin"
+    },
+    "A": {
+      "item": "minefantasyreforged:pastry"
+    },
+    "S": {
+      "item": "minefantasyreforged:sugar_pot"
+    },
+    "E": {
+      "item": "minefantasyreforged:pie_tray"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_pumpkin_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": 1,
+  "kitchen_tier": -1,
+  "time": 50,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.hit",
+  "research": "bread",
+  "skill": "provisioning",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

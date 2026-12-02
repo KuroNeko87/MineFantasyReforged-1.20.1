@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " RR ",
+    "RPPR"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:plate_huge"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 4,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "cogwork_armour",
+  "skill": "engineering",
+  "vanilla_xp": 0.3
+}

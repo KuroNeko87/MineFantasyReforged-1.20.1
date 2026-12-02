@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:clay_ore",
+    "minefantasyreforged:mud_brick",
+    "minefantasyreforged:mud_brick_slab",
+    "minefantasyreforged:mud_brick_stairs",
+    "minefantasyreforged:mud_road",
+    "minefantasyreforged:mud_road_block",
+    "minefantasyreforged:mud_road_block_slab"
+  ]
+}

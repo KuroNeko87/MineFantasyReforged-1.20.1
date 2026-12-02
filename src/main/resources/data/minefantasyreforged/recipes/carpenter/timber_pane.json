@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NNN",
+    "PLP",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber_cut",
+      "material_type": "wood_material"
+    },
+    "L": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:timber_pane"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "custom_material": true,
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.4
+}

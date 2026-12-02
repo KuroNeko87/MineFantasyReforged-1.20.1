@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/sandwitch_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 0
+      },
+      "model": "minefantasyreforged:item/sandwitch_0"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 1
+      },
+      "model": "minefantasyreforged:item/sandwitch_1"
+    }
+  ]
+}

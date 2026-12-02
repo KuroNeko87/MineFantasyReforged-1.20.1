@@ -1,0 +1,40 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " E ",
+    "PCP",
+    "PTP",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    },
+    "B": {
+      "item": "minefantasyreforged:bolt"
+    },
+    "C": {
+      "item": "minefantasyreforged:crucible_fireclay"
+    },
+    "T": {
+      "item": "minefantasyreforged:tungsten_gears"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crucible_auto"
+  },
+  "tool": "spanner",
+  "tool_tier": 4,
+  "carpenter_tier": -1,
+  "time": 200,
+  "sound": "minefantasyreforged:block.twistbolt",
+  "research": "advanced_crucible",
+  "skill": "engineering",
+  "skill_xp": 3,
+  "vanilla_xp": 0.7
+}

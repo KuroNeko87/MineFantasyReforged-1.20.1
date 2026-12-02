@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RCR",
+    "CSC",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "C": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:chain_mesh",
+      "material_type": "metal_material"
+    },
+    "S": {
+      "item": "minefantasyreforged:strong_leather_helmet"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_chain_helmet"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 20,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "craft_armour_medium",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

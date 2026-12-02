@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RS SR",
+    "RSTSR",
+    "RS SR"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "S": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:scale_mesh",
+      "material_type": "metal_material"
+    },
+    "T": {
+      "item": "minefantasyreforged:strong_leather_chestplate"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_scale_chestplate"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 30,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "craft_armour_medium",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:stone_sword"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " D ",
+    "R R",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "D": {
+      "item": "minefantasyreforged:diamond_shards"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_casing_crystal"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wood.step",
+  "research": "bomb_crystal",
+  "skill": "engineering",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

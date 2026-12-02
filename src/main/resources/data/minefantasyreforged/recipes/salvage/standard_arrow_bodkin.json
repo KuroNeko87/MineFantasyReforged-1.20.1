@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_arrow_bodkin"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:fletching"
+    },
+    {
+      "item": "minefantasyreforged:bodkin_head",
+      "material_type": "metal_material"
+    }
+  ]
+}

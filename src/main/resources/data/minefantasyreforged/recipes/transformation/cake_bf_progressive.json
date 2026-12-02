@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "knife",
+  "input_state": {
+    "block": "minefantasyreforged:cake_bf"
+  },
+  "progressive": {
+    "property": "bites",
+    "increment": true
+  },
+  "result_state": {
+    "block": "minecraft:air"
+  },
+  "drop": {
+    "item": "minefantasyreforged:bfcake_slice"
+  },
+  "drop_on_progress": true,
+  "max_progress": 9,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

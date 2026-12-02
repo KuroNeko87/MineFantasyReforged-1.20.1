@@ -1,0 +1,11 @@
+{
+  "tool": "trow",
+  "block": "minecraft:soul_sand",
+  "drop": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "chance": 0.1,
+  "harvest_level": 3,
+  "min_y": -64,
+  "max_y": 320
+}

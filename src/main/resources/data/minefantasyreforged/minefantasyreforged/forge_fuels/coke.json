@@ -1,0 +1,9 @@
+{
+  "ingredient": {
+    "item": "minefantasyreforged:coke"
+  },
+  "duration": 1200,
+  "temperature": 2500,
+  "lights": false,
+  "refined": true
+}

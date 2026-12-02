@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:stove"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"scrap_wood\"}}",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}

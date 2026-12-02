@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " F ",
+    "SWS",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:tinderbox"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 10,
+  "hot_output": true,
+  "vanilla_xp": 0.3
+}

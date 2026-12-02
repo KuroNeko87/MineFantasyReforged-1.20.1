@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NN N",
+    "PPPP",
+    " PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crossbow_stock_wood"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "carpenter_tier": -1,
+  "time": 300,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "crossbow_shafts",
+  "skill": "engineering",
+  "skill_xp": 2,
+  "vanilla_xp": 0.3
+}

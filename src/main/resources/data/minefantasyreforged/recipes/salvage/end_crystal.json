@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:end_crystal"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 7
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ]
+}

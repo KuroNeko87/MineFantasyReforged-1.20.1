@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "FFF",
+    "FCF",
+    "FFF"
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:crucible_stone"
+    },
+    "F": {
+      "item": "minefantasyreforged:fireclay"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crucible_fireclay"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 40,
+  "sound": "minecraft:block.wood.step",
+  "research": "firebrick_crucible",
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

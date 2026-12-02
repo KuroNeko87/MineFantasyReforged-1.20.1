@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minefantasyreforged:item/ornate_tongs",
+    "layer1": "minefantasyreforged:item/ornate_tongs_detail"
+  }
+}

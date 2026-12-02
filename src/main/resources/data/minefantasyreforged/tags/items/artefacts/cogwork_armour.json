@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:schematic_gears",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:schematic_cogwork",
+      "required": false
+    }
+  ]
+}

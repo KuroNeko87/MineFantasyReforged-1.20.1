@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_lumber"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_lumber"
+    },
+    {
+      "item": "minefantasyreforged:ornate_lumber"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 3,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 3,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 3
+    }
+  ]
+}

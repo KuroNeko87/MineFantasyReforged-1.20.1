@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/bellows"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/bellows"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/bellows"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/bellows"
+    }
+  }
+}

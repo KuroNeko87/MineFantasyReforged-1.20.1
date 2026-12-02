@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:bronze_gears",
+      "required": false
+    },
+    {
+      "id": "minecraft:glass",
+      "required": false
+    }
+  ]
+}

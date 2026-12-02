@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "C",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"pig_iron\"}}"
+    },
+    "C": {
+      "item": "minefantasyreforged:coal_dust"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+  },
+  "tool": "hammer",
+  "tool_tier": 1,
+  "anvil_tier": 1,
+  "time": 5,
+  "hot_output": true,
+  "research": "smelt_steel",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

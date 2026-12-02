@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " BB",
+    "BBB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:anvil_bronze"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 70,
+  "hot_output": false,
+  "research": "smelt_bronze",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

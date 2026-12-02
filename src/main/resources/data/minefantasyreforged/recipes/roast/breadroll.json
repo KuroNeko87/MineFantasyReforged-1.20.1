@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:dough"
+  },
+  "result": {
+    "item": "minefantasyreforged:breadroll"
+  },
+  "oven": true,
+  "min_temperature": 150,
+  "max_temperature": 300,
+  "cook_time": 10,
+  "can_burn": true,
+  "burn_time": 40,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_food"
+  },
+  "research": "bread",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

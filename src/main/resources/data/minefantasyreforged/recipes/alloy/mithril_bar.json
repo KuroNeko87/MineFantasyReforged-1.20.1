@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "item": "minefantasyreforged:mythic_ore"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"silver\"}}"
+      },
+      "count": 2
+    }
+  ],
+  "repeat": 3,
+  "crucible_tier": 2,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "count": 2,
+    "nbt": "{mf_custom_materials:{main_material:\"mithril\"}}"
+  },
+  "research": "smelt_mithril",
+  "skill": "artisanry",
+  "skill_xp": 4,
+  "vanilla_xp": 1.0
+}

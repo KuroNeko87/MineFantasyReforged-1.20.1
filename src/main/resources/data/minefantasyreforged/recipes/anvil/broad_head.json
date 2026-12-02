@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "M ",
+    " M",
+    " M",
+    "M "
+  ],
+  "key": {
+    "M": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:broad_head",
+    "count": 4
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 5,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "tier",
+  "skill": "artisanry",
+  "vanilla_xp": 0.1
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:crossbow_bayonet"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"oak_wood\"}}"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"tin\"}}",
+      "count": 4
+    }
+  ]
+}

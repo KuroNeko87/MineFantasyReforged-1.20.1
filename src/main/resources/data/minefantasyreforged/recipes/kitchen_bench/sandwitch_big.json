@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "CSC",
+    "GBG"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "C": {
+      "item": "minefantasyreforged:cheese_slice"
+    },
+    "S": {
+      "item": "minefantasyreforged:salt"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_cooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:sandwitch_big"
+  },
+  "tool": "knife",
+  "tool_tier": 1,
+  "kitchen_tier": -1,
+  "time": 10,
+  "dirt": 2,
+  "sound": "minecraft:block.wood.hit",
+  "research": "sandwitch_big",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

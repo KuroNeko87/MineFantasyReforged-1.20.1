@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:ebony_planks",
+    "minefantasyreforged:ironbark_planks",
+    "minefantasyreforged:nailed_planks",
+    "minefantasyreforged:refined_planks",
+    "minefantasyreforged:yew_planks"
+  ]
+}

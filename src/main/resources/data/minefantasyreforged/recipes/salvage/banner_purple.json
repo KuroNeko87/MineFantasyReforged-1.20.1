@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:purple_banner"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:purple_wool",
+      "count": 6
+    }
+  ]
+}

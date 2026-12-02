@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "FSF",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:stone"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:quern"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "vanilla_xp": 0.6
+}

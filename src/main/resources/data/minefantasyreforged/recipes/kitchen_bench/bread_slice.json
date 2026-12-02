@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bread_slice",
+    "count": 12
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 10,
+  "dirt": 1,
+  "sound": "minecraft:block.wool.step",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

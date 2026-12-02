@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:rack_wood"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber_cut",
+      "count": 3,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 4,
+      "material_type": "wood_material"
+    }
+  ]
+}

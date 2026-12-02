@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"blue_steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:blue_steel_bars"
+  },
+  "tool": "hammer",
+  "tool_tier": 5,
+  "anvil_tier": 5,
+  "time": 22,
+  "hot_output": false,
+  "research": "smelt_blue_steel",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

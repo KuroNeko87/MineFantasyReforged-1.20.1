@@ -1,0 +1,44 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "BNB",
+    "DTD",
+    "BDB"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"gold\"}}"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "minefantasyreforged:talisman_lesser"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:talisman_greater"
+  },
+  "tool": "hammer",
+  "tool_tier": 1,
+  "anvil_tier": 1,
+  "time": 50,
+  "hot_output": true,
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.7,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "remove_talismans_craft"
+      }
+    }
+  ]
+}

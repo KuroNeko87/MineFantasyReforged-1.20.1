@@ -1,0 +1,38 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "BSB",
+    "TP "
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "B": {
+      "item": "minefantasyreforged:bolt"
+    },
+    "S": {
+      "item": "minefantasyreforged:spyglass"
+    },
+    "T": {
+      "item": "minefantasyreforged:tungsten_gears"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crossbow_scope"
+  },
+  "tool": "spanner",
+  "tool_tier": 2,
+  "carpenter_tier": -1,
+  "time": 150,
+  "sound": "minefantasyreforged:block.twistbolt",
+  "research": "crossbow_scope",
+  "skill": "engineering",
+  "skill_xp": 3,
+  "vanilla_xp": 0.5
+}

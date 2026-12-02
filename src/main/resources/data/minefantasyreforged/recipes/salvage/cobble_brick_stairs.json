@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cobble_brick_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:cobble_brick_slab"
+    }
+  ]
+}

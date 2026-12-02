@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/hide_boots",
+    "layer1": "minefantasyreforged:item/hide_boots_overlay"
+  }
+}

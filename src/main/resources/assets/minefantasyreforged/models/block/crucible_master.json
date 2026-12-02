@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minefantasyreforged:block/crucible_side_master",
+    "top": "minefantasyreforged:block/crucible_top_master",
+    "side": "minefantasyreforged:block/crucible_side_master"
+  }
+}

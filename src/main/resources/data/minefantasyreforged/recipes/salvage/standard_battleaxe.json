@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_battleaxe"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_battleaxe"
+    },
+    {
+      "item": "minefantasyreforged:ornate_battleaxe"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 3,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 5,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 4
+    }
+  ]
+}

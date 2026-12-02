@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:composite_alloy_ingot"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"copper\"}}"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"tungsten\"}}"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    }
+  ]
+}

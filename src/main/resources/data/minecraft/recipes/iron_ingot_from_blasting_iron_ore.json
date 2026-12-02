@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "tag": "minecraft:iron_ores"
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+  },
+  "experience": 0.7,
+  "cookingtime": 100,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "hardcore_ingots"
+      }
+    }
+  ]
+}

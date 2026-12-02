@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:polished_diorite"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:diorite"
+    }
+  ]
+}

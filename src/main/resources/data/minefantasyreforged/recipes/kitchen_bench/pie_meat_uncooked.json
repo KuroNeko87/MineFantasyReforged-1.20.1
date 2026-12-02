@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    " P ",
+    "GGG",
+    " P ",
+    " I "
+  ],
+  "key": {
+    "P": {
+      "item": "minefantasyreforged:pastry"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_mince_cooked"
+    },
+    "I": {
+      "item": "minefantasyreforged:pie_tray"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_meat_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": 2,
+  "kitchen_tier": -1,
+  "time": 150,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.hit",
+  "research": "meatpie",
+  "skill": "provisioning",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

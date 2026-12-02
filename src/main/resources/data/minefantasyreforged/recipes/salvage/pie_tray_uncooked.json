@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:pie_tray_uncooked"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 2
+    }
+  ]
+}

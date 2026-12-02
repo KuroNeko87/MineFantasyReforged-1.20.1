@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/wash_cloth_dry_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 0
+      },
+      "model": "minefantasyreforged:item/wash_cloth_wet_0"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 1
+      },
+      "model": "minefantasyreforged:item/wash_cloth_wet_1"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 2
+      },
+      "model": "minefantasyreforged:item/wash_cloth_wet_2"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 3
+      },
+      "model": "minefantasyreforged:item/wash_cloth_dry_0"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 4
+      },
+      "model": "minefantasyreforged:item/wash_cloth_dry_1"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:uses": 5
+      },
+      "model": "minefantasyreforged:item/wash_cloth_dry_2"
+    }
+  ]
+}

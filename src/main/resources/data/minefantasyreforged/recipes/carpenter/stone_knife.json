@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "S ",
+    "TV"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:sharp_rock"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    },
+    "V": {
+      "item": "minefantasyreforged:vine"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:stone_knife"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 4,
+  "sound": "minefantasyreforged:block.craftprimitive",
+  "vanilla_xp": 0.3
+}

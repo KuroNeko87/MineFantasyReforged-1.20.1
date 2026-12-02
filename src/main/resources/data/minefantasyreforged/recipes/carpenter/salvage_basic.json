@@ -1,0 +1,37 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "SFS",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "S": {
+      "tag": "forge:stone"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:salvage_basic"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

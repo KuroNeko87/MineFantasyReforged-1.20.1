@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "R R",
+    "CSC"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "C": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:chain_mesh",
+      "material_type": "metal_material"
+    },
+    "S": {
+      "item": "minefantasyreforged:strong_leather_boots"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_chain_boots"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 10,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "craft_armour_medium",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

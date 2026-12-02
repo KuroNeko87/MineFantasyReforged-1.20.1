@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:forge_stone"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:coal"
+    },
+    {
+      "item": "minecraft:stone",
+      "count": 4
+    }
+  ]
+}

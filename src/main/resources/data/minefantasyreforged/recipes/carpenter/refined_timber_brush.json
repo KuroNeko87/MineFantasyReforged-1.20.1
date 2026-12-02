@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " P  ",
+    "TTTT"
+  ],
+  "key": {
+    "P": {
+      "item": "minefantasyreforged:jug_plant_oil"
+    },
+    "T": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:timber",
+    "count": 4,
+    "nbt": "{mf_custom_materials:{main_material:\"refined_wood\"}}"
+  },
+  "tool": "brush",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 3,
+  "sound": "minecraft:block.wool.step",
+  "research": "paint_brush",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

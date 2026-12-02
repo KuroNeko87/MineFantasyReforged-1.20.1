@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "BBB",
+    "III",
+    "CAC"
+  ],
+  "key": {
+    "A": {
+      "item": "minefantasyreforged:cake_bf_uniced"
+    },
+    "B": {
+      "item": "minefantasyreforged:berries"
+    },
+    "C": {
+      "item": "minefantasyreforged:chocolate"
+    },
+    "I": {
+      "item": "minefantasyreforged:icing"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_bf"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 100,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.step",
+  "research": "black_forest_cake",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

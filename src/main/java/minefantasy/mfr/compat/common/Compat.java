@@ -1,0 +1,73 @@
+/*==============================================================================
+ = This file is part of MineFantasy Reforged (1.20.1 port)
+ = Original source: https://github.com/TeamMFR/MineFantasyReforged
+ = Original authors: AnonymousProductions (MineFantasy 2), TeamMFR
+ = This code is licensed under GNU GPLv3
+ =============================================================================*/
+
+
+package minefantasy.mfr.compat.common;
+
+import net.minecraftforge.fml.ModList;
+
+import java.util.function.BooleanSupplier;
+
+/**
+ * The optional mods MineFantasy talks to (INTEGRATION_ROADMAP.md). Each is used only when it is installed and its
+ * [compat] switch is on; none of them is required, JEI included.
+ * <p>
+ * Rule for every compat package: classes from another mod are referenced only from classes in
+ * {@code minefantasy.mfr.compat.<mod>}, and those classes are reached only after {@link Mod#isActive()} says so (or
+ * are discovered by the other mod itself, like JEI's {@code @JeiPlugin}). Nothing else in MineFantasy may name them.
+ */
+public final class Compat {
+
+	public enum Mod {
+		JEI("jei", () -> CompatConfig.JEI.get()),
+		FARMERS_DELIGHT("farmersdelight", () -> CompatConfig.FARMERS_DELIGHT.get()),
+		LEGENDARY_SURVIVAL("legendarysurvivaloverhaul", () -> CompatConfig.LEGENDARY_SURVIVAL.get()),
+		PONDER("ponder", () -> CompatConfig.PONDER.get()),
+		EPIC_FIGHT("epicfight", () -> CompatConfig.EPIC_FIGHT.get()),
+		BETTER_COMBAT("bettercombat", () -> CompatConfig.BETTER_COMBAT.get());
+
+		private final String modId;
+		private final BooleanSupplier enabled;
+		private Boolean loaded;
+
+		Mod(String modId, BooleanSupplier enabled)
+		{
+			this.modId = modId;
+			this.enabled = enabled;
+		}
+
+		public String modId()
+		{
+			return modId;
+		}
+
+		/** Installed (cached after the first look; the mod list doesn't change at runtime) */
+		public boolean isLoaded()
+		{
+			if (loaded == null)
+				loaded = ModList.get() != null && ModList.get().isLoaded(modId);
+			return loaded;
+		}
+
+		/** Installed and switched on in the config. A config that isn't loaded yet counts as its default. */
+		public boolean isActive()
+		{
+			if (!isLoaded())
+				return false;
+			try
+			{
+				return enabled.getAsBoolean();
+			}
+			catch (IllegalStateException notLoadedYet)
+			{
+				return true;
+			}
+		}
+	}
+
+	private Compat() {}
+}

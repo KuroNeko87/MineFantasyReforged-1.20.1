@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RCR",
+    "CFC",
+    "RCR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "F": {
+      "item": "minefantasyreforged:flux_strong"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:prepared_coal"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 12,
+  "hot_output": false,
+  "research": "coke",
+  "skill": "engineering",
+  "vanilla_xp": 0.5
+}

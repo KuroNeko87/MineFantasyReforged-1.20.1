@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " C ",
+    "M A"
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:ancient_jewel_master"
+    },
+    "M": {
+      "item": "minefantasyreforged:ancient_jewel_mithril"
+    },
+    "A": {
+      "item": "minefantasyreforged:ancient_jewel_adamant"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:trilogy_jewel"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "research": "smelt_master",
+  "skill": "artisanry",
+  "skill_xp": 3,
+  "vanilla_xp": 0.6
+}

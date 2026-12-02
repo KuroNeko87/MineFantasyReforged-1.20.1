@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:adamantium_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:adamantium_ingot",
+    "count": 9
+  }
+}

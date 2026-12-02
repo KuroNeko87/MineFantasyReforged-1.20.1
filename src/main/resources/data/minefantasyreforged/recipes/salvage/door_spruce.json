@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:spruce_door"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:spruce_planks",
+      "count": 3
+    }
+  ]
+}

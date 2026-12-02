@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:leather_leggings"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:leather",
+      "count": 7
+    }
+  ]
+}

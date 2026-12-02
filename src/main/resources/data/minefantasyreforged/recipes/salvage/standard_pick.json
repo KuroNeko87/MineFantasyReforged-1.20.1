@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_pick"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_pick"
+    },
+    {
+      "item": "minefantasyreforged:ornate_pick"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 3,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    }
+  ]
+}

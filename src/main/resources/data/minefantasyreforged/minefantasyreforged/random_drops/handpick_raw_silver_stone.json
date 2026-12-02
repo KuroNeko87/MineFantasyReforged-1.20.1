@@ -1,0 +1,11 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minefantasyreforged:raw_silver"
+  },
+  "chance": 1.5,
+  "harvest_level": 0,
+  "min_y": -64,
+  "max_y": -32
+}

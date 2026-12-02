@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "saw",
+  "drop": {
+    "item": "minecraft:warped_slab"
+  },
+  "max_progress": 4,
+  "sound": "minefantasyreforged:block.sawcarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2,
+  "input_state": {
+    "block": "minecraft:warped_slab",
+    "properties": {
+      "type": "double"
+    }
+  },
+  "result_state": {
+    "block": "minecraft:warped_slab",
+    "properties": {
+      "type": "bottom"
+    }
+  }
+}

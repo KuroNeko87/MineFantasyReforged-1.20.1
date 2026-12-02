@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:nether_wart_block"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:nether_wart",
+      "count": 9
+    }
+  ]
+}

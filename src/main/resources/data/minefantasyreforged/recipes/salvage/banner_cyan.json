@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:cyan_banner"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cyan_wool",
+      "count": 6
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ]
+}

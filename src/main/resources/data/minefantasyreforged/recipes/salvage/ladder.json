@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:ladder"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    }
+  ]
+}

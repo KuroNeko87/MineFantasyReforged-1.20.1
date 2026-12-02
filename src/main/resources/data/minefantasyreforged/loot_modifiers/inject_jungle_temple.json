@@ -1,0 +1,10 @@
+{
+  "type": "minefantasyreforged:inject_table",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/jungle_temple"
+    }
+  ],
+  "table": "minefantasyreforged:inject/chests/jungle_temple"
+}

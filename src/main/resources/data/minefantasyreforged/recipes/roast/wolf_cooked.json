@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:wolf_raw"
+  },
+  "result": {
+    "item": "minefantasyreforged:wolf_cooked"
+  },
+  "oven": false,
+  "min_temperature": 100,
+  "max_temperature": 200,
+  "cook_time": 8,
+  "can_burn": true,
+  "burn_time": 32,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_food"
+  },
+  "research": "wild_meat",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:bread",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:cheese_slice",
+      "required": false
+    }
+  ]
+}

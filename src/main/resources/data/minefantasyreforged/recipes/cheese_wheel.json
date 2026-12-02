@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:cheese_pot"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cheese_wheel"
+  }
+}

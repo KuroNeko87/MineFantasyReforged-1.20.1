@@ -1,0 +1,36 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "pattern": [
+    "FFF",
+    "CWF",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "W": [
+      {
+        "tag": "forge:ores/tungsten"
+      },
+      {
+        "tag": "forge:raw_materials/tungsten"
+      },
+      {
+        "item": "minefantasyreforged:raw_tungsten"
+      }
+    ],
+    "F": {
+      "item": "minefantasyreforged:flux_strong"
+    }
+  },
+  "crucible_tier": 1,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"tungsten\"}}"
+  },
+  "research": "tungsten",
+  "skill": "artisanry",
+  "skill_xp": 3,
+  "vanilla_xp": 0.75
+}

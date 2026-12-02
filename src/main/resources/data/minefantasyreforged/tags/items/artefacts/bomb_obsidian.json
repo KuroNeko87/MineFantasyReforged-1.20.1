@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:obsidian",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:schematic_bomb",
+      "required": false
+    }
+  ]
+}

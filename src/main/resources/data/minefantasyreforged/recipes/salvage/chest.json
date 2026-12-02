@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:chest"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 8
+    }
+  ]
+}

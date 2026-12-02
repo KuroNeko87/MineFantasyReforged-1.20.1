@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:lime_bed"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:lime_wool",
+      "count": 3
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "L"
+  ],
+  "key": {
+    "L": [
+      {
+        "tag": "minefantasyreforged:limestone"
+      },
+      {
+        "tag": "minefantasyreforged:limestone"
+      }
+    ]
+  },
+  "result": {
+    "item": "minefantasyreforged:flux",
+    "count": 4
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 2,
+  "hot_output": false,
+  "vanilla_xp": 0.2
+}

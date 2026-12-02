@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:stone_button"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stone"
+    }
+  ]
+}

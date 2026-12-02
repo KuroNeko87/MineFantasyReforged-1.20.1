@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NS",
+    "CC",
+    "LL"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:sulfur"
+    },
+    "C": {
+      "item": "minefantasyreforged:coal_dust"
+    },
+    "L": {
+      "item": "minefantasyreforged:clay_pot"
+    },
+    "N": {
+      "item": "minefantasyreforged:nitre"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:blackpowder",
+    "count": 2
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 2,
+  "sound": "minecraft:block.wood.step",
+  "research": "blackpowder",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

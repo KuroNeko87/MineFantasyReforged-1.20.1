@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "minecraft:coal"
+  },
+  "duration": 900,
+  "temperature": 1500,
+  "lights": false
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_greatsword"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_greatsword"
+    },
+    {
+      "item": "minefantasyreforged:ornate_greatsword"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 7,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    }
+  ]
+}

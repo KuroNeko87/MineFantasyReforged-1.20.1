@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "CCC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:ingot_mould_uncooked"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wood.step",
+  "research": "crucible",
+  "vanilla_xp": 0.2
+}

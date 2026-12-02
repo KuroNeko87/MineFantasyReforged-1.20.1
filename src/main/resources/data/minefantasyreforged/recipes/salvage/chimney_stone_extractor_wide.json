@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:chimney_stone_extractor_wide"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:chimney_stone_wide"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:fireclay_brick"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:fireclay"
+    }
+  ]
+}

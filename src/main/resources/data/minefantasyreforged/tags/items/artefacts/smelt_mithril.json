@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:mythic_ore",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/silver",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:ancient_jewel_mithril",
+      "required": false
+    }
+  ]
+}

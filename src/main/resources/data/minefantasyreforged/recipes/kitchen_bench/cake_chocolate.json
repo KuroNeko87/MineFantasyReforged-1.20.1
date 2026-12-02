@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "ICI",
+    " K "
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:chocolate"
+    },
+    "I": {
+      "item": "minefantasyreforged:icing"
+    },
+    "K": {
+      "item": "minefantasyreforged:cake_choc_uniced"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_chocolate"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 60,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.step",
+  "research": "chocolate_cake",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

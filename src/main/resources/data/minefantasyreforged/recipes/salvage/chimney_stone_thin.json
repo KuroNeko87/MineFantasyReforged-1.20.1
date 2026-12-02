@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:chimney_stone_thin"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stone"
+    }
+  ]
+}

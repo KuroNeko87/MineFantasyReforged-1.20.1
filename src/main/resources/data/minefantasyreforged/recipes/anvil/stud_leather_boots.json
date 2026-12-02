@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " R ",
+    "RLR",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "L": {
+      "item": "minefantasyreforged:strong_leather_boots"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:stud_leather_boots"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 14,
+  "hot_output": false,
+  "research": "craft_armour_light",
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

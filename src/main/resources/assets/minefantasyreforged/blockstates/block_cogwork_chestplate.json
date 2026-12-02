@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/block_cogwork_chestplate"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/block_cogwork_chestplate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/block_cogwork_chestplate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/block_cogwork_chestplate",
+      "y": 270
+    }
+  }
+}

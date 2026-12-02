@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/strong_leather_boots",
+    "layer1": "minefantasyreforged:item/strong_leather_boots_overlay"
+  }
+}

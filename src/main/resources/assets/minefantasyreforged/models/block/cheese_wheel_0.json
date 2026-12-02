@@ -1,0 +1,9 @@
+{
+  "parent": "minefantasyreforged:block/food/cheese_wheel",
+  "textures": {
+    "bottom": "minefantasyreforged:block/cheese_bottom",
+    "inner": "minefantasyreforged:block/cheese_inner",
+    "side": "minefantasyreforged:block/cheese_side",
+    "top": "minefantasyreforged:block/cheese_top"
+  }
+}

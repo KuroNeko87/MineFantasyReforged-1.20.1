@@ -1,0 +1,9 @@
+{
+  "parent": "minefantasyreforged:block/food/cake_bite_3",
+  "textures": {
+    "bottom": "minefantasyreforged:block/cake_bf_bottom",
+    "inner": "minefantasyreforged:block/cake_bf_inner",
+    "side": "minefantasyreforged:block/cake_bf_side",
+    "top": "minefantasyreforged:block/cake_bf_top"
+  }
+}

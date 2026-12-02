@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R ",
+    " R"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:sharp_rock"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:dryrocks"
+  },
+  "conditions": [
+    {
+      "type": "minefantasyreforged:config",
+      "option": "allow_stone_age"
+    }
+  ]
+}

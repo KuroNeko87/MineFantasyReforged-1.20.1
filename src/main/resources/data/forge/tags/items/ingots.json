@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:adamantium_ingot",
+    "minefantasyreforged:black_steel_ingot",
+    "minefantasyreforged:blue_steel_ingot",
+    "minefantasyreforged:bronze_ingot",
+    "minefantasyreforged:composite_alloy_ingot",
+    "minefantasyreforged:encrusted_ingot",
+    "minefantasyreforged:ender_ingot",
+    "minefantasyreforged:ignotumite_ingot",
+    "minefantasyreforged:mithium_ingot",
+    "minefantasyreforged:mithril_ingot",
+    "minefantasyreforged:obsidian_ingot",
+    "minefantasyreforged:pig_iron_ingot",
+    "minefantasyreforged:red_steel_ingot",
+    "minefantasyreforged:silver_ingot",
+    "minefantasyreforged:steel_ingot",
+    "minefantasyreforged:tin_ingot",
+    "minefantasyreforged:tungsten_ingot"
+  ]
+}

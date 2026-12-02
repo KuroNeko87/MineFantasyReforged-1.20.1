@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:tnt"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gunpowder",
+      "count": 5
+    },
+    {
+      "item": "minecraft:sand",
+      "count": 4
+    }
+  ]
+}

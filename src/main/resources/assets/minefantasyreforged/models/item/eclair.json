@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/eclair_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 0
+      },
+      "model": "minefantasyreforged:item/eclair_0"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 1
+      },
+      "model": "minefantasyreforged:item/eclair_1"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 2
+      },
+      "model": "minefantasyreforged:item/eclair_2"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:bites": 3
+      },
+      "model": "minefantasyreforged:item/eclair_3"
+    }
+  ]
+}

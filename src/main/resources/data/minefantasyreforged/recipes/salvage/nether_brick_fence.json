@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:nether_brick_fence"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:nether_brick",
+      "count": 2
+    }
+  ]
+}

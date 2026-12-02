@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RIIIR",
+    "RC CR",
+    " C C ",
+    " I I "
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "C": {
+      "item": "minefantasyreforged:cogwork_shaft"
+    },
+    "I": {
+      "item": "minefantasyreforged:iron_frame"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:block_cogwork_legs"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 70,
+  "hot_output": false,
+  "research": "cogwork_armour",
+  "skill": "engineering",
+  "skill_xp": 5,
+  "vanilla_xp": 0.9
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bomb_fuse_long"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bomb_fuse",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ]
+}

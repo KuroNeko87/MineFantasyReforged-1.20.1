@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "RRRR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:guts"
+  },
+  "tool": "knife",
+  "tool_tier": 1,
+  "kitchen_tier": -1,
+  "time": 8,
+  "dirt": 8,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

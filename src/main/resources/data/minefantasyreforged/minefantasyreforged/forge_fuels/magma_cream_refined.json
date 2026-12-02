@@ -1,0 +1,9 @@
+{
+  "ingredient": {
+    "item": "minefantasyreforged:magma_cream_refined"
+  },
+  "duration": 2400,
+  "temperature": 5000,
+  "lights": true,
+  "refined": true
+}

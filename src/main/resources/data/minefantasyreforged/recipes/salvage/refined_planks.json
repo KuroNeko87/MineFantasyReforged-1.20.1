@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:refined_planks"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:nail"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"refined_wood\"}}",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "minefantasyreforged:block/yew_sapling"
+  },
+  "render_type": "minecraft:cutout"
+}

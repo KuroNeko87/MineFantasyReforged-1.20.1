@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:bloomery",
+  "ingredient": [
+    {
+      "tag": "forge:ores/gold"
+    },
+    {
+      "tag": "forge:raw_materials/gold"
+    },
+    {
+      "item": "minecraft:raw_gold"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"gold\"}}"
+  },
+  "research": "smelt_iron",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3,
+  "conditions": [
+    {
+      "type": "minefantasyreforged:config",
+      "option": "hardcore_ingots"
+    }
+  ]
+}

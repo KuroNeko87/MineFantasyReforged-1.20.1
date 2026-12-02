@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"copper\"}}"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"tin\"}}"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 3,
+  "crucible_tier": 0,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "count": 3,
+    "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}"
+  },
+  "research": "smelt_bronze",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

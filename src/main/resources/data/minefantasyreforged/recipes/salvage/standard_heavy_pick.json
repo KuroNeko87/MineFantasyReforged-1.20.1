@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_heavy_pick"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_heavy_pick"
+    },
+    {
+      "item": "minefantasyreforged:ornate_heavy_pick"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 5,
+      "material_type": "metal_material"
+    }
+  ]
+}

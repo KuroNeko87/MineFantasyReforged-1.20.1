@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:glistering_melon_slice"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 8
+    },
+    {
+      "item": "minecraft:melon_slice"
+    }
+  ]
+}

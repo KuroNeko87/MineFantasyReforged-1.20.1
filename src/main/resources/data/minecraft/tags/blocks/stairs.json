@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:cobble_brick_stairs",
+    "minefantasyreforged:ebony_stairs",
+    "minefantasyreforged:firebrick_stairs",
+    "minefantasyreforged:ironbark_stairs",
+    "minefantasyreforged:limestone_brick_stairs",
+    "minefantasyreforged:limestone_cobble_stairs",
+    "minefantasyreforged:limestone_stairs",
+    "minefantasyreforged:mud_brick_stairs",
+    "minefantasyreforged:nailed_planks_stairs",
+    "minefantasyreforged:refined_planks_stairs",
+    "minefantasyreforged:reinforced_stone_brick_stairs",
+    "minefantasyreforged:reinforced_stone_stairs",
+    "minefantasyreforged:thatch_stairs",
+    "minefantasyreforged:yew_stairs"
+  ]
+}

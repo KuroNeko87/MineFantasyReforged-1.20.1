@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_chain_chestplate"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_chain_chestplate"
+    },
+    {
+      "item": "minefantasyreforged:ornate_chain_chestplate"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:strong_leather_chestplate"
+    },
+    {
+      "item": "minefantasyreforged:chain_mesh",
+      "count": 6,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 6
+    }
+  ]
+}

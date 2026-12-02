@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:polished_granite"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:granite"
+    }
+  ]
+}

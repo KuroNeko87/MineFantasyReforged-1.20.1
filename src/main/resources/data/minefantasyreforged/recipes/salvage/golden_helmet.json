@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:golden_helmet"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 5
+    }
+  ]
+}

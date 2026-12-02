@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_splint_boots"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_splint_boots"
+    },
+    {
+      "item": "minefantasyreforged:ornate_splint_boots"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:padded_boots"
+    },
+    {
+      "item": "minefantasyreforged:splint_mesh",
+      "count": 2,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    }
+  ]
+}

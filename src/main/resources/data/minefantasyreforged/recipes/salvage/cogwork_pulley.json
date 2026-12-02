@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cogwork_pulley"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:iron_frame",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:tungsten_gears",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:nailed_planks_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"oak_wood\"}}",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:nail"
+    }
+  ]
+}

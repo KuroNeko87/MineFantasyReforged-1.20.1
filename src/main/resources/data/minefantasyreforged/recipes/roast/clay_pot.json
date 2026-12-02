@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:clay_pot_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:clay_pot"
+  },
+  "oven": true,
+  "min_temperature": 1000,
+  "max_temperature": 1000,
+  "cook_time": 5,
+  "vanilla_xp": 0.2
+}

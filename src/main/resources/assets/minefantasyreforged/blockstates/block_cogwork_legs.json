@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/block_cogwork_legs"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/block_cogwork_legs",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/block_cogwork_legs",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/block_cogwork_legs",
+      "y": 270
+    }
+  }
+}

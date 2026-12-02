@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:purpur_block"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    }
+  ]
+}

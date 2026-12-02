@@ -1,0 +1,6985 @@
+{
+  "mod": "minefantasyreforged",
+  "entries": [
+    {
+      "name": "carpenter",
+      "category": "basics",
+      "x": 0,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:carpenter"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.carpenter.1"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:carpenter"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "salvage",
+      "category": "basics",
+      "x": 0,
+      "y": -4,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:basic"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.salvage.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:salvage_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.salvage.2"
+        }
+      ]
+    },
+    {
+      "name": "getting_started",
+      "category": "basics",
+      "x": 0,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:book"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.hcc",
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:carpenter"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:sharp_rock"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_pick"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_hammer"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:sharp_rock-2"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_spear"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_axe"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.carpenter"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:carpenter"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.fire"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:firepit"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:dryrocks_hc",
+            "minefantasyreforged:dryrocks"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.food"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:stove"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:oven"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.tanning"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:tanner"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_knife"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.forging"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:anvil_stone"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:forge_stone"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_hammer"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_tongs"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:dryrocks_hc",
+            "minefantasyreforged:dryrocks"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:leather_apron"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.forging_bars"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:ingot"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.flux"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:flux"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.3"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_shears"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.4"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.5"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_hammer"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_tongs"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.6"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.upgrade"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:research_bench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.7"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.10"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:clay_pot_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:clay_pot"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:quern"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.11"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.12"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:salvage_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.getting_started.13"
+        }
+      ]
+    },
+    {
+      "name": "research",
+      "category": "basics",
+      "x": 1,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:research_book"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.research.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:research_bench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.research.2"
+        }
+      ]
+    },
+    {
+      "name": "talisman",
+      "category": "basics",
+      "x": 4,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:talisman_lesser"
+      },
+      "parent": "research",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.talisman.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:talisman_lesser"
+          ],
+          "conditions": [
+            {
+              "option": "remove_talismans_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_artisanry"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_construction"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_provisioning"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_engineering"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_combat"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.talisman.2"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:talisman_greater"
+          ],
+          "conditions": [
+            {
+              "option": "remove_talismans_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_artisanry_max"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_construction_max"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_provisioning_max"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_engineering_max"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:skillbook_combat_max"
+          ],
+          "conditions": [
+            {
+              "option": "remove_books_craft",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ores",
+      "category": "basics",
+      "x": 1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:copper_ore"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.ores.1"
+        },
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/copper.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ores.copper"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:copper_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minecraft:copper_ore"
+          },
+          "output": {
+            "item": "minecraft:copper_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/tin.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ores.tin"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:tin_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minefantasyreforged:tin_ore"
+          },
+          "output": {
+            "item": "minefantasyreforged:tin_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/silver.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ores.silver"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:silver_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minefantasyreforged:silver_ore"
+          },
+          "output": {
+            "item": "minefantasyreforged:silver_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/wolframite.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ores.wolframite"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:tungsten_bar"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mythic.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ores.mythic"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.ores.2"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/clay.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.clay"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/kaolinite.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.kaolinite"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/limestone.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.limestone"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/borax.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.borax"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/nitre.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.nitre"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/sulfur.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minerals.sulfur"
+        }
+      ]
+    },
+    {
+      "name": "plants",
+      "category": "basics",
+      "x": 1,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:ironbark"
+      },
+      "parent": "ores",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.plants.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/berry.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.berry.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.plants.2"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/yew.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.yew.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/ironbark.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ironbark.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/ebony.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ebony.1"
+        }
+      ]
+    },
+    {
+      "name": "chimney",
+      "category": "basics",
+      "x": 0,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:stone"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.chimney.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:chimney_stone_thin"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.chimney.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:chimney_stone_wide"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.chimney.3"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:chimney_stone_extractor_wide"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.chimney.pipe"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:chimney_pipe_thin"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/smoke_pipe_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.chimney.pipe.2"
+        }
+      ]
+    },
+    {
+      "name": "tanning",
+      "category": "basics",
+      "x": 0,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:leather"
+      },
+      "unlocked": true,
+      "special": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.tanning.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:tanner"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tanning.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:tanner_refined"
+          ]
+        },
+        {
+          "type": "tanner",
+          "recipes": [
+            "minefantasyreforged:leather_small",
+            "minefantasyreforged:leather_medium",
+            "minefantasyreforged:leather_large"
+          ]
+        },
+        {
+          "type": "tanner",
+          "recipes": [
+            "minefantasyreforged:leather_strip"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "commodities",
+      "category": "basics",
+      "x": -1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:nail"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.commodities.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.plank"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:timber"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:sticks"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.refinedplank"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:jug_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:jug_empty"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:jug_plant_oil"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:refined_timber"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.flux"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:flux"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bar.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:ingot"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.hunks"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:metal_hunk"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar_hunks"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:plate"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.nail"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:nail"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.rivet"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:rivet"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.leatherstrip"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:leather_strip"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.thread"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:thread"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:string"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.commodities.bucket"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bucket"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dust",
+      "category": "basics",
+      "x": -1,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:clay_pot"
+      },
+      "parent": "commodities",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.dust.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:clay_pot_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:clay_pot"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:quern"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.dust.quern"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:coal_dust"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:kaolinite_dust"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:flour"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:coca_powder"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.dust.icing"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:standard_spoon"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:icing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_crafters",
+      "category": "basics",
+      "x": -1,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_hammer"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_crafters.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_hammer"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_hammer"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "text": "knowledge.heavy_hammer.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_heavy_hammer"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tongs.info"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_tongs"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_tongs"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "text": "knowledge.knife.info"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_knife"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_knife"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "text": "knowledge.saw.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_saw"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.needle.info"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bone_needle"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_needle"
+          ]
+        },
+        {
+          "type": "text",
+          "text": ""
+        },
+        {
+          "type": "text",
+          "text": "knowledge.mallet.info"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:standard_mallet"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.spoon.info"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:standard_spoon"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stamina",
+      "category": "basics",
+      "x": -3,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:feather"
+      },
+      "parent": "craft_crafters",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.stamina.1"
+        }
+      ]
+    },
+    {
+      "name": "combat",
+      "category": "basics",
+      "x": -5,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:iron_sword"
+      },
+      "parent": "stamina",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.combat.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.parry.info"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.advanced_parry.info"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.power_attack.info"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.dodge.info"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.armour.info"
+        }
+      ]
+    },
+    {
+      "name": "craft_armour_basic",
+      "category": "basics",
+      "x": -5,
+      "y": 0,
+      "artefacts": 5,
+      "icon": {
+        "item": "minefantasyreforged:hide_chestplate"
+      },
+      "parent": "combat",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_basic.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:hide_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:hide_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:hide_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:hide_boots"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_boots"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firemaker",
+      "category": "basics",
+      "x": 5,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:flint_and_steel"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.dryrocks.info"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:dryrocks_hc",
+            "minefantasyreforged:dryrocks"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tinderbox.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:tinderbox"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.flintsteel.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:flint_and_steel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dragons",
+      "category": "basics",
+      "x": -1,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:dragon_heart"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.dragons.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.dragons.2"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/red_dragon.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.red_dragon.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/blue_dragon.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.blue_dragon.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/green_dragon.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.green_dragon.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/ash_dragon.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.ash_dragon.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.dragons.combat"
+        }
+      ]
+    },
+    {
+      "name": "minotaurs",
+      "category": "basics",
+      "x": 1,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:beef"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.minotaurs.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.minotaurs.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.minotaurs.3"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.minotaurs.4"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/minotaur.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minotaur.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/minotaur_frost.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minotaur_frost.1"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/mob/minotaur_dread.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.minotaur_dread.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.minotaurs.combat"
+        }
+      ]
+    },
+    {
+      "name": "bloomery",
+      "category": "artisanry",
+      "x": 4,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bloomery"
+      },
+      "unlocked": true,
+      "special": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bloomery.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bloomery"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bloomery.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bloomery.3"
+        }
+      ]
+    },
+    {
+      "name": "crucible",
+      "category": "artisanry",
+      "x": 4,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:stone"
+      },
+      "unlocked": true,
+      "special": true,
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/crucible_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.crucible.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crucible_stone"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crucible.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crucible.hcc",
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:ingot_mould_uncooked"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:ingot_mould"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firebrick_crucible",
+      "category": "artisanry",
+      "x": 6,
+      "y": 0,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:fireclay"
+      },
+      "parent": "crucible",
+      "skills": {
+        "artisanry": 40
+      },
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/fire_crucible_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.firebrick_crucible.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:kaolinite_dust"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fireclay"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crucible_fireclay"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebricks"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/fire_crucible.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.firebrick_crucible.blocks"
+        }
+      ]
+    },
+    {
+      "name": "smelt_copper",
+      "category": "artisanry",
+      "x": 1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:copper_ingot"
+      },
+      "unlocked": true,
+      "metal_tier": "copper",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_copper.1"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:copper_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minecraft:copper_ore"
+          },
+          "output": {
+            "item": "minecraft:copper_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_bronze",
+      "category": "artisanry",
+      "x": 1,
+      "y": 2,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:bronze_ingot"
+      },
+      "parent": "crucible",
+      "skills": {
+        "artisanry": 5
+      },
+      "metal_tier": "bronze",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_bronze.1"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:tin_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minefantasyreforged:tin_ore"
+          },
+          "output": {
+            "item": "minefantasyreforged:tin_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:bronze_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_iron",
+      "category": "artisanry",
+      "x": 1,
+      "y": 4,
+      "artefacts": 1,
+      "icon": {
+        "item": "minecraft:iron_ingot"
+      },
+      "skills": {
+        "artisanry": 10
+      },
+      "metal_tier": "iron",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_iron.1",
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_iron.2"
+        },
+        {
+          "type": "bloomery",
+          "recipes": [
+            "minefantasyreforged:iron_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minecraft:iron_ore"
+          },
+          "output": {
+            "item": "minecraft:iron_ingot"
+          },
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coal_flux",
+      "category": "artisanry",
+      "x": 1,
+      "y": 6,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:coal_flux"
+      },
+      "parent": "smelt_iron",
+      "skills": {
+        "artisanry": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.coal_flux.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:flux_pot"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:coal_flux"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blast_furnace",
+      "category": "artisanry",
+      "x": 2,
+      "y": 5,
+      "artefacts": 5,
+      "icon": {
+        "item": "minefantasyreforged:blast_heater"
+      },
+      "parent": "smelt_iron",
+      "special": true,
+      "skills": {
+        "artisanry": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.2"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:kaolinite_dust"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fireclay"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fireclay_brick"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:strong_brick"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebricks"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.3"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:blast_chamber"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:blast_heater"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.4"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.5"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/blast_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.blast_furnace.6"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.7"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.hcc",
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "big_furnace",
+      "category": "artisanry",
+      "x": 0,
+      "y": 5,
+      "artefacts": 4,
+      "icon": {
+        "item": "minefantasyreforged:furnace_stone"
+      },
+      "parent": "smelt_iron",
+      "special": true,
+      "skills": {
+        "artisanry": 10
+      },
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/furnace_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.big_furnace.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.big_furnace.2"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:kaolinite_dust"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fireclay"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fireclay_brick"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:strong_brick"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebricks"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.big_furnace.heater"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:furnace_heater"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/furnace_heater.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "block.minefantasyreforged.furnace_heater"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.big_furnace.top"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:furnace_stone"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/furnace_full.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.big_furnace.structure"
+        }
+      ]
+    },
+    {
+      "name": "smelt_pig_iron",
+      "category": "artisanry",
+      "x": 3,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:pig_iron_ingot"
+      },
+      "parent": "blast_furnace",
+      "unlocked": true,
+      "skills": {
+        "artisanry": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_pig_iron.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:prepared_iron"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:prepared_iron-2"
+          ]
+        },
+        {
+          "type": "blast_furnace",
+          "recipes": [
+            "minefantasyreforged:pig_iron_bar"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.blast_furnace.9"
+        }
+      ]
+    },
+    {
+      "name": "smelt_steel",
+      "category": "artisanry",
+      "x": 4,
+      "y": 5,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:steel_ingot"
+      },
+      "parent": "smelt_pig_iron",
+      "skills": {
+        "artisanry": 25
+      },
+      "metal_tier": "steel",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_steel.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar_steel"
+          ]
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:steel_bar"
+          ],
+          "conditions": [
+            {
+              "option": "hardcore_ingots",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_encrusted",
+      "category": "artisanry",
+      "x": 6,
+      "y": 5,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:diamond_shards"
+      },
+      "parent": "smelt_steel",
+      "skills": {
+        "artisanry": 35
+      },
+      "metal_tier": "encrusted",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_encrusted.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:diamond_shards"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar_encrusted"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_obsidian",
+      "category": "artisanry",
+      "x": 6,
+      "y": 3,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:obsidian_ingot"
+      },
+      "parent": "smelt_steel",
+      "skills": {
+        "artisanry": 40
+      },
+      "metal_tier": "obsidian",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_obsidian.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:obsidian_rock"
+          ]
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:obsidian_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_black_steel",
+      "category": "artisanry",
+      "x": 4,
+      "y": 7,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:black_steel_ingot"
+      },
+      "parent": "smelt_steel",
+      "skills": {
+        "artisanry": 50
+      },
+      "metal_tier": "black_steel",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_black_steel.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:obsidian_rock"
+          ]
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:black_steel_weak_ingot"
+          ]
+        },
+        {
+          "type": "blast_furnace",
+          "recipes": [
+            "minefantasyreforged:black_steel_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_dragonforged",
+      "category": "artisanry",
+      "x": -4,
+      "y": -1,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:dragon_heart"
+      },
+      "skills": {
+        "artisanry": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_dragonforged.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_dragonforged.2"
+        }
+      ]
+    },
+    {
+      "name": "smelt_red_steel",
+      "category": "artisanry",
+      "x": 3,
+      "y": 9,
+      "artefacts": 5,
+      "icon": {
+        "item": "minefantasyreforged:red_steel_ingot"
+      },
+      "parent": "smelt_black_steel",
+      "skills": {
+        "artisanry": 65
+      },
+      "metal_tier": "red_steel",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_red_steel.1"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:red_steel_weak_ingot"
+          ]
+        },
+        {
+          "type": "blast_furnace",
+          "recipes": [
+            "minefantasyreforged:red_steel_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_blue_steel",
+      "category": "artisanry",
+      "x": 5,
+      "y": 9,
+      "artefacts": 5,
+      "icon": {
+        "item": "minefantasyreforged:blue_steel_ingot"
+      },
+      "parent": "smelt_black_steel",
+      "skills": {
+        "artisanry": 65
+      },
+      "metal_tier": "blue_steel",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_blue_steel.1"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:blue_steel_weak_ingot"
+          ]
+        },
+        {
+          "type": "blast_furnace",
+          "recipes": [
+            "minefantasyreforged:blue_steel_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_mithril",
+      "category": "artisanry",
+      "x": 5,
+      "y": 12,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:mithril_ingot"
+      },
+      "skills": {
+        "artisanry": 75
+      },
+      "metal_tier": "mithril",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_mithril.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_mithril.2"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:mithril_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_adamantium",
+      "category": "artisanry",
+      "x": 3,
+      "y": 12,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:adamantium_ingot"
+      },
+      "skills": {
+        "artisanry": 75
+      },
+      "metal_tier": "adamantium",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_adamantium.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_adamantium.2"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:adamantium_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_master",
+      "category": "artisanry",
+      "x": 4,
+      "y": 13,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:ancient_jewel_master"
+      },
+      "special": true,
+      "skills": {
+        "artisanry": 100
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_master.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_master.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.smelt_master.3"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:trilogy_jewel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_ignotumite",
+      "category": "artisanry",
+      "x": 2,
+      "y": 15,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:ignotumite_ingot"
+      },
+      "parent": "smelt_master",
+      "skills": {
+        "artisanry": 100
+      },
+      "metal_tier": "ignotumite",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_ignotumite.1"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:ignotumite_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_mithium",
+      "category": "artisanry",
+      "x": 6,
+      "y": 15,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:mithium_ingot"
+      },
+      "parent": "smelt_master",
+      "skills": {
+        "artisanry": 100
+      },
+      "metal_tier": "mithium",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_mithium.1"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:mithium_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "smelt_ender",
+      "category": "artisanry",
+      "x": 4,
+      "y": 16,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:ender_ingot"
+      },
+      "parent": "smelt_master",
+      "skills": {
+        "artisanry": 100
+      },
+      "metal_tier": "ender",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.smelt_ender.1"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:ender_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crafting_HCC_tools",
+      "category": "artisanry",
+      "x": -1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:stone_pick"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crafting_HCC_tools.1",
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crafting_HCC_tools.2",
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:sharp_rock"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crafting_HCC_tools.3",
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_pick"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_spade"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_axe"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_hoe"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_knife"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_hammer"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_tongs"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bone_needle"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_sword"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_mace"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_waraxe"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:stone_spear"
+          ],
+          "conditions": [
+            {
+              "option": "allow_stone_age",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bellows",
+      "category": "artisanry",
+      "x": 0,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bellows"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bellows.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bellows"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "trough",
+      "category": "artisanry",
+      "x": 0,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:trough_wood"
+      },
+      "parent": "bellows",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.trough.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:trough_wood_scrap"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.trough.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:trough_wood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "forge",
+      "category": "artisanry",
+      "x": 0,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:stone"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/forge_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.forge.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:forge_stone"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.forge.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.forge.3"
+        }
+      ]
+    },
+    {
+      "name": "anvil",
+      "category": "artisanry",
+      "x": -1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:anvil_iron"
+      },
+      "parent": "forge",
+      "unlocked": true,
+      "special": true,
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/smithy_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.anvil.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:anvil_stone"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:anvil_bronze"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:anvil_iron"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:anvil_red_steel"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:anvil_black_steel"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:anvil_blue_steel"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.anvil.2"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/anvil_gui_example.png",
+          "width": 128,
+          "height": 128,
+          "texture_width": 256,
+          "texture_height": 256,
+          "text": ""
+        },
+        {
+          "type": "text",
+          "text": "knowledge.anvil.3"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.anvil.4"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.anvil.5"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.anvil.6"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/quality_example.png",
+          "width": 128,
+          "height": 128,
+          "texture_width": 128,
+          "texture_height": 128,
+          "text": "knowledge.anvil.7"
+        }
+      ]
+    },
+    {
+      "name": "bar",
+      "category": "artisanry",
+      "x": -1,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bar"
+      },
+      "parent": "anvil",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bar.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar_hunks"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:ingot"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "apron",
+      "category": "artisanry",
+      "x": -1,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:leather_apron"
+      },
+      "parent": "anvil",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.apron.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:leather_apron"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_tools",
+      "category": "artisanry",
+      "x": -3,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_pick"
+      },
+      "parent": "bar",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_tools.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_pick"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_axe"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_spade"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_hoe"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_shears"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_advanced_tools",
+      "category": "artisanry",
+      "x": -5,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_heavy_pick"
+      },
+      "parent": "craft_tools",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_advanced_tools.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_handpick"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.heavy_pick.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_heavy_pick"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.trow.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_trow"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.heavy_shovel.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_heavy_shovel"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.scythe.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_scythe"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.mattock.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_mattock"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.mattock.use"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.lumber.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_lumber"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_weapons",
+      "category": "artisanry",
+      "x": -3,
+      "y": 1,
+      "artefacts": 5,
+      "icon": {
+        "item": "minefantasyreforged:standard_sword"
+      },
+      "parent": "bar",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_weapons.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_dagger"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.sword.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_sword"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.waraxe.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_waraxe"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.mace.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_mace"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.spear.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_spear"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bow.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_bow"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_advanced_weapons",
+      "category": "artisanry",
+      "x": -5,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_battleaxe"
+      },
+      "parent": "craft_weapons",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_advanced_weapons.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_katana"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.greatsword.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_greatsword"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.battleaxe.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_battleaxe"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.warhammer.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_warhammer"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.halbeard.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_halbeard"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.lance.info"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_lance"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrows",
+      "category": "artisanry",
+      "x": -3,
+      "y": 4,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_arrow"
+      },
+      "parent": "bar",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.arrows.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fletching"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:fletching-2"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:arrowhead"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:standard_arrow",
+            "minefantasyreforged:standard_arrow_broad",
+            "minefantasyreforged:standard_arrow_bodkin"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_ornate",
+      "category": "artisanry",
+      "x": -3,
+      "y": -1,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:ornate_items"
+      },
+      "skills": {
+        "artisanry": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_ornate.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:ornate_items"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_armour_light",
+      "category": "artisanry",
+      "x": -3,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:stud_leather_chestplate"
+      },
+      "parent": "anvil",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_light.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_light.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rough_leather_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_light.3"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_light.4"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:strong_leather_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:strong_leather_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:strong_leather_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:strong_leather_boots"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:stud_leather_helmet"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:stud_leather_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:stud_leather_leggings"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:stud_leather_boots"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_armour_medium",
+      "category": "artisanry",
+      "x": -4,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:standard_chain_chestplate"
+      },
+      "parent": "craft_armour_light",
+      "skills": {
+        "artisanry": 0
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_medium.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:chain_mesh"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_chain_helmet"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_chain_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_chain_leggings"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_chain_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_medium.scale"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:scale_mesh"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_scale_helmet"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_scale_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_scale_leggings"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_scale_boots"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "craft_armour_heavy",
+      "category": "artisanry",
+      "x": -5,
+      "y": 3,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:standard_plate_chestplate"
+      },
+      "parent": "craft_armour_medium",
+      "skills": {
+        "artisanry": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_heavy.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_heavy.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_helmet"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_chestplate"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_leggings"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:padded_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_heavy.splint"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:splint_mesh"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_splint_helmet"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_splint_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_splint_leggings"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_splint_boots"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.craft_armour_heavy.plate"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:plate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_plate_helmet"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_plate_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_plate_leggings"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_plate_boots"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrows_bodkin",
+      "category": "artisanry",
+      "x": -4,
+      "y": 5,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:standard_arrow_bodkin"
+      },
+      "parent": "arrows",
+      "skills": {
+        "artisanry": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.arrows_bodkin.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bodkin_head"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrows_broad",
+      "category": "artisanry",
+      "x": -5,
+      "y": 5,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:standard_arrow_broad"
+      },
+      "parent": "arrows",
+      "skills": {
+        "artisanry": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.arrows_broad.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:broad_head"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engineering_tools",
+      "category": "engineering",
+      "x": 3,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_spanner"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.engineering_tools.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_spanner"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:engin_anvil_tools"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engineering_components",
+      "category": "engineering",
+      "x": 5,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bolt"
+      },
+      "parent": "engineering_tools",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.engineering_components.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bolt"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.engineering_components.2"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:iron_frame"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bronze_gears"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:tungsten_gears"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:iron_strut"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:steel_tube"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tungsten",
+      "category": "engineering",
+      "x": 8,
+      "y": -1,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:tungsten_ingot"
+      },
+      "parent": "engineering_components",
+      "skills": {
+        "engineering": 20,
+        "artisanry": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.tungsten.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tungsten.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tungsten.3"
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:tungsten_bar"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coke",
+      "category": "engineering",
+      "x": 4,
+      "y": -1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:coke"
+      },
+      "parent": "engineering_components",
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.coke.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:prepared_coal"
+          ]
+        },
+        {
+          "type": "smelting",
+          "input": {
+            "item": "minefantasyreforged:prepared_coal"
+          },
+          "output": {
+            "item": "minefantasyreforged:coke"
+          }
+        }
+      ]
+    },
+    {
+      "name": "climber",
+      "category": "engineering",
+      "x": 7,
+      "y": 0,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:climbing_pick_basic"
+      },
+      "parent": "engineering_components",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.climber.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:climbing_pick_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.climber.2"
+        }
+      ]
+    },
+    {
+      "name": "spyglass",
+      "category": "engineering",
+      "x": 8,
+      "y": 1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:spyglass"
+      },
+      "parent": "climber",
+      "skills": {
+        "engineering": 5
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.spyglass.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:spyglass"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "parachute",
+      "category": "engineering",
+      "x": 9,
+      "y": 2,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:parachute"
+      },
+      "parent": "climber",
+      "skills": {
+        "engineering": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.parachute.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:parachute"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "syringe",
+      "category": "engineering",
+      "x": 5,
+      "y": -2,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:syringe_empty"
+      },
+      "parent": "engineering_components",
+      "skills": {
+        "engineering": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.syringe.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:syringe_empty"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engineering_tanner",
+      "category": "engineering",
+      "x": 5,
+      "y": 2,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:tanner_metal"
+      },
+      "parent": "engineering_components",
+      "skills": {
+        "engineering": 40,
+        "artisanry": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.engineering_tanner.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:tanner_metal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "advanced_crucible",
+      "category": "engineering",
+      "x": 7,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:auto"
+      },
+      "parent": "engineering_tanner",
+      "skills": {
+        "engineering": 50,
+        "artisanry": 35
+      },
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/auto_crucible_example.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "block.minefantasyreforged.auto"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.advanced_crucible.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crucible_auto"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firebrick_crucible.blocks"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebricks"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/auto_crucible.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.basicstructure"
+        }
+      ]
+    },
+    {
+      "name": "advanced_forge",
+      "category": "engineering",
+      "x": 9,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:metal"
+      },
+      "parent": "advanced_crucible",
+      "skills": {
+        "engineering": 75,
+        "artisanry": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.advanced_forge.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:forge_metal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blackpowder",
+      "category": "engineering",
+      "x": 0,
+      "y": 0,
+      "artefacts": 4,
+      "icon": {
+        "item": "minefantasyreforged:blackpowder"
+      },
+      "skills": {
+        "engineering": 0
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.blackpowder.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:coal_dust"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:blackpowder"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_crude"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "advanced_blackpowder",
+      "category": "engineering",
+      "x": 2,
+      "y": -2,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:blackpowder_advanced"
+      },
+      "parent": "blackpowder",
+      "skills": {
+        "engineering": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.advanced_blackpowder.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:blackpowder_advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bombs",
+      "category": "engineering",
+      "x": 0,
+      "y": 2,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:bomb_custom"
+      },
+      "parent": "blackpowder",
+      "special": true,
+      "skills": {
+        "engineering": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bombs.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_bench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bombs.2"
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/bomb_gui_example.png",
+          "width": 128,
+          "height": 128,
+          "texture_width": 256,
+          "texture_height": 256,
+          "text": "knowledge.guiSubtitle"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bombs.3"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bombs.4"
+        }
+      ]
+    },
+    {
+      "name": "bomb_press",
+      "category": "engineering",
+      "x": -1,
+      "y": 1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:bomb_press"
+      },
+      "parent": "bombs",
+      "skills": {
+        "engineering": 30
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_press.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_press"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomb_arrow",
+      "category": "engineering",
+      "x": 1,
+      "y": 1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:exploding_arrow"
+      },
+      "parent": "bombs",
+      "skills": {
+        "engineering": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_arrow.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_arrow"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_bolt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomb_fuse",
+      "category": "engineering",
+      "x": 2,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bomb_fuse"
+      },
+      "parent": "bombs",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_fuse.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_fuse"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bomb_fuse.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_fuse_long"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shrapnel",
+      "category": "engineering",
+      "x": 0,
+      "y": 4,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:shrapnel"
+      },
+      "parent": "bombs",
+      "skills": {
+        "engineering": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.shrapnel.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:shrapnel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firebomb",
+      "category": "engineering",
+      "x": 0,
+      "y": 6,
+      "artefacts": 2,
+      "icon": {
+        "item": "minecraft:blaze_powder"
+      },
+      "parent": "shrapnel",
+      "skills": {
+        "engineering": 85
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.firebomb.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firebomb.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firebomb.3"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:magma_cream_refined"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sticky_bomb",
+      "category": "engineering",
+      "x": -2,
+      "y": 2,
+      "artefacts": 1,
+      "icon": {
+        "item": "minecraft:slime_ball"
+      },
+      "parent": "bombs",
+      "skills": {
+        "engineering": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.sticky_bomb.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.sticky_bomb.2"
+        }
+      ]
+    },
+    {
+      "name": "bomb_ceramic",
+      "category": "engineering",
+      "x": 2,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bomb_casing_ceramic"
+      },
+      "parent": "bombs",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_ceramic.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_ceramic"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomb_iron",
+      "category": "engineering",
+      "x": 4,
+      "y": 5,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:bomb_casing_iron"
+      },
+      "parent": "bomb_ceramic",
+      "skills": {
+        "engineering": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_iron.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_iron"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomb_obsidian",
+      "category": "engineering",
+      "x": 4,
+      "y": 7,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:bomb_casing_obsidian"
+      },
+      "parent": "bomb_iron",
+      "skills": {
+        "engineering": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_obsidian.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_obsidian"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bomb_crystal",
+      "category": "engineering",
+      "x": 2,
+      "y": 9,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:bomb_casing_crystal"
+      },
+      "parent": "bomb_obsidian",
+      "skills": {
+        "engineering": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bomb_crystal.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bomb_casing_crystal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mine_ceramic",
+      "category": "engineering",
+      "x": -2,
+      "y": 3,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:mine_casing_ceramic"
+      },
+      "parent": "bombs",
+      "skills": {
+        "engineering": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.mine_ceramic.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:mine_casing_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:mine_casing_ceramic"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mine_iron",
+      "category": "engineering",
+      "x": -4,
+      "y": 5,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:mine_casing_iron"
+      },
+      "parent": "mine_ceramic",
+      "skills": {
+        "engineering": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.mine_iron.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:mine_casing_iron"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mine_obsidian",
+      "category": "engineering",
+      "x": -4,
+      "y": 7,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:mine_casing_obsidian"
+      },
+      "parent": "mine_iron",
+      "skills": {
+        "engineering": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.mine_obsidian.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:mine_casing_obsidian"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mine_crystal",
+      "category": "engineering",
+      "x": -2,
+      "y": 9,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:mine_casing_crystal"
+      },
+      "parent": "mine_obsidian",
+      "skills": {
+        "engineering": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.mine_crystal.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:mine_casing_crystal"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbows",
+      "category": "engineering",
+      "x": -4,
+      "y": 0,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_bench"
+      },
+      "special": true,
+      "skills": {
+        "engineering": 0
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_bench"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.3"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.4"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.5"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbows.6"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:standard_bolt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_shafts",
+      "category": "engineering",
+      "x": -6,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_stock_wood"
+      },
+      "parent": "crossbows",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_shafts.handle"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_handle_wood"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_shafts.stock"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_stock_wood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_shaft_advanced",
+      "category": "engineering",
+      "x": -6,
+      "y": 4,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_stock_iron"
+      },
+      "parent": "crossbow_shafts",
+      "skills": {
+        "engineering": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_shaft_advanced.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_stock_iron"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_heads",
+      "category": "engineering",
+      "x": -2,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_arms_basic"
+      },
+      "parent": "crossbows",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_heads.light"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_arms_light"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_heads.medium"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_arms_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_heads.heavy"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_arms_heavy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_head_advanced",
+      "category": "engineering",
+      "x": -3,
+      "y": -3,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_arms_advanced"
+      },
+      "parent": "crossbow_heads",
+      "skills": {
+        "engineering": 30
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_head_advanced.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_arms_advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_bayonet",
+      "category": "engineering",
+      "x": -1,
+      "y": -3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_bayonet"
+      },
+      "parent": "crossbow_heads",
+      "skills": {
+        "engineering": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_bayonet.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:crossbow_bayonet"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_ammo",
+      "category": "engineering",
+      "x": -5,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_ammo"
+      },
+      "parent": "crossbow_shafts",
+      "skills": {
+        "engineering": 30
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_ammo.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_ammo"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossbow_scope",
+      "category": "engineering",
+      "x": -7,
+      "y": 3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:crossbow_scope"
+      },
+      "parent": "crossbow_shafts",
+      "skills": {
+        "engineering": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.crossbow_scope.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crossbow_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cogwork_armour",
+      "category": "engineering",
+      "x": 8,
+      "y": -3,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:block_cogwork_helm"
+      },
+      "parent": "tungsten",
+      "skills": {
+        "engineering": 60
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.station.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:frame_block"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/cogwork_station.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.cogwork_station"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.station.2"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:cogwork_pulley"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/cogwork_station_2.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.rightclickspanner"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.crafting"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:cogwork_shaft"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:block_cogwork_helm"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:block_cogwork_chestplate"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:block_cogwork_legs"
+          ]
+        },
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/cogwork_suit_craft.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.rightclickspanner"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.armour"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:plate_huge"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:cogwork_armour"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.advantage"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.advantage.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.advantage.3"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.disadvantage"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.disadvantage.2"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.cogwork_armour.removal"
+        }
+      ]
+    },
+    {
+      "name": "composite_alloy",
+      "category": "engineering",
+      "x": 10,
+      "y": -3,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:composite_alloy_ingot"
+      },
+      "parent": "tungsten",
+      "skills": {
+        "engineering": 50,
+        "artisanry": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.composite_alloy.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bar_composite_alloy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repair_basic",
+      "category": "artisanry",
+      "x": 8,
+      "y": 0,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:basic"
+      },
+      "skills": {
+        "artisanry": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.repair_basic.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:repair_kit_basic"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repair_advanced",
+      "category": "artisanry",
+      "x": 10,
+      "y": 0,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:advanced"
+      },
+      "parent": "repair_basic",
+      "skills": {
+        "artisanry": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.repair_advanced.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:repair_kit_advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "repair_ornate",
+      "category": "artisanry",
+      "x": 12,
+      "y": 2,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:ornate"
+      },
+      "parent": "repair_advanced",
+      "skills": {
+        "artisanry": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.repair_ornate.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:repair_kit_ornate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "construction_parts",
+      "category": "construction",
+      "x": 0,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:timber_cut"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.construction_parts.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:timber_cut"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:timber_pane"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:hinge"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:jug_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:jug_empty"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:jug_plant_oil"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:refined_timber"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reinforced_stone",
+      "category": "construction",
+      "x": 1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:reinforced_stone"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.reinforced_stone.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:obsidian_rock"
+          ]
+        },
+        {
+          "type": "alloy",
+          "recipes": [
+            "minefantasyreforged:reinforced_stone"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "glass",
+      "category": "construction",
+      "x": 0,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:framed_glass"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.glass.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:framed_glass"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:window"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brickworks",
+      "category": "construction",
+      "x": 3,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:cobble_brick"
+      },
+      "parent": "reinforced_stone",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.brickworks.1"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:cobble_brick",
+            "minefantasyreforged:reinforced_stone_bricks",
+            "minefantasyreforged:mud_brick"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebricks"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:firebrick_stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bars",
+      "category": "construction",
+      "x": 0,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:steel_bars"
+      },
+      "parent": "glass",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bars.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:bronze_bars",
+            "minefantasyreforged:iron_bars",
+            "minefantasyreforged:steel_bars",
+            "minefantasyreforged:black_steel_bars",
+            "minefantasyreforged:red_steel_bars",
+            "minefantasyreforged:blue_steel_bars"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thatch",
+      "category": "construction",
+      "x": 0,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:thatch"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.thatch.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:thatch"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:thatch_stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refined_planks",
+      "category": "construction",
+      "x": -1,
+      "y": 0,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:refined_planks"
+      },
+      "skills": {
+        "construction": 0
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.refined_planks.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:nailed_planks"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:refined_planks"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:nailed_planks_stairs"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:refined_planks_stairs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clay_wall",
+      "category": "construction",
+      "x": 0,
+      "y": -1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:clay_wall"
+      },
+      "skills": {
+        "construction": 5
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.clay_wall.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:clay_wall"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paint_brush",
+      "category": "construction",
+      "x": -3,
+      "y": 0,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:paint_brush"
+      },
+      "parent": "refined_planks",
+      "skills": {
+        "construction": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.paint_brush.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:paint_brush"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:refined_timber_brush"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decorated_stone",
+      "category": "construction",
+      "x": 5,
+      "y": 0,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:reinforced_stone_framed"
+      },
+      "parent": "brickworks",
+      "skills": {
+        "construction": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.decorated_stone.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:reinforced_stone_framed"
+          ]
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:reinforced_stone_framed_iron"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tool_rack",
+      "category": "construction",
+      "x": 2,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:rack_wood"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.tool_rack.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:rack_wood"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.tool_rack.rules"
+        }
+      ]
+    },
+    {
+      "name": "food_box",
+      "category": "construction",
+      "x": 2,
+      "y": 4,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:food_box_basic"
+      },
+      "parent": "tool_rack",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.food_box.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:food_box_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.ammo_box.2"
+        }
+      ]
+    },
+    {
+      "name": "ammo_box",
+      "category": "construction",
+      "x": 4,
+      "y": 4,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:ammo_box_basic"
+      },
+      "parent": "food_box",
+      "skills": {
+        "construction": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.ammo_box.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:ammo_box_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.ammo_box.2"
+        }
+      ]
+    },
+    {
+      "name": "big_box",
+      "category": "construction",
+      "x": 6,
+      "y": 4,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:crate_basic"
+      },
+      "parent": "ammo_box",
+      "skills": {
+        "construction": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.big_box.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:crate_basic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.ammo_box.2"
+        }
+      ]
+    },
+    {
+      "name": "kitchen_bench",
+      "category": "provisioning",
+      "x": 0,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:kitchen_bench_granite"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.kitchen_bench.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:kitchen_bench_andesite",
+            "minefantasyreforged:kitchen_bench_diorite",
+            "minefantasyreforged:kitchen_bench_granite"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.kitchen_bench.2"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:wash_cloth_wool"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cooking_utensils",
+      "category": "provisioning",
+      "x": -1,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:pie_tray"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.cooking_utensils.1"
+        },
+        {
+          "type": "anvil",
+          "recipes": [
+            "minefantasyreforged:cake_tin"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:pie_tray_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_tray"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firepit",
+      "category": "provisioning",
+      "x": 1,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:firepit"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.firepit.1"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:firepit"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firepit.2"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:stove"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firepit.3"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:oven"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.firepit.4"
+        }
+      ]
+    },
+    {
+      "name": "generic_meat",
+      "category": "provisioning",
+      "x": 0,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:generic_meat_uncooked"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.generic_meat.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:generic_meat_uncooked"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:generic_meat_strip_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:generic_meat_strip_cooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:generic_meat_cooked"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:generic_meat_strip_cooked"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:generic_meat_chunk_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:generic_meat_chunk_cooked"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:generic_meat_chunk_cooked"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:generic_meat_mince_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:generic_meat_mince_cooked"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:generic_meat_mince_cooked"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wild_meat",
+      "category": "provisioning",
+      "x": -1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:horse_raw"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.wild_meat.1"
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:horse_cooked",
+            "minefantasyreforged:wolf_cooked"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stew",
+      "category": "provisioning",
+      "x": 0,
+      "y": -4,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:stew"
+      },
+      "parent": "generic_meat",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.stew.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:stew"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jerky",
+      "category": "provisioning",
+      "x": 0,
+      "y": -6,
+      "artefacts": 1,
+      "icon": {
+        "item": "minefantasyreforged:jerky"
+      },
+      "parent": "stew",
+      "skills": {
+        "provisioning": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.jerky.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:jerky"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sausage",
+      "category": "provisioning",
+      "x": 2,
+      "y": -6,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:saussage_cooked"
+      },
+      "parent": "jerky",
+      "skills": {
+        "provisioning": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.sausage.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:guts"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:breadcrumbs"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:saussage_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:saussage_cooked"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sandwitch",
+      "category": "provisioning",
+      "x": 1,
+      "y": -8,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:sandwitch_meat"
+      },
+      "parent": "jerky",
+      "skills": {
+        "provisioning": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.sandwitch.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:bread_slice"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:sandwitch_meat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sandwitch_big",
+      "category": "provisioning",
+      "x": 3,
+      "y": -8,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:sandwitch_big"
+      },
+      "parent": "sandwitch",
+      "skills": {
+        "provisioning": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.sandwitch_big.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:sandwitch_big"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "meatpie",
+      "category": "provisioning",
+      "x": -1,
+      "y": -8,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:pie_meat"
+      },
+      "parent": "jerky",
+      "skills": {
+        "provisioning": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.meatpie.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pie_meat_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_meat_cooked"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:pie_meat"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shepard_pie",
+      "category": "provisioning",
+      "x": -2,
+      "y": -9,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:pie_shepards"
+      },
+      "parent": "meatpie",
+      "skills": {
+        "provisioning": 80
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.shepard_pie.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pie_shepard_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_shepard_cooked"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:pie_shepards"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bread",
+      "category": "provisioning",
+      "x": 1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:breadroll"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bread.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:flour"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:dough"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:breadroll"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:raw_bread"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:bread"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pastry"
+          ]
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:breadcrumbs"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.bread.other"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pie_pumpkin_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_pumpkin_cooked"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:pie_pumpkin"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_simple_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cake_simple_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "oats",
+      "category": "provisioning",
+      "x": 3,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:oats"
+      },
+      "parent": "bread",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.oats.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:oats"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "salt",
+      "category": "provisioning",
+      "x": -2,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:salt"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.salt.1"
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:salt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jug",
+      "category": "provisioning",
+      "x": -1,
+      "y": -3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:water"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.jug.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:jug_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:jug_empty"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.jug.2"
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:jug_water"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:jug_milk"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "berry",
+      "category": "provisioning",
+      "x": 0,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:berries"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "image",
+          "texture": "minefantasyreforged:textures/gui/knowledge/image/berry.png",
+          "width": 96,
+          "height": 96,
+          "texture_width": 512,
+          "texture_height": 512,
+          "text": "knowledge.berry.1"
+        }
+      ]
+    },
+    {
+      "name": "icing",
+      "category": "provisioning",
+      "x": -1,
+      "y": 2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:icing"
+      },
+      "parent": "berry",
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.icing.1"
+        },
+        {
+          "type": "quern",
+          "recipes": [
+            "minefantasyreforged:sugar_pot"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:sugar_pot"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "knowledge.icing.2"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:icing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sweetroll",
+      "category": "provisioning",
+      "x": 0,
+      "y": 3,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:sweetroll"
+      },
+      "parent": "berry",
+      "skills": {
+        "provisioning": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.sweetroll.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:sweetroll_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:sweetroll_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:sweetroll"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "eclair",
+      "category": "provisioning",
+      "x": 2,
+      "y": 3,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:eclair"
+      },
+      "parent": "sweetroll",
+      "skills": {
+        "provisioning": 75
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.eclair.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:eclair_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:eclair_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:chocolate"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:eclair_empty"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:custard"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:eclair"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cake",
+      "category": "provisioning",
+      "x": 0,
+      "y": 5,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:cake_vanilla"
+      },
+      "parent": "sweetroll",
+      "skills": {
+        "provisioning": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.cake.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cake_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_vanilla"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "carrot_cake",
+      "category": "provisioning",
+      "x": -1,
+      "y": 7,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:cake_carrot"
+      },
+      "parent": "cake",
+      "skills": {
+        "provisioning": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.carrot_cake.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_carrot_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cake_carrot_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_carrot"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chocolate_cake",
+      "category": "provisioning",
+      "x": 1,
+      "y": 7,
+      "artefacts": 3,
+      "icon": {
+        "item": "minefantasyreforged:cake_chocolate"
+      },
+      "parent": "cake",
+      "skills": {
+        "provisioning": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.chocolate_cake.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:chocolate"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_choc_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cake_choc_uniced"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_chocolate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "black_forest_cake",
+      "category": "provisioning",
+      "x": 1,
+      "y": 9,
+      "artefacts": 4,
+      "icon": {
+        "item": "minefantasyreforged:cake_bf"
+      },
+      "parent": "chocolate_cake",
+      "skills": {
+        "provisioning": 90
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.black_forest_cake.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:chocolate"
+          ]
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cake_bf_raw"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cake_bf_uniced"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "berry_pie",
+      "category": "provisioning",
+      "x": 2,
+      "y": 1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:pie_berry"
+      },
+      "parent": "berry",
+      "skills": {
+        "provisioning": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.berry_pie.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pie_berry_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_berry_cooked"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:pie_berry"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "apple_pie",
+      "category": "provisioning",
+      "x": 4,
+      "y": 1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:pie_apple"
+      },
+      "parent": "berry_pie",
+      "skills": {
+        "provisioning": 30
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.apple_pie.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:pie_apple_uncooked"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:pie_apple_cooked"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:pie_apple"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cheese",
+      "category": "provisioning",
+      "x": 1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:cheese_wheel"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.cheese.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:curds"
+          ]
+        },
+        {
+          "type": "roast",
+          "recipes": [
+            "minefantasyreforged:cheese_pot"
+          ]
+        },
+        {
+          "type": "crafting",
+          "recipes": [
+            "minefantasyreforged:cheese_wheel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cheese_roll",
+      "category": "provisioning",
+      "x": 3,
+      "y": -2,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:cheese_roll"
+      },
+      "parent": "cheese",
+      "skills": {
+        "provisioning": 15
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.cheese_roll.1"
+        },
+        {
+          "type": "kitchen_bench",
+          "recipes": [
+            "minefantasyreforged:cheese_roll"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bandage",
+      "category": "provisioning",
+      "x": -3,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bandage_wool"
+      },
+      "unlocked": true,
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bandage.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bandage_crude"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bandage_crude-2"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bandage_crude-3"
+          ]
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bandage_wool"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bandage_advanced",
+      "category": "provisioning",
+      "x": -5,
+      "y": -1,
+      "artefacts": 2,
+      "icon": {
+        "item": "minefantasyreforged:bandage_tough"
+      },
+      "parent": "bandage",
+      "skills": {
+        "provisioning": 40
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.bandage_advanced.1"
+        },
+        {
+          "type": "carpenter",
+          "recipes": [
+            "minefantasyreforged:bandage_tough"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "toughness",
+      "category": "mastery",
+      "x": -1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_plate_helmet"
+      },
+      "perk": true,
+      "skills": {
+        "combat": 10
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.toughness.1"
+        }
+      ]
+    },
+    {
+      "name": "fitness",
+      "category": "mastery",
+      "x": 1,
+      "y": 0,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:dragon_heart"
+      },
+      "perk": true,
+      "skills": {
+        "combat": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.fitness.1"
+        }
+      ]
+    },
+    {
+      "name": "armour_pro",
+      "category": "mastery",
+      "x": 2,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:diamond_chestplate"
+      },
+      "parent": "fitness",
+      "perk": true,
+      "skills": {
+        "combat": 60
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.armour_pro.1"
+        }
+      ]
+    },
+    {
+      "name": "parry_pro",
+      "category": "mastery",
+      "x": -2,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minecraft:iron_sword"
+      },
+      "parent": "toughness",
+      "perk": true,
+      "skills": {
+        "combat": 20
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.parry_pro.1"
+        }
+      ]
+    },
+    {
+      "name": "counter_attack",
+      "category": "mastery",
+      "x": -1,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_waraxe"
+      },
+      "parent": "parry_pro",
+      "perk": true,
+      "skills": {
+        "combat": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.counter_attack.1"
+        },
+        {
+          "type": "text",
+          "text": "knowledge.counter_attack.2"
+        }
+      ]
+    },
+    {
+      "name": "auto_parry",
+      "category": "mastery",
+      "x": -3,
+      "y": -2,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:standard_sword"
+      },
+      "parent": "parry_pro",
+      "perk": true,
+      "skills": {
+        "combat": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.auto_parry.1"
+        }
+      ]
+    },
+    {
+      "name": "first_aid",
+      "category": "mastery",
+      "x": 0,
+      "y": 1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:bandage_wool"
+      },
+      "perk": true,
+      "skills": {
+        "provisioning": 25
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.first_aid.1"
+        }
+      ]
+    },
+    {
+      "name": "doctor",
+      "category": "mastery",
+      "x": 0,
+      "y": 3,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:syringe"
+      },
+      "parent": "first_aid",
+      "perk": true,
+      "skills": {
+        "provisioning": 50
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.doctor.1"
+        }
+      ]
+    },
+    {
+      "name": "scrapper",
+      "category": "mastery",
+      "x": 0,
+      "y": -1,
+      "artefacts": 0,
+      "icon": {
+        "item": "minefantasyreforged:basic"
+      },
+      "perk": true,
+      "skills": {
+        "artisanry": 35
+      },
+      "pages": [
+        {
+          "type": "text",
+          "text": "knowledge.scrapper.1"
+        }
+      ]
+    }
+  ]
+}

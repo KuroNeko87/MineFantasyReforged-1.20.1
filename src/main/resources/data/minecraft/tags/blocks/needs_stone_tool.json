@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:anvil_bronze",
+    "minefantasyreforged:anvil_iron",
+    "minefantasyreforged:blast_chamber",
+    "minefantasyreforged:blast_heater",
+    "minefantasyreforged:bronze_bars",
+    "minefantasyreforged:bronze_block",
+    "minefantasyreforged:crucible_auto",
+    "minefantasyreforged:forge_metal",
+    "minefantasyreforged:iron_bars",
+    "minefantasyreforged:kaolinite_ore",
+    "minefantasyreforged:pig_iron_block",
+    "minefantasyreforged:silver_block",
+    "minefantasyreforged:tin_block",
+    "minefantasyreforged:tin_ore"
+  ]
+}

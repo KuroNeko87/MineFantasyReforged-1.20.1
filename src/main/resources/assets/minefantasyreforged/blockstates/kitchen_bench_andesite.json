@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/kitchen_bench_andesite"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/kitchen_bench_andesite",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/kitchen_bench_andesite",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/kitchen_bench_andesite",
+      "y": 270
+    }
+  }
+}

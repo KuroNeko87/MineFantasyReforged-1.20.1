@@ -1,0 +1,37 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " E ",
+    "SIS",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "S": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bolt",
+    "count": 2
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 14,
+  "hot_output": true,
+  "research": "engineering_tools",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "L"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:leather"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:leather_strip",
+    "count": 4
+  },
+  "tool": "shears",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:entity.sheep.shear",
+  "research": "commodities",
+  "vanilla_xp": 0.1
+}

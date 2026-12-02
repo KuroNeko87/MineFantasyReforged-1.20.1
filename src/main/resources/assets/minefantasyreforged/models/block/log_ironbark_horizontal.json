@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "minefantasyreforged:block/ironbark_log_top",
+    "side": "minefantasyreforged:block/ironbark_log_side"
+  }
+}

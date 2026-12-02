@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/food_box_basic"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/food_box_basic"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/food_box_basic"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/food_box_basic"
+    }
+  }
+}

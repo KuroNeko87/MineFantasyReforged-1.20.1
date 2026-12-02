@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:steel_ingot"
+  }
+}

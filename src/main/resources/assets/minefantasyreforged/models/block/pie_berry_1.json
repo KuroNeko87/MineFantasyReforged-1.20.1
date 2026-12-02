@@ -1,0 +1,9 @@
+{
+  "parent": "minefantasyreforged:block/food/pie_bite_1",
+  "textures": {
+    "bottom": "minefantasyreforged:block/pie_berry_bottom",
+    "inner": "minefantasyreforged:block/pie_berry_inner",
+    "side": "minefantasyreforged:block/pie_berry_side",
+    "top": "minefantasyreforged:block/pie_berry_top"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minefantasyreforged:block/forge_stand",
+  "textures": {
+    "texture": "minefantasyreforged:block/forge_top",
+    "particle": "minefantasyreforged:block/forge_top"
+  }
+}

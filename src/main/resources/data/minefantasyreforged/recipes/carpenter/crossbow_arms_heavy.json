@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NNN",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "C": {
+      "item": "minefantasyreforged:crossbow_arms_basic"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crossbow_arms_heavy"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "carpenter_tier": -1,
+  "time": 350,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "crossbow_heads",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.5
+}

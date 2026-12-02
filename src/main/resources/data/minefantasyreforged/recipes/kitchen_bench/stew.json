@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "G",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_chunk_cooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:stew"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 15,
+  "dirt": 5,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

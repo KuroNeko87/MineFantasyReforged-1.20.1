@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "side": "minefantasyreforged:block/yew_planks",
+    "top": "minefantasyreforged:block/yew_planks",
+    "bottom": "minefantasyreforged:block/yew_planks"
+  }
+}

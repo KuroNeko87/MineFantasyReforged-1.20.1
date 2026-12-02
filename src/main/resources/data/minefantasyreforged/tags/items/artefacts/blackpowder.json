@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:nitre",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:sulfur",
+      "required": false
+    },
+    {
+      "id": "minecraft:coal",
+      "required": false
+    },
+    {
+      "id": "minecraft:gunpowder",
+      "required": false
+    }
+  ]
+}

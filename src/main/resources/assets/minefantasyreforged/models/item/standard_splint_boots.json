@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/standard_splint_boots",
+    "layer2": "minefantasyreforged:item/standard_splint_boots_detail"
+  }
+}

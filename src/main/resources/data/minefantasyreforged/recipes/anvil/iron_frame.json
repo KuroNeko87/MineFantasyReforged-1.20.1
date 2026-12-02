@@ -1,0 +1,39 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RRR",
+    "ISI",
+    "SES",
+    "ISI"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "S": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    "I": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:iron_frame"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 35,
+  "hot_output": true,
+  "research": "engineering_components",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.5
+}

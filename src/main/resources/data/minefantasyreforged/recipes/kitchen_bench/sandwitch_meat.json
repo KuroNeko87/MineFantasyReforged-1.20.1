@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "B",
+    "C",
+    "G",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:bread_slice"
+    },
+    "C": {
+      "item": "minefantasyreforged:cheese_slice"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_cooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:sandwitch_meat"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 4,
+  "dirt": 2,
+  "sound": "minecraft:block.wood.hit",
+  "research": "sandwitch",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

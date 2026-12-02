@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:quern",
+  "ingredient": [
+    {
+      "item": "minecraft:sugar_cane"
+    }
+  ],
+  "pot": [
+    {
+      "item": "minefantasyreforged:clay_pot"
+    }
+  ],
+  "consume_pot": true,
+  "result": {
+    "item": "minefantasyreforged:sugar_pot"
+  },
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

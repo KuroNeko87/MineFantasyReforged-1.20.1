@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cogwork_armour"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:plate_huge",
+      "count": 6,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:plate",
+      "count": 6,
+      "material_type": "metal_material"
+    }
+  ]
+}

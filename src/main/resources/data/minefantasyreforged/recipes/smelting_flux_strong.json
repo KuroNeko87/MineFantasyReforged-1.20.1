@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:borax_ore"
+  },
+  "result": {
+    "item": "minefantasyreforged:flux_strong",
+    "count": 4
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:acacia_boat"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:acacia_planks",
+      "count": 5
+    }
+  ]
+}

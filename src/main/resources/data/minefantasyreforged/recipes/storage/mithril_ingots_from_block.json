@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:mithril_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:mithril_ingot",
+    "count": 9
+  }
+}

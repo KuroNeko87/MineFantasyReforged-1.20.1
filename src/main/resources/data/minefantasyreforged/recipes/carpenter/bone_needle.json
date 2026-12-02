@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bone_needle"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 4,
+  "sound": "minefantasyreforged:block.craftprimitive",
+  "vanilla_xp": 0.2
+}

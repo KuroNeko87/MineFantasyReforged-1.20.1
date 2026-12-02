@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:curds"
+  },
+  "result": {
+    "item": "minefantasyreforged:cheese_pot"
+  },
+  "oven": true,
+  "min_temperature": 100,
+  "max_temperature": 300,
+  "cook_time": 60,
+  "can_burn": true,
+  "burn_time": 240,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_pot"
+  },
+  "research": "cheese",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

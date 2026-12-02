@@ -1,0 +1,9 @@
+{
+  "parent": "minefantasyreforged:block/food/cake",
+  "textures": {
+    "bottom": "minefantasyreforged:block/cake_vanilla_bottom",
+    "inner": "minefantasyreforged:block/cake_vanilla_inner",
+    "side": "minefantasyreforged:block/cake_vanilla_side",
+    "top": "minefantasyreforged:block/cake_vanilla_top"
+  }
+}

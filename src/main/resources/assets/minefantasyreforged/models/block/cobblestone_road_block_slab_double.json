@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "minefantasyreforged:block/cobblestone_road",
+    "top": "minefantasyreforged:block/cobblestone_road",
+    "bottom": "minefantasyreforged:block/cobblestone_road"
+  }
+}

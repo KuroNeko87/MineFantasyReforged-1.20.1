@@ -1,0 +1,9 @@
+{
+  "ctm": {
+    "ctm_version": 1,
+    "type": "CTM",
+    "textures": [
+      "minefantasyreforged:block/ctm/framed_glass_ctm"
+    ]
+  }
+}

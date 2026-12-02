@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_hammer"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_hammer"
+    },
+    {
+      "item": "minefantasyreforged:ornate_hammer"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    }
+  ]
+}

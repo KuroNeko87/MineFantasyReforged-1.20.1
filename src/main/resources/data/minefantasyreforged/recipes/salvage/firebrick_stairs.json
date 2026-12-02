@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:firebrick_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:strong_brick",
+      "count": 3
+    }
+  ]
+}

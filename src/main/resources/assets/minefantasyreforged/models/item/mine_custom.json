@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 1,
+        "minefantasyreforged:filling": 1
+      },
+      "model": "minefantasyreforged:item/mine_ceramic_basic"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 1,
+        "minefantasyreforged:filling": 2
+      },
+      "model": "minefantasyreforged:item/mine_ceramic_shrapnel"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 1,
+        "minefantasyreforged:filling": 3
+      },
+      "model": "minefantasyreforged:item/mine_ceramic_fire"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 2,
+        "minefantasyreforged:filling": 1
+      },
+      "model": "minefantasyreforged:item/mine_iron_basic"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 2,
+        "minefantasyreforged:filling": 2
+      },
+      "model": "minefantasyreforged:item/mine_iron_shrapnel"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 2,
+        "minefantasyreforged:filling": 3
+      },
+      "model": "minefantasyreforged:item/mine_iron_fire"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 3,
+        "minefantasyreforged:filling": 1
+      },
+      "model": "minefantasyreforged:item/mine_obsidian_basic"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 3,
+        "minefantasyreforged:filling": 2
+      },
+      "model": "minefantasyreforged:item/mine_obsidian_shrapnel"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 3,
+        "minefantasyreforged:filling": 3
+      },
+      "model": "minefantasyreforged:item/mine_obsidian_fire"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 4,
+        "minefantasyreforged:filling": 1
+      },
+      "model": "minefantasyreforged:item/mine_crystal_basic"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 4,
+        "minefantasyreforged:filling": 2
+      },
+      "model": "minefantasyreforged:item/mine_crystal_shrapnel"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:casing": 4,
+        "minefantasyreforged:filling": 3
+      },
+      "model": "minefantasyreforged:item/mine_crystal_fire"
+    }
+  ],
+  "textures": {
+    "layer0": "minefantasyreforged:item/mine_ceramic"
+  }
+}

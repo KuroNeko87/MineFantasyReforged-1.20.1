@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:magenta_banner"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:magenta_wool",
+      "count": 6
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ]
+}

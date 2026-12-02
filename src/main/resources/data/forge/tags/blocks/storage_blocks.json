@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:adamantium_block",
+    "minefantasyreforged:black_steel_block",
+    "minefantasyreforged:blue_steel_block",
+    "minefantasyreforged:bronze_block",
+    "minefantasyreforged:enderforge_block",
+    "minefantasyreforged:ignotumite_block",
+    "minefantasyreforged:mithium_block",
+    "minefantasyreforged:mithril_block",
+    "minefantasyreforged:pig_iron_block",
+    "minefantasyreforged:red_steel_block",
+    "minefantasyreforged:silver_block",
+    "minefantasyreforged:steel_block",
+    "minefantasyreforged:tin_block"
+  ]
+}

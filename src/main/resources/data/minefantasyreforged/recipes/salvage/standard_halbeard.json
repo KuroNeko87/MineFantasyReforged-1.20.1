@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_halbeard"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_halbeard"
+    },
+    {
+      "item": "minefantasyreforged:ornate_halbeard"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 4,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

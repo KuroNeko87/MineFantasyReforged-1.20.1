@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minefantasyreforged:block/reinforced_stone_base",
+    "top": "minefantasyreforged:block/reinforced_stone_base",
+    "side": "minefantasyreforged:block/reinforced_stone_engraved_3"
+  }
+}

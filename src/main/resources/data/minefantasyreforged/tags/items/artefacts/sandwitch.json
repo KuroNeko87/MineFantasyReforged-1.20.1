@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:generic_meat_uncooked",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:cheese_slice",
+      "required": false
+    },
+    {
+      "id": "minecraft:bread",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:tanner",
+  "ingredient": {
+    "item": "minecraft:leather"
+  },
+  "result": {
+    "item": "minefantasyreforged:leather_strip",
+    "count": 4
+  },
+  "tool": "shears",
+  "tool_tier": -1,
+  "time": 18,
+  "research": "tanning",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

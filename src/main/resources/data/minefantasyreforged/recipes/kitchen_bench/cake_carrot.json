@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "III",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:cake_carrot_uniced"
+    },
+    "I": {
+      "item": "minefantasyreforged:icing"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_carrot"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 60,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.step",
+  "research": "carrot_cake",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

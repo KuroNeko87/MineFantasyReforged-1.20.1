@@ -1,0 +1,40 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " E  ",
+    "IRRI",
+    "PPPP",
+    "BBBB"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "B": {
+      "item": "minefantasyreforged:bolt"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "I": {
+      "item": "minefantasyreforged:iron_frame"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:forge_metal"
+  },
+  "tool": "spanner",
+  "tool_tier": 4,
+  "carpenter_tier": -1,
+  "time": 400,
+  "sound": "minefantasyreforged:block.twistbolt",
+  "research": "advanced_forge",
+  "skill": "engineering",
+  "skill_xp": 3,
+  "vanilla_xp": 0.7
+}

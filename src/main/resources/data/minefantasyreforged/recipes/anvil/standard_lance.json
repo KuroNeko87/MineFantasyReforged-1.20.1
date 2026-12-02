@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "BR    ",
+    "BBBBBB",
+    "BR    "
+  ],
+  "key": {
+    "B": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_lance"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 60,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "tier",
+  "skill": "artisanry",
+  "vanilla_xp": 0.4
+}

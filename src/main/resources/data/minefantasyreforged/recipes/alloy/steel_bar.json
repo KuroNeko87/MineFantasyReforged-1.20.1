@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"pig_iron\"}}"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 9,
+  "crucible_tier": 1,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+  },
+  "research": "smelt_steel",
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "hardcore_ingots"
+      }
+    }
+  ]
+}

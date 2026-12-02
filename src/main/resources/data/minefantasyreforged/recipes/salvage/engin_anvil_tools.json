@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:engin_anvil_tools"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}",
+      "count": 4
+    }
+  ]
+}

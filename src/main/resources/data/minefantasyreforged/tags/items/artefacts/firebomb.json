@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:dragon_heart",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_cream",
+      "required": false
+    }
+  ]
+}

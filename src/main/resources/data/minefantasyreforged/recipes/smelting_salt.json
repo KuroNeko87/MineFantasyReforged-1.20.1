@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:bowl_water_salt"
+  },
+  "result": {
+    "item": "minefantasyreforged:salt"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "prevent_furnace_food"
+      }
+    }
+  ]
+}

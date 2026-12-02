@@ -1,0 +1,50 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "LBL",
+    "BIB",
+    " B "
+  ],
+  "key": {
+    "B": [
+      {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"gold\"}}"
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"silver\"}}"
+      }
+    ],
+    "I": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:talisman_lesser"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 20,
+  "hot_output": true,
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.4,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "remove_talismans_craft"
+      }
+    }
+  ]
+}

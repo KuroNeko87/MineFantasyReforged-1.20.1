@@ -1,0 +1,37 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "TSSST",
+    "HTLTH"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "T": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    "H": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_bow"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 25,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "tier",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

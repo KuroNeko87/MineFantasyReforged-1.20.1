@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:birch_boat"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:birch_planks",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:raw_tungsten",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:tungsten_ore",
+      "required": false
+    }
+  ]
+}

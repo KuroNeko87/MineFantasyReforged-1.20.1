@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R  ",
+    " R "
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:cobblestone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:dryrocks"
+  },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "allow_stone_age"
+      }
+    }
+  ]
+}

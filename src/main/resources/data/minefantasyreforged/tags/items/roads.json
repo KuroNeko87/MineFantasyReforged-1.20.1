@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:cobblestone_road",
+    "minefantasyreforged:limestone_road",
+    "minefantasyreforged:mud_road"
+  ]
+}

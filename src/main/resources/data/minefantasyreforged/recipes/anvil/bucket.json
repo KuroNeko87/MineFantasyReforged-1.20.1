@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "B B",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minecraft:bucket"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "anvil_tier": 0,
+  "time": 8,
+  "hot_output": true,
+  "custom_material": true,
+  "tier_modify_output_count": true,
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

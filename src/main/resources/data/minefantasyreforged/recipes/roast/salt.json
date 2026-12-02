@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:bowl_water_salt"
+  },
+  "result": {
+    "item": "minefantasyreforged:salt"
+  },
+  "oven": false,
+  "min_temperature": 100,
+  "max_temperature": 200,
+  "cook_time": 2,
+  "research": "salt",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

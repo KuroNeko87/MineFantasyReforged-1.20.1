@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "S",
+    "U",
+    "J",
+    "C"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:salt"
+    },
+    "C": {
+      "item": "minefantasyreforged:clay_pot"
+    },
+    "U": {
+      "item": "minefantasyreforged:sugar_pot"
+    },
+    "J": {
+      "item": "minefantasyreforged:jug_milk"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:curds"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 10,
+  "dirt": 6,
+  "sound": "minecraft:block.wood.step",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "T",
+    "B",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "minefantasyreforged:blackpowder"
+    },
+    "T": {
+      "item": "minefantasyreforged:thread"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_crude"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 5,
+  "sound": "minefantasyreforged:block.craftprimitive",
+  "research": "blackpowder",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

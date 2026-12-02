@@ -1,0 +1,39 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "SJS",
+    "SES",
+    "FFF",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:sugar_pot"
+    },
+    "C": {
+      "item": "minefantasyreforged:cake_tin"
+    },
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "F": {
+      "item": "minefantasyreforged:flour"
+    },
+    "J": {
+      "item": "minefantasyreforged:jug_milk"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_raw"
+  },
+  "tool": "spoon",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 20,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.step",
+  "research": "cake",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:block_cogwork_chestplate"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:iron_frame",
+      "count": 5
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 6
+    },
+    {
+      "item": "minecraft:furnace"
+    },
+    {
+      "item": "minefantasyreforged:cogwork_shaft",
+      "count": 4
+    }
+  ]
+}

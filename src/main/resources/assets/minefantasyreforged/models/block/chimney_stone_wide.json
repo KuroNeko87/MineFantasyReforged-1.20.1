@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minefantasyreforged:block/chimney_stone_top_wide",
+    "top": "minefantasyreforged:block/chimney_stone_top_wide",
+    "side": "minefantasyreforged:block/chimney_stone_side_wide"
+  }
+}

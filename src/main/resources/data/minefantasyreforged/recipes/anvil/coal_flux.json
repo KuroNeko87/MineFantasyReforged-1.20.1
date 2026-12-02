@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "F",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "F": {
+      "item": "minefantasyreforged:flux_pot"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:coal_flux",
+    "count": 2
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 2,
+  "hot_output": false,
+  "research": "coal_flux",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

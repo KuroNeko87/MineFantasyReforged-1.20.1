@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "WTW"
+  ],
+  "key": {
+    "T": {
+      "item": "minefantasyreforged:thread"
+    },
+    "W": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bandage_wool",
+    "count": 4
+  },
+  "tool": "needle",
+  "tool_tier": 1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wool.step",
+  "research": "bandage",
+  "skill": "provisioning",
+  "skill_xp": 3,
+  "vanilla_xp": 0.6
+}

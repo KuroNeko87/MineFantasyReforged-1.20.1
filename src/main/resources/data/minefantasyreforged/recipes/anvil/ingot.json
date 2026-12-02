@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "B"
+  ],
+  "key": {
+    "B": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:hot_item"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 2,
+  "hot_output": true,
+  "dynamic": "to_ingot",
+  "skill": "artisanry"
+}

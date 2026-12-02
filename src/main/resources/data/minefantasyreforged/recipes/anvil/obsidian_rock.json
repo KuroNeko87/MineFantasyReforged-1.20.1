@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "O"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:obsidian_rock",
+    "count": 4
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 12,
+  "hot_output": false,
+  "vanilla_xp": 0.1
+}

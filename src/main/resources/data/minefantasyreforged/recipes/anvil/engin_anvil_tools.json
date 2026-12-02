@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "MMLL",
+    "LLMM"
+  ],
+  "key": {
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:engin_anvil_tools"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 105,
+  "hot_output": true,
+  "research": "engineering_tools",
+  "skill": "engineering",
+  "vanilla_xp": 0.4
+}

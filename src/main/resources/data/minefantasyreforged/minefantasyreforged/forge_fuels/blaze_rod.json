@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
+  "duration": 300,
+  "temperature": 3000,
+  "lights": true
+}

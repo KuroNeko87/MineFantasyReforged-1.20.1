@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "F"
+  ],
+  "key": {
+    "F": {
+      "item": "minefantasyreforged:fireclay"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:fireclay_brick"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "vanilla_xp": 0.3
+}

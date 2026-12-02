@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:brick_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:brick_slab"
+    }
+  ]
+}

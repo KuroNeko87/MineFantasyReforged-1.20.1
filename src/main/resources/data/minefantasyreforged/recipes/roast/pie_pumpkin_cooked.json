@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:pie_pumpkin_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_pumpkin_cooked"
+  },
+  "oven": true,
+  "min_temperature": 150,
+  "max_temperature": 300,
+  "cook_time": 25,
+  "can_burn": true,
+  "burn_time": 75,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_pie"
+  },
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

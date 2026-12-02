@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "OFO"
+  ],
+  "key": {
+    "F": {
+      "item": "minefantasyreforged:flux"
+    },
+    "O": {
+      "item": "minecraft:raw_iron"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:prepared_iron"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 12,
+  "hot_output": false,
+  "research": "blast_furnace",
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

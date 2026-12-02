@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:timber",
+    "count": 4
+  },
+  "tool": "saw",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.sawcarpenter",
+  "dynamic": "timber",
+  "research": "commodities",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

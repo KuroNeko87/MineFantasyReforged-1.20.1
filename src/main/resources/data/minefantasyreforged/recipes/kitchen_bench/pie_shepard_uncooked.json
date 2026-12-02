@@ -1,0 +1,39 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "PAP",
+    "GGG",
+    "CAC",
+    " E "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:potato"
+    },
+    "A": {
+      "item": "minefantasyreforged:pastry"
+    },
+    "C": {
+      "item": "minecraft:carrot"
+    },
+    "E": {
+      "item": "minefantasyreforged:pie_tray"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_mince_cooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_shepard_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": 3,
+  "kitchen_tier": -1,
+  "time": 200,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.hit",
+  "research": "shepard_pie",
+  "skill": "provisioning",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

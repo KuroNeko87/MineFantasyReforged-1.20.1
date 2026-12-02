@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:crucible_fireclay"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:fireclay",
+      "count": 8
+    },
+    {
+      "item": "minefantasyreforged:crucible_stone"
+    }
+  ]
+}

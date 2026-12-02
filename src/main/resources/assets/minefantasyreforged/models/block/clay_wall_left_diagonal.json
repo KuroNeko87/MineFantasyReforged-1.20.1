@@ -1,0 +1,6 @@
+{
+  "parent": "minefantasyreforged:block/opposite_sides_mirrored",
+  "textures": {
+    "texture": "minefantasyreforged:block/clay_wall_left_diagonal"
+  }
+}

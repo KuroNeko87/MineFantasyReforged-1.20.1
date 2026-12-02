@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:purpur_pillar"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:purpur_slab",
+      "count": 2
+    }
+  ]
+}

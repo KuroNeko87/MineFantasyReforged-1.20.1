@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "burning=false": {
+      "model": "minefantasyreforged:block/blast_heater"
+    },
+    "burning=true": {
+      "model": "minefantasyreforged:block/blast_heater_active"
+    }
+  }
+}

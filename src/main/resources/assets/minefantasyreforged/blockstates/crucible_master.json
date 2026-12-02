@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "minefantasyreforged:block/crucible_master"
+    },
+    "active=true": {
+      "model": "minefantasyreforged:block/crucible_master_active"
+    }
+  }
+}

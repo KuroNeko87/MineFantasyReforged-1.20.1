@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:jug_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:jug_empty"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "prevent_furnace_ceramic"
+      }
+    }
+  ]
+}

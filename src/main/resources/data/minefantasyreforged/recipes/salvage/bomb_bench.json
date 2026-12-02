@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bomb_bench"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:iron_frame"
+    },
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:carpenter_bench"
+    }
+  ]
+}

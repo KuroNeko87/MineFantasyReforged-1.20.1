@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/component"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/component"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/component"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/component"
+    }
+  }
+}

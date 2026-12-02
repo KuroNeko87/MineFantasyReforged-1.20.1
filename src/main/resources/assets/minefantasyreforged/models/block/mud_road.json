@@ -1,0 +1,6 @@
+{
+  "parent": "minefantasyreforged:block/road",
+  "textures": {
+    "texture": "minefantasyreforged:block/mud_road"
+  }
+}
