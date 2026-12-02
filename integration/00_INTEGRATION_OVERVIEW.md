@@ -13,8 +13,8 @@ The plan, findings and approved decisions are in [`../INTEGRATION_ROADMAP.md`](.
 | # | Milestone | Status |
 |---|---|---|
 | I1 | Scaffolding: `compat` packages, `[compat]` config, optional `mods.toml` entries, Gradle repos, these docs | built and started with and without JEI (user, 2026-12-02) |
-| I2 | JEI | delivered, needs a build |
-| I3 | Farmer's Delight | not started |
+| I2 | JEI | built (user, 2026-12-02, after fix1/fix2) |
+| I3 | Farmer's Delight | delivered, needs a build |
 | I4 | Legendary Survival Overhaul | not started |
 | I5 | Better Combat | not started |
 | I6 | Epic Fight | not started |
@@ -39,8 +39,8 @@ skills, MineFantasy stamina for everything else, switchable. D11 these docs are 
 
 ## Config
 
-Common `[compat]`: `farmersDelight`, `legendarySurvivalOverhaul`, `epicFight`, `betterCombat`.
-Client `[compat]`: `jei`, `ponder`. All default on and only matter when that mod is installed. Changes need a restart.
+Common `[compat]`: `farmersDelight`, `farmersDelightProgression` (off), `legendarySurvivalOverhaul`, `epicFight`,
+`betterCombat`. Client `[compat]`: `jei`, `jeiHideLockedRecipes` (off), `jeiRecipeTransfer`, `ponder`. All default on and only matter when that mod is installed. Changes need a restart.
 
 ## Git checkpoints (D7)
 

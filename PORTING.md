@@ -612,5 +612,9 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
       - Material parts get a JEI entry per material; equipment stays one entry per item.
       - Fix found on the way: heating, fuel and carbon data now reach clients (they were server-only, so hot item
         tooltips and these pages had nothing on dedicated servers).
+- [x] I3: Farmer's Delight (written, needs a build). integration/04_FARMERS_DELIGHT_INTEGRATION.md.
+      - MineFantasy knives work on FD's cutting board, harvest straw, slice, and mine FD's knife blocks.
+      - MineFantasy raw meats and dough count in FD recipes (forge:raw_meat, forge:dough).
+      - Optional, off: farmersDelightProgression moves FD's skillet, cooking pot, stove and iron/golden knives to the anvil.
 - [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
 - Integration milestones I3-I8: see integration/00_INTEGRATION_OVERVIEW.md.

@@ -22,6 +22,9 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            // mods with mixins (Farmer's Delight, Epic Fight, ...) ship SRG-named refmaps; remap them to the dev names
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -64,6 +67,14 @@ dependencies {
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
     if (project.findProperty('dev_jei') != 'false') {
         runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    }
+    // Other optional mods in the dev client: set e.g. dev_farmersdelight=<Modrinth version number> in
+    // gradle.properties (the "Version number" on the mod's Modrinth version page). Unset = not loaded.
+    ['farmersdelight': 'farmers-delight'].each { prop, slug ->
+        def ver = project.findProperty("dev_${prop}")
+        if (ver) {
+            runtimeOnly fg.deobf("maven.modrinth:${slug}:${ver}")
+        }
     }
 }
 

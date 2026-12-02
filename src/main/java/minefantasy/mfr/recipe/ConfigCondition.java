@@ -34,7 +34,8 @@ public record ConfigCondition(String option) implements ICondition {
 			"prevent_furnace_ceramic", () -> MFRConfig.PREVENT_FURNACE_CERAMIC,
 			"remove_books_craft", () -> MFRConfig.REMOVE_BOOKS_CRAFT,
 			"remove_talismans_craft", () -> MFRConfig.REMOVE_TALISMANS_CRAFT,
-			"easy_research", () -> MFRConfig.EASY_RESEARCH);
+			"easy_research", () -> MFRConfig.EASY_RESEARCH,
+			"fd_progression", () -> minefantasy.mfr.compat.common.CompatConfig.FD_PROGRESSION);
 
 	/** Looks an option up by name (knowledge pages use the same names); false for unknown options */
 	public static boolean isEnabled(String option)

@@ -150,19 +150,44 @@ public class CrafterToolItem extends MFRItem implements IToolMFR, IMaterialItem 
 		return true;
 	}
 
-	/** Saws cut wood, the rest mine nothing faster than a fist */
+	/** Saws cut wood, knives Farmer's Delight's knife blocks when it's installed; the rest mine nothing faster than a fist */
 	@Override
 	public float getDestroySpeed(ItemStack stack, BlockState state)
 	{
 		if (tool == Tool.SAW && state.is(BlockTags.MINEABLE_WITH_AXE))
 			return getCrafterEfficiency(stack);
+		if (cutsForFarmersDelight(state))
+			return getCrafterEfficiency(stack);
 		return super.getDestroySpeed(stack, state);
+	}
+
+	@Override
+	public boolean isCorrectToolForDrops(ItemStack stack, BlockState state)
+	{
+		return cutsForFarmersDelight(state) || super.isCorrectToolForDrops(stack, state);
+	}
+
+	private boolean cutsForFarmersDelight(BlockState state)
+	{
+		return tool == Tool.KNIFE && state.is(minefantasy.mfr.compat.farmersdelight.FarmersDelightCompat.MINEABLE_WITH_KNIFE)
+				&& minefantasy.mfr.compat.farmersdelight.FarmersDelightCompat.active();
+	}
+
+	/** Knives answer Farmer's Delight's knife actions when it's installed (I3) */
+	@Override
+	public boolean canPerformAction(ItemStack stack, net.minecraftforge.common.ToolAction action)
+	{
+		if (tool == Tool.KNIFE && (action == minefantasy.mfr.compat.farmersdelight.FarmersDelightCompat.KNIFE_DIG
+				|| action == minefantasy.mfr.compat.farmersdelight.FarmersDelightCompat.KNIFE_HARVEST)
+				&& minefantasy.mfr.compat.farmersdelight.FarmersDelightCompat.active())
+			return true;
+		return super.canPerformAction(stack, action);
 	}
 
 	@Override
 	public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner)
 	{
-		if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0F && tool == Tool.SAW)
+		if (!level.isClientSide && state.getDestroySpeed(level, pos) != 0F && (tool == Tool.SAW || cutsForFarmersDelight(state)))
 			stack.hurtAndBreak(1, miner, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 		return true;
 	}

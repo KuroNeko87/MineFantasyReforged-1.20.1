@@ -2853,6 +2853,51 @@ def copy_static():
         shutil.copytree(static, OUT, dirs_exist_ok=True)
 
 
+def gen_compat_farmersdelight():
+    """I3: Farmer's Delight. Tags (inert without FD) and the optional progression recipes."""
+    knives = [f"{MODID}:{p}_knife" for p in ("stone", "standard", "ornate", "dragonforged")]
+    # FD's cutting board takes forge:tools/knives; its knife features (straw, cake slicing) farmersdelight:tools/knives
+    for path in ("forge/tags/items/tools/knives", "farmersdelight/tags/items/tools/knives"):
+        write_json(os.path.join(DATA, *path.split("/")) + ".json", {"replace": False, "values": knives})
+    # the same food under the shared names FD recipes ask for
+    write_json(os.path.join(DATA, "forge", "tags", "items", "raw_meat.json"),
+               {"replace": False, "values": [f"{MODID}:horse_raw", f"{MODID}:wolf_raw", f"{MODID}:generic_meat_uncooked"]})
+    food_tags = {
+        "dough": ["dough"], "dough/wheat": ["dough"],
+        "berries": ["berries", "berries_juicy"], "fruits": ["berries", "berries_juicy"],
+        "milk": ["jug_milk"],  # the jug comes back (craft remainder), as FD's cooking pot gives containers back
+        "flour": ["flour"], "flour/wheat": ["flour"],
+        "salt": ["salt"], "dusts/salt": ["salt"],
+        "cheese": ["cheese_slice"],
+        "bread": ["breadroll"],
+    }
+    for path, names in food_tags.items():
+        write_json(os.path.join(DATA, "forge", "tags", "items", *path.split("/")) + ".json",
+                   {"replace": False, "values": [f"{MODID}:{n}" for n in names]})
+    # Optional progression (config [compat] farmersDelightProgression, off): FD's metal kit is smithed instead.
+    # A loaded recipe minefantasyreforged:compat/farmersdelight/<x> replaces farmersdelight:<x> (FarmersDelightProgression).
+    out = os.path.join(DATA, MODID, "recipes", "compat", "farmersdelight")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    conditions = [{"type": "forge:mod_loaded", "modid": "farmersdelight"}, {"type": f"{MODID}:config", "option": "fd_progression"}]
+    def bar(metal):
+        return {"type": "forge:partial_nbt", "item": f"{MODID}:bar", "nbt": "{mf_custom_materials:{main_material:\"%s\"}}" % metal}
+    def anvil(name, pattern, key, time, research):
+        write_json(os.path.join(out, name + ".json"), {
+            "type": f"{MODID}:anvil", "conditions": conditions, "pattern": pattern, "key": key,
+            "result": {"item": f"farmersdelight:{name}"}, "tool": "hammer", "tool_tier": -1, "anvil_tier": -1, "time": time,
+            "hot_output": False, "research": research, "skill": "artisanry", "skill_xp": 1, "vanilla_xp": 0.2})
+    # FD's own shapes, ingots replaced by hot bars worked on the anvil
+    anvil("skillet", [" ##", " ##", "/  "], {"#": bar("iron"), "/": {"item": "minecraft:brick"}}, 40, "smelt_iron")
+    anvil("stove", ["iii", "B B", "BCB"], {"i": bar("iron"), "B": {"item": "minecraft:bricks"}, "C": {"item": "minecraft:campfire"}},
+          60, "smelt_iron")
+    # the anvil leaves the empty bucket in the grid, like the crafting table
+    anvil("cooking_pot", ["bSb", "iWi", "iii"], {"b": {"item": "minecraft:brick"}, "S": {"item": "minecraft:wooden_shovel"},
+                                                "W": {"tag": "forge:buckets/water"}, "i": bar("iron")}, 60, "smelt_iron")
+    anvil("iron_knife", ["m", "s"], {"m": bar("iron"), "s": {"item": "minecraft:stick"}}, 20, "smelt_iron")
+    anvil("golden_knife", ["m", "s"], {"m": bar("gold"), "s": {"item": "minecraft:stick"}}, 20, "")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -2889,6 +2934,7 @@ def main():
     gen_armour_weights()
     gen_smithing_data(registry)
     gen_worldgen()
+    gen_compat_farmersdelight()
     java_root = os.path.join(sys.argv[1], "src", "main", "java", "minefantasy", "mfr")
     convert_knowledge(java_root)
     convert_sounds(src)

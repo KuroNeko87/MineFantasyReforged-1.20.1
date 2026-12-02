@@ -9,3 +9,7 @@ Status: grows with each milestone
   and kitchen bench screens, and their positions are estimates until checked in game.
 - JEI: "tier" research (the smelting research of whichever metal is used) can't be checked before the metal is
   chosen, so those recipes are never hidden or marked locked.
+- Farmer's Delight progression: after `/reload`, a client may keep showing the old FD crafting-table recipe until it
+  rejoins (the server already refuses it). Forge has no recipe-removal API, so the removal uses the vanilla
+  `RecipeManager.replaceRecipes`.
+- Farmer's Delight tags can't follow the config switch (Forge tags have no conditions in 1.20.1).
