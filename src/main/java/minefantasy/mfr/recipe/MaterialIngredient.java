@@ -60,6 +60,22 @@ public class MaterialIngredient extends AbstractIngredient {
 		return material != CustomMaterialRegistry.NONE && material.getType() == type && !excluded.contains(material.getName());
 	}
 
+	public Item getItem()
+	{
+		return item;
+	}
+
+	public CustomMaterialType getType()
+	{
+		return type;
+	}
+
+	/** Whether a material of this ingredient's type may be used here */
+	public boolean allows(String material)
+	{
+		return !excluded.contains(material);
+	}
+
 	/** One stack per allowed material, for recipe viewers */
 	@Override
 	public ItemStack[] getItems()

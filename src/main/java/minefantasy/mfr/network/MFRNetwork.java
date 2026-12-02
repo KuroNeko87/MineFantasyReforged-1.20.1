@@ -49,6 +49,9 @@ public final class MFRNetwork {
 		CHANNEL.messageBuilder(RemoveOffhandPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
 				.encoder(RemoveOffhandPacket::encode).decoder(RemoveOffhandPacket::decode)
 				.consumerMainThread(RemoveOffhandPacket::handle).add();
+		CHANNEL.messageBuilder(minefantasy.mfr.heating.SmithingData.SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+				.encoder(minefantasy.mfr.heating.SmithingData.SyncPacket::encode).decoder(minefantasy.mfr.heating.SmithingData.SyncPacket::decode)
+				.consumerMainThread(minefantasy.mfr.heating.SmithingData.SyncPacket::handle).add();
 	}
 
 	public static void sendTo(ServerPlayer player, Object packet)

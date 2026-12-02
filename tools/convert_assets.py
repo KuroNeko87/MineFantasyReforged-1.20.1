@@ -331,6 +331,62 @@ EXTRA_LANG = {
     },
 }
 
+# JEI integration text (I2)
+J = "jei.minefantasyreforged."
+EXTRA_LANG["en_us"].update({
+    J + "category.anvil": "Anvil", J + "category.special": "Ornate & Dragonforged", J + "category.carpenter": "Carpenter Bench",
+    J + "category.kitchen_bench": "Kitchen Bench", J + "category.heating": "Forge Heating", J + "category.forge_fuel": "Forge Fuel",
+    J + "category.bloomery": "Bloomery", J + "category.alloy": "Crucible", J + "category.big_furnace": "Big Furnace",
+    J + "category.blast_furnace": "Blast Furnace", J + "category.roast": "Stove & Oven", J + "category.quern": "Quern",
+    J + "category.tanner": "Tanning Rack", J + "category.salvage": "Salvage", J + "category.transformation": "Tool on Block",
+    J + "by_hand": "By hand", J + "tool": "Tool: %s", J + "tool_tier": "Tool: %s, tier %s or better",
+    J + "tool_material_tier": "Tool: %s, tier set by the metal", J + "anvil_tier": "Anvil tier %s or better",
+    J + "anvil_material_tier": "Anvil tier set by the metal", J + "bench_tier": "Bench tier %s or better",
+    J + "strikes": "Hammer work: %s", J + "work": "Work: %s", J + "hot_output": "Comes off the anvil hot",
+    J + "custom_material": "Takes its material from the bars and timber used",
+    J + "dirt": "Dirties the bench by %s", J + "must_be_hot": "Must be hot: workable from %s°C (heat it in a forge, carry it with tongs)",
+    J + "research": "Research: %s", J + "research_locked": "Research: %s (not unlocked)",
+    J + "research_tier": "Research: smelting for the metal used", J + "skill": "Skill: %s", J + "skill_xp": "Skill: %s (+%s xp)",
+    J + "catalyst_slot": "Put this alone in the anvil's output slot", J + "special_how": "Forge the item with this in the output slot",
+    J + "special_keeps": "Keeps its materials and quality", J + "dragonforge": "Ritual: lit forges within 4 blocks, %s°C in total",
+    J + "carbon": "Carbon: one piece serves %s", J + "bloomery_tier": "Bloomery tier %s", J + "furnace_tier": "Furnace tier %s or better",
+    J + "crucible_tier": "Crucible tier %s or better", J + "alloy_repeat": "Up to %s times the ratio at once",
+    J + "oven": "In an oven", J + "stove": "On a stove", J + "temperature_range": "Cooks between %s°C and %s°C",
+    J + "cook_time": "Cooking needed: %s (faster when hotter)", J + "burnt": "Burns if left in past %s",
+    J + "pot_used": "The pot is used up", J + "pot_kept": "The pot is given back",
+    J + "salvage_how": "Drop it on the salvage station, then right-click", J + "salvage_material": "Made of the salvaged item's material",
+    J + "transformation_how": "Right-click the block with a %s", J + "uses": "Takes %s uses", J + "offhand": "Hold this in the off hand",
+    J + "workable": "Workable from %s°C", J + "unstable": "Unstable above %s°C", J + "by_metal": "Depends on the metal",
+    J + "heating_how": "Heat in a forge; work it on an anvil while workable",
+    J + "fuel_temperature": "Burns up to %s°C", J + "fuel_duration": "Fuel value: %s", J + "fuel_lights": "Lights the forge",
+    J + "fuel_refined": "Refined fuel",
+    J + "info.forge": "Burns forge fuel to heat metal. Put bars, ingots and hunks on it to heat them; work them on an anvil while they are workable, before they turn unstable. Bellows push the heat to 1.5x or 2x. Neighbouring forges share heat and fuel. Hot forges indoors give off smoke.",
+    J + "info.bellows": "Use it beside a forge or big furnace heater to push the fire hotter.",
+    J + "info.trough": "Holds water (buckets, bottles, rain). Quenching hot items in it with tongs does no harm; quenching in plain water can damage them (config hardcoreQuench).",
+    J + "info.tongs": "Grab hot items from the forge, the anvil output and the ground, put them back, and quench them. Hot metal can't be picked up by hand and burns in the inventory (config hotBurn).",
+    J + "info.anvil": "Lay the pattern out in the grid (metal must be hot), then work it with a hammer. Left and right clicks move the quality marker; finishing near the centre makes superior work, far off makes inferior or damaged work. Sneak-left-click upsets the work.",
+    J + "info.carpenter": "Lay the pattern out in the grid, then work it with the tool shown (saw, knife, needle, mallet...). No heat needed.",
+    J + "info.kitchen_bench": "Prepares food with kitchen tools. Every recipe dirties the bench; wash it with a cloth when it gets too dirty.",
+    J + "info.research_bench": "Study artefacts here to progress research (bookshelves nearby help). Research unlocks recipes; see the research book.",
+    J + "info.research_book": "Lists everything you can research and what each unlocks. Recipes needing research you don't have are marked in JEI.",
+    J + "info.crossbow_bench": "Assembles custom crossbows from their parts.",
+    J + "info.bomb_bench": "Builds bombs and mines from a casing, powder, optional filling and a fuse, with spanner strokes on top, or in one push by a bomb press sitting on it. Needs the bombs research.",
+    J + "info.crucible": "Melts metals into alloys with heat from below (a forge, lava or fire). Fireclay and auto crucibles must be walled in firebrick; higher tier crucibles make higher tier alloys. With hardcoreIngots, pour the result with an ingot mould.",
+    J + "info.big_furnace": "A stone furnace on top of its heater, walled in firebrick with an open front. Smelts four items at once: ores into bars and ordinary furnace smelting.",
+    J + "info.blast_furnace": "Up to 16 blast chambers on a heater, walled in firebrick, with a chimney on top. Carbon and ore go in the top chamber; results drop into a crucible below the heater. Needs the blast furnace research.",
+    J + "info.chimney": "Hot forges and working crucibles indoors give off smoke, which poisons whoever breathes it. Chimneys vent it upward; smoke pipes carry it sideways into chimneys.",
+    J + "info.bloomery": "Ore on top, a matching amount of carbon below; light it under open sky. When it glows, hit the bloom with a hammer to knock out hot bars.",
+    J + "info.tanner": "Right-click to hang a hide, then work it with the tool shown (left or right click).",
+    J + "info.quern": "Right-click a side for the slots, the top to turn it. Each quarter turn grinds one input into a pot.",
+    J + "info.roast": "Put one item on; it cooks from the heat of a forge or firepit underneath. Too hot or left too long, it burns.",
+    J + "info.firepit": "Burns sticks and timber; light it with a fire starter. Heats a stove or oven on top of it.",
+    J + "info.salvage": "Drop an item on top and right-click: up to four break down into parts. Each part comes back by chance (better with skill, research, a saw or hammer in hand, and less worn items).",
+    J + "info.dry_rocks": "Fire starters for the forge, firepit and bloomery. Sparks don't always catch: dry rocks one time in ten, a tinderbox half the time.",
+    J + "info.paint_brush": "Refines timber at the carpenter and, with plant oil in the off hand, nailed planks, stairs and slabs in the world.",
+    J + "info.dragon_heart": "Dropped by dragons. The catalyst for dragonforged equipment. A dropped heart can't be burnt or blown up.",
+})
+
+
 
 def convert_lang(src, registry):
     blocks = {n for _, n in registry.blocks}

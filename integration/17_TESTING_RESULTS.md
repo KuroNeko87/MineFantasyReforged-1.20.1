@@ -8,3 +8,4 @@ builds.
 
 | Date | Milestone | Setup (mods + versions) | Client / server | What was checked | Result | Run by |
 |---|---|---|---|---|---|---|
+| 2026-12-02 | I1 | MFR + JEI 15.20.0.130 (dev), and MFR alone (dev_jei=false) | client (dev) | build, start, [compat] config sections written | passed | user |

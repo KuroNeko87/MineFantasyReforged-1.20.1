@@ -5,3 +5,7 @@ Status: grows with each milestone
 - Ponder for 1.20.1 is normally only available inside Create 6 (it needs Flywheel on the client). MineFantasy's
   scenes appear only when a `ponder` mod is installed; it is never bundled.
 - Epic Fight and Better Combat together are not supported upstream, so not supported here either.
+- JEI: no move-items button for the anvil (its metal must be hot). Recipe click areas only on the anvil, carpenter
+  and kitchen bench screens, and their positions are estimates until checked in game.
+- JEI: "tier" research (the smelting research of whichever metal is used) can't be checked before the metal is
+  chosen, so those recipes are never hidden or marked locked.

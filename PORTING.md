@@ -603,6 +603,14 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
         gradle.properties runs the dev client without JEI.
       - integration/00..19: the brief's documentation set; 00-02 filled, the rest fill in per milestone.
       - .gitignore also leaves out javac.*.args; see integration/00 for the one-time git init.
-- [ ] M9: advancements, Metallurgy, repair kits (JEI moved to I2).
-- Integration milestones I2-I8: see integration/00_INTEGRATION_OVERVIEW.md. JEI categories for every recipe type, Metallurgy port materials, advancements,
-      remaining config, sounds.
+- [x] I2: JEI (written, needs a build). integration/03_JEI_INTEGRATION.md has the details.
+      - 15 categories: anvil, ornate/dragonforged, carpenter, kitchen bench, forge heating, forge fuel, bloomery,
+        crucible, big furnace, blast furnace, stove/oven, quern, tanning rack, salvage, tool-on-block. Catalysts,
+        tool slots, 25 information pages, click areas on the anvil/carpenter/kitchen screens, move-items for the
+        carpenter and kitchen bench.
+      - Research: locked recipes are marked (client option to hide them until researched).
+      - Material parts get a JEI entry per material; equipment stays one entry per item.
+      - Fix found on the way: heating, fuel and carbon data now reach clients (they were server-only, so hot item
+        tooltips and these pages had nothing on dedicated servers).
+- [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
+- Integration milestones I3-I8: see integration/00_INTEGRATION_OVERVIEW.md.

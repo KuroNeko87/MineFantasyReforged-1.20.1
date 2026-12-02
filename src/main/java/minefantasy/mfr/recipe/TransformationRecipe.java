@@ -223,6 +223,25 @@ public class TransformationRecipe implements Recipe<Container> {
 		return tool;
 	}
 
+	public Ingredient getInput()
+	{
+		return input;
+	}
+
+	/** The block state it works on when it isn't given as an item */
+	@Nullable
+	public StateMatch getInputState()
+	{
+		return inputState;
+	}
+
+	/** The block it turns into, or null when it only drops something */
+	@Nullable
+	public StateMatch getResultMatch()
+	{
+		return result;
+	}
+
 	public List<Consumable> getConsumables()
 	{
 		return consumables;

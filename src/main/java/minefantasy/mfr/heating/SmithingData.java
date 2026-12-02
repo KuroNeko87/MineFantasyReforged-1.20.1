@@ -19,7 +19,11 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -27,6 +31,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 /**
  * Datapack smithing data, replacing the 1.12.2 hard coded registries:
@@ -72,6 +77,87 @@ public final class SmithingData {
 		event.addListener(new Loader("heatables"));
 		event.addListener(new Loader("carbon"));
 		event.addListener(new Loader("blast_fuels"));
+	}
+
+	/**
+	 * Clients get the data too (I2): JEI shows heating and fuels, and hot item tooltips work on servers. Sent on join
+	 * and after /reload.
+	 */
+	@SubscribeEvent
+	public static void onDatapackSync(OnDatapackSyncEvent event)
+	{
+		SyncPacket packet = new SyncPacket(fuels, heatables, carbon, blastFuels);
+		if (event.getPlayer() != null)
+			minefantasy.mfr.network.MFRNetwork.sendTo(event.getPlayer(), packet);
+		else
+			for (ServerPlayer player : event.getPlayerList().getPlayers())
+				minefantasy.mfr.network.MFRNetwork.sendTo(player, packet);
+	}
+
+	public static List<HeatableEntry> getHeatables()
+	{
+		return heatables;
+	}
+
+	public static List<Carbon> getCarbon()
+	{
+		return carbon;
+	}
+
+	public static List<BlastFuel> getBlastFuels()
+	{
+		return blastFuels;
+	}
+
+	/** Server -> client: the smithing data as the server loaded it */
+	public record SyncPacket(List<ForgeFuel> fuels, List<HeatableEntry> heatables, List<Carbon> carbon, List<BlastFuel> blastFuels) {
+
+		public void encode(FriendlyByteBuf buf)
+		{
+			buf.writeCollection(fuels, (b, fuel) -> {
+				fuel.ingredient().toNetwork(b);
+				b.writeFloat(fuel.duration());
+				b.writeVarInt(fuel.temperature());
+				b.writeBoolean(fuel.lights());
+				b.writeBoolean(fuel.refined());
+			});
+			buf.writeCollection(heatables, (b, entry) -> {
+				entry.ingredient().toNetwork(b);
+				b.writeBoolean(entry.fromMaterial());
+				b.writeVarInt(entry.workable());
+				b.writeVarInt(entry.unstable());
+			});
+			buf.writeCollection(carbon, (b, entry) -> {
+				entry.ingredient().toNetwork(b);
+				b.writeVarInt(entry.uses());
+			});
+			buf.writeCollection(blastFuels, (b, entry) -> {
+				entry.ingredient().toNetwork(b);
+				b.writeVarInt(entry.burnTime());
+			});
+		}
+
+		public static SyncPacket decode(FriendlyByteBuf buf)
+		{
+			List<ForgeFuel> fuels = buf.readList(b -> new ForgeFuel(Ingredient.fromNetwork(b), b.readFloat(), b.readVarInt(), b.readBoolean(),
+					b.readBoolean()));
+			List<HeatableEntry> heatables = buf.readList(b -> new HeatableEntry(Ingredient.fromNetwork(b), b.readBoolean(), b.readVarInt(),
+					b.readVarInt()));
+			List<Carbon> carbon = buf.readList(b -> new Carbon(Ingredient.fromNetwork(b), b.readVarInt()));
+			List<BlastFuel> blastFuels = buf.readList(b -> new BlastFuel(Ingredient.fromNetwork(b), b.readVarInt()));
+			return new SyncPacket(fuels, heatables, carbon, blastFuels);
+		}
+
+		/** In single player the server already filled the same lists; this sets them again to equal copies */
+		public void handle(Supplier<NetworkEvent.Context> context)
+		{
+			SmithingData.fuels = List.copyOf(fuels);
+			SmithingData.heatables = List.copyOf(heatables);
+			SmithingData.carbon = List.copyOf(carbon);
+			SmithingData.blastFuels = List.copyOf(blastFuels);
+			minefantasy.mfr.compat.common.CompatHooks.smithingDataChanged.run();
+			context.get().setPacketHandled(true);
+		}
 	}
 
 	/** Blast furnace fuel burn time in furnace ticks, 0 when it isn't one */

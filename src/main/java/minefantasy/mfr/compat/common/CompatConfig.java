@@ -21,6 +21,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class CompatConfig {
 
 	public static ForgeConfigSpec.BooleanValue JEI;
+	public static ForgeConfigSpec.BooleanValue JEI_HIDE_LOCKED;
+	public static ForgeConfigSpec.BooleanValue JEI_TRANSFER;
 	public static ForgeConfigSpec.BooleanValue PONDER;
 	public static ForgeConfigSpec.BooleanValue FARMERS_DELIGHT;
 	public static ForgeConfigSpec.BooleanValue LEGENDARY_SURVIVAL;
@@ -46,6 +48,10 @@ public final class CompatConfig {
 		client.comment("Client-side integration. Each switch only matters when that mod is installed; none of them is required.",
 				"Changes need a restart.").push("compat");
 		JEI = client.comment("JEI: recipe categories and information pages for MineFantasy's stations").define("jei", true);
+		JEI_HIDE_LOCKED = client.comment("JEI hides MineFantasy recipes whose research you haven't unlocked (off: they show, marked locked)")
+				.define("jeiHideLockedRecipes", false);
+		JEI_TRANSFER = client.comment("JEI's move-items button fills the carpenter and kitchen bench grids. It only moves items: the",
+				"tools, tiers and research are still checked when you craft").define("jeiRecipeTransfer", true);
 		PONDER = client.comment("Ponder: MineFantasy scenes (needs the Ponder library, which ships with Create 6)").define("ponder", true);
 		client.pop();
 	}

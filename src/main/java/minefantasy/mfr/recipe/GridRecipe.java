@@ -38,6 +38,8 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.crafting.CraftingHelper;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -297,6 +299,86 @@ public abstract class GridRecipe implements Recipe<CraftingGrid> {
 	public boolean isCustomMaterial()
 	{
 		return customMaterial;
+	}
+
+	/** One material choice for a recipe viewer: grid inputs (by pattern index, null for non-material cells) and the result */
+	public record MaterialVariant(String material, ItemStack[] inputs, ItemStack output) {}
+
+	/**
+	 * For recipe viewers (JEI): a custom material recipe's result depends on its bars or timber, so a material-less
+	 * result would match nothing a player holds. One variant per material the main slots take (metal when there is
+	 * any, else wood); the other type stays at its first allowed material. Empty for ordinary recipes.
+	 */
+	public List<MaterialVariant> materialVariants()
+	{
+		List<MaterialVariant> variants = new ArrayList<>();
+		if (!customMaterial)
+			return variants;
+		List<Ingredient> cells = getIngredients();
+		MaterialIngredient first = null;
+		for (Ingredient cell : cells)
+			if (cell instanceof MaterialIngredient material && (first == null || material.getType() == CustomMaterialType.METAL_MATERIAL
+					&& first.getType() != CustomMaterialType.METAL_MATERIAL))
+				first = material;
+		if (first == null)
+			return variants;
+		CustomMaterialType primary = first.getType();
+		java.util.Map<CustomMaterialType, String> others = new java.util.HashMap<>();
+		for (Ingredient cell : cells)
+			if (cell instanceof MaterialIngredient material && material.getType() != primary && !others.containsKey(material.getType()))
+				for (CustomMaterial option : CustomMaterialRegistry.getList(material.getType()))
+					if (material.allows(option.getName()))
+					{
+						others.put(material.getType(), option.getName());
+						break;
+					}
+		materials:
+		for (CustomMaterial option : CustomMaterialRegistry.getList(primary))
+		{
+			if (!first.allows(option.getName()))
+				continue;
+			ItemStack[] inputs = new ItemStack[cells.size()];
+			Found found = new Found();
+			for (int i = 0; i < cells.size(); i++)
+				if (cells.get(i) instanceof MaterialIngredient material)
+				{
+					String name = material.getType() == primary ? option.getName() : others.get(material.getType());
+					if (name == null || !material.allows(name))
+						continue materials;
+					inputs[i] = MaterialHelper.construct(material.getItem(), name);
+					found.add(inputs[i]);
+				}
+			variants.add(new MaterialVariant(option.getName(), inputs, makeCraft(found).result()));
+		}
+		return variants;
+	}
+
+	/** Strikes (anvil) or work (benches) as written; custom material recipes scale it by the material */
+	public int getTime()
+	{
+		return time;
+	}
+
+	/** As written: "" for none, "tier" for the main metal's smelting research */
+	public String getResearch()
+	{
+		return research;
+	}
+
+	public int getSkillXp()
+	{
+		return skillXp;
+	}
+
+	public float getVanillaXp()
+	{
+		return vanillaXp;
+	}
+
+	/** The result as written (custom material recipes take the material from the inputs) */
+	public ItemStack getResult()
+	{
+		return result;
 	}
 
 	@Override

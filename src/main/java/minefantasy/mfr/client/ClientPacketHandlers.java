@@ -24,7 +24,10 @@ public final class ClientPacketHandlers {
 	{
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player != null)
+		{
 			PlayerData.get(player).load(data);
+			minefantasy.mfr.compat.common.CompatHooks.researchChanged.run();
+		}
 	}
 
 	public static void levelUp(Skill skill, int level)

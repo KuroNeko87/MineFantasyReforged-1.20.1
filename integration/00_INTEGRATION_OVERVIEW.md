@@ -12,8 +12,8 @@ The plan, findings and approved decisions are in [`../INTEGRATION_ROADMAP.md`](.
 
 | # | Milestone | Status |
 |---|---|---|
-| I1 | Scaffolding: `compat` packages, `[compat]` config, optional `mods.toml` entries, Gradle repos, these docs | delivered, needs a build |
-| I2 | JEI | not started |
+| I1 | Scaffolding: `compat` packages, `[compat]` config, optional `mods.toml` entries, Gradle repos, these docs | built and started with and without JEI (user, 2026-12-02) |
+| I2 | JEI | delivered, needs a build |
 | I3 | Farmer's Delight | not started |
 | I4 | Legendary Survival Overhaul | not started |
 | I5 | Better Combat | not started |
