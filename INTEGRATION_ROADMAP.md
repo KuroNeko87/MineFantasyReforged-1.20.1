@@ -429,7 +429,7 @@ strictly to what was actually run and by whom.
 | D5 | JEI listing of material variants | One stack per item + subtype interpreter; measure before listing more |
 | D6 | FD progression enforcement (FD metal kit needs MFR smithing) | Build it, off by default |
 | D7 | Git checkpoints: the brief asks for them, the project folder isn't a repo | `git init` in `C:\Modding\Minecraft\MFR` and commit each milestone |
-| D8 | Forge heat for LSO: add a `lit`/heat blockstate to the forge, or an LSO modifier in Java | Blockstate |
+| D8 | Forge heat for LSO: add a `lit`/heat blockstate to the forge, or an LSO modifier in Java | Blockstate (I4: the forge already had `lit`; a 0-3 `heat` state was added) |
 | D9 | Hot items and LSO: no extra temperature effect while carrying hot metal | Agree (avoid double penalty) |
 | D10 | Stamina with Epic Fight | (b): EF stamina for EF skills, MFR for attacks, parries and everything else, plus a config switch to (a) |
 | D11 | Brief asks for 20 docs under `integration/`. Write them as milestones land (I8 completes them)? | Yes |

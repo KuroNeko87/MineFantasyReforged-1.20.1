@@ -2898,6 +2898,65 @@ def gen_compat_farmersdelight():
     anvil("golden_knife", ["m", "s"], {"m": bar("gold"), "s": {"item": "minecraft:stick"}}, 20, "")
 
 
+def gen_compat_lso():
+    """I4: Legendary Survival Overhaul data, in LSO's own formats (checked against LSO 2.4.7). Inert without LSO."""
+    base = os.path.join(DATA, MODID, "legendarysurvivaloverhaul")
+    if os.path.isdir(base):
+        shutil.rmtree(base)
+    def put(kind, name, data):
+        write_json(os.path.join(base, *kind.split("/"), name + ".json"), data)
+    # Heat sources, by their real activity. LSO's own scale: furnace lit 6, campfire 10, lava 12.5.
+    for forge in ("forge_stone", "forge_metal"):
+        # heat blockstate: 0 out, 1 lit < 500, 2 < 1500, 3 hotter (ForgeBlock.HEAT)
+        put("temperature/blocks", forge, [{"properties": {"heat": str(h)}, "temperature": t}
+                                          for h, t in ((0, 0.0), (1, 3.0), (2, 6.0), (3, 9.0))])
+    for name, hot in (("furnace_heater", 6.0), ("furnace_stone", 4.0), ("blast_heater", 8.0), ("blast_chamber", 4.0),
+                      ("firepit", 7.5)):
+        put("temperature/blocks", name, [{"properties": {"burning": "true"}, "temperature": hot},
+                                         {"properties": {"burning": "false"}, "temperature": 0.0}])
+    for name in ("crucible_stone", "crucible_fireclay", "crucible_auto", "crucible_mythic", "crucible_master"):
+        put("temperature/blocks", name, [{"properties": {"active": "true"}, "temperature": 3.0},
+                                         {"properties": {"active": "false"}, "temperature": 0.0}])
+    # Armour by construction, not by metal (a stronger metal doesn't insulate better). Chestplate values, LSO's
+    # scale (vanilla leather chest: cold 1.5; iron chest: heat 1.0); other slots take LSO's proportions.
+    slot_scale = {"helmet": 2 / 3, "chestplate": 1.0, "leggings": 2 / 3, "boots": 1 / 3}
+    designs = {  # item prefix: (cold, heat)
+        "hide": (2.0, 0.0),            # untanned hide with the fur on
+        "rough_leather": (1.5, 0.0), "strong_leather": (1.5, 0.0), "stud_leather": (1.5, 0.0),
+        "padded": (2.0, 0.0),          # quilted gambeson, the warmest
+        "standard_chain": (0.5, 0.25), "standard_scale": (0.5, 0.5), "standard_splint": (0.5, 0.75),
+        "standard_plate": (0.5, 1.0),  # metal shells worn over padding: a little warmth, a shield against radiant heat
+    }
+    for prefix, (cold, heat) in list(designs.items()):
+        if prefix.startswith("standard_"):
+            for design in ("ornate_", "dragonforged_"):
+                designs[design + prefix[len("standard_"):]] = (cold, heat)
+    for prefix, (cold, heat) in designs.items():
+        for slot, scale in slot_scale.items():
+            put("temperature/items", f"{prefix}_{slot}", {"cold_resistance": round(cold * scale, 2),
+                                                           "heat_resistance": round(heat * scale, 2),
+                                                           "temperature": 0.0, "thermal_resistance": 0.0})
+    # the smith's apron: MineFantasy already lets it stop forge burns
+    put("temperature/items", "leather_apron", {"cold_resistance": 0.0, "heat_resistance": 1.0, "temperature": 0.0,
+                                               "thermal_resistance": 0.0})
+    # Hot food and drinks, matched to LSO's vanilla and Farmer's Delight entries
+    put("temperature/consumables", "stew", [{"duration": 2400, "group": "FOOD", "temperature_level": 2}])
+    put("temperature/consumables", "oats", [{"duration": 1200, "group": "FOOD", "temperature_level": 1}])
+    put("thirst/consumables", "stew", [{"effects": [], "hydration": 4, "properties": {}, "saturation": 2.0}])
+    put("thirst/consumables", "jug_water", [{"effects": [{"amplifier": 0, "chance": 0.75, "duration": 300,
+                                                         "effect": "legendarysurvivaloverhaul:thirst"}],
+                                            "hydration": 3, "properties": {}, "saturation": 0.0}])  # unboiled, like a water bottle
+    put("thirst/consumables", "jug_milk", [{"effects": [], "hydration": 5, "properties": {}, "saturation": 1.0}])
+    put("thirst/consumables", "berries", [{"effects": [], "hydration": 2, "properties": {}, "saturation": 0.5}])
+    put("thirst/consumables", "berries_juicy", [{"effects": [], "hydration": 3, "properties": {}, "saturation": 0.5}])
+    # Body parts for MineFantasy's own damage types (LSO keys them by message id); melee ones use LSO's hit location
+    everywhere = ["HEAD", "RIGHT_ARM", "LEFT_ARM", "CHEST", "RIGHT_LEG", "RIGHT_FOOT", "LEFT_LEG", "LEFT_FOOT"]
+    for msg in ("bomb", "acidblast", "ashblast", "fireblast", "frostblast"):
+        put("body_damage/damage_sources", msg, {"body_parts": everywhere, "damage_distribution": "ALL"})
+    put("body_damage/damage_sources", "dragonstomp", {"body_parts": ["RIGHT_LEG", "RIGHT_FOOT", "LEFT_LEG", "LEFT_FOOT"],
+                                                      "damage_distribution": "ALL"})
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -2935,6 +2994,7 @@ def main():
     gen_smithing_data(registry)
     gen_worldgen()
     gen_compat_farmersdelight()
+    gen_compat_lso()
     java_root = os.path.join(sys.argv[1], "src", "main", "java", "minefantasy", "mfr")
     convert_knowledge(java_root)
     convert_sounds(src)

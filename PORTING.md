@@ -616,5 +616,11 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
       - MineFantasy knives work on FD's cutting board, harvest straw, slice, and mine FD's knife blocks.
       - MineFantasy raw meats and dough count in FD recipes (forge:raw_meat, forge:dough).
       - Optional, off: farmersDelightProgression moves FD's skillet, cooking pot, stove and iron/golden knives to the anvil.
+- [x] I4: Legendary Survival Overhaul (written, needs a build). integration/05_LEGENDARY_SURVIVAL_OVERHAUL.md.
+      - Data only, in LSO's formats: forge/furnace/blast/firepit/crucible heat while working, armour insulation by
+        design, the smith's apron against heat, stew/oats warmth, jug and berry hydration, body parts for bombs and
+        dragon attacks.
+      - The forge has a new `heat` blockstate (0-3) so a smouldering forge isn't as hot as a roaring one.
+      - The unused [compat] legendarySurvivalOverhaul switch from I1 is gone (nothing for it to switch).
 - [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
 - Integration milestones I3-I8: see integration/00_INTEGRATION_OVERVIEW.md.

@@ -25,7 +25,8 @@ public final class Compat {
 	public enum Mod {
 		JEI("jei", () -> CompatConfig.JEI.get()),
 		FARMERS_DELIGHT("farmersdelight", () -> CompatConfig.FARMERS_DELIGHT.get()),
-		LEGENDARY_SURVIVAL("legendarysurvivaloverhaul", () -> CompatConfig.LEGENDARY_SURVIVAL.get()),
+		/** Data only (LSO's own formats), so there is no switch: override the files with a datapack to change them */
+		LEGENDARY_SURVIVAL("legendarysurvivaloverhaul", () -> true),
 		PONDER("ponder", () -> CompatConfig.PONDER.get()),
 		EPIC_FIGHT("epicfight", () -> CompatConfig.EPIC_FIGHT.get()),
 		BETTER_COMBAT("bettercombat", () -> CompatConfig.BETTER_COMBAT.get());

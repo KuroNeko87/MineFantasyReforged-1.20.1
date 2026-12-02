@@ -9,3 +9,5 @@ builds.
 | Date | Milestone | Setup (mods + versions) | Client / server | What was checked | Result | Run by |
 |---|---|---|---|---|---|---|
 | 2026-12-02 | I1 | MFR + JEI 15.20.0.130 (dev), and MFR alone (dev_jei=false) | client (dev) | build, start, [compat] config sections written | passed | user |
+| 2026-12-02 | I2 | MFR + JEI 15.20.0.130 (dev) | client (dev) | build; rack/box/crate and material recipes in JEI (after fix2) | passed | user |
+| 2026-12-02 | I3 | MFR + JEI + Farmer's Delight 1.20.1-1.3.4 (dev) | client (dev) | build, start, progression option (cooking pot added in fix1), food tags (fix2) | passed | user |

@@ -232,7 +232,10 @@ public class ForgeBlockEntity extends SyncedBlockEntity implements MenuProvider,
 		else if (temperature > target && level.random.nextInt(20) == 0)
 			temperature -= 10;
 		if ((oldTemperature != temperature && ticks % 20 == 0) || (oldFuel != fuel && ticks % 40 == 0))
+		{
+			updateState();
 			sendUpdate();
+		}
 		// 1.12.2 puffSmoke: hot forges smoke indoors; a furnace or crucible on top carries it up a block
 		if (temperature > 250 && level.random.nextInt(20) == 0 && !Smoke.isOutside(level, worldPosition))
 			Smoke.emitIndirect(level, hasBlockAbove() ? worldPosition.above() : worldPosition, getTier() == 1 ? 3 : 1);
@@ -414,8 +417,11 @@ public class ForgeBlockEntity extends SyncedBlockEntity implements MenuProvider,
 	private void updateState()
 	{
 		BlockState state = getBlockState();
-		if (state.getBlock() instanceof ForgeBlock && (state.getValue(ForgeBlock.LIT) != lit || state.getValue(ForgeBlock.UNDER) != hasBlockAbove()))
-			level.setBlock(worldPosition, state.setValue(ForgeBlock.LIT, lit).setValue(ForgeBlock.UNDER, hasBlockAbove()), 3);
+		int heat = !lit ? 0 : temperature < 500 ? 1 : temperature < 1500 ? 2 : 3;
+		if (state.getBlock() instanceof ForgeBlock && (state.getValue(ForgeBlock.LIT) != lit || state.getValue(ForgeBlock.UNDER) != hasBlockAbove()
+				|| state.getValue(ForgeBlock.HEAT) != heat))
+			level.setBlock(worldPosition, state.setValue(ForgeBlock.LIT, lit).setValue(ForgeBlock.UNDER, hasBlockAbove())
+					.setValue(ForgeBlock.HEAT, heat), 3);
 	}
 
 	/** A furnace or crucible sitting on the forge; it hides the GUI and adds the stand */

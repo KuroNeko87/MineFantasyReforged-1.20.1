@@ -13,3 +13,5 @@ Status: grows with each milestone
   rejoins (the server already refuses it). Forge has no recipe-removal API, so the removal uses the vanilla
   `RecipeManager.replaceRecipes`.
 - Farmer's Delight tags can't follow the config switch (Forge tags have no conditions in 1.20.1).
+- Legendary Survival Overhaul: armour insulation follows the design, not the metal (LSO's item data is per item).
+  The bloomery gives no heat (it has no lit state).

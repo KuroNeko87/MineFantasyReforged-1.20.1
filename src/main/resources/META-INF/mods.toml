@@ -32,41 +32,42 @@ description='''${mod_description}'''
     ordering="NONE"
     side="CLIENT"
 
-# Optional integrations (INTEGRATION_ROADMAP.md). None is required. The version ranges are wide on purpose: an
-# installed but out-of-range optional mod stops the game from starting, and MineFantasy's integration data is simply
-# ignored by versions that don't understand it.
+# Optional integrations (INTEGRATION_ROADMAP.md). None is required. Any version is accepted ("[0,)"): an installed
+# but out-of-range optional mod stops the game from starting, several of these mods put the Minecraft version first
+# in theirs ("1.20.1-2.4.7" reads as older than "2.0"), and MineFantasy's integration data is simply ignored by
+# versions that don't understand it.
 
 [[dependencies.${mod_id}]]
     modId="farmersdelight"
     mandatory=false
-    versionRange="[1.2,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="legendarysurvivaloverhaul"
     mandatory=false
-    versionRange="[2.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="ponder"
     mandatory=false
-    versionRange="[1.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.${mod_id}]]
     modId="epicfight"
     mandatory=false
-    versionRange="[20.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="bettercombat"
     mandatory=false
-    versionRange="[1.0,)"
+    versionRange="[0,)"
     ordering="NONE"
     side="BOTH"

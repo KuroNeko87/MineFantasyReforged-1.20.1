@@ -21,3 +21,9 @@ KubeJS changes to MineFantasy recipes show up after `/reload` like any other rec
 - `[compat] farmersDelightProgression` (off): FD's skillet, cooking pot, stove and iron/golden knives move to the anvil. To add
   your own: put an MFR recipe at `data/minefantasyreforged/recipes/compat/farmersdelight/<fd recipe path>.json` with
   the same conditions; it replaces `farmersdelight:<path>` when loaded.
+
+## Legendary Survival Overhaul
+
+Data only, in LSO's formats under `data/minefantasyreforged/legendarysurvivaloverhaul/` (temperature/blocks,
+temperature/items, temperature/consumables, thirst/consumables, body_damage/damage_sources). Override a file with a
+datapack at the same path. The forge's `heat` blockstate (0-3) is there for any mod that reads block states.

@@ -62,6 +62,12 @@ public class ForgeBlock extends BaseEntityBlock {
 
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 	public static final BooleanProperty UNDER = BooleanProperty.create("under");
+	/**
+	 * How hot it burns: 0 out, 1 lit (under 500), 2 hot (under 1500), 3 very hot. Not used by MineFantasy's own models;
+	 * it lets other mods (Legendary Survival Overhaul's block temperatures, I4) tell a smouldering forge from a roaring one.
+	 */
+	public static final net.minecraft.world.level.block.state.properties.IntegerProperty HEAT =
+			net.minecraft.world.level.block.state.properties.IntegerProperty.create("heat", 0, 3);
 	public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
 	public static final BooleanProperty EAST = BlockStateProperties.EAST;
 	public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
@@ -76,7 +82,7 @@ public class ForgeBlock extends BaseEntityBlock {
 	{
 		super(properties);
 		this.tier = tier;
-		registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(UNDER, false)
+		registerDefaultState(stateDefinition.any().setValue(LIT, false).setValue(UNDER, false).setValue(HEAT, 0)
 				.setValue(NORTH, true).setValue(EAST, true).setValue(SOUTH, true).setValue(WEST, true));
 	}
 
@@ -88,7 +94,7 @@ public class ForgeBlock extends BaseEntityBlock {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
 	{
-		builder.add(LIT, UNDER, NORTH, EAST, SOUTH, WEST);
+		builder.add(LIT, UNDER, HEAT, NORTH, EAST, SOUTH, WEST);
 	}
 
 	@Override

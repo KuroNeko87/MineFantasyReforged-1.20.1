@@ -70,7 +70,7 @@ dependencies {
     }
     // Other optional mods in the dev client: set e.g. dev_farmersdelight=<Modrinth version number> in
     // gradle.properties (the "Version number" on the mod's Modrinth version page). Unset = not loaded.
-    ['farmersdelight': 'farmers-delight'].each { prop, slug ->
+    ['farmersdelight': 'farmers-delight', 'lso': 'legendary-survival-overhaul'].each { prop, slug ->
         def ver = project.findProperty("dev_${prop}")
         if (ver) {
             runtimeOnly fg.deobf("maven.modrinth:${slug}:${ver}")

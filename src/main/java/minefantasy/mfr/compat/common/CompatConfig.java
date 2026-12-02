@@ -26,7 +26,6 @@ public final class CompatConfig {
 	public static ForgeConfigSpec.BooleanValue PONDER;
 	public static ForgeConfigSpec.BooleanValue FARMERS_DELIGHT;
 	public static ForgeConfigSpec.BooleanValue FD_PROGRESSION;
-	public static ForgeConfigSpec.BooleanValue LEGENDARY_SURVIVAL;
 	public static ForgeConfigSpec.BooleanValue EPIC_FIGHT;
 	public static ForgeConfigSpec.BooleanValue BETTER_COMBAT;
 
@@ -42,8 +41,6 @@ public final class CompatConfig {
 		FD_PROGRESSION = common.comment("Progression enforcement, off by default: Farmer's Delight's skillet, cooking pot, stove and iron and golden",
 				"knives are made at the anvil from hot bars instead of at the crafting table. Takes effect on /reload or restart")
 				.define("farmersDelightProgression", false);
-		LEGENDARY_SURVIVAL = common.comment("Legendary Survival Overhaul: forge and furnace heat, armour insulation, drinks and hot food")
-				.define("legendarySurvivalOverhaul", true);
 		EPIC_FIGHT = common.comment("Epic Fight: movesets for MineFantasy weapons and armour weights").define("epicFight", true);
 		BETTER_COMBAT = common.comment("Better Combat: swing attributes for MineFantasy weapons").define("betterCombat", true);
 		common.pop();
