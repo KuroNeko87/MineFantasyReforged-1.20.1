@@ -629,5 +629,7 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
       - dev_bettercombat (+ dev_playeranimator, dev_clothconfig) in gradle.properties.
 - [x] I6: Epic Fight dropped (one combat mod: Better Combat). Only detection stays (SwingGuard);
       the epicFight switch and the mods.toml entry are gone. integration/06 explains what happens if installed.
+- [ ] I7: Ponder deferred until Create is in the pack (integration/08).
+- [x] I8: integration audit. tools/audit_integration.py (9 checks, all pass); matrices 09/10/12/14 and guide 16
+      completed; 19 is the final audit. Fixed: scale_leather armour had no LSO insulation.
 - [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
-- Integration milestones I3-I8: see integration/00_INTEGRATION_OVERVIEW.md.

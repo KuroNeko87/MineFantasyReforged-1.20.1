@@ -2,8 +2,7 @@
 
 Status: grows with each milestone
 
-- Ponder for 1.20.1 is normally only available inside Create 6 (it needs Flywheel on the client). MineFantasy's
-  scenes appear only when a `ponder` mod is installed; it is never bundled.
+- Ponder: deferred, no scenes yet (08). For 1.20.1 it normally comes only inside Create 6.
 - Epic Fight is not supported (I6 dropped): no MineFantasy data for it; what happens if it is installed is in 06.
 - JEI: no move-items button for the anvil (its metal must be hot). Recipe click areas only on the anvil, carpenter
   and kitchen bench screens, and their positions are estimates until checked in game.
@@ -19,3 +18,6 @@ Status: grows with each milestone
   judgement call; tune with a datapack. MineFantasy's `*_axe` and `*_scythe` digging tools take Better Combat's
   axe/scythe guesses.
 - Better Combat dual wield: MineFantasy's off-hand penalty applies per main-hand swing, not per off-hand swing.
+- Farmer's Delight: MineFantasy's bread roll counts as `forge:bread`, so FD sandwiches can use a roll (1 wheat plus
+  quern, clay pot and oven) where bread costs 3 wheat. Accepted; remove it from the tag with a datapack if unwanted.
+- KubeJS and CraftTweaker support for MineFantasy recipe types is expected from their JSON support but untested.

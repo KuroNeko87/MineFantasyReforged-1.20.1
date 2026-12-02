@@ -164,7 +164,7 @@ Every change below is labelled with one of:
 | I4 | Legendary Survival Overhaul (6.3) | I1 | M |
 | I5 | Better Combat (6.6) | I1 | M |
 | I6 | Epic Fight (6.5): **dropped 2026-12-02** | I1, I5 lessons | L |
-| I7 | Ponder (6.4) | I2 (shared text), I3/I4 for their scenes | XL |
+| I7 | Ponder (6.4): **deferred 2026-12-02** until Create is in the pack | I2 (shared text), I3/I4 for their scenes | XL |
 | I8 | Progression audit, coverage matrices, final integration audit, `integration/00..19` docs | all | M |
 
 Each milestone ships as a zip like M1–M8 plus its doc, built and checked by you with gradlew and in
@@ -266,6 +266,8 @@ resistance and per-body-part resistance, so MFR armour can contribute *stack-dep
   breath, minotaur, bombs) where LSO's defaults are wrong. No duplicate damage.
 
 ### 6.4 Ponder (I7)
+
+> **Deferred 2026-12-02**: no Create in the target pack yet. See integration/08.
 
 - Registration through `PonderPlugin` + `PonderIndex.addPlugin`, from a client class loaded only when
   `ponder` is present. Schematics: `assets/minefantasyreforged/ponder/*.nbt`.

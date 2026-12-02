@@ -18,8 +18,8 @@ The plan, findings and approved decisions are in [`../INTEGRATION_ROADMAP.md`](.
 | I4 | Legendary Survival Overhaul | built; no crash reported after the version-range fix (user, 2026-12-02) |
 | I5 | Better Combat | built and tested (user, 2026-12-02) |
 | I6 | Epic Fight | dropped (2026-12-02): one combat mod, Better Combat; see 06 |
-| I7 | Ponder (I7a progression + smithing, I7b multiblocks, I7c the rest) | not started |
-| I8 | Progression audit, matrices, final audit | not started |
+| I7 | Ponder | deferred (2026-12-02) until Create is in the pack; see 08 |
+| I8 | Progression audit, matrices, final audit | done (2026-12-02), see 19; `tools/audit_integration.py` |
 
 ## Approved decisions (roadmap section 11)
 

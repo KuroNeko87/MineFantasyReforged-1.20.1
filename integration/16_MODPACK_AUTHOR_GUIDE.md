@@ -1,6 +1,6 @@
 # Modpack author guide
 
-Status: grows with each milestone; completed in I8
+Status: completed in I8 (2026-12-02)
 
 ## Turning integrations off
 
@@ -27,3 +27,29 @@ KubeJS changes to MineFantasy recipes show up after `/reload` like any other rec
 Data only, in LSO's formats under `data/minefantasyreforged/legendarysurvivaloverhaul/` (temperature/blocks,
 temperature/items, temperature/consumables, thirst/consumables, body_damage/damage_sources). Override a file with a
 datapack at the same path. The forge's `heat` blockstate (0-3) is there for any mod that reads block states.
+
+## Better Combat
+
+Data under `data/minefantasyreforged/weapon_attributes/<item>.json` (one per weapon, see 07 and 11); override any of
+them with a datapack. `[compat] betterCombat` (common) switches MineFantasy's once-per-swing stamina rule. Better
+Combat's own id guesses still apply to MineFantasy's `*_axe` and `*_scythe` digging tools; add a file at the same path
+to change them.
+
+## Epic Fight
+
+Not supported (06). It loads and doesn't crash; MineFantasy ships no data for it.
+
+## Ponder
+
+Deferred (08). Nothing to configure yet.
+
+## Scripting (KubeJS, CraftTweaker)
+
+Every MineFantasy recipe type is JSON with a registered serializer, so `event.custom({...})` (KubeJS) and
+`addJsonRecipe` (CraftTweaker) should work, and removal by id works as for any recipe. Not tested yet. The JSON
+formats are easiest to copy from the mod's own files under `data/minefantasyreforged/recipes/`.
+
+## Checking a change
+
+From the source tree: `python3 tools/convert_assets.py <1.12.2 source>`, `python3 tools/check_assets.py` (every
+reference resolves) and `python3 tools/audit_integration.py` (isolation, optional dependencies, data coverage).

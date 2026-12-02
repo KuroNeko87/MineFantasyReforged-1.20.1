@@ -2923,6 +2923,7 @@ def gen_compat_lso():
     designs = {  # item prefix: (cold, heat)
         "hide": (2.0, 0.0),            # untanned hide with the fur on
         "rough_leather": (1.5, 0.0), "strong_leather": (1.5, 0.0), "stud_leather": (1.5, 0.0),
+        "scale_leather": (1.5, 0.25),  # leather backed with small scales (added in the I8 audit)
         "padded": (2.0, 0.0),          # quilted gambeson, the warmest
         "standard_chain": (0.5, 0.25), "standard_scale": (0.5, 0.5), "standard_splint": (0.5, 0.75),
         "standard_plate": (0.5, 1.0),  # metal shells worn over padding: a little warmth, a shield against radiant heat

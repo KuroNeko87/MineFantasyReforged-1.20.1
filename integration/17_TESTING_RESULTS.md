@@ -1,6 +1,6 @@
 # Testing results
 
-Status: I1–I4 started by the user; I5 tested
+Status: I1–I5 run by the user (see table); I8 audit checks are static (tools/audit_integration.py), not in-game
 
 Only results that were actually run go here, with who ran them, the mod versions and the date. The port is
 developed in an environment that can compile but not launch Minecraft, so in-game results come from the user's
