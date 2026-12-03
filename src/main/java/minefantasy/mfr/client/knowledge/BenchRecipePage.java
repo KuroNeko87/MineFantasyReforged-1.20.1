@@ -88,8 +88,10 @@ public class BenchRecipePage implements EntryPage {
 
 		int gridWidth = anvil ? 6 : 4;
 		int gridHeight = 4;
-		int left = anvil ? 54 : 64;
-		int top = anvil ? 94 : 98;
+		// slot positions in the grid textures (1.12.2 EntryPageRecipeAnvil/Carpenter): the carpenter's slots are 23 apart
+		int left = anvil ? 36 : 46;
+		int top = anvil ? 76 : 80;
+		int pitch = anvil ? 18 : 23;
 		String metal = null;
 		String wood = null;
 		for (int row = 0; row < recipe.getHeight() && row < gridHeight; row++)
@@ -105,8 +107,8 @@ public class BenchRecipePage implements EntryPage {
 					metal = material.getName();
 				else if (material.getType() == CustomMaterialType.WOOD_MATERIAL && wood == null)
 					wood = material.getName();
-				int itemX = x + left + col * 18;
-				int itemY = y + top + row * 18;
+				int itemX = x + left + col * pitch;
+				int itemY = y + top + row * pitch;
 				screen.renderItem(graphics, stack, itemX, itemY, mouseX, mouseY);
 				if (anvil && needsHeat(stack))
 				{

@@ -654,4 +654,8 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
 - [x] M9b-fix1: stone age start was missing (sharp rocks and MFR vines had no survival source). tool/StoneAgeEvents:
       bare hand on stone -> 1-3 sharp rocks; sharp rock on leaves -> sticks (1/5) and vines (1/3), 1-3 each.
       Under [hardcore] allowStoneAge, as in 1.12.2.
+- [x] M9b-fix2: research book recipe grids drew items off the slots (anvil one slot down-right; carpenter also at
+      the wrong spacing: its slots are 23 px apart, not 18). Positions now from the 1.12.2 pages.
+- [x] M9b-fix3: research book recipe slots drew solid black: the grid textures' slot shading is translucent and
+      the pages were drawn without blending. KnowledgeEntryScreen enables blending before each page.
 - [ ] M9c: remaining config options, sounds, armour dye.

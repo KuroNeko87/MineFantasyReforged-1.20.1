@@ -92,6 +92,9 @@ public class KnowledgeEntryScreen extends Screen {
 		graphics.blit(texture, x, y, 0, 0, EntryPage.WIDTH, EntryPage.HEIGHT);
 		if (index < pages.size())
 		{
+			// page textures (recipe grids) have see-through slot shading: blend it over the parchment
+			com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+			com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
 			pages.get(index).render(graphics, this, x, y, mouseX, mouseY);
 			Component indicator = Component.translatable("book.pageIndicator", index + 1, pages.size());
 			graphics.drawString(font, indicator, x + EntryPage.WIDTH / 2 - font.width(indicator) / 2, y + EntryPage.HEIGHT - 16, 0, false);
