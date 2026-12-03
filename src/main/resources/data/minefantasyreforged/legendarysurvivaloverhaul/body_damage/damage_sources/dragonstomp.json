@@ -1,0 +1,9 @@
+{
+  "body_parts": [
+    "RIGHT_LEG",
+    "RIGHT_FOOT",
+    "LEFT_LEG",
+    "LEFT_FOOT"
+  ],
+  "damage_distribution": "ALL"
+}

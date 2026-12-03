@@ -1,0 +1,26 @@
+[
+  {
+    "properties": {
+      "heat": "0"
+    },
+    "temperature": 0.0
+  },
+  {
+    "properties": {
+      "heat": "1"
+    },
+    "temperature": 3.0
+  },
+  {
+    "properties": {
+      "heat": "2"
+    },
+    "temperature": 6.0
+  },
+  {
+    "properties": {
+      "heat": "3"
+    },
+    "temperature": 9.0
+  }
+]

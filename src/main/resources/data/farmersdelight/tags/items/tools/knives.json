@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:stone_knife",
+    "minefantasyreforged:standard_knife",
+    "minefantasyreforged:ornate_knife",
+    "minefantasyreforged:dragonforged_knife"
+  ]
+}

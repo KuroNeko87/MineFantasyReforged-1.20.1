@@ -1,0 +1,14 @@
+[
+  {
+    "properties": {
+      "active": "true"
+    },
+    "temperature": 3.0
+  },
+  {
+    "properties": {
+      "active": "false"
+    },
+    "temperature": 0.0
+  }
+]
