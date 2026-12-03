@@ -126,7 +126,8 @@ public final class MFRConfig {
 		HARDCORE_INGOTS = common
 				.comment("Raw ores don't smelt into bars in a furnace: they need the bloomery/crucible")
 				.define("hardcoreIngots", true);
-		ALLOW_STONE_AGE = common.comment("Allow the stone age recipes (dry rocks from cobblestone)").define("allowStoneAge", true);
+		ALLOW_STONE_AGE = common.comment("The stone age: bare-handed stone gives sharp rocks, sharp rocks on leaves give sticks and vines,",
+				"and the stone age recipes (dry rocks from cobblestone)").define("allowStoneAge", true);
 		PREVENT_FURNACE_FOOD = common.comment("Food can't be cooked in a furnace").define("preventFurnaceFood", false);
 		PREVENT_FURNACE_CERAMIC = common.comment("Ceramics (bricks, pots, moulds) can't be fired in a furnace").define("preventFurnaceCeramic", false);
 		REMOVE_BOOKS_CRAFT = common.comment("Skill books can't be crafted (find them as loot only)").define("removeBooksCraft", false);

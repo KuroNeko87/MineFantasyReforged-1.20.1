@@ -651,4 +651,7 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
         ("level", optional "skill"), fired on research/level-up and for everything already known at login, so
         existing worlds catch up. Datapacks can use both.
       - tools/check_assets.py checks advancement research names and parents (and research icons, M9a).
+- [x] M9b-fix1: stone age start was missing (sharp rocks and MFR vines had no survival source). tool/StoneAgeEvents:
+      bare hand on stone -> 1-3 sharp rocks; sharp rock on leaves -> sticks (1/5) and vines (1/3), 1-3 each.
+      Under [hardcore] allowStoneAge, as in 1.12.2.
 - [ ] M9c: remaining config options, sounds, armour dye.
