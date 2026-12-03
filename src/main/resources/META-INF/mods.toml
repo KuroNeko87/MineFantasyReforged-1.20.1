@@ -1,14 +1,16 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/TeamMFR/MineFantasyReforged/issues"
+# The port's own tracker: TeamMFR doesn't support this port
+issueTrackerURL="${mod_issue_tracker}"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+displayURL="${mod_display_url}"
 authors="${mod_authors}"
-credits="MineFantasy 2 by AnonymousProductions; MineFantasy Reforged by TeamMFR"
+credits="MineFantasy and MineFantasy 2 by AnonymousProductions. MineFantasy Reforged (1.12.2) by ThatPolishKid99, WinDanesz and TeamMFR, with credits to AnonymousProductions, Sirse, P3pp3rF1y, Electroblob and Fuzss. Metallurgy materials by thepigemperor2. Licensed GPL-3.0 (META-INF/LICENSE, META-INF/NOTICE.txt)."
 description='''${mod_description}'''
 
 [[dependencies.${mod_id}]]

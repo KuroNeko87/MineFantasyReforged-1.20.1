@@ -1,0 +1,20 @@
+MineFantasy Reforged - unofficial Minecraft 1.20.1 port
+Copyright (C) the MineFantasy Reforged authors and contributors.
+Licensed under the GNU General Public License v3.0 only (META-INF/LICENSE).
+
+This is a modified version (a port to Minecraft 1.20.1 / Forge 47) of MineFantasy Reforged:
+  https://github.com/TeamMFR/MineFantasyReforged (1.12.2, version 0.3.9)
+
+Original work:
+- MineFantasy and MineFantasy 2 by AnonymousProductions.
+- MineFantasy Reforged (1.12.2) by ThatPolishKid99, WinDanesz and TeamMFR,
+  with credits to AnonymousProductions, Sirse, P3pp3rF1y, Electroblob and Fuzss.
+- Metallurgy material stats by thepigemperor2 (from MineFantasy Reforged 1.12.2).
+
+The port's textures, sounds, language files and recipe/material data come from MineFantasy Reforged
+1.12.2; models, blockstates, loot tables, tags and recipes were converted from them by the port's tools.
+Java code was rewritten for Minecraft 1.20.1 and is based on the original's code; source files carry
+the original attribution in their headers.
+
+Port changes: see PORTING.md and CHANGELOG.md in the source.
+This port is not made, endorsed or supported by TeamMFR. Report problems to the port, not to TeamMFR.

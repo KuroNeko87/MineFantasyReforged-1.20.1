@@ -90,6 +90,7 @@ tasks.named('processResources', ProcessResources).configure {
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors            : mod_authors, mod_description: mod_description,
+            mod_issue_tracker      : mod_issue_tracker, mod_display_url: mod_display_url,
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
@@ -108,6 +109,9 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Vendor'   : mod_authors
         ])
     }
+    // GPL-3.0: the licence and the attribution notice travel inside the jar
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE.txt') { into 'META-INF' }
     finalizedBy 'reobfJar'
 }
 

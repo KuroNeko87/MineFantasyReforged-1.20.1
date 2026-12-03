@@ -675,6 +675,9 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
         vanillaArrowStackLimit (no reload screen in the port), useConfigIndirectDmg (fixed damage-type rules
         instead of a per-entity list), dragon fire time and interest time (never read in 1.12.2), minotaur spawn
         rates and all worldgen options (datapack: biome modifiers and features).
+- [x] Release details: version 1.0.0-beta.1; mods.toml authors, credits (1.12.2 authors and credits from its
+      mcmod.info), display and issue URLs (the port's, not TeamMFR's); NOTICE.txt and LICENSE packed into the jar's
+      META-INF; README.md and CHANGELOG.md.
 - [x] M9c-fix1: persistent component flag ("Placed Component Marker", 1.12.2 ItemPersistentComponentMarker; 8 sticks
       in a ring). Right-click a solid top: an empty persistent pile (a thin frame on the ground). Right-click an
       existing pile: makes it persistent. A persistent pile stays when emptied, takes any item that can be set down,
