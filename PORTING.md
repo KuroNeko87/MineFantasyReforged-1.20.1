@@ -25,7 +25,7 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
   material in `mf_custom_materials.main_material` (and `haft_material` for tools). Materials are loaded from
   `assets/minefantasyreforged/materials/<modid>/{metal,wood,leather}_types.json` of every loaded mod, plus
   `config/minefantasyreforged/custom/materials/`, before registration. Ingredients use 1.20 JSON (tags instead of the
-  ore dictionary). Other mods (or a resource pack) can add materials, e.g. the Metallurgy port's metals (later milestone).
+  ore dictionary). Other mods (or a resource pack) can add materials, e.g. the Metallurgy port's metals (M9a).
 - **Vanilla parity** (same choices as the Metallurgy port): vanilla copper ingot/ore/raw copper/copper block replace the
   MFR ones; iron/gold/copper raw ores are the vanilla raw items; MFR's tin, silver and tungsten ores drop `raw_tin`,
   `raw_silver`, `raw_tungsten` (formerly `ore_tin`... items). Fortune works, silk touch gives the ore.
@@ -632,4 +632,12 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
 - [ ] I7: Ponder deferred until Create is in the pack (integration/08).
 - [x] I8: integration audit. tools/audit_integration.py (9 checks, all pass); matrices 09/10/12/14 and guide 16
       completed; 19 is the final audit. Fixed: scale_leather armour had no LSO insulation.
-- [ ] M9: advancements, Metallurgy port materials, repair kits, remaining config, sounds (JEI moved to I2).
+- [x] M9a: repair kits, Metallurgy materials, research icons (written, needs a build).
+      - Repair kits (basic, advanced, ornate; 1.12.2 BlockRepairKit): placed blocks; use a damaged MineFantasy or
+        repairable item on one. Each try may succeed (5/20/25%) and mend 25/100/100% of max durability, and a success
+        may use the kit up (20/5/3%). Enchanted items only on the ornate kit (50%). Stack to 8, odds in the tooltip.
+        Their carpenter and salvage recipes, research entries and loot-sack/dwarven loot are back.
+      - Metallurgy 4: Reforged: 33 metals as MineFantasy materials when `metallurgy` is loaded (integration/10).
+      - Fix: ten research entries had no icon (1.12.2 blocks built with short names: carpenter, salvage, forge,
+        metal forge, crucibles, chimney, ironbark log, water jug); tools/check_assets.py now checks icons.
+- [ ] M9b: advancements (new: 1.12.2 had none). M9c: remaining config options, sounds, armour dye.

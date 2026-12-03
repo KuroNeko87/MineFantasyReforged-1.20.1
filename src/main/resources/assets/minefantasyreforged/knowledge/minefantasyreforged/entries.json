@@ -8,7 +8,7 @@
       "y": -3,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:carpenter"
+        "item": "minefantasyreforged:carpenter_bench"
       },
       "unlocked": true,
       "pages": [
@@ -31,7 +31,7 @@
       "y": -4,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:basic"
+        "item": "minefantasyreforged:salvage_basic"
       },
       "unlocked": true,
       "pages": [
@@ -791,7 +791,7 @@
       "y": -3,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:ironbark"
+        "item": "minefantasyreforged:log_ironbark"
       },
       "parent": "ores",
       "unlocked": true,
@@ -849,7 +849,7 @@
       "y": 2,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:stone"
+        "item": "minefantasyreforged:chimney_stone_thin"
       },
       "unlocked": true,
       "pages": [
@@ -1656,7 +1656,7 @@
       "y": 0,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:stone"
+        "item": "minefantasyreforged:crucible_stone"
       },
       "unlocked": true,
       "special": true,
@@ -2876,7 +2876,7 @@
       "y": 0,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:stone"
+        "item": "minefantasyreforged:forge_stone"
       },
       "unlocked": true,
       "pages": [
@@ -4088,7 +4088,7 @@
       "y": 3,
       "artefacts": 1,
       "icon": {
-        "item": "minefantasyreforged:auto"
+        "item": "minefantasyreforged:crucible_auto"
       },
       "parent": "engineering_tanner",
       "skills": {
@@ -4103,7 +4103,7 @@
           "height": 96,
           "texture_width": 512,
           "texture_height": 512,
-          "text": "block.minefantasyreforged.auto"
+          "text": "block.minefantasyreforged.crucible_auto"
         },
         {
           "type": "text",
@@ -4143,7 +4143,7 @@
       "y": 3,
       "artefacts": 1,
       "icon": {
-        "item": "minefantasyreforged:metal"
+        "item": "minefantasyreforged:forge_metal"
       },
       "parent": "advanced_crucible",
       "skills": {
@@ -5101,7 +5101,7 @@
       "y": 0,
       "artefacts": 2,
       "icon": {
-        "item": "minefantasyreforged:basic"
+        "item": "minefantasyreforged:repair_kit_basic"
       },
       "skills": {
         "artisanry": 10
@@ -5126,7 +5126,7 @@
       "y": 0,
       "artefacts": 3,
       "icon": {
-        "item": "minefantasyreforged:advanced"
+        "item": "minefantasyreforged:repair_kit_advanced"
       },
       "parent": "repair_basic",
       "skills": {
@@ -5152,7 +5152,7 @@
       "y": 2,
       "artefacts": 3,
       "icon": {
-        "item": "minefantasyreforged:ornate"
+        "item": "minefantasyreforged:repair_kit_ornate"
       },
       "parent": "repair_advanced",
       "skills": {
@@ -6236,7 +6236,7 @@
       "y": -3,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:water"
+        "item": "minefantasyreforged:jug_water"
       },
       "unlocked": true,
       "pages": [
@@ -6968,7 +6968,7 @@
       "y": -1,
       "artefacts": 0,
       "icon": {
-        "item": "minefantasyreforged:basic"
+        "item": "minefantasyreforged:salvage_basic"
       },
       "perk": true,
       "skills": {

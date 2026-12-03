@@ -629,7 +629,17 @@ def convert_materials(src):
                            "enchantability": ench, "craft_tier": tier},
             "color": {"red": c[0], "green": c[1], "blue": c[2]}})
     write_json(os.path.join(out_dir, "leather_types.json"), leathers)
-    print(f"materials: {len(metals['metal_material'])} metals, {len(woods['wood_material'])} woods, {len(LEATHERS)} leathers")
+
+    # M9: Metallurgy 4: Reforged's tool metals (1.12.2 materials_mfr/metallurgy, stats by thepigemperor2), loaded only
+    # when a mod with id "metallurgy" is (CustomMaterialRegistry skips folders of absent mods). Ingots through the
+    # common tags the Metallurgy 1.20.1 port fills. Metals both mods have (tin, bronze, steel, silver, mithril,
+    # black steel) are MineFantasy's own materials, already tag based, so Metallurgy's ingots work for those as well.
+    met = read_json(os.path.join(src, "registry", "materials_mfr", "metallurgy", "metal_types.json"))
+    for metal in met["metal_material"]:
+        metal["name"] = metal["name"].lower()
+        metal["materialIngredient"] = {"tag": f"forge:ingots/{metal['name']}"}
+    write_json(os.path.join(ASSETS, "materials", "metallurgy", "metal_types.json"), met)
+    print(f"materials: {len(metals['metal_material'])} metals (+{len(met['metal_material'])} Metallurgy), {len(woods['wood_material'])} woods, {len(LEATHERS)} leathers")
 
 
 # --------------------------------------------------------------------------------------------- models
@@ -711,7 +721,7 @@ def gen_blocks(src, registry):
             kind = "simple"
         if kind == "tanningRack":
             kind = "register"
-        if kind in ("anvil", "registerWithItem"):
+        if kind in ("anvil", "registerWithItem", "repairKit"):
             kind = "register"
         base_model, t = block_textures(src, name)
         item_parent = bm(name)
@@ -2423,7 +2433,13 @@ PAGE_TYPES = {"EntryPageRecipeAnvil": "anvil", "EntryPageRecipeCarpenter": "carp
               "EntryPageGrind": "quern", "EntryPageRoast": "roast"}
 # 1.12.2 constants whose registry name isn't the first constructor argument
 ITEM_CONSTANT_IDS = {"RESEARCH": "research_bench", "COPPER_ORE": "minecraft:copper_ore",
-                     "COPPER_INGOT": "minecraft:copper_ingot", "ORE_TUNGSTEN": "raw_tungsten"}
+                     "COPPER_INGOT": "minecraft:copper_ingot", "ORE_TUNGSTEN": "raw_tungsten",
+                     "REPAIR_BASIC": "repair_kit_basic", "REPAIR_ADVANCED": "repair_kit_advanced",
+                     "REPAIR_ORNATE": "repair_kit_ornate",
+                     # 1.12.2 constants built with a short name (new BlockForge("metal")...) (M9: icons were missing)
+                     "CARPENTER": "carpenter_bench", "SALVAGE_BASIC": "salvage_basic", "LOG_IRONBARK": "log_ironbark",
+                     "CHIMNEY_STONE": "chimney_stone_thin", "CRUCIBLE_STONE": "crucible_stone", "FORGE": "forge_stone",
+                     "CRUCIBLE_AUTO": "crucible_auto", "FORGE_METAL": "forge_metal", "JUG_WATER": "jug_water"}
 # icons built by helper calls in MineFantasyKnowledgeList
 ICON_EXPRESSIONS = {
     r"LeatherArmourListMFR\.armour\(LeatherArmourListMFR\.LEATHER, 0, 1\)": f"{MODID}:hide_chestplate",

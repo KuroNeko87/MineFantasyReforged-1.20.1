@@ -35,6 +35,52 @@ Also: `forge:ores` holds the six above plus borax, clay, kaolinite and mythic or
 
 Other integrations: LSO, Better Combat and JEI read no material tags.
 
+## Metallurgy 4: Reforged (M9)
+
+MineFantasy materials for Metallurgy's 33 tool metals, loaded only when a mod with id `metallurgy` is installed
+(`assets/minefantasyreforged/materials/metallurgy/metal_types.json`; stats from the 1.12.2 MineFantasy file by
+thepigemperor2). Any ingot in the metal's `forge:ingots/` tag works at the anvil (ingot to bar, then heated and worked
+like any MineFantasy metal); the anvil's craft tier gates the stronger ones. Metals both mods have (tin, bronze,
+steel, silver, mithril, black steel) stay MineFantasy's own materials, which already take any ingot in the tag, so
+Metallurgy's ingots work for those too. Metallurgy's non-tool metals (zinc, manganese, osmium, lutetium, alduorite,
+infuscolium, lemurite, meutoite, rubracium) get no material, as in 1.12.2.
+
+| Metal | Tier | Craft tier | Melting point | Ingredient |
+|---|---|---|---|---|
+| brass | 1 | 1 | 1800 | `#forge:ingots/brass` |
+| electrum | 2 | 2 | 1100 | `#forge:ingots/electrum` |
+| ignatius | 2 | 2 | 2500 | `#forge:ingots/ignatius` |
+| prometheum | 2 | 2 | 1000 | `#forge:ingots/prometheum` |
+| shadow_iron | 2 | 2 | 2000 | `#forge:ingots/shadow_iron` |
+| angmallen | 3 | 3 | 1200 | `#forge:ingots/angmallen` |
+| deep_iron | 3 | 3 | 1200 | `#forge:ingots/deep_iron` |
+| hepatizon | 3 | 3 | 1800 | `#forge:ingots/hepatizon` |
+| oureclase | 3 | 3 | 1400 | `#forge:ingots/oureclase` |
+| platinum | 3 | 3 | 1500 | `#forge:ingots/platinum` |
+| shadow_steel | 3 | 3 | 1800 | `#forge:ingots/shadow_steel` |
+| ceruclase | 4 | 4 | 1300 | `#forge:ingots/ceruclase` |
+| damascus_steel | 4 | 4 | 1800 | `#forge:ingots/damascus_steel` |
+| desichalkos | 4 | 4 | 2500 | `#forge:ingots/desichalkos` |
+| krik | 4 | 4 | 1750 | `#forge:ingots/krik` |
+| midasium | 4 | 4 | 2100 | `#forge:ingots/midasium` |
+| vyroxeres | 4 | 4 | 1200 | `#forge:ingots/vyroxeres` |
+| amordrine | 5 | 5 | 1500 | `#forge:ingots/amordrine` |
+| astral_silver | 5 | 5 | 2200 | `#forge:ingots/astral_silver` |
+| carmot | 5 | 5 | 1500 | `#forge:ingots/carmot` |
+| haderoth | 5 | 5 | 1400 | `#forge:ingots/haderoth` |
+| inolashite | 5 | 5 | 1700 | `#forge:ingots/inolashite` |
+| kalendrite | 5 | 5 | 2200 | `#forge:ingots/kalendrite` |
+| quicksilver | 5 | 5 | 1800 | `#forge:ingots/quicksilver` |
+| celenegil | 6 | 6 | 1600 | `#forge:ingots/celenegil` |
+| orichalcum | 6 | 6 | 1600 | `#forge:ingots/orichalcum` |
+| vulcanite | 6 | 6 | 3000 | `#forge:ingots/vulcanite` |
+| adamantine | 7 | 7 | 2300 | `#forge:ingots/adamantine` |
+| atlarus | 7 | 7 | 1200 | `#forge:ingots/atlarus` |
+| eximite | 7 | 7 | 3000 | `#forge:ingots/eximite` |
+| sanguinite | 7 | 7 | 2500 | `#forge:ingots/sanguinite` |
+| etherium | 8 | 8 | 1600 | `#forge:ingots/etherium` |
+| tartarite | 8 | 8 | 3000 | `#forge:ingots/tartarite` |
+
 ## Farmer's Delight (I3)
 
 | MineFantasy item | Shared tag | FD uses it in | Notes |

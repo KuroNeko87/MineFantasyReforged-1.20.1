@@ -126,6 +126,9 @@ if os.path.exists(kfile):
         for page in e["pages"]:
             if page["type"] == "image" and not exists_texture(page["texture"].replace("textures/", "").removesuffix(".png")):
                 errors.append(f"knowledge {e['name']}: missing image {page['texture']}")
+        icon = e.get("icon", {}).get("item", "")
+        if icon.startswith(MODID + ":") and icon not in reg.ids:
+            errors.append(f"knowledge {e['name']}: unknown icon {icon}")
         for key in (f"knowledge.{e['name']}", f"knowledge.{e['name']}.desc"):
             if key not in lang:
                 errors.append(f"knowledge {e['name']}: no en_us {key}")

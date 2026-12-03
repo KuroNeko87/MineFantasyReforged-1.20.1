@@ -1,0 +1,42 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "TTT",
+    "FNS",
+    "LEL"
+  ],
+  "key": {
+    "S": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:standard_hammer",
+      "material_type": "metal_material"
+    },
+    "T": {
+      "item": "minefantasyreforged:thread"
+    },
+    "E": {
+      "tag": "forge:leather"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:repair_kit_basic"
+  },
+  "tool": "needle",
+  "tool_tier": 1,
+  "carpenter_tier": -1,
+  "time": 20,
+  "sound": "minecraft:block.wool.step",
+  "research": "repair_basic",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

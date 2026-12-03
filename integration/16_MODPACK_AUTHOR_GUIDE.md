@@ -28,6 +28,12 @@ Data only, in LSO's formats under `data/minefantasyreforged/legendarysurvivalove
 temperature/items, temperature/consumables, thirst/consumables, body_damage/damage_sources). Override a file with a
 datapack at the same path. The forge's `heat` blockstate (0-3) is there for any mod that reads block states.
 
+## Metallurgy 4: Reforged
+
+Data only: `assets/minefantasyreforged/materials/metallurgy/metal_types.json` (read when `metallurgy` is loaded). To
+change a metal's stats, put a file with the same name under `config/minefantasyreforged/custom/materials/metallurgy/`
+or override it in a resource pack.
+
 ## Better Combat
 
 Data under `data/minefantasyreforged/weapon_attributes/<item>.json` (one per weapon, see 07 and 11); override any of

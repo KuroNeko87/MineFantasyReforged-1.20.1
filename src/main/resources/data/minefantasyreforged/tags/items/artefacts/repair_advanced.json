@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "minefantasyreforged:basic",
+      "id": "minefantasyreforged:repair_kit_basic",
       "required": false
     },
     {

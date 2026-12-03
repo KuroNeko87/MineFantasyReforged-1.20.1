@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/repair_kit_ornate"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/repair_kit_ornate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/repair_kit_ornate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/repair_kit_ornate",
+      "y": 270
+    }
+  }
+}

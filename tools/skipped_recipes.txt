@@ -1,14 +1,9 @@
 copper_block (vanilla has it)
 mfr_armor_dye (minefantasyreforged:mfr_armor_dye)
 persistent_component_flag (needs minefantasyreforged:persistent_component_flag)
-carpenter/repair_kit_advanced (needs minefantasyreforged:repair_kit_advanced, minefantasyreforged:repair_kit_basic)
-carpenter/repair_kit_basic (needs minefantasyreforged:repair_kit_basic)
-carpenter/repair_kit_ornate (needs minefantasyreforged:repair_kit_advanced, minefantasyreforged:repair_kit_ornate)
+
 
 
 salvage/flint_and_steel (condition)
 salvage/flint_and_steel_mfr (condition)
 salvage/persistent_component_flag (needs minefantasyreforged:persistent_component_flag)
-salvage/repair_kit_advanced (needs minefantasyreforged:repair_kit_advanced)
-salvage/repair_kit_basic (needs minefantasyreforged:repair_kit_basic)
-salvage/repair_kit_ornate (needs minefantasyreforged:repair_kit_ornate)

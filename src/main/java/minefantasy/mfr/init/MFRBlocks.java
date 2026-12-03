@@ -29,6 +29,7 @@ import minefantasy.mfr.block.MFRSaplingBlock;
 import minefantasy.mfr.block.MFRTreeGrower;
 import minefantasy.mfr.block.MythicOreBlock;
 import minefantasy.mfr.block.QuernBlock;
+import minefantasy.mfr.block.RepairKitBlock;
 import minefantasy.mfr.block.ResearchBenchBlock;
 import minefantasy.mfr.block.RoadBlock;
 import minefantasy.mfr.block.SalvageBlock;
@@ -227,6 +228,11 @@ public final class MFRBlocks {
 			wood(5F, 2F).noOcclusion()), MFRTab.UTILITY);
 	public static final RegistryObject<Block> BOMB_PRESS = registerWithItem("bomb_press", () -> new minefantasy.mfr.block.BombPressBlock(
 			metal(2F).noOcclusion()), block -> new minefantasy.mfr.item.BombPressItem(block, new Item.Properties()), MFRTab.UTILITY);
+
+	// ------------------------------------------------------------------ repair kits (M9)
+	public static final RegistryObject<RepairKitBlock> REPAIR_KIT_BASIC = repairKit("repair_kit_basic", 0.25F, 0.05F, 0.2F, 0F);
+	public static final RegistryObject<RepairKitBlock> REPAIR_KIT_ADVANCED = repairKit("repair_kit_advanced", 1F, 0.2F, 0.05F, 0F);
+	public static final RegistryObject<RepairKitBlock> REPAIR_KIT_ORNATE = repairKit("repair_kit_ornate", 1F, 0.25F, 0.03F, 0.5F);
 
 	// ------------------------------------------------------------------ smithing (M3)
 	public static final RegistryObject<Block> FORGE_STONE = register("forge_stone", () -> new ForgeBlock(
@@ -478,6 +484,13 @@ public final class MFRBlocks {
 		return registerWithItem(name, () -> new minefantasy.mfr.cogwork.SchematicBlock(BlockBehaviour.Properties.of()
 				.mapColor(MapColor.WOOL).strength(0.2F).sound(SoundType.WOOL).noOcclusion().noCollission()),
 				block -> new minefantasy.mfr.cogwork.SchematicItem(block, new Item.Properties()), MFRTab.MATERIALS);
+	}
+
+	private static RegistryObject<RepairKitBlock> repairKit(String name, float repair, float success, float breakChance, float enchanted)
+	{
+		return registerWithItem(name, () -> new RepairKitBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(1F, 0F)
+				.sound(SoundType.WOOL).noOcclusion(), repair, success, breakChance, enchanted),
+				block -> new minefantasy.mfr.item.RepairKitItem(block, new Item.Properties()), MFRTab.GADGETS);
 	}
 
 	/** A block with no item of its own */
