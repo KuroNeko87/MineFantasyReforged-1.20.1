@@ -11,7 +11,7 @@ medieval combat.
 - MineFantasy Reforged (1.12.2) by ThatPolishKid99, WinDanesz and TeamMFR, with credits to AnonymousProductions, Sirse,
   P3pp3rF1y, Electroblob and Fuzss.
 - Metallurgy material stats by thepigemperor2.
-- 1.20.1 port by Eric.
+- 1.20.1 port by KuroNeko87.
 
 Textures, sounds, translations and recipe data are the original mod's. The Java code was rewritten for 1.20.1 from the
 original's code. Details in [NOTICE.txt](NOTICE.txt).
