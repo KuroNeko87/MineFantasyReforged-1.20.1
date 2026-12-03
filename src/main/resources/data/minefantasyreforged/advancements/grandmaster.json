@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:skillbook_artisanry_max"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.grandmaster.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.grandmaster.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minefantasyreforged:skill_level",
+      "conditions": {
+        "level": 100
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:journeyman"
+}

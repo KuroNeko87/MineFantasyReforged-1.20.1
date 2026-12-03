@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:anvil_stone"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.anvil.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:anvil_stone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:forge"
+}

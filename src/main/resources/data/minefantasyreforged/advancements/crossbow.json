@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:crossbow_custom"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.crossbow.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.crossbow.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:crossbow_custom"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:blackpowder"
+}

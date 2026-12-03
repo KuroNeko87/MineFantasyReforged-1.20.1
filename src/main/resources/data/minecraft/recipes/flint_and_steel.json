@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "result": {
+    "item": "minecraft:flint_and_steel"
+  },
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "remove_craft_flint_and_steel"
+      }
+    }
+  ]
+}

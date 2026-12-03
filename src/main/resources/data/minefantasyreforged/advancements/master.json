@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:ignotumite_ingot"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.master.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.master.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "ignotumite": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_ignotumite"
+      }
+    },
+    "mithium": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_mithium"
+      }
+    },
+    "ender": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_ender"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ignotumite",
+      "mithium",
+      "ender"
+    ]
+  ],
+  "parent": "minefantasyreforged:mythic"
+}

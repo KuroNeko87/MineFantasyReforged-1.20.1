@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:kitchen_bench_granite"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.kitchen.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.kitchen.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:kitchen_bench_granite",
+              "minefantasyreforged:kitchen_bench_diorite",
+              "minefantasyreforged:kitchen_bench_andesite"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:carpenter"
+}

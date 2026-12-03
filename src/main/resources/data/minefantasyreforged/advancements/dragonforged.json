@@ -1,0 +1,83 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:dragonforged_sword"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.dragonforged.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.dragonforged.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:dragonforged_axe",
+              "minefantasyreforged:dragonforged_battleaxe",
+              "minefantasyreforged:dragonforged_bow",
+              "minefantasyreforged:dragonforged_chain_boots",
+              "minefantasyreforged:dragonforged_chain_chestplate",
+              "minefantasyreforged:dragonforged_chain_helmet",
+              "minefantasyreforged:dragonforged_chain_leggings",
+              "minefantasyreforged:dragonforged_dagger",
+              "minefantasyreforged:dragonforged_greatsword",
+              "minefantasyreforged:dragonforged_halbeard",
+              "minefantasyreforged:dragonforged_hammer",
+              "minefantasyreforged:dragonforged_handpick",
+              "minefantasyreforged:dragonforged_heavy_hammer",
+              "minefantasyreforged:dragonforged_heavy_pick",
+              "minefantasyreforged:dragonforged_heavy_shovel",
+              "minefantasyreforged:dragonforged_hoe",
+              "minefantasyreforged:dragonforged_katana",
+              "minefantasyreforged:dragonforged_knife",
+              "minefantasyreforged:dragonforged_lance",
+              "minefantasyreforged:dragonforged_lumber",
+              "minefantasyreforged:dragonforged_mace",
+              "minefantasyreforged:dragonforged_mattock",
+              "minefantasyreforged:dragonforged_needle",
+              "minefantasyreforged:dragonforged_pick",
+              "minefantasyreforged:dragonforged_plate_boots",
+              "minefantasyreforged:dragonforged_plate_chestplate",
+              "minefantasyreforged:dragonforged_plate_helmet",
+              "minefantasyreforged:dragonforged_plate_leggings",
+              "minefantasyreforged:dragonforged_saw",
+              "minefantasyreforged:dragonforged_scale_boots",
+              "minefantasyreforged:dragonforged_scale_chestplate",
+              "minefantasyreforged:dragonforged_scale_helmet",
+              "minefantasyreforged:dragonforged_scale_leggings",
+              "minefantasyreforged:dragonforged_scythe",
+              "minefantasyreforged:dragonforged_shears",
+              "minefantasyreforged:dragonforged_spade",
+              "minefantasyreforged:dragonforged_spanner",
+              "minefantasyreforged:dragonforged_spear",
+              "minefantasyreforged:dragonforged_splint_boots",
+              "minefantasyreforged:dragonforged_splint_chestplate",
+              "minefantasyreforged:dragonforged_splint_helmet",
+              "minefantasyreforged:dragonforged_splint_leggings",
+              "minefantasyreforged:dragonforged_sword",
+              "minefantasyreforged:dragonforged_tongs",
+              "minefantasyreforged:dragonforged_trow",
+              "minefantasyreforged:dragonforged_waraxe",
+              "minefantasyreforged:dragonforged_warhammer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:black_steel"
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:cake_bf"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.baker.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.baker.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "black_forest_cake"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:kitchen"
+}

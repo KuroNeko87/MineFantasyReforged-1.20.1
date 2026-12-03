@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:reinforced_stone_bricks"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.mason.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.mason.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "decorated_stone"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:carpenter"
+}

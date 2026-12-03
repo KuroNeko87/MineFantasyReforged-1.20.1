@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:forge_stone"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.forge.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.forge.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:forge_stone"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:root"
+}

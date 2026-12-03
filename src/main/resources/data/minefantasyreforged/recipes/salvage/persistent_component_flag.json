@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:persistent_component_flag"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick",
+      "count": 8
+    }
+  ]
+}
