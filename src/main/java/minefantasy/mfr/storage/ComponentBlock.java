@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -40,17 +41,19 @@ import javax.annotation.Nullable;
 public class ComponentBlock extends BaseEntityBlock {
 
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+	/** Placed with a persistent component flag: stays when emptied, showing a frame (1.12.2 BlockComponent.PERSIST) */
+	public static final BooleanProperty PERSIST = BooleanProperty.create("persist");
 
 	public ComponentBlock(Properties properties)
 	{
 		super(properties);
-		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PERSIST, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
 	{
-		builder.add(FACING);
+		builder.add(FACING, PERSIST);
 	}
 
 	@Override
@@ -72,7 +75,8 @@ public class ComponentBlock extends BaseEntityBlock {
 	@SuppressWarnings("deprecation")
 	public RenderShape getRenderShape(BlockState state)
 	{
-		return RenderShape.ENTITYBLOCK_ANIMATED;
+		// the block model is empty, or the persistent frame; the pile itself is drawn by ComponentRenderer
+		return RenderShape.MODEL;
 	}
 
 	@Nullable

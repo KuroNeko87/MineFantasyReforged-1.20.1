@@ -163,6 +163,11 @@ public final class ComponentPlacement {
 			return;
 		Player player = event.getEntity();
 		ItemStack held = event.getItemStack();
+		if (held.is(MFRItems.PERSISTENT_COMPONENT_FLAG.get()))
+		{
+			placeFlag(event, player, held);
+			return;
+		}
 		Placement placement = held.isEmpty() ? null : get(held.getItem());
 		if (placement == null)
 			return;
@@ -192,6 +197,50 @@ public final class ComponentPlacement {
 			return;
 		if (!level.isClientSide)
 			place(level, above, player, held, placement);
+		succeed(event, level);
+	}
+
+	/**
+	 * The persistent component flag (1.12.2 ItemPersistentComponentMarker): on a pile, makes it persistent; on a solid
+	 * top, sets down an empty persistent pile
+	 */
+	private static void placeFlag(PlayerInteractEvent.RightClickBlock event, Player player, ItemStack held)
+	{
+		Level level = event.getLevel();
+		BlockPos pos = event.getPos();
+		Direction face = event.getFace();
+		BlockState clicked = level.getBlockState(pos);
+		if (level.getBlockEntity(pos) instanceof ComponentBlockEntity pile && !pile.isPersistent()
+				&& !(face == Direction.UP && pile.isFull()))
+		{
+			if (!level.isClientSide)
+			{
+				level.setBlock(pos, clicked.setValue(ComponentBlock.PERSIST, true), 3);
+				if (!player.getAbilities().instabuild)
+					held.shrink(1);
+				level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
+			}
+			succeed(event, level);
+			return;
+		}
+		if (face != Direction.UP || (level.getBlockEntity(pos) != null && !(level.getBlockEntity(pos) instanceof ComponentBlockEntity))
+				|| clicked.getMenuProvider(level, pos) != null || !canBuildOn(level, pos))
+			return;
+		BlockPos above = pos.above();
+		if (!level.getBlockState(above).canBeReplaced() || !level.getFluidState(above).isEmpty() || !player.mayUseItemAt(above, face, held))
+			return;
+		if (!level.isClientSide)
+		{
+			BlockState state = MFRBlocks.COMPONENT.get().defaultBlockState()
+					.setValue(ComponentBlock.FACING, player.getDirection().getOpposite()).setValue(ComponentBlock.PERSIST, true);
+			if (level.setBlock(above, state, 3) && level.getBlockEntity(above) instanceof ComponentBlockEntity pile)
+			{
+				pile.setItem(held.copyWithCount(1), new Placement(Shape.BAR, "bar"));
+				if (!player.getAbilities().instabuild)
+					held.shrink(1);
+				level.playSound(null, above, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8F, 1.1F);
+			}
+		}
 		succeed(event, level);
 	}
 

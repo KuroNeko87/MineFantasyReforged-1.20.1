@@ -27,6 +27,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -339,6 +340,15 @@ public class DragonEntity extends Monster {
 	}
 
 	// ------------------------------------------------------------------ fighting
+
+	@Override
+	public boolean doHurtTarget(Entity target)
+	{
+		boolean hit = super.doHurtTarget(target);
+		if (hit)
+			playSound(MFRSounds.DRAGON_BITE.get(), 1F, 0.9F + random.nextFloat() * 0.2F);
+		return hit;
+	}
 
 	private void breathAt(LivingEntity target)
 	{

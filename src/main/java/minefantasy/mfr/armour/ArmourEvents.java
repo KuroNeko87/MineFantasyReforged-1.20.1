@@ -132,6 +132,14 @@ public final class ArmourEvents {
 		}
 	}
 
+	/** A walking step (FoodEvents tracks steps): very heavy armour clanks (1.12.2 ConfigClient "Armor Sounds") */
+	public static void onStep(Player player)
+	{
+		if (MFRConfig.get(MFRConfig.ARMOUR_STEP_SOUND) && player.onGround() && ArmourCalculator.getWornWeight(player, false) >= 50F)
+			player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.IRON_GOLEM_ATTACK,
+					net.minecraft.sounds.SoundSource.PLAYERS, 1F, 1F);
+	}
+
 	/** Heavy loads slow you down, from 20 kg (1.12.2 applyArmourWeight) */
 	@SubscribeEvent
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event)

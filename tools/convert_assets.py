@@ -689,7 +689,13 @@ def gen_blocks(src, registry):
         if name == "component":
             # Items set down on the ground, drawn by ComponentRenderer; no item
             model("block/component", {"textures": {"particle": f"{MODID}:block/persistent_component"}})
-            blockstate(name, {"variants": {f"facing={f}": {"model": bm(name)} for f in ("north", "east", "south", "west")}})
+            # persistent piles (placed with the persistent component flag) show the 1.12.2 frame on the ground
+            frame = read_json(os.path.join(src, "models", "block", "persistent_component.json"))
+            frame.pop("credit", None)
+            frame["textures"] = {"texture": f"{MODID}:block/persistent_component", "particle": f"{MODID}:block/persistent_component"}
+            model("block/persistent_component", frame)
+            blockstate(name, {"variants": {f"facing={f},persist={p}": {"model": bm("persistent_component" if p == "true" else name)}
+                                           for f in ("north", "east", "south", "west") for p in ("false", "true")}})
             continue
         if name == "bomb_press":
             # Drawn by BombPressRenderer: the block model only gives the breaking particles
@@ -2277,6 +2283,25 @@ def gen_extra_recipes(registry):
     disabled = {"conditions": [{"type": "forge:false"}]}
     stick = shaped(["#", "#"], {"#": {"tag": "minecraft:planks"}}, "minecraft:stick", 4, **disabled)
     write_json(os.path.join(DATA, "minecraft", "recipes", "stick.json"), stick)
+    # M9c: 1.12.2 ConfigHardcore "Remove ... Recipes" (all on by default): vanilla's own recipe stays only while the
+    # option is off. MFR makes these at its own stations (oven, kitchen bench, anvil).
+    def unless(option):
+        return [{"type": "forge:not", "value": {"type": f"{MODID}:config", "option": option}}]
+    craft_removals = {
+        "bread": shaped(["###"], {"#": {"item": "minecraft:wheat"}}, "minecraft:bread", 1),
+        "pumpkin_pie": {"type": "minecraft:crafting_shapeless", "category": "misc",
+                        "ingredients": [{"item": "minecraft:pumpkin"}, {"item": "minecraft:sugar"}, {"item": "minecraft:egg"}],
+                        "result": {"item": "minecraft:pumpkin_pie"}},
+        "cake": shaped(["AAA", "BEB", "CCC"], {"A": {"item": "minecraft:milk_bucket"}, "B": {"item": "minecraft:sugar"},
+                                              "C": {"item": "minecraft:wheat"}, "E": {"item": "minecraft:egg"}}, "minecraft:cake", 1),
+        "flint_and_steel": {"type": "minecraft:crafting_shapeless", "category": "equipment",
+                            "ingredients": [{"item": "minecraft:iron_ingot"}, {"item": "minecraft:flint"}],
+                            "result": {"item": "minecraft:flint_and_steel"}},
+        "bucket": shaped(["# #", " # "], {"#": {"item": "minecraft:iron_ingot"}}, "minecraft:bucket", 1),
+    }
+    for name, recipe in craft_removals.items():
+        recipe["conditions"] = unless(f"remove_craft_{name}")
+        write_json(os.path.join(DATA, "minecraft", "recipes", name + ".json"), recipe)
     vanilla_smelt = {
         "iron_ingot_from_smelting_raw_iron": ("smelting", "minecraft:raw_iron", "minecraft:iron_ingot"),
         "iron_ingot_from_blasting_raw_iron": ("blasting", "minecraft:raw_iron", "minecraft:iron_ingot"),

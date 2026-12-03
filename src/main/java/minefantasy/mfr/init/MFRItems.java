@@ -427,6 +427,8 @@ public final class MFRItems {
 	public static final RegistryObject<JugItem> JUG_MILK = jug("jug_milk", JugItem.Contents.MILK, JUG_EMPTY);
 	/** Plant oil for refined timber (1.12.2 "jug_plant_oil", not drinkable) */
 	public static final RegistryObject<MFRItem> JUG_PLANT_OIL = unfinished("jug_plant_oil", 16, JUG_EMPTY);
+	/** Set down like a component: keeps an emptied pile standing, so pipes and hoppers can keep filling it (M9c) */
+	public static final RegistryObject<Item> PERSISTENT_COMPONENT_FLAG = simple("persistent_component_flag", MFRTab.UTILITY);
 	public static final RegistryObject<BurntFoodItem> BURNT_FOOD = burnt("burnt_food", null);
 	public static final RegistryObject<BurntFoodItem> BURNT_POT = burnt("burnt_pot", CLAY_POT);
 	public static final RegistryObject<BurntFoodItem> BURNT_PIE = burnt("burnt_pie", PIE_TRAY);

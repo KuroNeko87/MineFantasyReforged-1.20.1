@@ -658,4 +658,25 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
       the wrong spacing: its slots are 23 px apart, not 18). Positions now from the 1.12.2 pages.
 - [x] M9b-fix3: research book recipe slots drew solid black: the grid textures' slot shading is translucent and
       the pages were drawn without blending. KnowledgeEntryScreen enables blending before each page.
-- [ ] M9c: remaining config options, sounds, armour dye.
+- [x] M9c: config audit, sounds (written, needs a build). Every 1.12.2 config option was checked against the port.
+      - New common options: [hardcore] blastFurnaceMaxHeight, weakVanillaItems (on: vanilla tools/armour nearly
+        useless, as 1.12.2; restart), removeCraftBread/PumpkinPie/Cake/FlintAndSteel/Bucket (on: vanilla's crafting
+        recipe is overridden with a forge:not config condition). [tools] handpickBonus, handpickFortune,
+        lumberAxeMaxLogs, lumberAxeIgnoredMods, heavyToolRuinChance (were constants). [weapons] parrySpeed (was a
+        constant), saveArrows (new archery/SavedArrows: arrows that hit a creature drop with its loot; 1.12.2 stored
+        them but never dropped them), hitSounds, criticalLimp. [armour] stepSound (50 kg+ of armour clanks, iron
+        golem sound, as 1.12.2).
+      - Sounds: every 1.12.2 sound is registered and played; minotaurs now use their own idle and hurt sounds (1.12.2
+        used the cow's) and dragons play their bite sound.
+      - Armour dye: already works (MFR armour is DyeableLeatherItem, so vanilla's armour dye recipe colours it).
+      - Not ported, on purpose: displayOreDict (no ore dictionary), knowledgelyr and debug passcode (internal),
+        dynamicArrows (vanilla syncs arrows), armour-rating HUD position (the bar replaces vanilla's armour bar in
+        place), cogwork fuel HUD position, MFR custom held-item animations, shouldFireCausePanic (off by default),
+        vanillaArrowStackLimit (no reload screen in the port), useConfigIndirectDmg (fixed damage-type rules
+        instead of a per-entity list), dragon fire time and interest time (never read in 1.12.2), minotaur spawn
+        rates and all worldgen options (datapack: biome modifiers and features).
+- [x] M9c-fix1: persistent component flag ("Placed Component Marker", 1.12.2 ItemPersistentComponentMarker; 8 sticks
+      in a ring). Right-click a solid top: an empty persistent pile (a thin frame on the ground). Right-click an
+      existing pile: makes it persistent. A persistent pile stays when emptied, takes any item that can be set down,
+      and hands the flag back when broken. Component piles now have an item handler (1.12.2 had one): hoppers and
+      pipes can fill and empty them, which is what the flag is for. ComponentBlock gained a persist state.

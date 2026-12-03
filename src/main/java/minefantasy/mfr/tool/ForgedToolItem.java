@@ -9,6 +9,7 @@ package minefantasy.mfr.tool;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import minefantasy.mfr.config.MFRConfig;
 import minefantasy.mfr.init.MFRBlocks;
 import minefantasy.mfr.item.IMaterialItem;
 import minefantasy.mfr.material.CustomMaterialType;
@@ -70,9 +71,7 @@ import java.util.function.Consumer;
 public class ForgedToolItem extends DiggerItem implements IMaterialItem {
 
 	/** 1.12.2 ConfigTools "Heavy ruin-drop chance": the share of the extra blocks a heavy tool breaks that drop nothing */
-	public static final float HEAVY_RUIN_CHANCE = 0.25F;
-	public static final int LUMBER_MAX_LOGS = 150;
-	public static final float HANDPICK_DOUBLE_DROP = 0.2F;
+	// HEAVY_RUIN_CHANCE, LUMBER_MAX_LOGS, HANDPICK_DOUBLE_DROP: config [tools] since M9c
 
 	private final DigTool kind;
 	private final boolean custom;
@@ -393,24 +392,32 @@ public class ForgedToolItem extends DiggerItem implements IMaterialItem {
 	{
 		if (!player.mayUseItemAt(pos, Direction.UP, stack))
 			return;
-		if (!player.isCreative() && level.random.nextFloat() >= HEAVY_RUIN_CHANCE)
+		if (!player.isCreative() && level.random.nextFloat() * 100F >= MFRConfig.getF(MFRConfig.HEAVY_TOOL_RUIN_CHANCE))
 			Block.dropResources(state, level, pos, level.getBlockEntity(pos), player, stack);
 		level.destroyBlock(pos, false, player);
 		stack.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
 	}
 
+	/** Logs of mods on the lumberAxeIgnoredMods list are cut one at a time (1.12.2 lumberAxeIncompatibleModList) */
+	private static boolean ignoredByLumberAxe(BlockState state)
+	{
+		var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(state.getBlock());
+		return id != null && MFRConfig.LUMBER_AXE_IGNORED_MODS.get().contains(id.getNamespace());
+	}
+
 	/** Every log touching the broken one (diagonals too) within 4 blocks sideways, up to 150 (1.12.2 breakTree) */
 	private void fellTree(ServerLevel level, ServerPlayer player, ItemStack stack, BlockPos start)
 	{
-		if (!Stamina.hasFraction(player, 0.1F))
+		if (!Stamina.hasFraction(player, 0.1F) || ignoredByLumberAxe(level.getBlockState(start)))
 			return;
+		int maxLogs = MFRConfig.get(MFRConfig.LUMBER_AXE_MAX_LOGS);
 		Queue<BlockPos> queue = new ArrayDeque<>();
 		Set<BlockPos> seen = new HashSet<>();
 		Set<BlockPos> logs = new HashSet<>();
 		for (BlockPos near : BlockPos.betweenClosed(start.offset(-1, -1, -1), start.offset(1, 1, 1)))
 			if (!near.equals(start) && level.getBlockState(near).is(BlockTags.LOGS))
 				queue.add(near.immutable());
-		while (!queue.isEmpty() && logs.size() < LUMBER_MAX_LOGS)
+		while (!queue.isEmpty() && logs.size() < maxLogs)
 		{
 			BlockPos pos = queue.remove();
 			if (!seen.add(pos) || Math.abs(pos.getX() - start.getX()) > 4 || Math.abs(pos.getZ() - start.getZ()) > 4)
@@ -436,8 +443,10 @@ public class ForgedToolItem extends DiggerItem implements IMaterialItem {
 	{
 		boolean silk = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, stack) > 0;
 		if (!silk && state.is(Tags.Blocks.ORES) && isCorrectToolForDrops(stack, state))
-			for (ItemStack drop : Block.getDrops(state, level, pos, null, player, ItemStack.EMPTY))
-				if (!(drop.getItem() instanceof net.minecraft.world.item.BlockItem) && level.random.nextFloat() < HANDPICK_DOUBLE_DROP)
+			// the break already dropped the ore with the handpick's own enchantments; the bonus copy uses fortune only
+			// when handpickFortune is on (1.12.2)
+			for (ItemStack drop : Block.getDrops(state, level, pos, null, player, MFRConfig.get(MFRConfig.HANDPICK_FORTUNE) ? stack : ItemStack.EMPTY))
+				if (!(drop.getItem() instanceof net.minecraft.world.item.BlockItem) && level.random.nextFloat() * 100F < MFRConfig.getF(MFRConfig.HANDPICK_BONUS))
 					drop(level, pos, drop);
 		randomFinds(level, player, stack, pos, state, RandomDrops.Tool.HANDPICK, silk);
 	}

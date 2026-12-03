@@ -70,7 +70,11 @@ public final class FoodEvents {
 		BlockPos pos = player.blockPosition();
 		BlockPos last = LAST_POS.put(player, pos);
 		if (last != null && !last.equals(pos) && (!player.isPassenger() || player.getVehicle() instanceof LivingEntity))
+		{
 			FoodData.burnFat(player, player.isPassenger() ? 0.1F : player.isSprinting() ? 0.5F : 0.25F);
+			if (!player.isPassenger() && !player.isSprinting())
+				minefantasy.mfr.armour.ArmourEvents.onStep(player);
+		}
 	}
 
 	@SubscribeEvent

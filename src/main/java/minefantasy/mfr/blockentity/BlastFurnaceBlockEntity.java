@@ -63,7 +63,7 @@ public class BlastFurnaceBlockEntity extends SyncedBlockEntity implements MenuPr
 	public static final int FUEL = 0;
 	public static final int MAX_PROGRESS = 1200;
 	public static final int MAX_SMOKE = 10;
-	public static final int MAX_HEIGHT = 16;
+	// chamber stack height: config [hardcore] blastFurnaceMaxHeight (M9c)
 
 	private int ticks;
 	private boolean built;
@@ -264,7 +264,7 @@ public class BlastFurnaceBlockEntity extends SyncedBlockEntity implements MenuPr
 	/** Every chamber above smelts one item; then the blast (1.12.2 smeltItem) */
 	private void blast()
 	{
-		for (int y = 1; y <= MAX_HEIGHT; y++)
+		for (int y = 1, max = MFRConfig.get(MFRConfig.BLAST_FURNACE_MAX_HEIGHT); y <= max; y++)
 		{
 			if (!(level.getBlockEntity(worldPosition.above(y)) instanceof BlastFurnaceBlockEntity chamber) || chamber.isHeater())
 				break;

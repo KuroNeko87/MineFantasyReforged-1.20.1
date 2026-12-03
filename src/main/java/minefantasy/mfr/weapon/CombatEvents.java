@@ -7,6 +7,7 @@
 
 package minefantasy.mfr.weapon;
 
+import minefantasy.mfr.config.MFRConfig;
 import minefantasy.mfr.MineFantasyReforged;
 import minefantasy.mfr.armour.ArmourCalculator;
 import minefantasy.mfr.init.MFRSounds;
@@ -144,8 +145,14 @@ public final class CombatEvents {
 			return;
 		boolean parrying = entity.isUsingItem() && entity.getUseItem().getItem() instanceof WeaponItem;
 		boolean has = speed.getModifier(PARRY_SPEED_UUID) != null;
-		if (parrying && !has)
-			speed.addTransientModifier(new AttributeModifier(PARRY_SPEED_UUID, "MFR parry speed", 1.5, AttributeModifier.Operation.MULTIPLY_TOTAL));
+		double amount = MFRConfig.get(MFRConfig.PARRY_SPEED);
+		AttributeModifier current = speed.getModifier(PARRY_SPEED_UUID);
+		if (parrying && (!has || current.getAmount() != amount))
+		{
+			if (has)
+				speed.removeModifier(PARRY_SPEED_UUID);
+			speed.addTransientModifier(new AttributeModifier(PARRY_SPEED_UUID, "MFR parry speed", amount, AttributeModifier.Operation.MULTIPLY_TOTAL));
+		}
 		else if (!parrying && has)
 			speed.removeModifier(PARRY_SPEED_UUID);
 	}
@@ -156,7 +163,7 @@ public final class CombatEvents {
 		int injury = getTimer(entity, INJURED);
 		if (injury > 0 && !entity.level().isClientSide)
 			setTimer(entity, INJURED, injury - 1);
-		if (entity instanceof Player player && player.isCreative())
+		if (entity instanceof Player player && player.isCreative() || !MFRConfig.get(MFRConfig.CRITICAL_LIMP))
 			return;
 		if (entity.tickCount - entity.getLastHurtMobTimestamp() <= 200)
 			return;
@@ -647,7 +654,8 @@ public final class CombatEvents {
 			float knockback = item.getType().stats().knockback;
 			if (knockback != 0)
 				knockback(target, user, knockback, 0F);
-			playHitSound(item, target);
+			if (MFRConfig.get(MFRConfig.HIT_SOUNDS))
+				playHitSound(item, target);
 		}
 		if (user instanceof Player player && damage >= 5F)
 			Skills.addXP(player, Skill.COMBAT, (int) (damage / 5F));

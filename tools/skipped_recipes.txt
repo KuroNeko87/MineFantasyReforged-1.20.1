@@ -1,9 +1,7 @@
 copper_block (vanilla has it)
 mfr_armor_dye (minefantasyreforged:mfr_armor_dye)
-persistent_component_flag (needs minefantasyreforged:persistent_component_flag)
 
 
 
 salvage/flint_and_steel (condition)
 salvage/flint_and_steel_mfr (condition)
-salvage/persistent_component_flag (needs minefantasyreforged:persistent_component_flag)

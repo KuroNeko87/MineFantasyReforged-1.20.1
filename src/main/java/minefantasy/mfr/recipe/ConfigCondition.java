@@ -27,15 +27,25 @@ public record ConfigCondition(String option) implements ICondition {
 
 	public static final ResourceLocation ID = MineFantasyReforged.id("config");
 
-	private static final Map<String, Supplier<ForgeConfigSpec.BooleanValue>> OPTIONS = Map.of(
-			"hardcore_ingots", () -> MFRConfig.HARDCORE_INGOTS,
-			"allow_stone_age", () -> MFRConfig.ALLOW_STONE_AGE,
-			"prevent_furnace_food", () -> MFRConfig.PREVENT_FURNACE_FOOD,
-			"prevent_furnace_ceramic", () -> MFRConfig.PREVENT_FURNACE_CERAMIC,
-			"remove_books_craft", () -> MFRConfig.REMOVE_BOOKS_CRAFT,
-			"remove_talismans_craft", () -> MFRConfig.REMOVE_TALISMANS_CRAFT,
-			"easy_research", () -> MFRConfig.EASY_RESEARCH,
-			"fd_progression", () -> minefantasy.mfr.compat.common.CompatConfig.FD_PROGRESSION);
+	private static final Map<String, Supplier<ForgeConfigSpec.BooleanValue>> OPTIONS = Map.ofEntries(
+			opt("hardcore_ingots", () -> MFRConfig.HARDCORE_INGOTS),
+			opt("allow_stone_age", () -> MFRConfig.ALLOW_STONE_AGE),
+			opt("prevent_furnace_food", () -> MFRConfig.PREVENT_FURNACE_FOOD),
+			opt("prevent_furnace_ceramic", () -> MFRConfig.PREVENT_FURNACE_CERAMIC),
+			opt("remove_books_craft", () -> MFRConfig.REMOVE_BOOKS_CRAFT),
+			opt("remove_talismans_craft", () -> MFRConfig.REMOVE_TALISMANS_CRAFT),
+			opt("remove_craft_bread", () -> MFRConfig.REMOVE_CRAFT_BREAD),
+			opt("remove_craft_pumpkin_pie", () -> MFRConfig.REMOVE_CRAFT_PUMPKIN_PIE),
+			opt("remove_craft_cake", () -> MFRConfig.REMOVE_CRAFT_CAKE),
+			opt("remove_craft_flint_and_steel", () -> MFRConfig.REMOVE_CRAFT_FLINT_AND_STEEL),
+			opt("remove_craft_bucket", () -> MFRConfig.REMOVE_CRAFT_BUCKET),
+			opt("easy_research", () -> MFRConfig.EASY_RESEARCH),
+			opt("fd_progression", () -> minefantasy.mfr.compat.common.CompatConfig.FD_PROGRESSION));
+
+	private static Map.Entry<String, Supplier<ForgeConfigSpec.BooleanValue>> opt(String name, Supplier<ForgeConfigSpec.BooleanValue> value)
+	{
+		return Map.entry(name, value);
+	}
 
 	/** Looks an option up by name (knowledge pages use the same names); false for unknown options */
 	public static boolean isEnabled(String option)

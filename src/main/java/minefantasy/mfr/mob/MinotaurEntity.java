@@ -581,13 +581,14 @@ public class MinotaurEntity extends Monster {
 	@Override
 	protected SoundEvent getAmbientSound()
 	{
-		return SoundEvents.COW_AMBIENT;
+		// its own sounds (1.12.2 registered them but used the cow's)
+		return MFRSounds.MINOTAUR_SAY.get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source)
 	{
-		return SoundEvents.COW_HURT;
+		return MFRSounds.MINOTAUR_HURT.get();
 	}
 
 	@Override

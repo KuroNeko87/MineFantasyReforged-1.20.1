@@ -38,6 +38,24 @@ public final class MFRConfig {
 	public static final ForgeConfigSpec.BooleanValue HOT_BURN;
 	public static final ForgeConfigSpec.BooleanValue HARDCORE_QUENCH;
 	public static final ForgeConfigSpec.IntValue DRAGONFORGE_TEMPERATURE;
+	/** M9c: the rest of 1.12.2 ConfigHardcore, ConfigTools, ConfigWeapon, ConfigSpecials, ConfigMobs, ConfigCrafting, ConfigClient */
+	public static final ForgeConfigSpec.BooleanValue WEAK_VANILLA_ITEMS;
+	public static final ForgeConfigSpec.BooleanValue REMOVE_CRAFT_BREAD;
+	public static final ForgeConfigSpec.BooleanValue REMOVE_CRAFT_PUMPKIN_PIE;
+	public static final ForgeConfigSpec.BooleanValue REMOVE_CRAFT_CAKE;
+	public static final ForgeConfigSpec.BooleanValue REMOVE_CRAFT_FLINT_AND_STEEL;
+	public static final ForgeConfigSpec.BooleanValue REMOVE_CRAFT_BUCKET;
+	public static final ForgeConfigSpec.DoubleValue HANDPICK_BONUS;
+	public static final ForgeConfigSpec.BooleanValue HANDPICK_FORTUNE;
+	public static final ForgeConfigSpec.IntValue LUMBER_AXE_MAX_LOGS;
+	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> LUMBER_AXE_IGNORED_MODS;
+	public static final ForgeConfigSpec.DoubleValue HEAVY_TOOL_RUIN_CHANCE;
+	public static final ForgeConfigSpec.DoubleValue PARRY_SPEED;
+	public static final ForgeConfigSpec.BooleanValue SAVE_ARROWS;
+	public static final ForgeConfigSpec.BooleanValue HIT_SOUNDS;
+	public static final ForgeConfigSpec.BooleanValue ARMOUR_STEP_SOUND;
+	public static final ForgeConfigSpec.BooleanValue CRITICAL_LIMP;
+	public static final ForgeConfigSpec.IntValue BLAST_FURNACE_MAX_HEIGHT;
 	/** 1.12.2 RPGElements / ConfigHardcore research options */
 	public static final ForgeConfigSpec.BooleanValue SKILLS_ENABLED;
 	public static final ForgeConfigSpec.DoubleValue LEVEL_SPEED;
@@ -142,6 +160,26 @@ public final class MFRConfig {
 		DRAGONFORGE_TEMPERATURE = common
 				.comment("Total heat the forges within 4 blocks of the anvil need for the dragonforge ritual")
 				.defineInRange("dragonforgeTemperature", 12250, 0, 1000000);
+		BLAST_FURNACE_MAX_HEIGHT = common.comment("How many chambers a blast furnace can stack above its heater")
+				.defineInRange("blastFurnaceMaxHeight", 16, 1, 64);
+		WEAK_VANILLA_ITEMS = common.comment("Vanilla tools and armour are nearly useless (wooden tools last 5 uses, stone 10, iron 25,",
+				"diamond 100, gold 1; vanilla armour a tenth of its durability). They can still be made. Needs a restart")
+				.worldRestart().define("weakVanillaItems", true);
+		REMOVE_CRAFT_BREAD = common.comment("Vanilla's crafting recipe for bread is removed (bake it in the oven)").define("removeCraftBread", true);
+		REMOVE_CRAFT_PUMPKIN_PIE = common.comment("Vanilla's crafting recipe for pumpkin pie is removed (bake it)").define("removeCraftPumpkinPie", true);
+		REMOVE_CRAFT_CAKE = common.comment("Vanilla's crafting recipe for cake is removed (kitchen bench)").define("removeCraftCake", true);
+		REMOVE_CRAFT_FLINT_AND_STEEL = common.comment("Vanilla's crafting recipe for flint and steel is removed (anvil)").define("removeCraftFlintAndSteel", true);
+		REMOVE_CRAFT_BUCKET = common.comment("Vanilla's crafting recipe for the bucket is removed (anvil)").define("removeCraftBucket", true);
+		common.pop();
+		common.push("tools");
+		HANDPICK_BONUS = common.comment("Percent chance a handpick drops an ore's drop twice").defineInRange("handpickBonus", 20.0, 0.0, 100.0);
+		HANDPICK_FORTUNE = common.comment("Fortune also applies to the handpick's bonus ore drop (it always applies to the ore itself and to random finds)")
+				.define("handpickFortune", false);
+		LUMBER_AXE_MAX_LOGS = common.comment("Most logs a lumber axe fells at once").defineInRange("lumberAxeMaxLogs", 150, 1, 10000);
+		LUMBER_AXE_IGNORED_MODS = common.comment("Mod ids whose logs a lumber axe cuts one at a time (for mods with their own tree felling)")
+				.defineListAllowEmpty(List.of("lumberAxeIgnoredMods"), List::of, o -> o instanceof String);
+		HEAVY_TOOL_RUIN_CHANCE = common.comment("Percent of the extra blocks a heavy tool (lumber axe, heavy shovel, scythe...) breaks that drop nothing")
+				.defineInRange("heavyToolRuinChance", 25.0, 0.0, 100.0);
 		common.pop();
 		common.push("skills");
 		SKILLS_ENABLED = common
@@ -208,6 +246,7 @@ public final class MFRConfig {
 		ARMOUR_SLOWS = common.comment("Heavy armour (over 20 kg worn) slows you down").define("slowMovement", true);
 		ARMOUR_MIN_SPEED = common.comment("The slowest armour can make you, in percent").defineInRange("minSpeed", 10.0, 1.0, 100.0);
 		ARMOUR_SLOW_RATE = common.comment("How quickly weight slows you down").defineInRange("slowRate", 1.0, 0.0, 100.0);
+		ARMOUR_STEP_SOUND = common.comment("Very heavy armour (50 kg worn and more) clanks as you walk").define("stepSound", true);
 		common.push("cogwork");
 		COGWORK_GRIEF = common.comment("Cogwork suits trample: grass to dirt, glass and ice broken, plants and snow flattened")
 				.define("grief", true);
@@ -221,6 +260,11 @@ public final class MFRConfig {
 		common.pop();
 		common.push("weapons");
 		WEAPON_BALANCE = common.comment("Heavy weapons throw your aim off balance when you swing them").define("balance", true);
+		PARRY_SPEED = common.comment("Movement while parrying: multiplies vanilla's item-use slowdown by 1 + this (0 = as slow as vanilla blocking)")
+				.defineInRange("parrySpeed", 1.5, 0.0, 10.0);
+		SAVE_ARROWS = common.comment("Arrows and bolts that hit a creature stay in it and drop when it dies").define("saveArrows", true);
+		HIT_SOUNDS = common.comment("Weapons make their own hit sounds (metal on flesh, blunt thuds...)").define("hitSounds", true);
+		CRITICAL_LIMP = common.comment("Badly hurt or injured creatures limp and bleed").define("criticalLimp", true);
 		SYRINGE_COOLDOWN = common.comment("Ticks before you can inject yourself with another syringe").defineInRange("syringeCooldown", 80, 0, 72000);
 		ARROWS_BREAK_GROUND = common.comment("MFR arrows and bolts can break when they hit a block").define("arrowsBreakOnGround", true);
 		ARROW_BREAK_MOD = common.comment("Multiplies the chance arrows break on blocks; higher breaks more").defineInRange("arrowBreakModifier", 1.0, 0.0, 100.0);

@@ -176,7 +176,7 @@ public class ComponentRenderer implements BlockEntityRenderer<ComponentBlockEnti
 	public void render(ComponentBlockEntity pile, float partialTick, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay)
 	{
 		ItemStack stack = pile.getStack();
-		if (stack.isEmpty())
+		if (stack.isEmpty() || pile.isFlag())
 			return;
 		Direction facing = pile.getBlockState().hasProperty(ComponentBlock.FACING)
 				? pile.getBlockState().getValue(ComponentBlock.FACING) : Direction.NORTH;

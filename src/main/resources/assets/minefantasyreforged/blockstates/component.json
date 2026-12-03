@@ -1,16 +1,28 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,persist=false": {
       "model": "minefantasyreforged:block/component"
     },
-    "facing=east": {
+    "facing=north,persist=true": {
+      "model": "minefantasyreforged:block/persistent_component"
+    },
+    "facing=east,persist=false": {
       "model": "minefantasyreforged:block/component"
     },
-    "facing=south": {
+    "facing=east,persist=true": {
+      "model": "minefantasyreforged:block/persistent_component"
+    },
+    "facing=south,persist=false": {
       "model": "minefantasyreforged:block/component"
     },
-    "facing=west": {
+    "facing=south,persist=true": {
+      "model": "minefantasyreforged:block/persistent_component"
+    },
+    "facing=west,persist=false": {
       "model": "minefantasyreforged:block/component"
+    },
+    "facing=west,persist=true": {
+      "model": "minefantasyreforged:block/persistent_component"
     }
   }
 }

@@ -58,6 +58,8 @@ public class MineFantasyReforged {
 					minefantasy.mfr.archery.ArcheryDispensers.register();
 					minefantasy.mfr.bomb.BombDispensers.register();
 					minefantasy.mfr.advancement.MFRTriggers.register();
+					if (minefantasy.mfr.config.MFRConfig.get(minefantasy.mfr.config.MFRConfig.WEAK_VANILLA_ITEMS))
+						minefantasy.mfr.item.WeakVanillaItems.apply();
 				}));
 		MFRNetwork.register();
 
