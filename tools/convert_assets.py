@@ -3021,6 +3021,93 @@ def gen_compat_bettercombat():
             "attributes": {"attack_range": attack_range, "two_handed": st["two_handed"]}})
 
 
+# --------------------------------------------------------------------------------------------- advancements (M9b)
+
+def gen_advancements(registry):
+    """A MineFantasy advancement tab following the progression. New in the port (1.12.2 had none). Research-based
+    ones use minefantasyreforged:research (fired when research is finished, and for everything already known at
+    login), skills use minefantasyreforged:skill_level."""
+    out = os.path.join(DATA, MODID, "advancements")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    lang = EXTRA_LANG["en_us"]
+    dragonforged = sorted(rl(n) for _, n in registry.items if n.startswith("dragonforged_"))
+    kits = [rl(f"repair_kit_{k}") for k in ("basic", "advanced", "ornate")]
+
+    def has(*items):
+        return {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": list(items)}]}}
+
+    def research(name):
+        return {"trigger": f"{MODID}:research", "conditions": {"research": name}}
+
+    def kill(entity):
+        return {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [{"condition": "minecraft:entity_properties",
+                "entity": "this", "predicate": {"type": rl(entity)}}]}}
+
+    # name, parent, icon, frame, title, description, criteria {key: criterion}, all (True: every criterion; False: any)
+    tree = [
+        ("root", None, "sharp_rock", "task", "MineFantasy", "Sharpen a rock, or open the research book: the long road to the forge starts here",
+         {"rock": has(rl("sharp_rock")), "book": has(rl("research_book")), "dryrocks": has(rl("dryrocks"))}, False),
+        ("carpenter", "root", "carpenter_bench", "task", "Woodworker", "Get a carpenter bench", {"c": has(rl("carpenter_bench"))}, True),
+        ("research_bench", "carpenter", "research_bench", "task", "Scholar", "Get a research bench", {"c": has(rl("research_bench"))}, True),
+        ("first_research", "research_bench", "research_book", "task", "Eureka!", "Finish your first research",
+         {"c": {"trigger": f"{MODID}:research"}}, True),
+        ("kitchen", "carpenter", "kitchen_bench_granite", "task", "Kitchen Help", "Get a kitchen bench",
+         {"c": has(rl("kitchen_bench_granite"), rl("kitchen_bench_diorite"), rl("kitchen_bench_andesite"))}, True),
+        ("baker", "kitchen", "cake_bf", "goal", "Master Baker", "Learn to bake a black forest cake", {"c": research("black_forest_cake")}, True),
+        ("mason", "carpenter", "reinforced_stone_bricks", "task", "Mason", "Learn to decorate stone", {"c": research("decorated_stone")}, True),
+        ("forge", "root", "forge_stone", "task", "Into the Fire", "Get a forge", {"c": has(rl("forge_stone"))}, True),
+        ("anvil", "forge", "anvil_stone", "task", "Hammer and Anvil", "Get a stone anvil", {"c": has(rl("anvil_stone"))}, True),
+        ("bronze", "anvil", "anvil_bronze", "task", "Bronze Age", "Learn to make bronze", {"c": research("smelt_bronze")}, True),
+        ("iron", "bronze", "anvil_iron", "task", "Iron Age", "Learn to smelt iron", {"c": research("smelt_iron")}, True),
+        ("repair", "iron", "repair_kit_basic", "task", "Good as New", "Get a repair kit", {"c": has(*kits)}, True),
+        ("heavy_armour", "iron", "standard_plate_chestplate", "task", "Full Plate", "Learn to make heavy armour",
+         {"c": research("craft_armour_heavy")}, True),
+        ("blackpowder", "iron", "blackpowder", "task", "Black Powder", "Learn to make blackpowder", {"c": research("blackpowder")}, True),
+        ("bomb", "blackpowder", "bomb_custom", "task", "Demolition", "Make a bomb", {"c": has(rl("bomb_custom"))}, True),
+        ("crossbow", "blackpowder", "crossbow_custom", "task", "Bolt Action", "Make a crossbow", {"c": has(rl("crossbow_custom"))}, True),
+        ("cogwork", "blackpowder", "cogwork_armour", "challenge", "Steam Knight", "Learn to build cogwork armour",
+         {"c": research("cogwork_armour")}, True),
+        ("steel", "iron", "anvil_steel", "task", "Age of Steel", "Learn to make steel", {"c": research("smelt_steel")}, True),
+        ("ornate", "steel", "ornate_sword", "task", "Fine Work", "Learn ornate smithing", {"c": research("craft_ornate")}, True),
+        ("black_steel", "steel", "anvil_black_steel", "task", "Black as Night", "Learn to make black steel",
+         {"c": research("smelt_black_steel")}, True),
+        ("red_blue", "black_steel", "anvil_red_steel", "goal", "Red and Blue", "Learn to make both red and blue steel",
+         {"red": research("smelt_red_steel"), "blue": research("smelt_blue_steel")}, True),
+        ("dragonforged", "black_steel", "dragonforged_sword", "challenge", "Dragonforged", "Hold a dragonforged item",
+         {"c": has(*dragonforged)}, True),
+        ("mythic", "red_blue", "mithril_ingot", "goal", "Mythic Metals", "Learn to make mithril or adamantium",
+         {"mithril": research("smelt_mithril"), "adamantium": research("smelt_adamantium")}, False),
+        ("master", "mythic", "ignotumite_ingot", "challenge", "Beyond Legend", "Learn to make ignotumite, mithium or ender metal",
+         {"ignotumite": research("smelt_ignotumite"), "mithium": research("smelt_mithium"), "ender": research("smelt_ender")}, False),
+        ("minotaur", "root", "minotaur_spawn_egg", "goal", "Labyrinth Cleared", "Kill a minotaur", {"c": kill("minotaur")}, True),
+        ("dragon", "minotaur", "dragon_heart", "challenge", "Dragonslayer", "Kill a dragon", {"c": kill("dragon")}, True),
+        ("journeyman", "root", "skillbook_artisanry", "task", "Journeyman", "Reach level 25 in a skill",
+         {"c": {"trigger": f"{MODID}:skill_level", "conditions": {"level": 25}}}, True),
+        ("grandmaster", "journeyman", "skillbook_artisanry_max", "challenge", "Grandmaster", "Reach level 100 in a skill",
+         {"c": {"trigger": f"{MODID}:skill_level", "conditions": {"level": 100}}}, True),
+    ]
+    for name, parent, icon, frame, title, desc, criteria, every in tree:
+        icon_id = rl(icon)
+        if not registry.has(icon_id):
+            raise SystemExit(f"advancement {name}: unknown icon {icon_id}")
+        key = f"advancements.{MODID}.{name}"
+        lang[key + ".title"] = title
+        lang[key + ".description"] = desc
+        display = {"icon": {"item": icon_id}, "title": {"translate": key + ".title"},
+                   "description": {"translate": key + ".description"}, "frame": frame,
+                   "show_toast": True, "announce_to_chat": True, "hidden": False}
+        if parent is None:
+            display["background"] = f"{MODID}:textures/block/reinforced_stone_bricks_base.png"
+            display["announce_to_chat"] = False
+        adv = {"display": display, "criteria": criteria,
+               "requirements": [[k] for k in criteria] if every else [list(criteria)]}
+        if parent:
+            adv["parent"] = f"{MODID}:{parent}"
+        write_json(os.path.join(out, name + ".json"), adv)
+    print(f"advancements: {len(tree)}")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -3038,6 +3125,7 @@ def main():
             shutil.rmtree(p)
     copy_textures(src)
     rename_raw_ore_textures()
+    gen_advancements(registry)  # before convert_lang: it adds lang entries
     convert_lang(src, registry)
     convert_materials(src)
     gen_blocks(src, registry)

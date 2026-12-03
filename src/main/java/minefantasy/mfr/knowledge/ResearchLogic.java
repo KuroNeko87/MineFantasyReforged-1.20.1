@@ -101,5 +101,7 @@ public final class ResearchLogic {
 	public static void unlock(Player player, KnowledgeEntry entry)
 	{
 		PlayerData.get(player).addResearch(entry.getName());
+		if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer)
+			minefantasy.mfr.advancement.MFRTriggers.RESEARCH.fire(serverPlayer, entry.getName());
 	}
 }

@@ -71,6 +71,7 @@ public final class Skills {
 	private static void levelUp(ServerPlayer player, Skill skill, int level)
 	{
 		MinecraftForge.EVENT_BUS.post(new LevelUpEvent(player, skill, level));
+		minefantasy.mfr.advancement.MFRTriggers.SKILL_LEVEL.fire(player, skill, level);
 		MFRNetwork.sendTo(player, new LevelUpPacket(skill, level));
 	}
 

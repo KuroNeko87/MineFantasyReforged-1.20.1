@@ -132,6 +132,18 @@ if os.path.exists(kfile):
         for key in (f"knowledge.{e['name']}", f"knowledge.{e['name']}.desc"):
             if key not in lang:
                 errors.append(f"knowledge {e['name']}: no en_us {key}")
+    adv_dir = os.path.join(OUT, "data", MODID, "advancements")
+    unlocked = {e["name"] for e in entries if e.get("unlocked")}
+    for path, d in all_json(adv_dir):
+        for crit in d.get("criteria", {}).values():
+            name = crit.get("conditions", {}).get("research") if crit.get("trigger") == f"{MODID}:research" else None
+            if name and name not in names:
+                errors.append(f"{path}: unknown research {name}")
+            elif name in unlocked:
+                errors.append(f"{path}: research {name} starts unlocked, so it never fires")
+        parent = d.get("parent")
+        if parent and not os.path.exists(os.path.join(adv_dir, parent.split(":")[1] + ".json")):
+            errors.append(f"{path}: unknown parent {parent}")
     artefact_dir = os.path.join(OUT, "data", MODID, "tags", "items", "artefacts")
     for f in os.listdir(artefact_dir):
         if f[:-5] not in names:

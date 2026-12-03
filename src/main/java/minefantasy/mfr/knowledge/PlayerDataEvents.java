@@ -68,6 +68,7 @@ public final class PlayerDataEvents {
 				player.getInventory().add(new ItemStack(MFRItems.RESEARCH_BOOK.get()));
 		}
 		MFRNetwork.syncPlayerData(player);
+		minefantasy.mfr.advancement.MFRTriggers.catchUp(player);
 	}
 
 	@SubscribeEvent

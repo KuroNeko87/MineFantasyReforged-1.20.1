@@ -57,6 +57,7 @@ public class MineFantasyReforged {
 				event.enqueueWork(() -> {
 					minefantasy.mfr.archery.ArcheryDispensers.register();
 					minefantasy.mfr.bomb.BombDispensers.register();
+					minefantasy.mfr.advancement.MFRTriggers.register();
 				}));
 		MFRNetwork.register();
 
