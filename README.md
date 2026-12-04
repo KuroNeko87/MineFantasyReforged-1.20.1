@@ -13,6 +13,9 @@ medieval combat.
 - Metallurgy material stats by thepigemperor2.
 - 1.20.1 port by KuroNeko87.
 
+The 1.20.1 code was written with AI assistance (Anthropic's Claude), directed and play-tested by KuroNeko87. Textures, sounds
+and design are the original MineFantasy Reforged team's.
+
 Textures, sounds, translations and recipe data are the original mod's. The Java code was rewritten for 1.20.1 from the
 original's code. Details in [NOTICE.txt](NOTICE.txt).
 

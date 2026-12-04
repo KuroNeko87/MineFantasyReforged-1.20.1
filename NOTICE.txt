@@ -16,5 +16,8 @@ The port's textures, sounds, language files and recipe/material data come from M
 Java code was rewritten for Minecraft 1.20.1 and is based on the original's code; source files carry
 the original attribution in their headers.
 
+The 1.20.1 code was written with AI assistance (Anthropic's Claude), directed and play-tested by
+KuroNeko87.
+
 Port changes: see PORTING.md and CHANGELOG.md in the source.
 This port is not made, endorsed or supported by TeamMFR. Report problems to the port, not to TeamMFR.
