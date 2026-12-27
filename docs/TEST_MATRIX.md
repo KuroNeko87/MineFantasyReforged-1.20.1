@@ -67,17 +67,21 @@ named `r5_*` are optional regression tests for findings fixed in R5 (expected to
 | FindingTests | R3-01 `r5_externalCrafterTool`, `r5_externalDamageRatio`; R3-02 `r5_flintAndSteelSalvage`; R3-03 `r5_armourWeightsSynced` | Item_Registry, salvage recipes | ⏳ expected failures confirmed 2026-12-27 (each with its own R5-PENDING message) |
 
 | NetworkTests | `researchPurchaseLegitimate`, `researchPurchaseRejected` (unknown, needs artefacts, skills missing, parent locked, pre-unlocked), `researchPurchaseRepeated` (20×), `researchPurchaseMalformed` (5000-character name: sender disconnected), `wrongDirectionRejected` (client-sent sync packets), `offhandRemovalLegitimate`, `offhandRemovalRejected` (stackable, empty), `offhandRemovalFullInventory` (dropped once), `offhandRemovalRepeated` (20×), `dodgeLegitimate`, `dodgeRejectedAndClamped` (heavy armour, directions ±100), `dodgeRepeated` (until stamina runs short), `loginSyncSent` (after the login packet), `reloadSyncSent` | ResearchRequestPacket + InformationBase.onPurchase, RemoveOffhandPacket, CombatMechanics.initDodge, StaminaBar.isStaminaAvailable | ⏳ new |
-| NetworkTests | R4-03, expected to fail until R5: `r5_researchOnServerThread`, `r5_offhandOnServerThread`, `r5_dodgeOnServerThread` (packet fed through the player's channel from another thread while the server thread waits), `r5_researchAfterDisconnect`, `r5_offhandAfterDisconnect`; R4-04: `r5_dodgeCostRounding` | as above | ⏳ new |
+| NetworkTests | R4-03, expected to fail until R5: `r5_researchOnServerThread`, `r5_offhandOnServerThread`, `r5_dodgeOnServerThread` (packet fed through the player's channel from another thread while the server thread waits), `r5_researchAfterDisconnect`, `r5_offhandAfterDisconnect` | as above | ⏳ new |
+| DodgeTests | R4-04, expected to fail until R5: `r5_dodgeCostMatrix` (15 armour combinations incl. mixed and bulk > 1 × 3 directions × shield × multipliers 1.0/1.5/0.7, bulk and can-dodge, cogwork suit), `r5_dodgeExactStamina` (exactly enough, 0.01 short), `r5_dodgeRepeatedFractional` | CombatMechanics.initDodge, ArmourCalculator.getTotalBulk, ItemWeaponMFR.tryPerformAbility, StaminaBar.isStaminaAvailable (model `reference/UpstreamDodge`) | ⏳ new |
 | RegressionTests | `mfr001_offhandCoolsInPlace` (real `Inventory.tick`), `mfr002_pileTakesOnlyWhatFits`, `mfr012_tanningRackTakesOnce`, `configChangesApply` (dodge cost multiplier, easy research; restored), `datapackAddsForgeFuel`, `optionalModsIsolated`; MFR-024 `r5_playerDataInvalidated` (expected to fail until R5) | POST_PORT_AUDIT validation steps; TileEntityTanningRack | ⏳ new |
 | WorkstationTests | `tanningFlow`: wrong tool, strokes = ⌈time / efficiency⌉, tool wear, save/reload mid-work, result | TileEntityTanningRack.interact | ⏳ new |
+| WorkstationTests | `forgeFuelParity` (10 fuels), `forgeHeatingSteps` (4 temperature × stack-size cases step by step, temperature drop, cooling back to the cold item) | MineFantasyItems fuel registrations; TileEntityForge.modifyItem (model `reference/UpstreamForge`) | ⏳ new |
+| WorkstationTests | `anvilWork`: non-hammer, left/right blow progress and quality balance, save/reload mid-work, upset, ruin (ingredients consumed, work reset), completion | TileEntityAnvil.tryCraft, upset, ruinCraft | ⏳ new |
+| CombatTests | `damageRatios`: every weapon item against its 1.12.2 class ratio; hammers and saws | ItemWeaponMFR ratio arrays, ItemHammer, ItemSaw | ⏳ new |
 
 Preflight check N (packet handlers on the game thread) is pending R4-03 for all 8 handlers; after R5 it becomes
 mandatory and stricter (handler body = context, `enqueueWork`, `setPacketHandled` only).
 
-Still to write before the consolidated R4 run: heating and cooling in the forge, anvil work (plan, hits, quality, hot
-output, interrupted work), carpenter and other manual stations (tool/tier/research checks, wrong tool, interruption),
-crucible and alloys, bloomery, big and blast furnace formation and output, combat and damage-type mitigation, stamina
-costs beyond dodging. Datapack overrides of built-in files need a pack above the mod's own data: covered by V10's
+Still to write before the consolidated R4 run: carpenter and other manual stations (tool/tier/research checks,
+interruption), crucible and alloys, bloomery, big and blast furnace formation and output, anvil result quality, armour
+mitigation per damage type, stamina costs beyond dodging. (Offline check: the 11 armour designs' protection, weight,
+bulk and cutting/blunt/piercing factors equal 1.12.2's ArmourDesign table.) Datapack overrides of built-in files need a pack above the mod's own data: covered by V10's
 `/datapack` switch and by R6 (example datapack against the release jar).
 
 ### Ponder compatibility (mandatory once RP is done, D-R2-02, D-R2-07)

@@ -75,7 +75,7 @@ Legend: OK = correct; R4-03 = runs on the Netty thread (approved release blocker
 |---|---|---|---|
 | R4-03 | High | All 8 handlers run on the Netty thread (§2). Extended: the client-side ordering defect for login, respawn and dimension-change syncs (§2.4) and the missing disconnect check for queued work (§1) are part of the same fix. | approved → R5, release blocker |
 | R4-02 | Low | SmithingData sync off-thread. | approved → R5, consolidated into R4-03, verified separately (V10 C-SMITH) |
-| R4-04 | Low | Dodge cost loses 1.12.2's integer rounding: 1.12.2 computes `int cost = (int)((15 or 10) * (bulk + 1))`, adds the integer shield cost, then `cost *= dodgeCostModifier` (rounded down again); the port keeps fractions (e.g. one medium piece, backward dodge: 18.75 instead of 18 before decay). | proposed for R5 (parity restoration), pending the maintainer's confirmation |
+| R4-04 | Low | Dodge cost loses 1.12.2's integer rounding (and the cogwork bulk of 5): 1.12.2 computes `int cost = (int)((15 or 10) * (bulk + 1))`, adds the integer shield cost, then `cost *= dodgeCostModifier` (rounded down again); the port keeps fractions (e.g. one medium piece, backward dodge: 18.75 instead of 18 before decay). | approved (D-R4-15) → R5 |
 
 No authority defect was found: no packet lets the client choose an item, slot, quantity, price, skill value or
 target. No rate limit or new restriction is proposed.
@@ -96,6 +96,11 @@ public void handle(Supplier<NetworkEvent.Context> context)
 }
 ```
 
+Client sync data that arrives before the client player exists (possible even when queued, e.g. a sync sent during
+login handling) is not dropped: `ClientPacketHandlers` keeps the latest player-data tag and applies it when the local
+player is created (D-R4-16). Queued server work holds no player reference beyond the lambda and re-checks
+`hasDisconnected()`.
+
 Client handlers queue a `DistExecutor` call into `ClientPacketHandlers`, which also takes over the static writes of
 `StaminaSyncPacket` and `BalancePacket`. Preflight check N then becomes mandatory and stricter: a handler body may
 contain only reading the context, `enqueueWork(...)` and `setPacketHandled(true)`, so no work can be added outside
@@ -114,6 +119,10 @@ the queued lambda later.
 | `/reload` reaches the client (smithing data; armour weights) | V10, datapack switched on the server | required; armour weights pending R3-03 |
 | Material sync across two servers with different material sets, singleplayer afterwards | V10 | pending R4-02/MFR-025 |
 | Packet floods (off-hand with vanilla hand swaps, research, dodges) and disconnect during a flood | V10 against a dedicated server; checked by item counts, stamina, research and the server log | required (consistency); passing before R5 does not prove safety, see below |
+
+Server exceptions found in V10 count as the expected R4-03 failure only when the exception type is a race exception
+(`ConcurrentModificationException`, index out of bounds), the reporting thread is a Netty IO thread and the stack
+passes through one of the three handlers' `handle` methods; any other exception fails V10 (D-R4-16).
 
 Real races are timing-dependent and may not show up in a given run, so the floods are a consistency check, not proof.
 Multiplayer safety rests on the thread-ownership tests plus the strict check N, not on the floods passing.

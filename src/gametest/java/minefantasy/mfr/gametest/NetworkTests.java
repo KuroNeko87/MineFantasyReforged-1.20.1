@@ -463,25 +463,6 @@ public final class NetworkTests {
 		});
 	}
 
-	/** R4-04: one medium armour piece, backward dodge: 1.12.2 rounds the cost down to whole points */
-	@GameTest(template = "empty")
-	public static void r5_dodgeCostRounding(GameTestHelper helper)
-	{
-		ServerPlayer player = Gt.serverPlayer(helper);
-		List<String> problems = new ArrayList<>();
-		player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-		float bulk = ArmourCalculator.getBulk(player);
-		if (ArmourCalculator.getWeightClass(player.getItemBySlot(EquipmentSlot.HEAD)) != ArmourDesign.WeightClass.MEDIUM)
-			problems.add("iron helmet is not medium armour here");
-		float upstream = UpstreamDodge.cost(bulk, false, (int) MFRConfig.getF(MFRConfig.STAMINA_DODGE_SHIELD_COST),
-				MFRConfig.getF(MFRConfig.STAMINA_DODGE_COST), 0);
-		float port = StaminaEvents.getDodgeCost(player, 0);
-		if (!Gt.near(port, upstream))
-			problems.add("bulk " + bulk + " backward dodge base cost " + port + ", 1.12.2 " + upstream);
-		Gt.remove(player);
-		Gt.pending(helper, "R4-04 dodge-rounding", problems);
-	}
-
 	@GameTest(template = "empty")
 	public static void r5_dodgeOnServerThread(GameTestHelper helper)
 	{

@@ -14,11 +14,30 @@ package minefantasy.mfr.gametest.reference;
  * if (offhand is a shield) cost += ConfigStamina.dodgeShieldCost;   // int
  * cost *= ConfigStamina.dodgeCostModifier;                           // float, compound assignment rounds down
  * </pre>
- * The result then goes through ItemWeaponMFR.tryPerformAbility, which applies the decay modifiers.
+ * The result then goes through ItemWeaponMFR.tryPerformAbility, which applies the decay modifiers. Bulk is
+ * ArmourCalculator.getTotalBulk: 5 while the player rides a cogwork suit, otherwise getEquipmentBulk (medium pieces
+ * count 1, heavy 2, light 0, divided by 4). A dodge happens only with bulk <= 1.
  */
 public final class UpstreamDodge {
 
 	private UpstreamDodge() {}
+
+	public static float totalBulk(boolean cogwork, int mediumPieces, int heavyPieces)
+	{
+		if (cogwork)
+			return 5F;
+		float bulk = 0F;
+		for (int i = 0; i < mediumPieces; i++)
+			bulk += 1;
+		for (int i = 0; i < heavyPieces; i++)
+			bulk += 2;
+		return bulk / 4;
+	}
+
+	public static boolean canDodge(float bulk)
+	{
+		return bulk <= 1.0F;
+	}
 
 	public static float cost(float bulk, boolean shield, int shieldCost, float modifier, int type)
 	{

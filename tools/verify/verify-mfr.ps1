@@ -23,6 +23,10 @@
                V3/V10 need -AcceptMinecraftEula: the test servers' eula.txt says eula=true, which accepts the
                Minecraft EULA (https://aka.ms/MinecraftEULA). Without it they are skipped. The client opens a game
                window for a few minutes; leave it alone until it closes itself.
+               Isolation: servers live in verification\<stamp>\server-a|b (own worlds, configs, ports 25611/25612,
+               checked free first), the client in the temporary clone (run\harness-client, its own options, saves
+               and logs; nothing under %APPDATA%\.minecraft or any launcher instance is read or written). Every
+               process started is stopped at the end, also after a failure; logs and crash reports are kept.
   Later milestones add integrations (V5) and datapacks (D-*).
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
@@ -81,20 +85,38 @@ function Get-NetVerdict([string[]] $lines) {
     PendingPass = @($lines | Where-Object { $_ -match '\[mfr-net\] R5-PENDING-PASSES ' })
   }
 }
-# exception blocks in a server log; a block whose stack names one of the three client-to-server handlers is the
-# approved finding R4-03 (handlers off the server thread), anything else is unexpected
+# Exception blocks in a server log. Expected (approved finding R4-03, handlers off the server thread) only when all of
+# these hold: the exception is one a data race produces (ConcurrentModificationException or an index-out-of-bounds
+# exception), the log line that reported it comes from a Netty IO thread, and the stack passes through the handle()
+# method of one of the three client-to-server handlers. Anything else, including other exceptions from the same
+# handlers, is unexpected.
 function Get-LogExceptions([string] $logPath) {
-  $expected = 0; $unexpected = New-Object System.Collections.Generic.List[string]
-  if (-not (Test-Path $logPath)) { return [pscustomobject]@{ Expected = 0; Unexpected = @("missing $logPath") } }
+  $expected = New-Object System.Collections.Generic.List[string]; $unexpected = New-Object System.Collections.Generic.List[string]
+  if (-not (Test-Path $logPath)) { return [pscustomobject]@{ Expected = @(); Unexpected = @("missing $logPath") } }
   $lines = @(Get-Content $logPath)
   for ($i = 0; $i -lt $lines.Count; $i++) {
-    if ($lines[$i] -match '(Exception|Error)(:|\s|$)' -and $lines[$i] -match '^(\S+\.)?\w+(Exception|Error)\b|Exception in server tick loop|Error executing task|Failed to handle packet|Encountered an unexpected exception') {
-      $block = ($lines[$i..([Math]::Min($i + 40, $lines.Count - 1))] -join "`n")
-      if ($block -match 'minefantasy\.mfr\.network\.(DodgePacket|RemoveOffhandPacket|ResearchPurchasePacket)') { $expected++ }
-      else { $unexpected.Add($lines[$i].Trim()) }
-    }
+    $line = $lines[$i]
+    $isTrace = $line -match '^(Caused by: )?([\w$]+\.)+\w*(Exception|Error)\b'
+    $isReport = $line -match 'Exception in server tick loop|Error executing task|Failed to handle packet|Encountered an unexpected exception'
+    if (-not ($isTrace -or $isReport)) { continue }
+    if ($isTrace -and $line.StartsWith('Caused by')) { continue }   # part of the block already counted
+    $header = ''
+    for ($j = $i; $j -ge [Math]::Max(0, $i - 3); $j--) { if ($lines[$j].StartsWith('[')) { $header = $lines[$j]; break } }
+    $end = [Math]::Min($i + 60, $lines.Count - 1); $k = $i + 1
+    while ($k -le $end -and ($lines[$k] -match '^\s+at |^\s+\.\.\.|^Caused by|^\s*$')) { $k++ }
+    $block = ($lines[$i..([Math]::Max($i, $k - 1))] -join "`n")
+    $raceType = $line -match '\b(java\.util\.ConcurrentModificationException|java\.lang\.(Array)?IndexOutOfBoundsException)\b'
+    $nettyThread = $header -match '\[Netty (Epoll )?Server IO #\d+/'
+    $handlerFrame = $block -match 'at minefantasy\.mfr\.network\.(DodgePacket|RemoveOffhandPacket|ResearchPurchasePacket)\.handle\('
+    if ($raceType -and $nettyThread -and $handlerFrame) { $expected.Add($line.Trim()) } else { $unexpected.Add($line.Trim()) }
+    $i = [Math]::Max($i, $k - 1)
   }
-  [pscustomobject]@{ Expected = $expected; Unexpected = @($unexpected) }
+  [pscustomobject]@{ Expected = @($expected); Unexpected = @($unexpected) }
+}
+# every process this run started, stopped in the main finally block whatever happened
+$script:spawned = New-Object System.Collections.Generic.List[object]
+function Test-PortFree([int] $port) {
+  try { $l = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $port); $l.Start(); $l.Stop(); return $true } catch { return $false }
 }
 function Invoke-Multiplayer($relJar) {
   $java = Join-Path $JavaHome 'bin\java.exe'
@@ -122,6 +144,8 @@ function Invoke-Multiplayer($relJar) {
     $defs = @(
       @{ Id = 'a'; Port = 25611; Steel = 7.25; Disable = $null },
       @{ Id = 'b'; Port = 25612; Steel = 3.5; Disable = 'bronze' })
+    $busy = @($defs | Where-Object { -not (Test-PortFree $_.Port) } | ForEach-Object { $_.Port })
+    if ($busy.Count -gt 0) { foreach ($id in 'V3', 'V4', 'V10') { Add-Result $id 'FAIL' "test ports in use: $($busy -join ', ') (another server running?)" }; return }
     $procs = @{}
     foreach ($d in $defs) {
       $dir = Join-Path $out "server-$($d.Id)"
@@ -149,6 +173,7 @@ function Invoke-Multiplayer($relJar) {
       $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=$($d.Id) `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
       $procs[$d.Id] = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+      $script:spawned.Add($procs[$d.Id])
     }
     Write-Log 'waiting for both release-jar servers'
     $deadline = (Get-Date).AddMinutes(6); $ready = @{}
@@ -180,8 +205,14 @@ function Invoke-Multiplayer($relJar) {
     $clientArgs = "/c gradlew.bat --no-daemon --console=plain runClient `"-PmfrHarnessOut=$clientResults`" -PmfrHarnessServers=localhost:25611,localhost:25612 -Pdev_farmersdelight= -Pdev_lso= -Pdev_bettercombat="
     $client = Start-Process -FilePath 'cmd.exe' -ArgumentList $clientArgs -WorkingDirectory $clone -PassThru -NoNewWindow `
       -RedirectStandardOutput (Join-Path $out 'V10-client.log') -RedirectStandardError (Join-Path $out 'V10-client.log.err')
+    $script:spawned.Add($client)
     if (-not $client.WaitForExit(30 * 60 * 1000)) { Write-Log 'client still running after 30 minutes: stopping it' 'Yellow'; Stop-Tree $client }
     foreach ($id in $procs.Keys) { if (-not $procs[$id].WaitForExit(90 * 1000)) { Stop-Tree $procs[$id] } }
+    # keep the client's own logs and crash reports (the clone is deleted at the end)
+    foreach ($sub in 'logs', 'crash-reports') {
+      $src = Join-Path $clone "run\harness-client\$sub"
+      if (Test-Path $src) { Copy-Item -Recurse -Force $src (Join-Path $out "client-$sub") }
+    }
 
     $lines = @()
     foreach ($f in @($clientResults, (Join-Path $out 'server-a\harness-results.txt'), (Join-Path $out 'server-b\harness-results.txt'))) {
@@ -198,7 +229,7 @@ function Invoke-Multiplayer($relJar) {
     $facts['V10 checks passed'] = $v.Pass.Count
     $facts['V10 expected failures awaiting R5'] = $v.Pending.Count
     $facts['V10 R5 checks that now pass'] = $v.PendingPass.Count
-    $facts['V10 server exceptions in R4-03 handlers (expected until R5)'] = $exA.Expected + $exB.Expected
+    $facts['V10 server exceptions matching R4-03 (race type, Netty thread, handler frame; expected until R5)'] = @($exA.Expected).Count + @($exB.Expected).Count
     if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0) {
       $why = @()
       if (-not $done) { $why += 'scenario did not finish' }
@@ -332,6 +363,14 @@ try {
 } catch {
   if ($_.Exception.Message -ne 'stop') { Add-Result 'ERROR' 'FAIL' $_.Exception.Message }
 } finally {
+  # no test process may outlive the run: the ones started here, then any Java process whose command line names this
+  # run's folders (the client JVM Gradle starts, the server JVMs). Gradle itself runs with --no-daemon.
+  foreach ($p in $script:spawned) { Stop-Tree $p }
+  try {
+    Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'javaw.exe'" |
+      Where-Object { $_.CommandLine -and ($_.CommandLine -like "*mfr-verify-$stamp*" -or $_.CommandLine -like "*verification\$stamp*") } |
+      ForEach-Object { Write-Log "stopping leftover test process $($_.ProcessId)" 'Yellow'; & taskkill.exe /T /F /PID $_.ProcessId 2>&1 | Out-Null }
+  } catch { Write-Log "could not check for leftover processes: $($_.Exception.Message)" 'Yellow' }
   if (-not $KeepClone -and (Test-Path $clone)) { try { Remove-Item -Recurse -Force $clone } catch { Write-Log "could not delete $clone" 'Yellow' } }
   $failed = @($results | Where-Object { $_.Status -eq 'FAIL' }).Count -gt 0
   $md = @("# Verification $stamp", '', "Overall: **$(if ($failed) { 'FAIL' } else { 'PASS' })**.", '', '| Check | Result | Detail |', '|---|---|---|')
