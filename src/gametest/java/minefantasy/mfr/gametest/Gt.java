@@ -7,11 +7,18 @@
 
 package minefantasy.mfr.gametest;
 
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Shared GameTest helpers. Every result is also logged with the marker "[mfr-gt]" so tools/verify/verify-mfr.ps1 can
@@ -53,6 +60,26 @@ public final class Gt {
 		for (String problem : problems)
 			LOG.info("[mfr-gt] R5-PENDING {}: {}", finding, problem);
 		helper.fail("R5-PENDING " + finding + ": " + problems.get(0));
+	}
+
+	/**
+	 * A server player that is really in the world, with a connection backed by an embedded channel: unlike
+	 * GameTestHelper.makeMockServerPlayerInLevel (a connection without a channel), Forge's networking can send it
+	 * packets. Remove it with {@link #remove} when the test is done.
+	 */
+	public static ServerPlayer serverPlayer(GameTestHelper helper)
+	{
+		ServerLevel level = helper.getLevel();
+		ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "mfr-gt-player"));
+		Connection connection = new Connection(PacketFlow.SERVERBOUND);
+		new EmbeddedChannel(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, player);
+		return player;
+	}
+
+	public static void remove(ServerPlayer player)
+	{
+		player.getServer().getPlayerList().remove(player);
 	}
 
 	public static boolean near(float actual, float expected)

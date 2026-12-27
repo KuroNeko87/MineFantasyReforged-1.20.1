@@ -13,6 +13,10 @@ Checks
   W  worldgen: placed features -> configured features, biome modifiers -> placed features
   G  global loot modifiers: every listed modifier has its file
   P  Ponder (once compat/ponder exists): every scene's schematic exists, scene texts exist
+  N  network: every packet handler hands its work to the game thread (NetworkEvent.Context#enqueueWork)
+
+Checks listed in PENDING belong to approved findings fixed in R5: their problems are printed as "pending <finding>"
+and do not fail the run; the entry is removed when the fix lands (then they fail like any other check).
 """
 import json
 import os
@@ -29,11 +33,15 @@ ASSETS = os.path.join(RES, "assets", MODID)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import convert_assets as ca  # noqa: E402
 
-errors, notes = [], []
+errors, notes, pending = [], [], []
+PENDING = {"N": "R4-03"}
 
 
 def err(code, msg):
-    errors.append(f"[{code}] {msg}")
+    if code in PENDING:
+        pending.append(f"[{code}] pending {PENDING[code]}: {msg}")
+    else:
+        errors.append(f"[{code}] {msg}")
 
 
 def rel(path):
@@ -236,11 +244,29 @@ if os.path.isdir(ponder_java):
 else:
     notes.append("Ponder: no compat/ponder package yet (check P inactive)")
 
+# ------------------------------------------------------------------------------------------------ N packet handlers
+handlers = 0
+for path, src in java_sources():
+    for m in re.finditer(r"void\s+handle\s*\(\s*Supplier<NetworkEvent\.Context>", src):
+        handlers += 1
+        start = src.index("{", m.end())
+        depth, end = 0, start
+        for i in range(start, len(src)):
+            depth += {"{": 1, "}": -1}.get(src[i], 0)
+            if depth == 0:
+                end = i
+                break
+        if "enqueueWork" not in src[start:end]:
+            err("N", f"{rel(path)}: handle() runs on the network thread (no enqueueWork)")
+notes.append(f"{handlers} packet handlers checked")
+
 # ------------------------------------------------------------------------------------------------ report
 notes.insert(0, f"{recipe_count} recipes, {len(LANG)} lang keys, {len(sounds_json)} sound events, "
                 f"{len(SERIALIZERS)} serializers, {len(KNOWLEDGE)} research entries, tools {len(TOOLS)}, skills {len(SKILLS) - 1}")
 for n in notes:
     print("preflight:", n)
+for p_ in pending:
+    print(p_)
 if errors:
     print("\n".join(errors))
     print(f"preflight: {len(errors)} error(s)")

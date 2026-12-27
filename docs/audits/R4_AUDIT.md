@@ -1,7 +1,7 @@
 # R4 audit: automated regression testing
 
-Date: 2026-12-27. Status: **in progress**: infrastructure and the first suites written and compiled offline; first
-device run (V2) pending. No gameplay code changed.
+Date: 2026-12-27. Status: **in progress**: infrastructure confirmed by the first device run; test defects from that run
+fixed; remaining suites being written. No gameplay code changed.
 
 ## 1. Infrastructure (D-R4-05, D-R4-06)
 | Part | What |
@@ -24,16 +24,35 @@ Offline pre-validation of the expectations (so the first run does not ask for av
 files run through a simulation of the port's loader match the 1.12.2 reference in all 64 materials; the 77 config
 defaults match statically. The block-entity round trip and the recipe round trip can only be judged by running them.
 
+### First run (verification 20261227-152845)
+The infrastructure works: templates load, the namespace runs, the log markers and the classification work (the
+classifier correctly called three failures unexpected). 13 tests: 6 passed (recipe round trip over 983 recipes,
+block-entity round trip over 46 block entities, heating thresholds of 20 metal bars, 77 config defaults, XP curve,
+weapon modifier); the 4 finding tests failed as expected, each with its own message. The 3 unexpected failures were
+test defects, now fixed:
+1. `upstreamMaterialProperties` expected Metallurgy's 33 materials without Metallurgy installed. 1.12.2 loads another
+   mod's materials only while that mod is loaded (`CustomMaterialRegistry`: `Loader.isModLoaded`), and so does the port;
+   the test now expects them only with the mod and checks that they are absent otherwise.
+2. `persistenceThroughCloning` used `makeMockPlayer` players; the clone handlers sync to the new player, which must be
+   a server player.
+3. `r5_addXpOneLevelPerCall` used `makeMockServerPlayerInLevel`, whose connection has no channel; Forge's network code
+   touches the channel when the player joins and when packets are sent. `Gt.serverPlayer` builds a server player whose
+   connection runs on an embedded channel, places it in the world and removes it afterwards.
+
 ## 3. Finding R4-01: skill XP carries over several levels
 1.12.2 `Skill.addXP` (constants/Skill.java): when XP reaches the bar's maximum, the skill gains **one** level and keeps
-the surplus in the bar; when XP drops below zero it loses **one** level; at the maximum level the call does nothing.
-The port's `SkillProgress.add` loops: one large grant can raise several levels at once, and negative XP at level 100
-lowers the level. Over many gains the total progression is the same (1.12.2 levels up again on the next gain while the
-surplus stays above the next bar), but a single large grant (skill books, high-XP recipes) levels faster in the port.
+the surplus in the bar; when XP drops below zero it loses **one** level and keeps the remainder (which can stay
+negative); at level 1 a negative bar stays negative; at level 100 the call does nothing, so the surplus of the last
+level-up stays in the bar. The port's `SkillProgress.add` loops over as many levels as the XP covers, clamps the bar at
+0 and empties it at level 100. (Correction to the first description: at level 100 both ignore XP; the difference there
+is only the emptied bar.) Over many gains the progression is similar; a single large grant (high-XP crafts, large
+rewards) levels much faster in the port. Skill books cannot show it: their random amount never covers two bars.
 
-Proposed R5 fix: restore the 1.12.2 rule (one level per call; no change at the maximum). It restores original
-progression behaviour; because it touches progression it is listed for the maintainer before R5 applies it.
-Regression test: `SkillTests.r5_addXpOneLevelPerCall`.
+Approved for R5 (D-R4-07): restore the 1.12.2 rule exactly. Reference: `reference/UpstreamSkill.java`, a line-for-line
+model of 1.12.2 `addXP`. Regression tests (expected to fail until R5, each named): several levels in one grant,
+repeated large grants, large negative grants, the level-1 boundary, 99→100 and XP at 100 after it, a high-XP craft,
+save/load and the sync packet with surplus XP. An offline simulation of both versions confirms all 7 differ today and
+that the four required cases (below the bar, exactly the bar, XP at 100 with an empty bar, skill books) already agree.
 
 ## 4. Material synchronization investigation (MFR-025, D-R4-03)
 **What the client uses.** 23 files read materials; the client-side uses are: item colours (tints), item names and
@@ -70,8 +89,9 @@ GameTests for the server side (datapack material added, overridden, removed, `/r
 ## 5. Other observations
 | ID | Class | Severity | Observation | Plan |
 |---|---|---|---|---|
-| R4-02 | defensive | Low | `SmithingData.SyncPacket.handle` replaces the client's lists on the network thread instead of the client thread (`enqueueWork`). | R5, with the material sync |
-| — | note | — | Wood craft time: 1.12.2 read `craft_time_modifier` as an integer before multiplying by 4; the port reads a float. Equal for every shipped wood (all whole numbers); a datapack wood with a fraction keeps it in the port. | accepted; documented in the datapack docs (R6) |
+| R4-02 | defensive | Low | `SmithingData.SyncPacket.handle` replaces the client's lists on the network thread instead of the client thread (`enqueueWork`). | R5, with the material sync (part of R4-03) |
+| R4-03 | defect | High | All 8 packet handlers run their work on the Netty thread instead of the game thread (`enqueueWork`): server-side inventory changes (off-hand removal), research purchases and dodges race with the tick on dedicated servers (lost updates, concurrent-modification crashes, possible duplication); client data is swapped while rendering reads it. Found while writing the sync tests. | R5 (bug fix, no gameplay change); static regression check: preflight N, pending R4-03 per handler |
+| — | intentional difference | — | Wood craft time: 1.12.2 read `craft_time_modifier` as an integer before multiplying by 4; the port reads a float. Equal for every shipped wood (all whole numbers); a datapack wood with a fraction keeps it (D-R4-10). | documented in the datapack docs (R6) |
 
 ## 6. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,

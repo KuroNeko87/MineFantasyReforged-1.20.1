@@ -55,14 +55,18 @@ named `r5_*` are optional regression tests for findings fixed in R5 (expected to
 
 | Suite (class) | Test | 1.12.2 reference | Status |
 |---|---|---|---|
-| RoundTripTests | `recipeNetworkRoundTrip`: every MineFantasy recipe through its network serializer, all bytes consumed, copy re-serializes identically | (port mechanism; R3 static check) | ✅ written, ⏳ first run |
-| RoundTripTests | `blockEntitySaveLoad`: every MineFantasy block entity (item in slot 0 where it has an item handler) saves, loads, saves the same | (port mechanism; R3 static check) | ✅ written, ⏳ first run |
-| MaterialParityTests | `upstreamMaterialProperties`: all 64 metals and woods (MFR and Metallurgy) | metal/wood_types.json + CustomMaterialFactory, MetalMaterial, WoodMaterial | ✅ written, ⏳ first run (offline simulation: 0 differences) |
-| MaterialParityTests | `upstreamHeatingThresholds`: workable/unstable of a bar of every metal | CustomMaterial.getHeatableStats | ✅ written, ⏳ first run |
-| ConfigParityTests | `upstreamConfigDefaults`: 77 options | Config* classes, RPGElements | ✅ written, ⏳ first run (offline: 0 differences) |
-| SkillTests | `levelXpCurve` (levels 1-100), `weaponModifier`, `persistenceThroughCloning` (research, skills, food data, stamina) | Skill.getLvlXP, RPGElements.getWeaponModifier, PlayerData persistence | ✅ written, ⏳ first run |
-| SkillTests | `r5_addXpOneLevelPerCall` (R4-01) | Skill.addXP | ✅ written, expected to fail until R5 |
-| FindingTests | `r5_externalCrafterTool`, `r5_externalDamageRatio` (R3-01), `r5_flintAndSteelSalvage` (R3-02), `r5_armourWeightsSynced` (R3-03) | Item_Registry, salvage recipes | ✅ written, expected to fail until R5 |
+| RoundTripTests | `recipeNetworkRoundTrip` (983 recipes) | (port mechanism; R3 static check) | ✅ 2026-12-27 |
+| RoundTripTests | `blockEntitySaveLoad` (46 block entities) | (port mechanism; R3 static check) | ✅ 2026-12-27 |
+| MaterialParityTests | `upstreamMaterialProperties`: the 31 MFR metals and woods, plus Metallurgy's 33 only while Metallurgy is installed (absent otherwise, as in 1.12.2) | metal/wood_types.json + CustomMaterialFactory, MetalMaterial, WoodMaterial, CustomMaterialRegistry | ❌ first run: test defect (expected Metallurgy's materials without the mod), fixed; rerun pending |
+| MaterialParityTests | `upstreamHeatingThresholds` (20 metal bars) | CustomMaterial.getHeatableStats | ✅ 2026-12-27 |
+| ConfigParityTests | `upstreamConfigDefaults` (77 options) | Config* classes, RPGElements | ✅ 2026-12-27 |
+| SkillTests | `levelXpCurve`, `weaponModifier` | Skill.getLvlXP, RPGElements.getWeaponModifier | ✅ 2026-12-27 |
+| SkillTests | `persistenceThroughCloning` | PlayerData persistence, MFR-009 | ❌ first run: test defect (mock players are not server players), fixed with real server players; rerun pending |
+| SkillTests | `xpBelowThreshold`, `xpExactlyThreshold`, `xpAtMaximumLevel`, `skillBookUses` (required; both versions agree) | Skill.addXP, ItemSkillBook | ⏳ new |
+| SkillTests | R4-01, expected to fail until R5: `r5_xpForSeveralLevels`, `r5_repeatedLargeGrants`, `r5_largeNegativeGrants`, `r5_minimumLevelBoundary`, `r5_maximumLevelBoundary`, `r5_highXpCraft`, `r5_surplusXpSaveAndSync` | Skill.addXP (line-for-line model `reference/UpstreamSkill.java`) | ⏳ new (offline simulation: all 7 differ from 1.12.2 today) |
+| FindingTests | R3-01 `r5_externalCrafterTool`, `r5_externalDamageRatio`; R3-02 `r5_flintAndSteelSalvage`; R3-03 `r5_armourWeightsSynced` | Item_Registry, salvage recipes | ⏳ expected failures confirmed 2026-12-27 (each with its own R5-PENDING message) |
+
+Preflight check N (packet handlers on the game thread) is pending R4-03 for all 8 handlers.
 
 Planned next (R4 continued): heating and cooling in the forge, anvil work (plan, hits, quality, hot output,
 interrupted work), manual crafting stations (tool/tier/research checks, wrong tool, interruption), crucible and alloys,

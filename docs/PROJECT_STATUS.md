@@ -1,8 +1,8 @@
 # Project status
 
-**Current state (2026-12-27): R4 in progress: GameTest infrastructure and the first suites written (V2 in the
-verification script); one new finding (R4-01). Material sync and the R3 findings approved for R5. Ponder: bundled,
-milestone RP.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
+**Current state (2026-12-27): R4 in progress: GameTest infrastructure confirmed on the device (first run), its test
+defects fixed, remaining suites being written. Findings R4-01 (approved) and R4-03 (packet threading) for R5.
+Ponder: bundled, milestone RP.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
 verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_REGISTER.md`, checks and results
 `TEST_MATRIX.md`, release steps `release/RELEASE_CHECKLIST.md`, milestone audits `audits/`.
 
@@ -13,7 +13,7 @@ verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_R
 | R2 | static tooling: preflight, inventories, bytecode boundary check, `verifyReleaseJar`, release artifacts, reproducible archives, verification script | ✅ complete (`audits/R2_AUDIT.md`; checkpoint 2026-12-27) |
 | R3 | parity and code audit against 1.12.2 (findings presented before any gameplay change) | ✅ static parity complete (`audits/R3_AUDIT.md`); mechanic values verified by R4's GameTests |
 | R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | 🔨 infrastructure and first suites (`audits/R4_AUDIT.md`) |
-| R5 | approved remediation: R3-01…04, MFR-024, material sync (MFR-025), R4-01 (if approved), Forge range | ⏳ |
+| R5 | approved remediation: R3-01…04, MFR-024, material sync (MFR-025) with R4-02, R4-01, R4-03; Forge range at release | ⏳ |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ⏳ |
 | RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07, plan approved D-R2-09); scenes per coverage matrix, checked against the post-R5 gameplay; compatibility PC-1…12; functional scene checks PF-1…7 | ⏳ approved; after R6, before R7 |
 | R7 | release candidate `1.20.1-1.0.0-rc.1` | ⏳ |
