@@ -1,17 +1,17 @@
 # Ponder integration
 
-Status: **not supported yet.** Approved on 2026-12-27 as a native, optional integration inside MineFantasy (decision
-D-R2-01), implemented in milestone RP before the first release candidate. Nothing ships yet and MineFantasy declares no
-Ponder dependency.
+Status: **not supported yet.** Approved on 2026-12-27 as a native integration inside MineFantasy, with Ponder and its
+runtime dependency Flywheel bundled through Forge's Jar-in-Jar (decisions D-R2-01, D-R2-07), implemented in milestone
+RP before the first release candidate. Nothing ships yet and MineFantasy declares no Ponder dependency.
 
 Architecture (decided):
-- MineFantasy works fully without Ponder, Flywheel or Create; Create never becomes a dependency.
-- Compile-only dependency on the official Ponder library; optional runtime dependency entries; registration through
-  Ponder's own plugin mechanism from client setup, only when the `ponder` mod is loaded.
-- All Ponder code in the client-only package `compat.ponder`; the bytecode boundary check enforces it.
-- No Ponder or Flywheel binaries inside MineFantasy; an installed Ponder (standalone, through Create or through another
-  mod) is used as it is.
+- Every player gets the scenes, without Create or any other mod. Create itself is never bundled or required.
+- Ponder and Flywheel travel as separate nested jars (Forge Jar-in-Jar), never merged into MineFantasy's classes. When
+  Create or another mod brings its own copy, Forge loads one copy: the highest version allowed by every mod.
+- Registration through Ponder's own plugin mechanism from client setup; all Ponder code in the client-only package
+  `compat.ponder`. Crafting, research, equipment, combat and progression never depend on Ponder.
+- A build without the bundled libraries stays possible (`-Pbundle_ponder=false`).
+- Licences: Ponder and Flywheel are MIT; their licence texts and notices ship with MineFantasy.
 
-Distribution: there is no official standalone Ponder download for players; Ponder comes with Create or with mods that
-embed it (issue R2-01). Details and the scene plan: [`../docs/audits/PONDER_FEASIBILITY.md`](../docs/audits/PONDER_FEASIBILITY.md).
+Details, the packaging plan and the scene plan: [`../docs/audits/PONDER_FEASIBILITY.md`](../docs/audits/PONDER_FEASIBILITY.md).
 JEI explains what a recipe requires; Ponder will demonstrate how to perform the process.

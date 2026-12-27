@@ -1,7 +1,8 @@
 # Project status
 
-**Current state (2026-12-27): R2 (static tooling) prepared offline; device checkpoint pending. Ponder approved as
-native optional integration (milestone RP); distribution limitation R2-01 reported.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
+**Current state (2026-12-27): R2 (static tooling): first device run found one false positive in `verifyReleaseJar`
+(fixed); checkpoint rerun pending. Ponder: native integration with Ponder and Flywheel bundled through Jar-in-Jar
+(D-R2-07), milestone RP.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
 verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_REGISTER.md`, checks and results
 `TEST_MATRIX.md`, release steps `release/RELEASE_CHECKLIST.md`, milestone audits `audits/`.
 
@@ -14,7 +15,7 @@ verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_R
 | R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | ⏳ |
 | R5 | approved remediation | ⏳ |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ⏳ |
-| RP | Ponder: native optional integration, no bundling (D-R2-01); scenes per coverage matrix; compatibility PC-1…8 | ⏳ approved; after R6, before R7 |
+| RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07); scenes per coverage matrix; compatibility PC-1…12 | ⏳ approved; after R6, before R7 |
 | R7 | release candidate `1.20.1-1.0.0-rc.1` | ⏳ |
 | R8 | public documentation and repository: install, integrations, datapacks, known limitations, contributing, security, issue templates; CI evaluation | ⏳ |
 | R9 | final `1.20.1-1.0.0` and publication (needs approval) | ⏳ |

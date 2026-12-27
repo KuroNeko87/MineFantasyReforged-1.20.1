@@ -35,14 +35,17 @@ Allowlist review (B2): the 11 entries in `IClientItemExtensions` anonymous class
 `Item#initializeClient`, which Forge calls only on the physical client; `MFRFoodItem#appendHoverText` calls
 `Screen.hasShiftDown()`, resolved only when a tooltip is built. A dedicated-server start (V3, R4) confirms both.
 
-## 4. Device checkpoint (pending)
-`tools/verify/verify-mfr.ps1` after committing R2: runs the Gradle tasks for the first time (`verifyReleaseJar`,
-`licenseHeaderCheck`, `releaseArtifacts`), the reproducibility comparison and the boundary check on the Gradle-built
-classes. Risk noted: ForgeGradle's `reobfJar` rewrites the jar; if it does not keep the reproducible settings,
-R-repro fails and the remedy goes into R2.
+## 4. Device checkpoint
+First run (2026-12-27, verification 20261227-144339): V0-jdk, S-assets, S-integration, S-preflight and S-inventory
+passed; `licenseHeaderCheck` passed (355 files); V1 failed in `verifyReleaseJar` on one probe: `getRecipeManager` is
+also JEI's `IJeiRuntime.getRecipeManager()`, which is never remapped (R2-03). The SRG check and the other probes
+passed. Fix (D-R2-08): the probes are now vanilla members called on vanilla owners only, confirmed from the compiled
+classes' method references. Rerun pending; it also runs the steps the failure skipped (R-release, R-repro, S-boundary
+on the Gradle classes). Risk still open: ForgeGradle's `reobfJar` rewrites the jar; if it does not keep the
+reproducible settings, R-repro fails and the remedy goes into R2.
 
 ## 5. Ponder
-Decision D-R2-01 (native optional integration, no bundling) recorded; milestone RP added before R7; Ponder added to
-preflight (P), boundary check (B1: Ponder, Flywheel, Create packages), test matrix (PC-1…8) and release checklist.
-Distribution check: no practical standalone Ponder for players (issue R2-01, `PONDER_FEASIBILITY.md` §6), reported
-to the maintainer before RP.
+Decision D-R2-01 (native integration) recorded; the distribution check found no practical standalone Ponder for
+players (R2-01, `PONDER_FEASIBILITY.md` §6); the maintainer then decided to bundle Ponder and Flywheel through
+Jar-in-Jar (D-R2-07). Packaging plan and precedents: `PONDER_FEASIBILITY.md` §7; coexistence verification: R2-04;
+compatibility matrix PC-1…12; release checklist updated. Implementation in milestone RP.

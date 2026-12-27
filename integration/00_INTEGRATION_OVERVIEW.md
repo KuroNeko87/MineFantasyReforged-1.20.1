@@ -19,14 +19,14 @@ The plan, findings and approved decisions are in [`../docs/INTEGRATION_ROADMAP.m
 | I4 | Legendary Survival Overhaul | built; no crash reported after the version-range fix (user, 2026-12-02) |
 | I5 | Better Combat | built and tested (user, 2026-12-02) |
 | I6 | Epic Fight | dropped (2026-12-02): one combat mod, Better Combat; see 06 |
-| I7 | Ponder | approved as native optional integration (D-R2-01); implemented in milestone RP; not supported yet (see 08) |
+| I7 | Ponder | approved: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07); milestone RP; not supported yet (see 08) |
 | M9 | Metallurgy 4: Reforged materials (data only) | built (M9a–M9c) |
 | I8 | Progression audit, matrices, final audit | done (2026-12-02), see 19; `tools/audit_integration.py` |
 
 ## Approved decisions (roadmap section 11)
 
 D1 JEI moves here; advancements, Metallurgy and repair kits become a separate M9. D2 order as above. D3 Ponder scenes
-only when a `ponder` mod is present, never bundled (confirmed by D-R2-01, see 08). D4 JEI shows unknown-research recipes with a lock, hiding is a
+only when a `ponder` mod is present, never bundled (replaced by D-R2-07: Ponder is bundled, see 08). D4 JEI shows unknown-research recipes with a lock, hiding is a
 client option. D5 one JEI stack per item plus a material subtype interpreter. D6 Farmer's Delight progression
 enforcement built, off by default. D7 Git checkpoints per milestone (see below). D8 the forge gets a lit/heat
 blockstate. D9 no extra survival temperature effect from carrying hot metal. D10 (void: I6 dropped). D11 these docs are filled in as milestones land.

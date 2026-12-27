@@ -1,8 +1,9 @@
 # Ponder feasibility study (R1)
 
-Status: investigation complete, 2026-12-27. **Decided (D-R2-01): native, optional integration inside MineFantasy,
-without bundling Ponder or Flywheel.** Implementation in milestone RP (before R7); until then Ponder is not supported.
-The distribution check requested with the decision is §6. Epic Fight stays deferred and is out of scope here.
+Status: 2026-12-27. **Decided (D-R2-01, D-R2-07): native integration inside MineFantasy, with Ponder and Flywheel
+bundled through Forge's Jar-in-Jar** (the first decision, without bundling, was reversed after the distribution check
+in §6). Implementation in milestone RP (before R7); until then Ponder is not supported. Packaging plan: §7. Epic Fight
+stays deferred and is out of scope here.
 
 Rule for the two tools, if Ponder is approved: **JEI explains what is required; Ponder demonstrates how to perform the
 process.**
@@ -142,6 +143,44 @@ scenes appear where Create or a Ponder-embedding mod is installed (configuration
 the Maven jars (PC-2); everyone else gets MineFantasy without scenes and without any error. The architecture itself is
 unaffected: the same code works with or without bundling, so the distribution choice can change later without code
 changes. Bundling is not reconsidered without the maintainer (D-R2-03).
+
+## 7. Packaging plan for RP (Jar-in-Jar)
+
+**Runtime dependency set (Forge 1.20.1).** Ponder-Forge's `mods.toml` requires only Forge, Minecraft and Flywheel
+`[1.0.0,2.0)` (client side). Its `catnip` utility package is inside the Ponder jar, not a separate artifact; its
+build's other libraries are compile-only or Fabric-only (night-config comes with Forge; Forge Config API Port and
+MixinExtras appear only in the Fabric build). Flywheel-Forge requires only Forge and Minecraft; Embeddium and Sodium
+are optional. So the set is **Ponder-Forge-1.20.1 + flywheel-forge-1.20.1** (to be confirmed from the downloaded jars'
+own `mods.toml` and any nested `META-INF/jarjar` in RP.1).
+
+**Precedents.**
+| Mod | How it packages Ponder / Flywheel |
+|---|---|
+| Create 6.0.x | Jar-in-Jar Ponder (pinned build) and Flywheel (`strictly [1.0,2.0)`); `mods.toml`: Ponder mandatory `[0.8,)` both sides, Flywheel mandatory `[1.0.0,2.0)` client |
+| Mekanism: Ponders 1.0.4 | Jar-in-Jar Ponder `[1.0.65,)` and Flywheel `[1.0.0,2.0)`; compiles against Ponder 1.0.92 |
+| Overgeared: Ponder 1.0.0 | 1.4 MB jar listing only Overgeared as a dependency, so it most likely embeds both; its metadata is read on the device in RP.1 (inspection only; nothing reused) |
+
+**Build.** ForgeGradle's `jarJar.enable()`; `jarJar` entries for both libraries with a range (lower bound: the oldest
+version providing the API MineFantasy uses, upper bound `2.0`) and a pinned build (current: Ponder 1.0.92, Flywheel
+1.0.6); the Jar-in-Jar output becomes the release jar (no classifier), with reobfuscation (`reobfJarJar`); the plain jar
+stays available, and `-Pbundle_ponder=false` builds a release jar without nested libraries (PC-12). `mods.toml`:
+`ponder` mandatory (both sides, as Create declares it) and `flywheel` mandatory on the client, both with the same
+ranges. Coexistence (R2-04): Forge selects one copy, the highest version inside every embedding mod's range, and stops
+with a dependency error when the ranges do not intersect; ranges stay as wide as the verified API allows.
+
+**Network.** Ponder's channel makes a server with Ponder refuse clients without it. With bundling, every MineFantasy
+client has Ponder, so MineFantasy servers and clients always match (PC-7, PC-8).
+
+**Licences.** Ponder: MIT ("Copyright (c) 2022 The Create Team"); Flywheel: MIT. Both permit redistribution with
+the copyright and permission notice; MIT has no source-availability requirement, and both libraries are
+GPL-compatible (and are aggregated as separate jars, not merged into MineFantasy). RP adds both licence texts to the
+jar (`META-INF/licenses/`) and the repository, names both in NOTICE.txt and the README, and `verifyReleaseJar` checks
+that they are present.
+
+**Release checks (RP).** `verifyReleaseJar` allows exactly the two nested jars, validates `META-INF/jarjar/metadata.json`
+(ids, ranges, pinned versions), rejects development artifacts (`-api`, `-dev`, sources, mapping jars), duplicate or
+shaded classes, and requires the licence files; R-repro covers the Jar-in-Jar output; SHA256SUMS covers the complete
+production jar.
 
 ## Sources
 - Ponder: `github.com/Creators-of-Create/Ponder` (branch `mc1.20.1/dev`), `maven.createmod.net`

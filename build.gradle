@@ -181,7 +181,9 @@ def verifyReleaseJar = tasks.register('verifyReleaseJar') {
             def classText = names.findAll { it.endsWith('.class') }.collect {
                 new String(zip.getInputStream(zip.getEntry(it)).bytes, 'ISO-8859-1')
             }.join('\n')
-            ['getRecipeManager', 'getBlockState', 'addFreshEntity', 'noOcclusion'].each {
+            // probes: vanilla members MineFantasy calls on vanilla owners (checked in the compiled classes); none is also a
+            // method of another mod's API (JEI's IJeiRuntime.getRecipeManager is never remapped, so that name cannot be one)
+            ['addFreshEntity', 'noOcclusion', 'getItemInHand', 'setBlockAndUpdate'].each {
                 if (classText.contains(it)) problems << "official (mojmap) name '${it}' still present: jar is not reobfuscated"
             }
             if (!(classText =~ /m_\d+_/)) problems << 'no SRG method names found: jar is not reobfuscated'
