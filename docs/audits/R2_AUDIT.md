@@ -1,6 +1,6 @@
 # R2 audit: static tooling and release engineering
 
-Date: 2026-12-27. Status: **offline checks pass; device checkpoint pending** (`tools/verify/verify-mfr.ps1`).
+Date: 2026-12-27. Status: **complete**: checkpoint passed (verification 20261227-145610).
 No gameplay change.
 
 ## 1. Scope
@@ -40,9 +40,9 @@ First run (2026-12-27, verification 20261227-144339): V0-jdk, S-assets, S-integr
 passed; `licenseHeaderCheck` passed (355 files); V1 failed in `verifyReleaseJar` on one probe: `getRecipeManager` is
 also JEI's `IJeiRuntime.getRecipeManager()`, which is never remapped (R2-03). The SRG check and the other probes
 passed. Fix (D-R2-08): the probes are now vanilla members called on vanilla owners only, confirmed from the compiled
-classes' method references. Rerun pending; it also runs the steps the failure skipped (R-release, R-repro, S-boundary
-on the Gradle classes). Risk still open: ForgeGradle's `reobfJar` rewrites the jar; if it does not keep the
-reproducible settings, R-repro fails and the remedy goes into R2.
+classes' method references. Rerun (20261227-145610, HEAD 35f7ec9): every check passed, including R-release, R-repro
+(identical SHA-256 over two clean builds, so `reobfJar` keeps the reproducible settings) and S-boundary on the
+Gradle-built classes.
 
 ## 5. Ponder
 Decision D-R2-01 (native integration) recorded; the distribution check found no practical standalone Ponder for

@@ -21,18 +21,18 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | S-integration | `tools/audit_integration.py`: compat isolation, optional dependencies, no bundled mods, coverage of weapon/armour data, conditioned compat recipes | Athenaeum V13 (source level) | ✅ |
 | S-privacy | public-tree audit: personal names, e-mail addresses, user paths, credentials, session links, AI-tool references other than the README line, local-only files | maintainer's `audit-public.ps1` | ✅ |
 | S-preflight | `tools/preflight.py`: recipe types, grid patterns and keys, tool/skill/dynamic names, research names (a typo would count as unlocked), tag references; lang format specifiers and keys used in Java, advancements, death messages, entities, subtitles; sound files; worldgen chain; loot modifiers; Ponder schematics (check P, active once `compat/ponder` exists) | Pyrotech `preflight.py` | ✅ |
-| S-inventory | `tools/inventory.py`: `audit/inventory/port.csv` (everything registered or shipped) and `parity_registry.csv` (1.12.2 names → port) | Pyrotech/Athenaeum `audit/*.csv` | ✅ generated; parity review in R3 (R2-02) |
+| S-inventory | `tools/inventory.py`: `audit/inventory/port.csv` (everything registered or shipped), `parity_registry.csv` (all 1.12.2 registry names → port) and `parity_review.csv` (every unmatched name classified) | Pyrotech/Athenaeum `audit/*.csv` | ✅ (R3: 0 open parity rows) |
 | S-boundary | `tools/audit_classes.py`: other mods' classes (JEI, FD, LSO, Better Combat, Ponder, Flywheel, Create, Epic Fight) only in `compat/<mod>/`; client classes in common code only in `@OnlyIn(CLIENT)` members or reviewed allowlist entries | Athenaeum V13 | ✅ |
 
 ### Build and release (device, verification script)
 | ID | Check | Reference | Status |
 |---|---|---|---|
 | V0-jdk | the script's JDK is a JDK 17; no `org.gradle.java.home` in committed files | Athenaeum V0-jdk | ✅ (R1 script); repeated in R4 |
-| V1 | `gradlew clean build` from a **clean checkout** (fresh clone outside the working folder) | Athenaeum V1 | ✅ |
-| R-jar | `verifyReleaseJar`: own classes only, no test code, no nested jars (from RP: exactly the bundled Ponder and Flywheel, with valid jar-in-jar metadata and their licence files), resource namespaces, expanded `mods.toml` and `pack.mcmeta`, LICENSE and NOTICE, no mandatory dependency but Forge/Minecraft (from RP: plus the bundled ones), SRG names | Athenaeum/Pyrotech `verifyReleaseJar` | ❌ first run 2026-12-27: false positive (R2-03), fixed; rerun at the R2 checkpoint |
-| R-release | `releaseArtifacts`: jar, sources jar, SHA256SUMS and SHA512SUMS | Athenaeum R-release | ⏳ task written (R2); device run at the R2 checkpoint |
-| R-repro | two clean builds give identical SHA-256 sums (reproducible archives) | Athenaeum D-A59 | ⏳ R2 checkpoint |
-| S-license | `licenseHeaderCheck`: every main source carries the attribution header | Athenaeum licence check | ✅ offline (355/355); Gradle task at the R2 checkpoint |
+| V1 | `gradlew clean build` from a **clean checkout** (fresh clone outside the working folder) | Athenaeum V1 | ✅ (verification script, every checkpoint) |
+| R-jar | `verifyReleaseJar`: own classes only, no test code, no nested jars (from RP: exactly the bundled Ponder and Flywheel, with valid jar-in-jar metadata and their licence files), resource namespaces, expanded `mods.toml` and `pack.mcmeta`, LICENSE and NOTICE, no mandatory dependency but Forge/Minecraft (from RP: plus the bundled ones), SRG names | Athenaeum/Pyrotech `verifyReleaseJar` | ✅ (2026-12-27, after the R2-03 fix) |
+| R-release | `releaseArtifacts`: jar, sources jar, SHA256SUMS and SHA512SUMS | Athenaeum R-release | ✅ |
+| R-repro | two clean builds give identical SHA-256 sums (reproducible archives) | Athenaeum D-A59 | ✅ |
+| S-license | `licenseHeaderCheck`: every main source carries the attribution header | Athenaeum licence check | ✅ |
 | F-version | final jar differs from the last candidate only in version strings | Athenaeum F-version/F-diff | ⏳ R9 |
 | F-publish | published jar downloaded again; checksum equals the validated artifact | D-R1-15 | ⏳ R9 |
 
@@ -50,17 +50,25 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | P-perf | tick-time baseline on a test world (optional, informational) | Athenaeum P-perf | ⏳ R4 (optional) |
 
 ### GameTests by MineFantasy system (R4)
-| Area | Planned coverage |
-|---|---|
-| Modular equipment and dynamic materials | material NBT on tools, weapons and armour survives save/load and item copy; material registry contents; disabled materials |
-| Research and skills | unlock, prerequisites, persistence over save/load, death (clone) and dimension change (MFR-024); skill XP gain |
-| Blacksmithing, heating, hammering | forge heat steps, heat gain and decay of hot items, anvil craft from plan to result with material and quality, quench |
-| Manual crafting | carpenter, tanner, kitchen bench, quern: tool, tier and research checks; wrong tool refused |
-| Multiblocks and furnaces | big furnace and blast furnace formation and break; bloomery and crucible processing; alloys |
-| Combat and damage classes | cutting, blunt and piercing mitigation by armour construction; stamina costs; parry |
-| Equipment persistence and duplication regressions | hot item in the off hand (MFR-001), taking from piles (MFR-002), tanning rack (MFR-012), persistent component flag |
-| Custom serializers | network round trip (`toNetwork` → `fromNetwork`) equals the JSON result for every recipe serializer |
-| Data and config | data maps load (fuels, heatables, carbon, blast fuels, armour weights, random drops); config defaults; loot modifiers; worldgen features registered; advancements parse |
+`src/gametest`, run by `gradlew runGameTestServer` (V2). Expected values from the 1.12.2 source (D-R4-05). Tests
+named `r5_*` are optional regression tests for findings fixed in R5 (expected to fail until then).
+
+| Suite (class) | Test | 1.12.2 reference | Status |
+|---|---|---|---|
+| RoundTripTests | `recipeNetworkRoundTrip`: every MineFantasy recipe through its network serializer, all bytes consumed, copy re-serializes identically | (port mechanism; R3 static check) | ✅ written, ⏳ first run |
+| RoundTripTests | `blockEntitySaveLoad`: every MineFantasy block entity (item in slot 0 where it has an item handler) saves, loads, saves the same | (port mechanism; R3 static check) | ✅ written, ⏳ first run |
+| MaterialParityTests | `upstreamMaterialProperties`: all 64 metals and woods (MFR and Metallurgy) | metal/wood_types.json + CustomMaterialFactory, MetalMaterial, WoodMaterial | ✅ written, ⏳ first run (offline simulation: 0 differences) |
+| MaterialParityTests | `upstreamHeatingThresholds`: workable/unstable of a bar of every metal | CustomMaterial.getHeatableStats | ✅ written, ⏳ first run |
+| ConfigParityTests | `upstreamConfigDefaults`: 77 options | Config* classes, RPGElements | ✅ written, ⏳ first run (offline: 0 differences) |
+| SkillTests | `levelXpCurve` (levels 1-100), `weaponModifier`, `persistenceThroughCloning` (research, skills, food data, stamina) | Skill.getLvlXP, RPGElements.getWeaponModifier, PlayerData persistence | ✅ written, ⏳ first run |
+| SkillTests | `r5_addXpOneLevelPerCall` (R4-01) | Skill.addXP | ✅ written, expected to fail until R5 |
+| FindingTests | `r5_externalCrafterTool`, `r5_externalDamageRatio` (R3-01), `r5_flintAndSteelSalvage` (R3-02), `r5_armourWeightsSynced` (R3-03) | Item_Registry, salvage recipes | ✅ written, expected to fail until R5 |
+
+Planned next (R4 continued): heating and cooling in the forge, anvil work (plan, hits, quality, hot output,
+interrupted work), manual crafting stations (tool/tier/research checks, wrong tool, interruption), crucible and alloys,
+bloomery, big and blast furnace formation and output, tanning, combat and damage-type mitigation, stamina costs,
+duplication regressions (MFR-001, -002, -012), config changes (set, wait for reload, check, restore), datapack additions
+and overrides, MFR-024, optional-dependency isolation, multiplayer sync (scripted client, V10).
 
 ### Ponder compatibility (mandatory once RP is done, D-R2-02, D-R2-07)
 Production jar (with its bundled Ponder and Flywheel) unless noted. Each configuration is checked from the logs and

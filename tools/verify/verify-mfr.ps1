@@ -10,8 +10,11 @@
                (build runs verifyReleaseJar and licenseHeaderCheck)
     R-release  build/release has the jar, the sources jar, SHA256SUMS and SHA512SUMS
     R-repro    `gradlew clean releaseArtifacts` a second time: both SHA256SUMS identical (reproducible archives)
+    V2         GameTests on a dedicated test server (`gradlew runGameTestServer`): required tests must pass; optional
+               tests named r5_* are regression tests for findings fixed in R5 and are expected to fail until then
+               ("R5-PENDING"); any other failure is unexpected
     S-boundary tools/audit_classes.py on the clone's compiled classes
-  Later milestones add GameTests (V2), dedicated server (V3), client (V4), integrations (V5) and datapacks (D-*).
+  Later milestones add the production-jar server (V3), client (V4), integrations (V5) and datapacks (D-*).
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 [-JavaHome <JDK 17>] [-KeepClone]
@@ -123,6 +126,31 @@ try {
     Set-Content -Path (Join-Path $out 'SHA256SUMS.second-build') -Value $sums2 -Encoding ASCII
     Add-Result 'R-repro' $(if ($rc -eq 0 -and $sums1 -eq $sums2) { 'PASS' } else { 'FAIL' }) $(if ($rc -ne 0) { "second build: gradle exit $rc" } elseif ($sums1 -eq $sums2) { 'two clean builds produced identical SHA-256 sums' } else { 'the two builds differ (SHA256SUMS vs SHA256SUMS.second-build)' })
   } else { Add-Result 'R-repro' 'SKIP' 'no release files from V1' }
+
+  # ------------------------------------------------------------ V2 GameTests (dedicated test server, development build)
+  $env:JAVA_HOME = $JavaHome
+  Write-Log 'running the GameTest server'
+  $rc = Invoke-Logged 'cmd.exe' '/c gradlew.bat --no-daemon --console=plain runGameTestServer' $clone 'V2-gametest.log'
+  $env:JAVA_HOME = $oldJavaHome
+  $gtLog = @(Get-Content (Join-Path $out 'V2-gametest.log')) + @(Get-Content (Join-Path $out 'V2-gametest.log.err') -ErrorAction SilentlyContinue)
+  $passes = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] PASS ' })
+  $fails = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] FAIL ' })
+  $pendingFail = @($gtLog | Where-Object { $_ -match '\(optional\) .* failed\. .*R5-PENDING' })
+  $pendingPass = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] R5-PENDING-PASSES ' })
+  $requiredFailed = @($gtLog | Where-Object { $_ -match ' failed! ' -and $_ -notmatch '\(optional\)' })
+  $optionalOther = @($gtLog | Where-Object { $_ -match '\(optional\) .* failed\. ' -and $_ -notmatch 'R5-PENDING' })
+  $summary = @($gtLog | Where-Object { $_ -match 'required tests (passed|failed)' }) | Select-Object -Last 1
+  $gtLog | Where-Object { $_ -match '\[mfr-gt\]|failed!|\(optional\)|GAME TESTS COMPLETE|required tests|optional tests' } | Set-Content -Path (Join-Path $out 'V2-gametest-results.txt') -Encoding UTF8
+  $facts['GameTests passed (marked)'] = $passes.Count
+  $facts['GameTests awaiting R5 (expected failures)'] = $pendingFail.Count
+  $facts['GameTests awaiting R5 that now pass'] = $pendingPass.Count
+  if (-not $summary) { Add-Result 'V2' 'FAIL' "no GameTest summary in the log (gradle exit $rc; V2-gametest.log)" }
+  elseif ($requiredFailed.Count -gt 0 -or $optionalOther.Count -gt 0) {
+    Add-Result 'V2' 'FAIL' "$($summary.Trim()); unexpected: $($requiredFailed.Count) required, $($optionalOther.Count) optional (V2-gametest-results.txt)"
+  } else {
+    $note = if ($pendingPass.Count -gt 0) { "; $($pendingPass.Count) R5 test(s) now pass: make them required" } else { '' }
+    Add-Result 'V2' $(if ($pendingPass.Count -gt 0) { 'WARN' } else { 'PASS' }) "$($summary.Trim()); $($passes.Count) passed, $($pendingFail.Count) expected failures awaiting R5$note"
+  }
 
   # ------------------------------------------------------------ S-boundary
   if ($pyExe) {

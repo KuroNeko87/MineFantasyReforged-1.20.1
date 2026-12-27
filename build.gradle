@@ -16,6 +16,15 @@ java {
     withSourcesJar()
 }
 
+// Source sets: main (the mod) + gametest (GameTests, their reference data and fixtures; part of the development mod
+// only, never published: the release jar is built from main alone and verifyReleaseJar checks it).
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
     copyIdeResources = true
@@ -31,12 +40,18 @@ minecraft {
             mods {
                 "${mod_id}" {
                     source sourceSets.main
+                    source sourceSets.gametest
                 }
             }
         }
         client {}
         server {
             args '--nogui'
+        }
+        // `gradlew runGameTestServer`: a dedicated test server that runs MineFantasy's GameTests and exits (exit code =
+        // failed required tests). Optional tests named r5_* wait for R5 fixes (docs/TEST_MATRIX.md).
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
         }
         data {
             args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')

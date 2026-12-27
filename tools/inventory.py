@@ -8,9 +8,9 @@ Writes audit/inventory/port.csv: everything the 1.20.1 port registers or ships, 
 (kind, id, source): items, blocks, block entities, entities, menus, sound events, recipe types and serializers,
 packets, config keys, research entries, advancements, recipes per type, data maps, worldgen features.
 
-With a 1.12.2 checkout it also writes audit/inventory/parity_registry.csv: every 1.12.2 item and block name, mapped
-through the port's rename table, with its status in the port (present / renamed / missing). R3 reviews every
-"missing" row (ported differently, dropped on purpose, or a parity gap).
+With a 1.12.2 checkout it also writes audit/inventory/parity_registry.csv: every 1.12.2 item model and blockstate name
+(= its registry names), mapped through the port's rename table, with its status in the port (present / renamed /
+missing). R3 classifies every "missing" row in audit/inventory/parity_review.csv.
 Exit code 0 always; the CSVs are the result (diffs show what a change added or removed).
 """
 import csv
@@ -111,11 +111,14 @@ for k, _, _ in rows:
 print("inventory: port.csv " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
 
 if len(sys.argv) > 1:
-    up = os.path.join(sys.argv[1], "src", "main", "java", "minefantasy", "mfr", "init")
+    # 1.12.2 registry names from its assets: every registered item has an item model, every block a blockstate
+    # (literal names in the Java code miss the generated ones and the prefixes constructors add)
+    up = os.path.join(sys.argv[1], "src", "main", "resources", "assets", MODID)
     names = set()
-    for f, kind in (("MineFantasyItems.java", "item"), ("MineFantasyBlocks.java", "block")):
-        for n in re.findall(r'new \w+\(\s*"([a-z0-9_]+)"', read(os.path.join(up, f))):
-            names.add((kind, n))
+    for sub, kind in (("models/item", "item"), ("blockstates", "block")):
+        for f in os.listdir(os.path.join(up, sub)):
+            if f.endswith(".json"):
+                names.add((kind, f[:-5]))
     port_ids = reg.ids
     out, status_count = [], {}
     for kind, n in sorted(names):
@@ -132,3 +135,43 @@ if len(sys.argv) > 1:
         w.writerow(["kind", "id_1.12.2", "id_1.20.1", "status"])
         w.writerows(out)
     print("inventory: parity_registry.csv " + ", ".join(f"{k} {v}" for k, v in sorted(status_count.items())))
+
+    # R3 classification of every "missing" row (audit/inventory/parity_review.csv)
+    MAPPED = {  # 1.12.2 name -> how the port provides it (reviewed in R3)
+        "spawn_dragon": "renamed: dragon_spawn_egg",
+        "spawn_hound": "renamed: hound_spawn_egg",
+        "spawn_minotaur": "renamed: minotaur_spawn_egg",
+        "spawn_cogwork": "dropped on purpose: cogwork suits are not mobs (PORTING.md M7)",
+        "world_gen_flag": "renamed: world_gen_marker",
+        "spanner": "not a registry entry: the 1.12.2 tool-type name (model shared by the spanners); port: standard/ornate/dragonforged_spanner",
+        "spyglass_small": "one item: spyglass (length set by sneak-right-click; 1.12.2 metadata variants)",
+        "spyglass_medium": "one item: spyglass (length set by sneak-right-click; 1.12.2 metadata variants)",
+        "spyglass_long": "one item: spyglass (length set by sneak-right-click; 1.12.2 metadata variants)",
+    }
+    up_java = []
+    for dirpath, _, files in os.walk(os.path.join(sys.argv[1], "src", "main", "java")):
+        for f in files:
+            if f.endswith(".java"):
+                up_java.append(read(os.path.join(dirpath, f)))
+    up_java = "\n".join(up_java)
+    up_lang = read(os.path.join(up, "lang", "en_us.lang"))
+    review, rc = [], {}
+    for kind, old, new, status in out:
+        if status != "missing":
+            continue
+        n = old.split(":", 1)[1]
+        if n in MAPPED:
+            verdict = MAPPED[n]
+        elif f'"{n}"' in up_java:
+            verdict = "OPEN: registered in 1.12.2, not found in the port"
+        elif re.search(rf"^(item|tile)\.{re.escape(n)}\.name=", up_lang, re.M):
+            verdict = "never registered in 1.12.2 (lang entry only; code commented out or removed)"
+        else:
+            verdict = "not a 1.12.2 registry entry (model variant, render model or unused asset)"
+        rc[verdict.split(":")[0]] = rc.get(verdict.split(":")[0], 0) + 1
+        review.append((kind, old, verdict))
+    with open(os.path.join(OUT, "parity_review.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["kind", "id_1.12.2", "verdict"])
+        w.writerows(review)
+    print("inventory: parity_review.csv " + ", ".join(f"{k} {v}" for k, v in sorted(rc.items())))
