@@ -439,8 +439,11 @@ public final class WorkstationTests {
 				fillGrid(anvil, recipe);
 				anvil.updateCraftingData();
 				progress.setFloat(anvil, recipe.getTime() - 0.1F);
-				// a left blow subtracts leftHit: start at target + leftHit to end on +target
-				balance.setFloat(anvil, target + leftHit.getFloat(anvil));
+				// a left blow subtracts leftHit: start at target + leftHit to end on +target. The model gets the balance the
+				// anvil really ends on, (target + leftHit) - leftHit in float, not the decimal target
+				float left = leftHit.getFloat(anvil);
+				balance.setFloat(anvil, target + left);
+				float finalBalance = (target + left) - left;
 				lastHit.setLong(anvil, -100L);
 				player.getMainHandItem().setDamageValue(0);
 				anvil.tryCraft(player, false);
@@ -450,18 +453,18 @@ public final class WorkstationTests {
 					problems.add("balance " + target + ": no result");
 					continue;
 				}
-				float expectedQuality = minefantasy.mfr.gametest.reference.UpstreamAnvil.quality(target);
+				float expectedQuality = minefantasy.mfr.gametest.reference.UpstreamAnvil.quality(finalBalance);
 				float quality = minefantasy.mfr.tool.ToolHelper.getQuality(out);
 				boolean qualitySet = out.hasTag() && out.getTag().contains(ToolHelper.QUALITY_TAG);
 				if (expectedQuality >= 0F && !Gt.near(quality, expectedQuality))
 					problems.add("balance " + target + ": quality " + quality + ", 1.12.2 " + expectedQuality);
-				int expectedDamage = minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(target) ? 0
-						: (int) (minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(target) * out.getMaxDamage());
+				int expectedDamage = minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(finalBalance) ? 0
+						: (int) (minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(finalBalance) * out.getMaxDamage());
 				if (out.getDamageValue() != expectedDamage)
 					problems.add("balance " + target + ": durability damage " + out.getDamageValue() + ", 1.12.2 " + expectedDamage);
 				boolean inferior = out.hasTag() && out.getTag().getBoolean(ToolHelper.INFERIOR_TAG);
-				boolean expectedInferior = !minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(target)
-						&& minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(target) > 0.5F;
+				boolean expectedInferior = !minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(finalBalance)
+						&& minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(finalBalance) > 0.5F;
 				if (inferior != expectedInferior)
 					problems.add("balance " + target + ": inferior " + inferior + ", 1.12.2 " + expectedInferior);
 				if (expectedQuality < 0F && qualitySet && Gt.near(quality, 200F))

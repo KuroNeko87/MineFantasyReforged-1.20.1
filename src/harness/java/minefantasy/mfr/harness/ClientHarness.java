@@ -535,9 +535,17 @@ public final class ClientHarness {
 			int swords = clientSwords();
 			HarnessLog.check("flood-client-view", swords == 1 ? List.of() : List.of("client shows " + swords + " iron swords, expected 1"),
 					"client inventory agrees");
+			// diagnostics for a disagreement: both sides' slots, then the client again after a full resend
+			HarnessLog.info("client slots flood: " + ServerHarness.slotList(mc().player.getInventory()));
+			mc().player.connection.sendCommand("mfrharness slots flood");
+			mc().player.connection.sendCommand("mfrharness resync");
 			return true;
 		});
 		wait("flood-expect-settle", 20);
+		add("flood-after-resync", 5, () -> {
+			HarnessLog.info("client slots after resync: " + ServerHarness.slotList(mc().player.getInventory()) + " (" + clientSwords() + " iron swords)");
+			return true;
+		});
 	}
 
 	/** A burst of requests, then leave at once; rejoin and check that nothing was lost or doubled */

@@ -151,7 +151,31 @@ All build, release, V3 and V4 checks passed; V2 had 2 required failures, V10 6 f
 
 Also withdrawn after re-reading 1.12.2: R4-05 (plate-and-fall rule targeted a design no item used).
 
-## 10. Next in R4
+## 10. Combined R4 run 3 (verification 20261227-174417), classified
+
+All build, release, V3 and V4 checks passed. V2: 2 required failures; V10: 1 failed check.
+
+| Class | Items |
+|---|---|
+| Passed | 48 GameTests, including the now-required thread tests; V10: every check except one (joins, login/respawn/dimension syncs, all 5 client thread probes, `/reload`, the research and stamina flood checks on the server, the sword kept once across a mid-flood disconnect, no stale data on server B, singleplayer defaults) |
+| Expected failures awaiting R5 | as in run 2 (each with its own message) |
+| New implementation defect (candidate, root cause being confirmed) | **R4-10**: after the flood of off-hand removals interleaved with vanilla hand swaps, the server holds exactly one sword (check passed) but the client shows two. See §11 |
+| Test defects (fixed) | `anvilResultQuality`, balance 0.12: the model used the decimal target, while the anvil ends on (0.12 + leftHit) − leftHit in float arithmetic, a hair under 0.12, which moves 1.12.2's integer step down by one (damage 2 instead of 4). The model now takes the balance the anvil really ends on |
+| Environment | `bloomeryRun`: sky light 0 at the test position after the 74 blocks above it were removed and 40 ticks passed, so the GameTest world gives these positions no sky light at all; an asynchronous light delay would have cleared within that time. Not an implementation defect: the bloomery's sky condition is the same as 1.12.2's (`canSeeSky` at ignition and every tick). The test now records what was above, checks carbon, time per ore and smelting directly, and states in its summary that ignition under sky isn't exercised in the GameTest world |
+
+## 11. Findings R4-06…R4-10 in detail
+
+| | R4-06 mythic armour vs magic | R4-07 blast furnace without crucible | R4-08 big furnace without heater | R4-09 hoe hit cost | R4-10 client ghost item (new) |
+|---|---|---|---|---|---|
+| 1.12.2 | `getMagicArmorClass` keeps the full armour class against magic damage > 1 when `material.isMythic` | result not taken by a crucible: dropped only if "Hardcore Ingots" is on and 1 in 3; otherwise lost | heat −4 per tick with no floor; progress keeps adding the (negative) heat | `ItemTool` (pickaxe, axe, shovel) 10, sword 5, other items 2; `ItemHoe` is not an `ItemTool`, so 2 | n/a (found by the V10 flood) |
+| 1.20.1 port | armour gives 0 against magic | same with the option on (the default); with it off, everything is dropped | heat stops at 0 | every `DiggerItem` 10, and in 1.20.1 `HoeItem` is a `DiggerItem` | server inventory right; client shows an extra copy of the item |
+| Root cause | `isMythic` is only ever set from `BaseMaterial.isMythic`, which defaults to false and is never set: no 1.12.2 armour had it | port rewrite of the output path | port added `Math.max(0, …)` | 1.20.1 class hierarchy | suspected: `Inventory.placeItemBackInInventory(stack)` sends its own slot packet, outside the menu's change tracking. If a hand swap moves the item again before the next menu sync, the menu believes the client is already up to date and never corrects it. Next run logs both sides' slots and a full resend to confirm |
+| In play | none (never active) | none with default settings; with the option off, 1.12.2 destroyed all output | only while a loaded furnace lacks its heater: in 1.12.2 progress sinks further the longer that lasts, so a reconnected furnace stalls for a long time | a hoe hit costs 5× the stamina | visual only, until the client's inventory is resent (relog, dimension change); can mislead or confuse clicks |
+| Original behaviour was | unused code | probably unintended (losing everything when the option that "reduces" ingots is off) | an active defect | incidental to the class hierarchy, but real and active | — |
+| Recommendation | no change; withdraw like R4-05 | keep the port; document as an intended difference (defaults identical) | keep the port; document as an intended difference (defect fix) | restore 1.12.2: exclude hoes from the digging-tool cost | fix in R5 once confirmed: put the item back without the raw packet and let the menu sync it |
+| Effort | none | docs only | docs only | ~15 min plus one case in `StaminaTests.hitCosts` | ~30 min; regression: V10 flood check and the off-hand GameTests |
+
+## 12. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

@@ -74,6 +74,8 @@ public final class ServerHarness {
 		event.getDispatcher().register(Commands.literal("mfrharness").requires(source -> source.hasPermission(2))
 				.then(Commands.literal("reset")
 						.then(Commands.argument("research", StringArgumentType.word()).executes(ServerHarness::reset)))
+				.then(Commands.literal("slots").then(Commands.argument("id", StringArgumentType.word()).executes(ServerHarness::slots)))
+				.then(Commands.literal("resync").executes(ServerHarness::resync))
 				.then(Commands.literal("expect").then(Commands.argument("id", StringArgumentType.word())
 						.then(Commands.literal("count").then(Commands.argument("item", ResourceLocationArgument.id())
 								.then(Commands.argument("n", IntegerArgumentType.integer(0)).executes(ServerHarness::expectCount))))
@@ -102,6 +104,32 @@ public final class ServerHarness {
 		player.inventoryMenu.broadcastChanges();
 		HarnessLog.info("server " + SERVER_ID + ": reset");
 		return 1;
+	}
+
+	/** Diagnostics: the non-empty inventory slots as the server sees them (0-35 main, 36-39 armour, 40 off-hand) */
+	private static int slots(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		HarnessLog.info("server " + SERVER_ID + " slots " + StringArgumentType.getString(context, "id") + ": " + slotList(player.getInventory()));
+		return 1;
+	}
+
+	/** Diagnostics: resend the whole inventory menu to the client, as vanilla does when it suspects a desync */
+	private static int resync(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		player.inventoryMenu.sendAllDataToRemote();
+		HarnessLog.info("server " + SERVER_ID + ": inventory resent");
+		return 1;
+	}
+
+	public static String slotList(net.minecraft.world.entity.player.Inventory inventory)
+	{
+		StringBuilder out = new StringBuilder();
+		for (int i = 0; i < inventory.getContainerSize(); i++)
+			if (!inventory.getItem(i).isEmpty())
+				out.append(i).append('=').append(ForgeRegistries.ITEMS.getKey(inventory.getItem(i).getItem()).getPath()).append('x').append(inventory.getItem(i).getCount()).append(' ');
+		return out.length() == 0 ? "(empty)" : out.toString().trim();
 	}
 
 	private static int expectCount(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
