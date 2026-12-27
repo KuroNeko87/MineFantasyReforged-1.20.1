@@ -93,7 +93,24 @@ GameTests for the server side (datapack material added, overridden, removed, `/r
 | R4-03 | defect | High | All 8 packet handlers run their work on the Netty thread instead of the game thread (`enqueueWork`): server-side inventory changes (off-hand removal), research purchases and dodges race with the tick on dedicated servers (lost updates, concurrent-modification crashes, possible duplication); client data is swapped while rendering reads it. Found while writing the sync tests. | R5 (bug fix, no gameplay change); static regression check: preflight N, pending R4-03 per handler |
 | — | intentional difference | — | Wood craft time: 1.12.2 read `craft_time_modifier` as an integer before multiplying by 4; the port reads a float. Equal for every shipped wood (all whole numbers); a datapack wood with a fraction keeps it (D-R4-10). | documented in the datapack docs (R6) |
 
-## 6. Next in R4
+## 6. Network packet audit and multiplayer harness (D-R4-13, D-R4-14)
+
+The checkpoint review made R4-03 a release blocker and asked for a full audit of the 8 packets. Result
+(`R4_NETWORK_AUDIT.md`): no authority or validation defect (the client never chooses an item, slot, quantity, price or
+skill value; direction and decoding are enforced by Forge); R4-03 confirmed along each handler's whole path and
+extended by the client-side ordering defect (login, respawn and dimension-change syncs can be lost) and the missing
+disconnect check for queued work; new parity finding R4-04 (dodge cost rounding).
+
+Tests written: `NetworkTests` (GameTests; packets delivered through a player's real connection from another thread),
+`RegressionTests` (MFR-001, -002, -012, config changes, datapack addition, MFR-024, optional isolation),
+`WorkstationTests.tanningFlow`, and the harness for V3/V4/V10 (release-jar servers, scripted client). None has run
+yet; results come with the consolidated R4 run.
+
+Test-integrity notes: the GameTest world's default game mode is creative, which the stamina system skips, so test
+players are now switched to survival; test players are not ticked by a connection, so tests that need inventory ticks
+run vanilla's `Inventory.tick` themselves.
+
+## 7. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

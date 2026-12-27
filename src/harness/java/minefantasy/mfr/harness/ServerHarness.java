@@ -1,0 +1,151 @@
+/*==============================================================================
+ = This file is part of MineFantasy Reforged (1.20.1 port) - verification harness (development only, never released)
+ = Original source: https://github.com/TeamMFR/MineFantasyReforged
+ = Original authors: AnonymousProductions (MineFantasy 2), TeamMFR
+ = This code is licensed under GNU GPLv3
+ =============================================================================*/
+
+package minefantasy.mfr.harness;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import minefantasy.mfr.knowledge.PlayerData;
+import minefantasy.mfr.network.MFRNetwork;
+import minefantasy.mfr.stamina.Stamina;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Server half of the harness, on a dedicated server running the release jar. Each server gets an id
+ * (-Dmfr.harness.server=a|b); a joining player is made operator and given research "harness_seed_&lt;id&gt;" before the
+ * mod's own login sync runs, so the client can check that the login sync arrived. The client drives the scenario
+ * through /mfrharness; results go to this server's results file.
+ */
+public final class ServerHarness {
+
+	private static final String SERVER_ID = System.getProperty("mfr.harness.server", "x");
+
+	private ServerHarness() {}
+
+	@SubscribeEvent
+	public static void started(ServerStartedEvent event)
+	{
+		HarnessLog.info("server " + SERVER_ID + " started");
+	}
+
+	/** Highest priority: before the mod's own login handler sends the player data */
+	@SubscribeEvent(priority = EventPriority.HIGHEST)
+	public static void login(PlayerEvent.PlayerLoggedInEvent event)
+	{
+		if (!(event.getEntity() instanceof ServerPlayer player))
+			return;
+		player.getServer().getPlayerList().op(player.getGameProfile());
+		PlayerData.get(player).addResearch(seed());
+		HarnessLog.info("server " + SERVER_ID + ": " + player.getGameProfile().getName() + " joined, seeded " + seed());
+	}
+
+	private static String seed()
+	{
+		return "harness_seed_" + SERVER_ID;
+	}
+
+	@SubscribeEvent
+	public static void commands(RegisterCommandsEvent event)
+	{
+		event.getDispatcher().register(Commands.literal("mfrharness").requires(source -> source.hasPermission(2))
+				.then(Commands.literal("reset")
+						.then(Commands.argument("research", StringArgumentType.word()).executes(ServerHarness::reset)))
+				.then(Commands.literal("expect").then(Commands.argument("id", StringArgumentType.word())
+						.then(Commands.literal("count").then(Commands.argument("item", ResourceLocationArgument.id())
+								.then(Commands.argument("n", IntegerArgumentType.integer(0)).executes(ServerHarness::expectCount))))
+						.then(Commands.literal("research").then(Commands.argument("name", StringArgumentType.word())
+								.executes(ServerHarness::expectResearch)))
+						.then(Commands.literal("stamina").executes(ServerHarness::expectStamina)))));
+	}
+
+	/** Empty inventory, an iron sword in the off-hand, full stamina, the given research removed (and synced) */
+	private static int reset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		player.getInventory().clearContent();
+		player.containerMenu.setCarried(ItemStack.EMPTY);
+		for (ItemEntity entity : player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(32)))
+			entity.discard();
+		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
+		Stamina.refill(player);
+		PlayerData.get(player).removeResearch(StringArgumentType.getString(context, "research"));
+		MFRNetwork.syncPlayerData(player);
+		player.inventoryMenu.broadcastChanges();
+		HarnessLog.info("server " + SERVER_ID + ": reset");
+		return 1;
+	}
+
+	private static int expectCount(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		String id = StringArgumentType.getString(context, "id");
+		ResourceLocation itemId = ResourceLocationArgument.getId(context, "item");
+		Item item = ForgeRegistries.ITEMS.getValue(itemId);
+		int expected = IntegerArgumentType.getInteger(context, "n");
+		int held = 0;
+		for (List<ItemStack> list : List.of(player.getInventory().items, player.getInventory().armor, player.getInventory().offhand))
+			for (ItemStack stack : list)
+				if (stack.is(item))
+					held += stack.getCount();
+		if (player.containerMenu.getCarried().is(item))
+			held += player.containerMenu.getCarried().getCount();
+		int dropped = 0;
+		for (ItemEntity entity : player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(32)))
+			if (entity.getItem().is(item))
+				dropped += entity.getItem().getCount();
+		List<String> problems = new ArrayList<>();
+		if (held + dropped != expected)
+			problems.add(itemId + ": " + held + " held + " + dropped + " dropped, expected " + expected);
+		HarnessLog.check(SERVER_ID + "-" + id, problems, itemId + " x" + expected);
+		return 1;
+	}
+
+	private static int expectResearch(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		String id = StringArgumentType.getString(context, "id");
+		String name = StringArgumentType.getString(context, "name");
+		List<String> problems = new ArrayList<>();
+		if (!PlayerData.get(player).hasResearch(name))
+			problems.add("research " + name + " missing on the server");
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "research " + name);
+		return 1;
+	}
+
+	private static int expectStamina(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		String id = StringArgumentType.getString(context, "id");
+		float value = Stamina.getValue(player);
+		float max = Stamina.getMax(player);
+		List<String> problems = new ArrayList<>();
+		if (Float.isNaN(value) || value < 0F || value > max)
+			problems.add("stamina " + value + " outside 0.." + max);
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "stamina " + value + "/" + max);
+		return 1;
+	}
+}

@@ -23,7 +23,16 @@ sourceSets {
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
         runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
+    // Verification harness (tools/verify/verify-mfr.ps1, V3/V4/V10): a separate mod, mfr_testharness, that drives the
+    // multiplayer checks. Development and verification only: never published.
+    harness {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
 }
+
+// `gradlew runClient -PmfrHarnessOut=<file>` turns the development client into the scripted harness client
+def harnessClient = project.hasProperty('mfrHarnessOut')
 
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
@@ -44,7 +53,19 @@ minecraft {
                 }
             }
         }
-        client {}
+        client {
+            if (harnessClient) {
+                workingDirectory project.file('run/harness-client')
+                property 'mfr.harness.role', 'client'
+                property 'mfr.harness.out', project.property('mfrHarnessOut').toString()
+                property 'mfr.harness.servers', (project.findProperty('mfrHarnessServers') ?: 'localhost:25611,localhost:25612').toString()
+                mods {
+                    mfr_testharness {
+                        source sourceSets.harness
+                    }
+                }
+            }
+        }
         server {
             args '--nogui'
         }
@@ -127,6 +148,25 @@ tasks.named('jar', Jar).configure {
     from('LICENSE') { into 'META-INF' }
     from('NOTICE.txt') { into 'META-INF' }
     finalizedBy 'reobfJar'
+}
+
+// The harness as a mod jar for the release-jar servers of the verification script (reobfuscated like a release).
+// Never published: not part of build, releaseArtifacts or the checksums.
+tasks.register('harnessJar', Jar) {
+    description = 'Builds the verification harness mod (tools/verify). Never published.'
+    archiveBaseName = 'mfr-verification-harness'
+    archiveVersion = '1'
+    destinationDirectory = layout.buildDirectory.dir('harness')
+    from sourceSets.harness.output
+    finalizedBy 'reobfHarnessJar'
+}
+reobf {
+    harnessJar {}
+}
+if (harnessClient) {
+    afterEvaluate {
+        tasks.named('runClient').configure { dependsOn sourceSets.harness.classesTaskName }
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

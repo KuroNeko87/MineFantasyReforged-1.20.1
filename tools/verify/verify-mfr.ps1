@@ -14,14 +14,26 @@
                tests named r5_* are regression tests for findings fixed in R5 and are expected to fail until then
                ("R5-PENDING"); any other failure is unexpected
     S-boundary tools/audit_classes.py on the clone's compiled classes
-  Later milestones add the production-jar server (V3), client (V4), integrations (V5) and datapacks (D-*).
+    V3         the RELEASE jar on two real Forge dedicated servers (Forge installed once from maven.minecraftforge.net
+               into verification\cache; -ForgeVersion picks the version), each with the verification harness mod
+    V4         the development client starts and reaches the title screen
+    V10        scripted client (harness) against both servers, then a new singleplayer world: login/respawn/dimension
+               syncs, thread probes for the 5 client-bound packets, /reload propagation, packet floods and a disconnect
+               during one, two different server material sets; server logs scanned for exceptions
+               V3/V10 need -AcceptMinecraftEula: the test servers' eula.txt says eula=true, which accepts the
+               Minecraft EULA (https://aka.ms/MinecraftEULA). Without it they are skipped. The client opens a game
+               window for a few minutes; leave it alone until it closes itself.
+  Later milestones add integrations (V5) and datapacks (D-*).
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 [-JavaHome <JDK 17>] [-KeepClone]
+      [-AcceptMinecraftEula] [-ForgeVersion 47.3.0]
 #>
 param(
   [string] $JavaHome = (Join-Path $PSScriptRoot '..\..\..\jdk-17-dev'),
-  [switch] $KeepClone
+  [switch] $KeepClone,
+  [switch] $AcceptMinecraftEula,
+  [string] $ForgeVersion = '47.3.0'
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -51,6 +63,155 @@ function Get-LastLine([string] $logName) {
   $log = Join-Path $out $logName
   if (Test-Path $log) { $l = @(Get-Content $log | Where-Object { $_.Trim() }); if ($l.Count) { return $l[-1] } }
   return ''
+}
+
+function Write-Utf8([string] $path, [string] $text) {
+  New-Item -ItemType Directory -Force -Path (Split-Path $path) | Out-Null
+  [IO.File]::WriteAllText($path, $text)   # UTF-8 without BOM: Minecraft, Gson and NightConfig read it as is
+}
+function Stop-Tree($proc) {
+  if ($proc -and -not $proc.HasExited) { & taskkill.exe /T /F /PID $proc.Id 2>&1 | Out-Null }
+}
+# classifies [mfr-net] lines like V2: FAIL = unexpected, R5-PENDING = expected (approved finding), R5-PENDING-PASSES = WARN
+function Get-NetVerdict([string[]] $lines) {
+  [pscustomobject]@{
+    Pass = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS ' })
+    Fail = @($lines | Where-Object { $_ -match '\[mfr-net\] FAIL ' })
+    Pending = @($lines | Where-Object { $_ -match '\[mfr-net\] R5-PENDING ' })
+    PendingPass = @($lines | Where-Object { $_ -match '\[mfr-net\] R5-PENDING-PASSES ' })
+  }
+}
+# exception blocks in a server log; a block whose stack names one of the three client-to-server handlers is the
+# approved finding R4-03 (handlers off the server thread), anything else is unexpected
+function Get-LogExceptions([string] $logPath) {
+  $expected = 0; $unexpected = New-Object System.Collections.Generic.List[string]
+  if (-not (Test-Path $logPath)) { return [pscustomobject]@{ Expected = 0; Unexpected = @("missing $logPath") } }
+  $lines = @(Get-Content $logPath)
+  for ($i = 0; $i -lt $lines.Count; $i++) {
+    if ($lines[$i] -match '(Exception|Error)(:|\s|$)' -and $lines[$i] -match '^(\S+\.)?\w+(Exception|Error)\b|Exception in server tick loop|Error executing task|Failed to handle packet|Encountered an unexpected exception') {
+      $block = ($lines[$i..([Math]::Min($i + 40, $lines.Count - 1))] -join "`n")
+      if ($block -match 'minefantasy\.mfr\.network\.(DodgePacket|RemoveOffhandPacket|ResearchPurchasePacket)') { $expected++ }
+      else { $unexpected.Add($lines[$i].Trim()) }
+    }
+  }
+  [pscustomobject]@{ Expected = $expected; Unexpected = @($unexpected) }
+}
+function Invoke-Multiplayer($relJar) {
+  $java = Join-Path $JavaHome 'bin\java.exe'
+  $env:JAVA_HOME = $JavaHome
+  try {
+    # the harness mod for the servers (reobfuscated like a release; never published)
+    $rc = Invoke-Logged 'cmd.exe' '/c gradlew.bat --no-daemon --console=plain harnessJar' $clone 'V10-harness-build.log'
+    $harnessJar = Get-ChildItem (Join-Path $clone 'build\harness') -Filter '*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($rc -ne 0 -or -not $harnessJar) { foreach ($id in 'V3', 'V4', 'V10') { Add-Result $id 'FAIL' "harness jar not built (gradle exit $rc; V10-harness-build.log)" }; return }
+
+    # Forge dedicated server, installed once per version into verification\cache
+    $mcForge = "1.20.1-$ForgeVersion"
+    $cache = Join-Path $repo "verification\cache\forge-$mcForge-server"
+    $argsFile = "libraries\net\minecraftforge\forge\$mcForge\win_args.txt"
+    if (-not (Test-Path (Join-Path $cache $argsFile))) {
+      New-Item -ItemType Directory -Force -Path $cache | Out-Null
+      $installer = Join-Path $cache "forge-$mcForge-installer.jar"
+      Write-Log "downloading the Forge $mcForge installer (once; kept in verification\cache)"
+      Invoke-WebRequest -UseBasicParsing -Uri "https://maven.minecraftforge.net/net/minecraftforge/forge/$mcForge/forge-$mcForge-installer.jar" -OutFile $installer
+      $rc = Invoke-Logged $java "-jar `"$installer`" --installServer `"$cache`"" $cache 'V3-forge-install.log'
+    }
+    if (-not (Test-Path (Join-Path $cache $argsFile))) { Add-Result 'V3' 'FAIL' "Forge $mcForge server install failed (V3-forge-install.log)"; Add-Result 'V4' 'SKIP' 'no servers'; Add-Result 'V10' 'SKIP' 'no servers'; return }
+
+    $metalJson = Get-Content (Join-Path $clone 'src\main\resources\assets\minefantasyreforged\materials\minefantasyreforged\metal_types.json') -Raw | ConvertFrom-Json
+    $defs = @(
+      @{ Id = 'a'; Port = 25611; Steel = 7.25; Disable = $null },
+      @{ Id = 'b'; Port = 25612; Steel = 3.5; Disable = 'bronze' })
+    $procs = @{}
+    foreach ($d in $defs) {
+      $dir = Join-Path $out "server-$($d.Id)"
+      New-Item -ItemType Directory -Force -Path (Join-Path $dir 'mods') | Out-Null
+      # the installed libraries are shared through a directory junction (no copy, no admin rights needed)
+      New-Item -ItemType Junction -Path (Join-Path $dir 'libraries') -Target (Join-Path $cache 'libraries') | Out-Null
+      Copy-Item $relJar.FullName (Join-Path $dir 'mods')
+      Copy-Item $harnessJar.FullName (Join-Path $dir 'mods')
+      Write-Utf8 (Join-Path $dir 'eula.txt') "eula=true`n"
+      Write-Utf8 (Join-Path $dir 'server.properties') ("server-port=$($d.Port)`nonline-mode=false`nenforce-secure-profile=false`nlevel-name=world`n" +
+        "spawn-protection=0`nview-distance=6`nsimulation-distance=6`ndifficulty=peaceful`nspawn-monsters=false`nmax-players=4`n" +
+        "motd=MFR verification server $($d.Id)`nsync-chunk-writes=false`n")
+      # material set: steel's hardness overridden (config folder source, read before the jar's own definitions)
+      $steel = $metalJson.metal_material | Where-Object { $_.name -eq 'steel' } | Select-Object -First 1
+      $steel.properties.hardness = $d.Steel
+      $override = [ordered]@{ mod = 'minefantasyreforged'; metal_material = @($steel) }
+      Write-Utf8 (Join-Path $dir 'config\minefantasyreforged\custom\materials\minefantasyreforged\metal_types.json') ($override | ConvertTo-Json -Depth 10)
+      if ($d.Disable) { Write-Utf8 (Join-Path $dir 'config\minefantasyreforged-common.toml') "[materials]`n`tdisabled = [`"$($d.Disable)`"]`n" }
+      if ($d.Id -eq 'a') {
+        $pack = Join-Path $dir 'world\datapacks\mfr_harness_reload'
+        Write-Utf8 (Join-Path $pack 'pack.mcmeta') '{"pack": {"pack_format": 15, "description": "MFR verification: reload probe"}}'
+        Write-Utf8 (Join-Path $pack 'data\mfr_harness\minefantasyreforged\forge_fuels\kelp.json') '{"ingredient": {"item": "minecraft:dried_kelp_block"}, "duration": 123, "temperature": 456, "lights": false}'
+        Write-Utf8 (Join-Path $pack 'data\mfr_harness\minefantasyreforged\armour_weights\turtle.json') '{"entries": [{"item": "minecraft:turtle_helmet", "weight": 9.0, "class": "heavy"}]}'
+      }
+      $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=$($d.Id) `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
+      $procs[$d.Id] = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
+        -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+    }
+    Write-Log 'waiting for both release-jar servers'
+    $deadline = (Get-Date).AddMinutes(6); $ready = @{}
+    while ((Get-Date) -lt $deadline -and $ready.Count -lt $defs.Count) {
+      Start-Sleep -Seconds 3
+      foreach ($d in $defs) {
+        $log = Join-Path $out "server-$($d.Id)\logs\latest.log"
+        if (-not $ready.ContainsKey($d.Id) -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Done \(' -Quiet)) { $ready[$d.Id] = $true }
+        if ($procs[$d.Id].HasExited -and -not $ready.ContainsKey($d.Id)) { $deadline = Get-Date }
+      }
+    }
+    $v3Problems = @()
+    foreach ($d in $defs) {
+      $log = Join-Path $out "server-$($d.Id)\logs\latest.log"
+      if (-not $ready.ContainsKey($d.Id)) { $v3Problems += "server $($d.Id) did not start (server-$($d.Id)\logs, stdout.log)" }
+      elseif (Select-String -Path $log -Pattern 'Missing or unsupported mandatory dependencies|ModLoadingException|Failed to load' -Quiet) { $v3Problems += "server $($d.Id): mod loading errors in latest.log" }
+    }
+    if ($v3Problems.Count -gt 0) {
+      Add-Result 'V3' 'FAIL' ($v3Problems -join '; ')
+      foreach ($p in $procs.Values) { Stop-Tree $p }
+      Add-Result 'V4' 'SKIP' 'servers not running'; Add-Result 'V10' 'SKIP' 'servers not running'; return
+    }
+    Add-Result 'V3' 'PASS' "release jar $($relJar.Name) loaded on two Forge $mcForge dedicated servers"
+
+    # the scripted development client
+    $clientResults = Join-Path $out 'V10-client-results.txt'
+    Write-Utf8 (Join-Path $clone 'run\harness-client\options.txt') "onboardAccessibility:false`npauseOnLostFocus:false`ntutorialStep:none`njoinedFirstServer:true`nskipMultiplayerWarning:true`nrenderDistance:6`n"
+    Write-Log 'starting the scripted client (a game window opens; leave it alone until it closes)'
+    $clientArgs = "/c gradlew.bat --no-daemon --console=plain runClient `"-PmfrHarnessOut=$clientResults`" -PmfrHarnessServers=localhost:25611,localhost:25612 -Pdev_farmersdelight= -Pdev_lso= -Pdev_bettercombat="
+    $client = Start-Process -FilePath 'cmd.exe' -ArgumentList $clientArgs -WorkingDirectory $clone -PassThru -NoNewWindow `
+      -RedirectStandardOutput (Join-Path $out 'V10-client.log') -RedirectStandardError (Join-Path $out 'V10-client.log.err')
+    if (-not $client.WaitForExit(30 * 60 * 1000)) { Write-Log 'client still running after 30 minutes: stopping it' 'Yellow'; Stop-Tree $client }
+    foreach ($id in $procs.Keys) { if (-not $procs[$id].WaitForExit(90 * 1000)) { Stop-Tree $procs[$id] } }
+
+    $lines = @()
+    foreach ($f in @($clientResults, (Join-Path $out 'server-a\harness-results.txt'), (Join-Path $out 'server-b\harness-results.txt'))) {
+      if (Test-Path $f) { $lines += @(Get-Content $f) }
+    }
+    $lines | Set-Content -Path (Join-Path $out 'V10-results.txt') -Encoding UTF8
+    $v = Get-NetVerdict $lines
+    $started = @($v.Pass | Where-Object { $_ -match ' client-start ' }).Count -gt 0
+    Add-Result 'V4' $(if ($started) { 'PASS' } else { 'FAIL' }) $(if ($started) { 'development client reached the title screen' } else { 'client never reached the title screen (V10-client.log)' })
+    $exA = Get-LogExceptions (Join-Path $out 'server-a\logs\latest.log')
+    $exB = Get-LogExceptions (Join-Path $out 'server-b\logs\latest.log')
+    $unexpected = @($exA.Unexpected) + @($exB.Unexpected)
+    $done = @($lines | Where-Object { $_ -match '\[mfr-net\] DONE' }).Count -gt 0
+    $facts['V10 checks passed'] = $v.Pass.Count
+    $facts['V10 expected failures awaiting R5'] = $v.Pending.Count
+    $facts['V10 R5 checks that now pass'] = $v.PendingPass.Count
+    $facts['V10 server exceptions in R4-03 handlers (expected until R5)'] = $exA.Expected + $exB.Expected
+    if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0) {
+      $why = @()
+      if (-not $done) { $why += 'scenario did not finish' }
+      if ($v.Fail.Count -gt 0) { $why += "$($v.Fail.Count) failed check(s)" }
+      if ($unexpected.Count -gt 0) { $why += "$($unexpected.Count) unexpected server exception(s), first: $($unexpected[0])" }
+      Add-Result 'V10' 'FAIL' (($why -join '; ') + ' (V10-results.txt, server-a/b\logs)')
+    } else {
+      $note = if ($v.PendingPass.Count -gt 0) { "; $($v.PendingPass.Count) R5 check(s) now pass: make them required" } else { '' }
+      Add-Result 'V10' $(if ($v.PendingPass.Count -gt 0) { 'WARN' } else { 'PASS' }) "$($v.Pass.Count) passed, $($v.Pending.Count) expected failures awaiting R5$note"
+    }
+  } finally {
+    $env:JAVA_HOME = $oldJavaHome
+  }
 }
 
 $gitExe = (Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
@@ -150,6 +311,16 @@ try {
   } else {
     $note = if ($pendingPass.Count -gt 0) { "; $($pendingPass.Count) R5 test(s) now pass: make them required" } else { '' }
     Add-Result 'V2' $(if ($pendingPass.Count -gt 0) { 'WARN' } else { 'PASS' }) "$($summary.Trim()); $($passes.Count) passed, $($pendingFail.Count) expected failures awaiting R5$note"
+  }
+
+  # ------------------------------------------------------------ V3 / V4 / V10 release-jar servers and the scripted client
+  $relJar = Get-ChildItem -Path $rel -Filter '*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'sources' } | Select-Object -First 1
+  if (-not $AcceptMinecraftEula) {
+    foreach ($id in 'V3', 'V4', 'V10') { Add-Result $id 'SKIP' 'run with -AcceptMinecraftEula to include the server and client checks' }
+  } elseif (-not $relJar) {
+    foreach ($id in 'V3', 'V4', 'V10') { Add-Result $id 'SKIP' 'no release jar from V1' }
+  } else {
+    Invoke-Multiplayer $relJar
   }
 
   # ------------------------------------------------------------ S-boundary

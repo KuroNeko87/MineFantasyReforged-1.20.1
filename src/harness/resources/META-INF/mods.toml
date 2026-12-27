@@ -1,0 +1,17 @@
+# Verification harness for MineFantasy Reforged. Development and verification only: never part of a release.
+modLoader="javafml"
+loaderVersion="[47,)"
+license="GNU GPLv3"
+
+[[mods]]
+modId="mfr_testharness"
+version="1"
+displayName="MFR verification harness"
+description='''Drives the multiplayer checks of the MineFantasy Reforged verification script. Does nothing unless started with -Dmfr.harness.role. Never distributed.'''
+
+[[dependencies.mfr_testharness]]
+    modId="minefantasyreforged"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

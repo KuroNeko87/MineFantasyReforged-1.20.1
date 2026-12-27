@@ -40,10 +40,10 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | ID | Check | Reference | Status |
 |---|---|---|---|
 | V2 | GameTests (`src/gametest`, never in the jar) | Pyrotech 279 GameTests | ⏳ R4 |
-| V3 | dedicated server starts and stops cleanly with MineFantasy alone (world creation, structures, save) | Athenaeum V3 | ⏳ R4 |
-| V4 | client starts to the title screen and into a world, no errors in the log | Athenaeum V4 | ⏳ R4 |
+| V3 | the **release jar** on two Forge dedicated servers (installed from maven.minecraftforge.net into `verification\cache`, `-ForgeVersion` selectable for the Forge range), with the verification harness mod; start without mod-loading errors | Athenaeum V3 | ⏳ R4 (written; needs `-AcceptMinecraftEula`) |
+| V4 | development client reaches the title screen (harness check `client-start`); joining worlds is covered by V10 | Athenaeum V4 | ⏳ R4 (written) |
 | V5 | each optional mod alone and all together, server and client (JEI, Farmer's Delight, LSO, Better Combat + libraries; Epic Fight installed: no crash) | Athenaeum CS-optional | ⏳ R4 |
-| V10 | scripted client against a dedicated server (join, sync of player data, research and stamina, disconnect/reconnect) | Athenaeum V10 | ⏳ R4 (evaluate scope) |
+| V10 | scripted client (`src/harness`, mod `mfr_testharness`, never released) against both release-jar servers, then a new singleplayer world: login/respawn/dimension syncs; thread probes for the 5 client-bound packets; `/reload` through `/datapack disable/enable` (forge fuel, armour weight); packet floods (off-hand removal with vanilla hand swaps, research, dodges) and a disconnect during one, checked by item counts, stamina, research and server-log exceptions; two server material sets (steel 7.25 / 3.5, bronze disabled on B) and the client's own set afterwards. Details: `audits/R4_NETWORK_AUDIT.md` §5 | Athenaeum V10 | ⏳ R4 (written; needs `-AcceptMinecraftEula`) |
 | V11 | screenshots of every MineFantasy screen and the JEI categories | Athenaeum V11, Pyrotech J-jei | ⏳ R4 |
 | J-jei | JEI categories registered with expected recipe counts; locked-research display | Pyrotech J-jei | ⏳ R4 |
 | CS-install | production jar on a clean server from the official Forge installer, and in a clean client instance | Athenaeum CS-install / production client check | ⏳ R7 |
@@ -66,13 +66,19 @@ named `r5_*` are optional regression tests for findings fixed in R5 (expected to
 | SkillTests | R4-01, expected to fail until R5: `r5_xpForSeveralLevels`, `r5_repeatedLargeGrants`, `r5_largeNegativeGrants`, `r5_minimumLevelBoundary`, `r5_maximumLevelBoundary`, `r5_highXpCraft`, `r5_surplusXpSaveAndSync` | Skill.addXP (line-for-line model `reference/UpstreamSkill.java`) | ⏳ new (offline simulation: all 7 differ from 1.12.2 today) |
 | FindingTests | R3-01 `r5_externalCrafterTool`, `r5_externalDamageRatio`; R3-02 `r5_flintAndSteelSalvage`; R3-03 `r5_armourWeightsSynced` | Item_Registry, salvage recipes | ⏳ expected failures confirmed 2026-12-27 (each with its own R5-PENDING message) |
 
-Preflight check N (packet handlers on the game thread) is pending R4-03 for all 8 handlers.
+| NetworkTests | `researchPurchaseLegitimate`, `researchPurchaseRejected` (unknown, needs artefacts, skills missing, parent locked, pre-unlocked), `researchPurchaseRepeated` (20×), `researchPurchaseMalformed` (5000-character name: sender disconnected), `wrongDirectionRejected` (client-sent sync packets), `offhandRemovalLegitimate`, `offhandRemovalRejected` (stackable, empty), `offhandRemovalFullInventory` (dropped once), `offhandRemovalRepeated` (20×), `dodgeLegitimate`, `dodgeRejectedAndClamped` (heavy armour, directions ±100), `dodgeRepeated` (until stamina runs short), `loginSyncSent` (after the login packet), `reloadSyncSent` | ResearchRequestPacket + InformationBase.onPurchase, RemoveOffhandPacket, CombatMechanics.initDodge, StaminaBar.isStaminaAvailable | ⏳ new |
+| NetworkTests | R4-03, expected to fail until R5: `r5_researchOnServerThread`, `r5_offhandOnServerThread`, `r5_dodgeOnServerThread` (packet fed through the player's channel from another thread while the server thread waits), `r5_researchAfterDisconnect`, `r5_offhandAfterDisconnect`; R4-04: `r5_dodgeCostRounding` | as above | ⏳ new |
+| RegressionTests | `mfr001_offhandCoolsInPlace` (real `Inventory.tick`), `mfr002_pileTakesOnlyWhatFits`, `mfr012_tanningRackTakesOnce`, `configChangesApply` (dodge cost multiplier, easy research; restored), `datapackAddsForgeFuel`, `optionalModsIsolated`; MFR-024 `r5_playerDataInvalidated` (expected to fail until R5) | POST_PORT_AUDIT validation steps; TileEntityTanningRack | ⏳ new |
+| WorkstationTests | `tanningFlow`: wrong tool, strokes = ⌈time / efficiency⌉, tool wear, save/reload mid-work, result | TileEntityTanningRack.interact | ⏳ new |
 
-Planned next (R4 continued): heating and cooling in the forge, anvil work (plan, hits, quality, hot output,
-interrupted work), manual crafting stations (tool/tier/research checks, wrong tool, interruption), crucible and alloys,
-bloomery, big and blast furnace formation and output, tanning, combat and damage-type mitigation, stamina costs,
-duplication regressions (MFR-001, -002, -012), config changes (set, wait for reload, check, restore), datapack additions
-and overrides, MFR-024, optional-dependency isolation, multiplayer sync (scripted client, V10).
+Preflight check N (packet handlers on the game thread) is pending R4-03 for all 8 handlers; after R5 it becomes
+mandatory and stricter (handler body = context, `enqueueWork`, `setPacketHandled` only).
+
+Still to write before the consolidated R4 run: heating and cooling in the forge, anvil work (plan, hits, quality, hot
+output, interrupted work), carpenter and other manual stations (tool/tier/research checks, wrong tool, interruption),
+crucible and alloys, bloomery, big and blast furnace formation and output, combat and damage-type mitigation, stamina
+costs beyond dodging. Datapack overrides of built-in files need a pack above the mod's own data: covered by V10's
+`/datapack` switch and by R6 (example datapack against the release jar).
 
 ### Ponder compatibility (mandatory once RP is done, D-R2-02, D-R2-07)
 Production jar (with its bundled Ponder and Flywheel) unless noted. Each configuration is checked from the logs and
