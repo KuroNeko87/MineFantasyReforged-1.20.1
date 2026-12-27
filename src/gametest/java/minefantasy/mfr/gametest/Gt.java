@@ -86,6 +86,8 @@ public final class Gt {
 		level.getServer().getPlayerList().placeNewPlayer(connection, player);
 		// The GameTest world's default game mode is creative, which the stamina system and item handouts skip
 		player.setGameMode(GameType.SURVIVAL);
+		// whatever the login handed out (the research book) is not part of any test
+		player.getInventory().clearContent();
 		Vec3 pos = helper.absoluteVec(new Vec3(2.5, 1, 2.5));
 		player.teleportTo(level, pos.x, pos.y, pos.z, 0F, 0F);
 		drainOutbound(player);
@@ -123,7 +125,9 @@ public final class Gt {
 		Thread thread = new Thread(() -> {
 			try
 			{
+				// the embedded event loop may only queue the read: run it here, on this thread, as Netty would
 				channel.writeInbound(packet);
+				channel.runPendingTasks();
 			}
 			catch (Throwable t)
 			{
@@ -142,6 +146,26 @@ public final class Gt {
 		if (thread.isAlive())
 			return new IllegalStateException("delivering thread still running after 10 s");
 		return thrown.get();
+	}
+
+	/**
+	 * Harness self-check for the thread tests: delivers the test-only probe packet the same way and confirms Forge
+	 * handled it on the delivering thread. If not, a thread test would prove nothing, so it must fail as a harness
+	 * problem instead of reporting a result.
+	 *
+	 * @return null when off-thread delivery works, otherwise what went wrong
+	 */
+	public static String offThreadDeliveryProblem(ServerPlayer player)
+	{
+		if (GtProbe.channel == null)
+			return "probe channel not registered";
+		GtProbe.lastThread = null;
+		Throwable thrown = receiveRawOffThread(player, GtProbe.channel.toVanillaPacket(new GtProbe.Probe(), NetworkDirection.PLAY_TO_SERVER));
+		if (thrown != null)
+			return "probe delivery threw " + thrown;
+		if (!"mfr-gt-netty".equals(GtProbe.lastThread))
+			return "probe handled on thread " + GtProbe.lastThread + ", not on the delivering thread";
+		return null;
 	}
 
 	/** Everything the server sent this player since the last call */

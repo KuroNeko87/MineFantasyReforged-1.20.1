@@ -164,9 +164,8 @@ reobf {
     harnessJar {}
 }
 if (harnessClient) {
-    afterEvaluate {
-        tasks.named('runClient').configure { dependsOn sourceSets.harness.classesTaskName }
-    }
+    // ForgeGradle creates the run tasks late: match lazily instead of looking the task up
+    tasks.matching { it.name == 'runClient' }.configureEach { dependsOn sourceSets.harness.classesTaskName }
 }
 
 tasks.withType(JavaCompile).configureEach {

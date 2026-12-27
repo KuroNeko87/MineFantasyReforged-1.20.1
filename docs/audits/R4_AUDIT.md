@@ -120,7 +120,23 @@ fixed 10% stays, D-R4-18). It also found five differences, registered as R4-05â€
 longer softens falls, mythic armour no longer resists magic, blast-furnace results without a crucible are dropped
 instead of lost, a big furnace without its heater stops losing heat at 0, and hoes cost the digging-tool stamina per hit.
 
-## 8. Next in R4
+## 8. Combined R4 run 1 (verification 20261227-170748), classified
+
+Build and release checks, V3 (release jar on two Forge 47.3.0 dedicated servers) and S-boundary passed. V2 reported 17
+required failures; V4/V10 never started the client.
+
+| Class | Items |
+|---|---|
+| Passed (38 marked) | round trips, materials, heating thresholds, config defaults, skill curve/modifier/books/threshold cases, persistence, all MFR-001/002/012 regressions, config changes, datapack fuel, optional isolation, tanning, forge fuels and heating steps, crucible, big furnace, blast furnace, damage ratios, regeneration, hit costs, login and reload syncs, research rejections, malformed and wrong-direction packets, off-hand removal (legitimate, full inventory, repeated), heavy-armour dodge and clamping |
+| Expected failures awaiting R5 (each with its own message) | R3-01 (crafter tools, damage ratios), R3-02, R3-03, R4-01 (7 cases), MFR-024, R4-04 (cost matrix, exact stamina, repeated), R4-03 off-hand after disconnect |
+| New implementation defects | none established |
+| Test defects (fixed) | 7 `r5_*` tests in NetworkTests, DodgeTests and RegressionTests lacked `required = false` (counted as required failures; preflight check T now enforces the rule); `researchPurchase*` and the research thread/disconnect tests assumed an easy entry without skill requirements (every one needs skills: the player now gets the levels); `carpenterWork` compared `getProgress()`, which is a fraction (now the raw progress); `anvilWork`/`anvilResultQuality` laid out cold bars, but anvil inputs must be hot and workable (now heated to mid-range); `armourReductionByType` looked plate up by object identity (now by design name and chestplate type); `offhandRemovalRejected` counted the research book handed out on login (test players' inventories are now cleared) |
+| Harness defects (fixed) | Off-thread delivery: the embedded channel only queued the packet, which then ran on the server thread during a later flush. So the thread tests could not see the defect (`offhand-thread` and `dodge-thread` falsely reported "now passes"), and queued dodges ran inside another test while its dodge multiplier was 0.7 (`dodgeLegitimate`, `dodgeRepeated`: charged 0.7Ã—). The delivering thread now runs the queued read itself, and every thread test first sends a test-only probe packet and fails as a harness problem unless it is handled on the delivering thread. The dodge matrix restores the multiplier before spawning entities. `bloomeryRun`: no ignition; the test now opens the column above the bloomery (the test enclosure can roof it over) and reports recipe, sky and ignition separately |
+| Infrastructure (fixed) | V4/V10: `build.gradle` looked up `runClient` during configuration, before ForgeGradle creates it, so the client build failed at once; now matched lazily |
+
+Not established yet: whether the bloomery failure was only the missing sky; the rerun's diagnostics will show it.
+
+## 9. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

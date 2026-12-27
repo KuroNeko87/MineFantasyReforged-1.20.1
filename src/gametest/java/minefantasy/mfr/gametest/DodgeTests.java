@@ -52,7 +52,7 @@ public final class DodgeTests {
 	 * Armour combinations (pieces of light / medium / heavy, from no armour to bulk above 1) x the three directions x
 	 * shield or not x cost multipliers 1.0, 1.5 and 0.7 (fractional intermediates), plus riding a cogwork suit.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 200)
+	@GameTest(template = "empty", timeoutTicks = 200, required = false)
 	public static void r5_dodgeCostMatrix(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
@@ -94,6 +94,7 @@ public final class DodgeTests {
 					}
 				}
 			}
+			MFRConfig.STAMINA_DODGE_COST.set(oldModifier);
 			// riding a cogwork suit: 1.12.2 counts bulk 5, so no dodge
 			undress(player);
 			player.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
@@ -120,7 +121,7 @@ public final class DodgeTests {
 	}
 
 	/** Stamina exactly equal to the cost is enough (1.12.2: value >= cost); a hair less refuses and charges nothing */
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_dodgeExactStamina(GameTestHelper helper)
 	{
 		ServerPlayer enough = Gt.serverPlayer(helper);
@@ -148,7 +149,7 @@ public final class DodgeTests {
 	}
 
 	/** Repeated sideways dodges in one medium piece: 1.12.2 charges (int) 12.5 = 12 base each until stamina runs short */
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_dodgeRepeatedFractional(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);

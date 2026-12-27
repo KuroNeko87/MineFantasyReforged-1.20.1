@@ -86,6 +86,9 @@ public final class StationTests {
 				throw new NoSuchFieldException("no carpenter block entity");
 			Field lastHit = CarpenterBlockEntity.class.getDeclaredField("lastHit");
 			lastHit.setAccessible(true);
+			// getProgress() is the fraction shown in the screen; the checks use the raw progress
+			Field rawProgress = CarpenterBlockEntity.class.getDeclaredField("progress");
+			rawProgress.setAccessible(true);
 			CarpenterRecipe recipe = null;
 			ItemStack tool = ItemStack.EMPTY;
 			// recipes that need research first, so the research check runs; any other recipe as a fallback
@@ -119,7 +122,7 @@ public final class StationTests {
 				PlayerData.get(player).removeResearch(recipe.getResearch());
 				lastHit.setLong(bench, -100L);
 				bench.tryCraft(player);
-				if (bench.getProgress() != 0F)
+				if (rawProgress.getFloat(bench) != 0F)
 					problems.add("worked without the research " + recipe.getResearch());
 				if (player.getMainHandItem().isDamageableItem() && player.getMainHandItem().getDamageValue() != 1)
 					problems.add("a refused click did not wear the tool (1.12.2 damages any tool)");
@@ -132,7 +135,7 @@ public final class StationTests {
 				player.setItemInHand(InteractionHand.MAIN_HAND, other);
 				lastHit.setLong(bench, -100L);
 				bench.tryCraft(player);
-				if (bench.getProgress() != 0F)
+				if (rawProgress.getFloat(bench) != 0F)
 					problems.add("a " + ToolHelper.getToolType(other) + " worked a " + recipe.getTool() + " recipe");
 			}
 			player.setItemInHand(InteractionHand.MAIN_HAND, tool);
@@ -142,12 +145,12 @@ public final class StationTests {
 				lastHit.setLong(bench, -100L);
 				bench.tryCraft(player);
 			}
-			if (!Gt.near(bench.getProgress(), (strokes - 1) * step))
-				problems.add("progress " + bench.getProgress() + " after " + (strokes - 1) + " strokes, 1.12.2 " + (strokes - 1) * step);
+			if (!Gt.near(rawProgress.getFloat(bench), (strokes - 1) * step))
+				problems.add("progress " + rawProgress.getFloat(bench) + " after " + (strokes - 1) + " strokes, 1.12.2 " + (strokes - 1) * step);
 			if (!bench.getInventory().getStackInSlot(CarpenterBlockEntity.OUTPUT).isEmpty())
 				problems.add("finished before " + strokes + " strokes");
 			BlockEntity copy = BlockEntity.loadStatic(pos, bench.getBlockState(), bench.saveWithFullMetadata());
-			if (!(copy instanceof CarpenterBlockEntity reloaded) || reloaded.getProgress() != bench.getProgress())
+			if (!(copy instanceof CarpenterBlockEntity reloaded) || rawProgress.getFloat(reloaded) != rawProgress.getFloat(bench))
 				problems.add("progress lost through save/reload");
 			lastHit.setLong(bench, -100L);
 			bench.tryCraft(player);
@@ -280,6 +283,14 @@ public final class StationTests {
 		BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
 		level.setBlockAndUpdate(pos, MFRBlocks.BLOOMERY.get().defaultBlockState());
 		String what = "";
+		// the bloomery needs open sky (1.12.2 too); the test area's enclosure may roof it over: open the column above it
+		java.util.Map<BlockPos, BlockState> roof = new java.util.LinkedHashMap<>();
+		for (BlockPos above = pos.above(); above.getY() < level.getMaxBuildHeight(); above = above.above())
+			if (!level.getBlockState(above).isAir())
+			{
+				roof.put(above.immutable(), level.getBlockState(above));
+				level.setBlockAndUpdate(above, Blocks.AIR.defaultBlockState());
+			}
 		try
 		{
 			if (!(level.getBlockEntity(pos) instanceof BloomeryBlockEntity bloomery))
@@ -311,8 +322,12 @@ public final class StationTests {
 			if (bloomery.canIgnite())
 				problems.add("lights with " + (needed + 1) + " carbon; 1.12.2 needs exactly " + needed);
 			bloomery.getInventory().setStackInSlot(BloomeryBlockEntity.CARBON, new ItemStack(carbon, needed));
-			if (!bloomery.ignite())
-				problems.add("does not light with exactly " + needed + " carbon (open sky above?)");
+			if (bloomery.getCurrentRecipe() == null)
+				problems.add("no recipe with " + ore + " ore and exactly " + needed + " carbon (" + uses + " uses each)");
+			else if (!level.canSeeSky(pos.above()))
+				problems.add("test position has no open sky (harness)");
+			else if (!bloomery.ignite())
+				problems.add("does not light with exactly " + needed + " carbon");
 			BlockState state = level.getBlockState(pos);
 			for (int i = 0; i < ore * 300 - 1; i++)
 				BloomeryBlockEntity.serverTick(level, pos, state, bloomery);
@@ -347,6 +362,7 @@ public final class StationTests {
 		finally
 		{
 			level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+			roof.forEach(level::setBlockAndUpdate);
 			for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(3)))
 				entity.discard();
 			Gt.remove(player);

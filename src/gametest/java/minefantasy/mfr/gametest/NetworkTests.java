@@ -73,14 +73,15 @@ public final class NetworkTests {
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		List<String> problems = new ArrayList<>();
-		KnowledgeEntry entry = find(player, e -> ResearchLogic.isEasy(e) && ResearchLogic.canPurchase(player, e) && ResearchLogic.hasSkills(player, e));
+		KnowledgeEntry entry = purchasable(player);
 		if (entry == null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "researchPurchaseLegitimate", List.of("no purchasable research entry for a new player"), "");
+			Gt.check(helper, "researchPurchaseLegitimate", List.of("no easy research entry the player can buy"), "");
 			return;
 		}
 		Set<String> before = new HashSet<>(PlayerData.get(player).getResearch());
+		Gt.drainOutbound(player);
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new ResearchPurchasePacket(entry.getName())));
 		helper.runAfterDelay(SETTLE, () -> {
 			Set<String> after = PlayerData.get(player).getResearch();
@@ -131,11 +132,11 @@ public final class NetworkTests {
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		List<String> problems = new ArrayList<>();
-		KnowledgeEntry entry = find(player, e -> ResearchLogic.isEasy(e) && ResearchLogic.canPurchase(player, e) && ResearchLogic.hasSkills(player, e));
+		KnowledgeEntry entry = purchasable(player);
 		if (entry == null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "researchPurchaseRepeated", List.of("no purchasable research entry for a new player"), "");
+			Gt.check(helper, "researchPurchaseRepeated", List.of("no easy research entry the player can buy"), "");
 			return;
 		}
 		int sizeBefore = PlayerData.get(player).getResearch().size();
@@ -193,12 +194,19 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_researchOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		String harness = Gt.offThreadDeliveryProblem(player);
+		if (harness != null)
+		{
+			Gt.remove(player);
+			Gt.check(helper, "r5_researchOnServerThread", List.of("harness: " + harness), "");
+			return;
+		}
 		List<String> problems = new ArrayList<>();
-		KnowledgeEntry entry = find(player, e -> ResearchLogic.isEasy(e) && ResearchLogic.canPurchase(player, e) && ResearchLogic.hasSkills(player, e));
+		KnowledgeEntry entry = purchasable(player);
 		if (entry == null)
 		{
 			Gt.remove(player);
@@ -216,12 +224,19 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_researchAfterDisconnect(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		String harness = Gt.offThreadDeliveryProblem(player);
+		if (harness != null)
+		{
+			Gt.remove(player);
+			Gt.check(helper, "r5_researchAfterDisconnect", List.of("harness: " + harness), "");
+			return;
+		}
 		List<String> problems = new ArrayList<>();
-		KnowledgeEntry entry = find(player, e -> ResearchLogic.isEasy(e) && ResearchLogic.canPurchase(player, e) && ResearchLogic.hasSkills(player, e));
+		KnowledgeEntry entry = purchasable(player);
 		if (entry == null)
 		{
 			Gt.remove(player);
@@ -331,10 +346,17 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_offhandOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		String harness = Gt.offThreadDeliveryProblem(player);
+		if (harness != null)
+		{
+			Gt.remove(player);
+			Gt.check(helper, "r5_offhandOnServerThread", List.of("harness: " + harness), "");
+			return;
+		}
 		List<String> problems = new ArrayList<>();
 		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new RemoveOffhandPacket()));
@@ -348,10 +370,17 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_offhandAfterDisconnect(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		String harness = Gt.offThreadDeliveryProblem(player);
+		if (harness != null)
+		{
+			Gt.remove(player);
+			Gt.check(helper, "r5_offhandAfterDisconnect", List.of("harness: " + harness), "");
+			return;
+		}
 		List<String> problems = new ArrayList<>();
 		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new RemoveOffhandPacket()));
@@ -463,10 +492,17 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_dodgeOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		String harness = Gt.offThreadDeliveryProblem(player);
+		if (harness != null)
+		{
+			Gt.remove(player);
+			Gt.check(helper, "r5_dodgeOnServerThread", List.of("harness: " + harness), "");
+			return;
+		}
 		List<String> problems = new ArrayList<>();
 		Stamina.refill(player);
 		float start = Stamina.getValue(player);
@@ -551,6 +587,19 @@ public final class NetworkTests {
 	private static int smithingIndex()
 	{
 		return Gt.indexOf(new SmithingData.SyncPacket(List.of(), List.of(), List.of(), List.of()), NetworkDirection.PLAY_TO_CLIENT);
+	}
+
+	/**
+	 * An easy entry the player could buy once its skill levels are met (every easy, purchasable entry needs skills, so
+	 * the player is given them); the levels are set before the request, as a player who earned them would have them
+	 */
+	private static KnowledgeEntry purchasable(ServerPlayer player)
+	{
+		KnowledgeEntry entry = find(player, e -> ResearchLogic.isEasy(e) && ResearchLogic.canPurchase(player, e));
+		if (entry != null)
+			for (var requirement : entry.getSkillRequirements().entrySet())
+				minefantasy.mfr.knowledge.Skills.setLevel(player, requirement.getKey(), requirement.getValue());
+		return entry != null && ResearchLogic.hasSkills(player, entry) ? entry : null;
 	}
 
 	private static KnowledgeEntry find(ServerPlayer player, Predicate<KnowledgeEntry> filter)

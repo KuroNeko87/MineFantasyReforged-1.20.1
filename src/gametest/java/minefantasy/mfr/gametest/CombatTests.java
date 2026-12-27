@@ -55,8 +55,8 @@ public final class CombatTests {
 		net.minecraft.server.level.ServerPlayer attacker = Gt.serverPlayer(helper);
 		minefantasy.mfr.armour.MFRArmourItem plate = null;
 		for (Item item : ForgeRegistries.ITEMS)
-			if (item instanceof minefantasy.mfr.armour.MFRArmourItem armour && armour.getDesign() == minefantasy.mfr.armour.ArmourDesign.PLATE
-					&& armour.getEquipmentSlot() == net.minecraft.world.entity.EquipmentSlot.CHEST)
+			if (item instanceof minefantasy.mfr.armour.MFRArmourItem armour && "plate".equals(armour.getDesign().getName())
+					&& armour.getType() == net.minecraft.world.item.ArmorItem.Type.CHESTPLATE)
 			{
 				plate = armour;
 				break;

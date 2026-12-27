@@ -18,6 +18,7 @@ Checks
 Checks listed in PENDING belong to approved findings fixed in R5: their problems are printed as "pending <finding>"
 and do not fail the run; the entry is removed when the fix lands (then they fail like any other check).
 """
+import glob
 import json
 import os
 import re
@@ -259,6 +260,22 @@ for path, src in java_sources():
         if "enqueueWork" not in src[start:end]:
             err("N", f"{rel(path)}: handle() runs on the network thread (no enqueueWork)")
 notes.append(f"{handlers} packet handlers checked")
+
+# ------------------------------------------------------------------------------------------------ T: GameTest status
+# Tests named r5_* wait for approved R5 fixes and must be optional (required = false); every other test is required.
+# Keeps expected failures from counting as unexpected and unexpected ones from hiding as expected.
+gt_tests = 0
+for path in sorted(glob.glob(os.path.join(ROOT, "src", "gametest", "java", "**", "*.java"), recursive=True)):
+    src = read(path)
+    for m in re.finditer(r"@GameTest\(([^)]*)\)\s*public\s+static\s+void\s+(\w+)", src):
+        gt_tests += 1
+        args, name = m.group(1), m.group(2)
+        optional = re.search(r"required\s*=\s*false", args) is not None
+        if name.startswith("r5_") and not optional:
+            err("T", f"{rel(path)}: {name} waits for R5 but is required (add required = false)")
+        if not name.startswith("r5_") and optional:
+            err("T", f"{rel(path)}: {name} is optional but not an r5_ test")
+notes.append(f"{gt_tests} GameTests checked for required/optional status")
 
 # ------------------------------------------------------------------------------------------------ report
 notes.insert(0, f"{recipe_count} recipes, {len(LANG)} lang keys, {len(sounds_json)} sound events, "

@@ -239,7 +239,7 @@ public final class RegressionTests {
 	}
 
 	/** MFR-024: the player-data capability must invalidate the LazyOptional it handed out when the player's caps go */
-	@GameTest(template = "empty")
+	@GameTest(template = "empty", required = false)
 	public static void r5_playerDataInvalidated(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);

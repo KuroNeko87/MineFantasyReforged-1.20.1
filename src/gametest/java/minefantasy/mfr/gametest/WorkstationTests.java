@@ -276,7 +276,9 @@ public final class WorkstationTests {
 			java.lang.reflect.Field leftHit = AnvilBlockEntity.class.getDeclaredField("leftHit");
 			java.lang.reflect.Field rightHit = AnvilBlockEntity.class.getDeclaredField("rightHit");
 			java.lang.reflect.Field balance = AnvilBlockEntity.class.getDeclaredField("qualityBalance");
-			for (java.lang.reflect.Field f : new java.lang.reflect.Field[] {lastHit, leftHit, rightHit, balance})
+			// getProgress() is the fraction shown in the screen; the checks use the raw progress
+			java.lang.reflect.Field raw = AnvilBlockEntity.class.getDeclaredField("progress");
+			for (java.lang.reflect.Field f : new java.lang.reflect.Field[] {lastHit, leftHit, rightHit, balance, raw})
 				f.setAccessible(true);
 			AnvilRecipe recipe = null;
 			ItemStack hammer = ItemStack.EMPTY;
@@ -307,7 +309,7 @@ public final class WorkstationTests {
 
 			// a non-hammer does nothing
 			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.STICK));
-			if (anvil.tryCraft(player, false) || anvil.getProgress() != 0F)
+			if (anvil.tryCraft(player, false) || raw.getFloat(anvil) != 0F)
 				problems.add("a stick worked the anvil");
 
 			player.setItemInHand(InteractionHand.MAIN_HAND, hammer);
@@ -315,31 +317,31 @@ public final class WorkstationTests {
 			float right = rightHit.getFloat(anvil);
 			lastHit.setLong(anvil, -100L);
 			anvil.tryCraft(player, false);
-			if (!Gt.near(anvil.getProgress(), Math.max(0.2F, efficiency)))
-				problems.add("left blow: progress " + anvil.getProgress() + ", 1.12.2 " + Math.max(0.2F, efficiency));
+			if (!Gt.near(raw.getFloat(anvil), Math.max(0.2F, efficiency)))
+				problems.add("left blow: progress " + raw.getFloat(anvil) + ", 1.12.2 " + Math.max(0.2F, efficiency));
 			if (!Gt.near(balance.getFloat(anvil), -left))
 				problems.add("left blow: balance " + balance.getFloat(anvil) + ", 1.12.2 " + -left);
-			float before = anvil.getProgress();
+			float before = raw.getFloat(anvil);
 			lastHit.setLong(anvil, -100L);
 			anvil.tryCraft(player, true);
-			if (!Gt.near(anvil.getProgress() - before, Math.max(0.2F, efficiency * 0.75F)))
-				problems.add("right blow: +" + (anvil.getProgress() - before) + ", 1.12.2 " + Math.max(0.2F, efficiency * 0.75F));
+			if (!Gt.near(raw.getFloat(anvil) - before, Math.max(0.2F, efficiency * 0.75F)))
+				problems.add("right blow: +" + (raw.getFloat(anvil) - before) + ", 1.12.2 " + Math.max(0.2F, efficiency * 0.75F));
 			if (!Gt.near(balance.getFloat(anvil), right - left))
 				problems.add("right blow: balance " + balance.getFloat(anvil) + ", 1.12.2 " + (right - left));
 
 			// save/reload in the middle of the work
 			CompoundTag saved = anvil.saveWithFullMetadata();
 			BlockEntity reloaded = BlockEntity.loadStatic(pos, anvil.getBlockState(), saved);
-			if (!(reloaded instanceof AnvilBlockEntity copy) || copy.getProgress() != anvil.getProgress()
+			if (!(reloaded instanceof AnvilBlockEntity copy) || raw.getFloat(copy) != raw.getFloat(anvil)
 					|| copy.getQualityBalance() != anvil.getQualityBalance())
 				problems.add("progress or balance lost through save/reload");
 
 			// upset: a tenth of the work time back
-			float progress = anvil.getProgress();
+			float progress = raw.getFloat(anvil);
 			anvil.upset(player);
 			float expectedUpset = progress - recipe.getTime() / 10F;
-			if (expectedUpset >= 0 && !Gt.near(anvil.getProgress(), expectedUpset))
-				problems.add("upset: progress " + anvil.getProgress() + ", 1.12.2 " + expectedUpset);
+			if (expectedUpset >= 0 && !Gt.near(raw.getFloat(anvil), expectedUpset))
+				problems.add("upset: progress " + raw.getFloat(anvil) + ", 1.12.2 " + expectedUpset);
 
 			// ruin: balance pushed past -1 consumes one of each ingredient and resets the work
 			int[] counts = new int[AnvilBlockEntity.OUTPUT];
@@ -348,8 +350,8 @@ public final class WorkstationTests {
 			balance.setFloat(anvil, -0.95F);
 			lastHit.setLong(anvil, -100L);
 			anvil.tryCraft(player, false);
-			if (anvil.getProgress() != 0F || anvil.getQualityBalance() != 0F)
-				problems.add("ruined work kept progress " + anvil.getProgress() + " / balance " + anvil.getQualityBalance());
+			if (raw.getFloat(anvil) != 0F || anvil.getQualityBalance() != 0F)
+				problems.add("ruined work kept progress " + raw.getFloat(anvil) + " / balance " + anvil.getQualityBalance());
 			for (int slot = 0; slot < counts.length; slot++)
 				if (counts[slot] > 0 && anvil.getInventory().getStackInSlot(slot).getCount() != counts[slot] - 1
 						&& anvil.getInventory().getStackInSlot(slot).getCraftingRemainingItem().isEmpty())
@@ -494,7 +496,16 @@ public final class WorkstationTests {
 					continue;
 				if (items.length == 0)
 					return false;
-				anvil.getInventory().setStackInSlot(y * AnvilBlockEntity.WIDTH + x, items[0].copyWithCount(1));
+				// heatable inputs must be hot and workable on the anvil (1.12.2 checkMatch): halfway between the two limits
+				ItemStack input = items[0].copyWithCount(1);
+				if (Heatable.canHeat(input))
+				{
+					Heatable.Stats stats = Heatable.getStats(input);
+					if (stats == null)
+						return false;
+					input = Heatable.createHot(input, (stats.workable() + stats.unstable()) / 2);
+				}
+				anvil.getInventory().setStackInSlot(y * AnvilBlockEntity.WIDTH + x, input);
 			}
 		return true;
 	}
