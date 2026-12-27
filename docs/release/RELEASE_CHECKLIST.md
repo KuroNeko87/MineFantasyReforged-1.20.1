@@ -23,7 +23,11 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 - [ ] Ponder (RP): every scene in `integration/15_PONDER_COVERAGE_MATRIX.md` present or its exclusion documented;
       compatibility configurations PC-1…12 pass on the production jar; the jar embeds exactly Ponder and Flywheel
       through Jar-in-Jar (verified ranges, no development libraries, no duplicates, no shaded classes), with their
-      licence texts and notices; it works without anything fetched from developer Maven repositories.
+      licence texts and notices; it works without anything fetched from developer Maven repositories; scene
+      function checks PF-1…7 pass.
+- [ ] Release documentation lists the bundled Ponder and Flywheel versions, the supported ranges, their licence
+      notices and the compatibility results (PC-1…12). Only the bundled jar is published; the unbundled
+      `-Pbundle_ponder=false` build is tested (PC-12) and documented as an advanced option.
 - [ ] `mod_version=1.20.1-1.0.0-rc.1`; `archivesName` = mod id (R1-05); CHANGELOG section.
 - [ ] Full verification run (`tools/verify/verify-mfr.ps1`): offline checks, clean build, GameTests, server,
       client, integrations, datapacks, release artifacts built twice and byte-identical.

@@ -15,7 +15,7 @@ verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_R
 | R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | ⏳ |
 | R5 | approved remediation | ⏳ |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ⏳ |
-| RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07); scenes per coverage matrix; compatibility PC-1…12 | ⏳ approved; after R6, before R7 |
+| RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07, plan approved D-R2-09); scenes per coverage matrix, checked against the post-R5 gameplay; compatibility PC-1…12; functional scene checks PF-1…7 | ⏳ approved; after R6, before R7 |
 | R7 | release candidate `1.20.1-1.0.0-rc.1` | ⏳ |
 | R8 | public documentation and repository: install, integrations, datapacks, known limitations, contributing, security, issue templates; CI evaluation | ⏳ |
 | R9 | final `1.20.1-1.0.0` and publication (needs approval) | ⏳ |

@@ -82,6 +82,19 @@ duplicate classes, no duplicate Ponder registrations, no class-loading errors, n
 | PC-11 | incompatible version (a test jar requiring a Ponder outside MineFantasy's range) | Forge stops with a clear dependency message naming both mods; documented in the known limitations |
 | PC-12 | `-Pbundle_ponder=false` build, alone | MineFantasy works without Ponder; no scenes; no errors (the isolation still holds) |
 
+### Ponder scene function (RP, D-R2-09)
+Automated where possible (GameTest or client log markers), visual checks in one consolidated manual session.
+
+| ID | Check |
+|---|---|
+| PF-1 | every scene in the coverage matrix is registered and plays to the end without errors |
+| PF-2 | schematics match the real blocks and multiblock layouts (structure compared with the blocks' current states and the multiblock checks after R5) |
+| PF-3 | block animations and state changes shown in scenes are ones the block really has (heat steps, lit states, fill levels) |
+| PF-4 | every scene text has an en_us entry; no raw keys; other languages fall back cleanly |
+| PF-5 | navigation: scene tags, previous/next, linked scenes, opening from the item (hold key) |
+| PF-6 | resource reload (F3+T) keeps scenes and texts working |
+| PF-7 | every scene's steps agree with the final mechanics (tools, tiers, research, heat), reviewed against R3/R5 results |
+
 ### Datapacks (mandatory, D-R1-13; R6)
 For every recipe type — alloy, anvil, big furnace, blast furnace, bloomery, carpenter, kitchen bench, quern, roast,
 salvage, special, syringe, tanner, timber, transformation — and the data maps, with an external datapack:
