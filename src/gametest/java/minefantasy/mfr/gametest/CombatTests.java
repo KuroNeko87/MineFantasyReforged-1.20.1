@@ -41,6 +41,82 @@ public final class CombatTests {
 
 	private CombatTests() {}
 
+	/**
+	 * Armour damage reduction by damage type against 1.12.2 ItemArmourBaseMFR.getProperties for physical blows:
+	 * AC = protection × getArmourValueMod (inferior 0.8 / superior 1.2; below 80% durability × max(0.1, cond / 0.8)),
+	 * × (Σ ratio·trait / Σ ratio) with advanced damage types, × (1 + penetration); share = min(0.99, 1 - 1 / (AC + 1)) ×
+	 * piece size. Checked on a plate piece against a sword, a mace and a spear blow, plain, inferior, superior, half worn.
+	 */
+	@GameTest(template = "empty")
+	public static void armourReductionByType(GameTestHelper helper)
+	{
+		List<String> problems = new ArrayList<>();
+		net.minecraft.server.level.ServerPlayer wearer = Gt.serverPlayer(helper);
+		net.minecraft.server.level.ServerPlayer attacker = Gt.serverPlayer(helper);
+		minefantasy.mfr.armour.MFRArmourItem plate = null;
+		for (Item item : ForgeRegistries.ITEMS)
+			if (item instanceof minefantasy.mfr.armour.MFRArmourItem armour && armour.getDesign() == minefantasy.mfr.armour.ArmourDesign.PLATE
+					&& armour.getEquipmentSlot() == net.minecraft.world.entity.EquipmentSlot.CHEST)
+			{
+				plate = armour;
+				break;
+			}
+		if (plate == null)
+			problems.add("no plate chestplate");
+		else
+		{
+			for (WeaponType type : new WeaponType[] {WeaponType.SWORD, WeaponType.MACE, WeaponType.SPEAR})
+			{
+				ItemStack weapon = ItemStack.EMPTY;
+				for (Item item : ForgeRegistries.ITEMS)
+					if (item instanceof WeaponItem w && w.getType() == type)
+					{
+						weapon = MaterialHelper.construct(item, "steel");
+						break;
+					}
+				if (weapon.isEmpty())
+				{
+					problems.add("no " + type);
+					continue;
+				}
+				attacker.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, weapon);
+				var source = helper.getLevel().damageSources().playerAttack(attacker);
+				float[] ratio = ArmourCalculator.getRatio(source);
+				float penetration = ArmourCalculator.getPenetration(source);
+				for (String condition : new String[] {"plain", "inferior", "superior", "half worn"})
+				{
+					ItemStack piece = MaterialHelper.construct(plate, "steel");
+					float valueMod = 1F;
+					switch (condition)
+					{
+						case "inferior" -> { piece.getOrCreateTag().putBoolean(minefantasy.mfr.tool.ToolHelper.INFERIOR_TAG, true); valueMod = 0.8F; }
+						case "superior" -> { piece.getOrCreateTag().putBoolean(minefantasy.mfr.tool.ToolHelper.INFERIOR_TAG, false); valueMod = 1.2F; }
+						case "half worn" -> { piece.setDamageValue(piece.getMaxDamage() / 2); valueMod = Math.max(0.1F, (1F - (float) piece.getDamageValue() / piece.getMaxDamage()) / 0.8F); }
+						default -> { }
+					}
+					float ac = plate.getProtection(piece) * valueMod;
+					if (ArmourCalculator.advancedDamageTypes())
+					{
+						float total = ratio[0] + ratio[1] + ratio[2];
+						ac *= (ratio[0] * plate.getTrait(piece, 0) + ratio[1] * plate.getTrait(piece, 1) + ratio[2] * plate.getTrait(piece, 2)) / total;
+					}
+					ac = Math.max(0F, ac * (1F + penetration));
+					float expected = Math.max(0F, Math.min(0.99F, 1F - 1F / (ac + 1F)) * plate.getSize());
+					float actual = ArmourCalculator.getAbsorbRatio(wearer, piece, plate, source);
+					if (!Gt.near(actual, expected))
+						problems.add(type + " vs " + condition + " plate: share " + actual + ", 1.12.2 " + expected);
+				}
+			}
+			// plate's traits (cutting 1.0, blunt 1.0, piercing 0.6): a piercing blow gets more through than a cutting one
+			ItemStack piece = MaterialHelper.construct(plate, "steel");
+			if (ArmourCalculator.advancedDamageTypes() && !(plate.getTrait(piece, 2) < plate.getTrait(piece, 0)))
+				problems.add("plate piercing trait " + plate.getTrait(piece, 2) + " not below cutting " + plate.getTrait(piece, 0) + " (1.12.2 0.6 vs 1.0)");
+		}
+		Gt.remove(wearer);
+		Gt.remove(attacker);
+		Gt.check(helper, "armourReductionByType", problems, "plate vs sword, mace, spear; 4 conditions");
+	}
+
 	@GameTest(template = "empty")
 	public static void damageRatios(GameTestHelper helper)
 	{

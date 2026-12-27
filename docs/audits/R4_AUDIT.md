@@ -110,7 +110,17 @@ Test-integrity notes: the GameTest world's default game mode is creative, which 
 players are now switched to survival; test players are not ticked by a connection, so tests that need inventory ticks
 run vanilla's `Inventory.tick` themselves.
 
-## 7. Next in R4
+## 7. Remaining suites and findings R4-05…R4-09
+
+Written against the 1.12.2 tile entities: carpenter, crucible, bloomery, big furnace, blast furnace, anvil result
+quality, armour reduction by damage type, stamina regeneration and hit costs (test matrix). Reading 1.12.2 for them
+confirmed that the carpenter, crucible, bloomery, big-furnace heater and smelting order, blast-furnace progress and
+refuelling, anvil quality and the armour formula match, and that 1.12.2 never called its anvil threshold method (the
+fixed 10% stays, D-R4-18). It also found five differences, registered as R4-05…R4-09 for a decision: plate armour no
+longer softens falls, mythic armour no longer resists magic, blast-furnace results without a crucible are dropped
+instead of lost, a big furnace without its heater stops losing heat at 0, and hoes cost the digging-tool stamina per hit.
+
+## 8. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

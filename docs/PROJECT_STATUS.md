@@ -1,12 +1,9 @@
 # Project status
 
-**Current state (2026-12-27): R4 in progress: GameTest infrastructure confirmed on the device (first run), its test
-defects fixed; network audit done; network, regression and tanning suites and the multiplayer harness (release-jar
-servers, scripted client) written, not yet run; workstation and combat suites still being written. Findings R4-01 and
-R4-03 (release blocker) approved for R5; R4-04 proposed.
-Ponder: bundled, milestone RP.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
-verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_REGISTER.md`, checks and results
-`TEST_MATRIX.md`, release steps `release/RELEASE_CHECKLIST.md`, milestone audits `audits/`.
+**Current state (2026-12-27): R4 suites complete, awaiting the combined R4 verification run.** GameTests for
+network, regression, dodge, forge, anvil, carpenter, crucible, bloomery, big and blast furnace, combat, armour and
+stamina, plus the multiplayer harness (release-jar servers, scripted client), all written and compiled, none run yet.
+Findings R4-01, R4-03 (release blocker) and R4-04 approved for R5; R4-05…R4-09 await a decision.
 
 | Milestone | Scope | Status |
 |---|---|---|

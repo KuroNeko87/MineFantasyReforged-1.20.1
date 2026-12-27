@@ -382,6 +382,103 @@ public final class WorkstationTests {
 		Gt.check(helper, "anvilWork", problems, what);
 	}
 
+	/**
+	 * Anvil result quality against 1.12.2 (reference/UpstreamAnvil): the final quality balance decides perfect
+	 * (quality 200), plain, damaged (durability damage) or inferior (quality from the damage). For each balance the work
+	 * is laid out again, set one blow short, and the last left blow lands exactly on the balance under test.
+	 */
+	@GameTest(template = "empty")
+	public static void anvilResultQuality(GameTestHelper helper)
+	{
+		ServerPlayer player = Gt.serverPlayer(helper);
+		List<String> problems = new ArrayList<>();
+		BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+		helper.getLevel().setBlockAndUpdate(pos, MFRBlocks.ANVIL_IRON.get().defaultBlockState());
+		String what = "";
+		try
+		{
+			if (!(helper.getLevel().getBlockEntity(pos) instanceof AnvilBlockEntity anvil))
+				throw new NoSuchFieldException("no anvil block entity");
+			java.lang.reflect.Field lastHit = AnvilBlockEntity.class.getDeclaredField("lastHit");
+			java.lang.reflect.Field leftHit = AnvilBlockEntity.class.getDeclaredField("leftHit");
+			java.lang.reflect.Field balance = AnvilBlockEntity.class.getDeclaredField("qualityBalance");
+			java.lang.reflect.Field progress = AnvilBlockEntity.class.getDeclaredField("progress");
+			for (java.lang.reflect.Field f : new java.lang.reflect.Field[] {lastHit, leftHit, balance, progress})
+				f.setAccessible(true);
+			AnvilRecipe recipe = null;
+			ItemStack hammer = ItemStack.EMPTY;
+			for (AnvilRecipe candidate : helper.getLevel().getRecipeManager().getAllRecipesFor(MFRRecipes.ANVIL.get()))
+			{
+				ItemStack result = candidate.getResult();
+				if (candidate.getBenchTier() > anvil.getTier() || result.getMaxStackSize() != 1 || !result.isDamageableItem()
+						|| !result.isEnchantable())
+					continue;
+				ItemStack tool = findTool(candidate.getTool(), candidate.getToolTier(), true);
+				if (tool.isEmpty() || !fillGrid(anvil, candidate))
+					continue;
+				if (!candidate.getResearch().isEmpty())
+					PlayerData.get(player).addResearch(candidate.getResearch());
+				anvil.updateCraftingData();
+				if (anvil.canCraft() && anvil.knowsCraft(player))
+				{
+					recipe = candidate;
+					hammer = tool;
+					break;
+				}
+				clearGrid(anvil);
+			}
+			if (recipe == null)
+				throw new NoSuchFieldException("no anvil recipe for a damageable, enchantable tool could be laid out");
+			what = recipe.getId().toString();
+			player.setItemInHand(InteractionHand.MAIN_HAND, hammer);
+			for (float target : new float[] {0.02F, 0.05F, 0.12F, 0.30F, 0.55F, 0.80F, 0.95F})
+			{
+				clearGrid(anvil);
+				fillGrid(anvil, recipe);
+				anvil.updateCraftingData();
+				progress.setFloat(anvil, recipe.getTime() - 0.1F);
+				// a left blow subtracts leftHit: start at target + leftHit to end on +target
+				balance.setFloat(anvil, target + leftHit.getFloat(anvil));
+				lastHit.setLong(anvil, -100L);
+				player.getMainHandItem().setDamageValue(0);
+				anvil.tryCraft(player, false);
+				ItemStack out = Heatable.unwrap(anvil.getInventory().getStackInSlot(AnvilBlockEntity.OUTPUT));
+				if (out.isEmpty())
+				{
+					problems.add("balance " + target + ": no result");
+					continue;
+				}
+				float expectedQuality = minefantasy.mfr.gametest.reference.UpstreamAnvil.quality(target);
+				float quality = minefantasy.mfr.tool.ToolHelper.getQuality(out);
+				boolean qualitySet = out.hasTag() && out.getTag().contains(ToolHelper.QUALITY_TAG);
+				if (expectedQuality >= 0F && !Gt.near(quality, expectedQuality))
+					problems.add("balance " + target + ": quality " + quality + ", 1.12.2 " + expectedQuality);
+				int expectedDamage = minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(target) ? 0
+						: (int) (minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(target) * out.getMaxDamage());
+				if (out.getDamageValue() != expectedDamage)
+					problems.add("balance " + target + ": durability damage " + out.getDamageValue() + ", 1.12.2 " + expectedDamage);
+				boolean inferior = out.hasTag() && out.getTag().getBoolean(ToolHelper.INFERIOR_TAG);
+				boolean expectedInferior = !minefantasy.mfr.gametest.reference.UpstreamAnvil.perfect(target)
+						&& minefantasy.mfr.gametest.reference.UpstreamAnvil.damage(target) > 0.5F;
+				if (inferior != expectedInferior)
+					problems.add("balance " + target + ": inferior " + inferior + ", 1.12.2 " + expectedInferior);
+				if (expectedQuality < 0F && qualitySet && Gt.near(quality, 200F))
+					problems.add("balance " + target + ": marked superior");
+				anvil.getInventory().setStackInSlot(AnvilBlockEntity.OUTPUT, ItemStack.EMPTY);
+			}
+		}
+		catch (ReflectiveOperationException e)
+		{
+			problems.add(e.getMessage() == null ? e.toString() : e.getMessage());
+		}
+		finally
+		{
+			helper.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+			Gt.remove(player);
+		}
+		Gt.check(helper, "anvilResultQuality", problems, what + ", 7 final balances");
+	}
+
 	/** Lays a shaped recipe's first matching items into the anvil grid, top-left aligned; false if it can't */
 	private static boolean fillGrid(AnvilBlockEntity anvil, AnvilRecipe recipe)
 	{

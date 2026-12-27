@@ -73,15 +73,19 @@ named `r5_*` are optional regression tests for findings fixed in R5 (expected to
 | WorkstationTests | `tanningFlow`: wrong tool, strokes = ⌈time / efficiency⌉, tool wear, save/reload mid-work, result | TileEntityTanningRack.interact | ⏳ new |
 | WorkstationTests | `forgeFuelParity` (10 fuels), `forgeHeatingSteps` (4 temperature × stack-size cases step by step, temperature drop, cooling back to the cold item) | MineFantasyItems fuel registrations; TileEntityForge.modifyItem (model `reference/UpstreamForge`) | ⏳ new |
 | WorkstationTests | `anvilWork`: non-hammer, left/right blow progress and quality balance, save/reload mid-work, upset, ruin (ingredients consumed, work reset), completion | TileEntityAnvil.tryCraft, upset, ruinCraft | ⏳ new |
+| WorkstationTests | `anvilResultQuality`: final balances 0.02-0.95 → perfect (quality 200), plain, durability damage, inferior with quality from the damage | TileEntityAnvil.isPerfectItem, getItemDamage, damageItem (model `reference/UpstreamAnvil`, fixed 10% window, D-R4-18) | ⏳ new |
+| StationTests | `carpenterWork` (missing research, other tool type, strokes, tool wear, save/reload, result), `crucibleAlloy` (no heat, max(1, round(T/600)) per tick to 400, one of each input used), `bloomeryRun` (exact carbon, 300 ticks per ore, bloom size, hammering conserves bars), `bigFurnaceRun` (structure incl. missing top, heater heat +1/tick, fuel use, smelting tick at 100000), `blastFurnaceRun` (structure, refuel ticks, blast at 1200, result into the crucible) | TileEntityCarpenter, TileEntityCrucible, TileEntityBloomery, TileEntityBigFurnace, TileEntityBlastHeater/Chamber | ⏳ new |
+| CombatTests | `armourReductionByType`: plate vs sword, mace and spear blows, plain/inferior/superior/half worn | ItemArmourBaseMFR.getProperties, ArmourCalculator.getArmourValueMod, modifyArmorClassForType | ⏳ new |
+| StaminaTests | `regenerationTick` (plain, sneaking, low health, pause), `hitCosts` (empty, other item, sword, digging tools, MineFantasy weapon) | StaminaMechanics.getStaminaRegen, StaminaBar.getBaseRegenModifier, getWeaponModifier | ⏳ new |
 | CombatTests | `damageRatios`: every weapon item against its 1.12.2 class ratio; hammers and saws | ItemWeaponMFR ratio arrays, ItemHammer, ItemSaw | ⏳ new |
 
 Preflight check N (packet handlers on the game thread) is pending R4-03 for all 8 handlers; after R5 it becomes
 mandatory and stricter (handler body = context, `enqueueWork`, `setPacketHandled` only).
 
-Still to write before the consolidated R4 run: carpenter and other manual stations (tool/tier/research checks,
-interruption), crucible and alloys, bloomery, big and blast furnace formation and output, anvil result quality, armour
-mitigation per damage type, stamina costs beyond dodging. (Offline check: the 11 armour designs' protection, weight,
-bulk and cutting/blunt/piercing factors equal 1.12.2's ArmourDesign table.) Datapack overrides of built-in files need a pack above the mod's own data: covered by V10's
+All R4 suites are written. Not covered by tests yet, pending the maintainer's decision on findings R4-05…R4-09:
+fall damage on plate, magic damage on mythic armour, blast-furnace results without a crucible, a big furnace without its
+heater, hoe hit costs. (Offline check: the 11 armour designs' protection, weight, bulk and cutting/blunt/piercing
+factors equal 1.12.2's ArmourDesign table.) Datapack overrides of built-in files need a pack above the mod's own data: covered by V10's
 `/datapack` switch and by R6 (example datapack against the release jar).
 
 ### Ponder compatibility (mandatory once RP is done, D-R2-02, D-R2-07)
