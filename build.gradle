@@ -12,6 +12,9 @@ base {
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java {
+    withSourcesJar()
+}
 
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
@@ -113,4 +116,123 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Release engineering (R2; docs/DECISION_LOG.md). Benchmarked on the maintainer's other ports.
+// ---------------------------------------------------------------------------------------------------------------------
+
+// Reproducible archives: no file timestamps, stable entry order, for every jar this build makes.
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.named('sourcesJar', Jar).configure {
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE.txt') { into 'META-INF' }
+}
+
+// Release jar check: runs after reobfJar as part of `build`.
+def verifyReleaseJar = tasks.register('verifyReleaseJar') {
+    group = 'verification'
+    description = 'Checks the reobfuscated release jar: own classes only, expanded metadata, licence files, SRG names, no bundled mods.'
+    dependsOn 'reobfJar'
+    def jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    def modId = mod_id
+    inputs.file(jarFile)
+    doLast {
+        def problems = []
+        def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
+        try {
+            def names = zip.entries().toList()*.name
+            // classes: only MineFantasy's own package (nothing of another mod, no test or GameTest code)
+            names.findAll { it.endsWith('.class') && !it.startsWith('minefantasy/mfr/') }.each {
+                problems << "class outside minefantasy/mfr: ${it}"
+            }
+            names.findAll { it.startsWith('minefantasy/mfr/gametest/') || it.contains('/test/') }.each {
+                problems << "test code in release jar: ${it}"
+            }
+            // optional integrations are compile-only; no nested jars (Jar-in-Jar) and no shaded libraries
+            names.findAll { it.startsWith('META-INF/jarjar/') || it.endsWith('.jar') }.each {
+                problems << "bundled jar in release jar: ${it}"
+            }
+            // resource namespaces: MineFantasy's own plus the shared tag/loot namespaces it contributes to
+            def allowedNs = [modId, 'minecraft', 'forge', 'farmersdelight']
+            names.findAll { (it.startsWith('data/') || it.startsWith('assets/')) && it.count('/') >= 2 }.each {
+                def ns = it.split('/')[1]
+                if (!(ns in allowedNs)) problems << "resource in unexpected namespace: ${it}"
+            }
+            ['META-INF/mods.toml', 'META-INF/LICENSE', 'META-INF/NOTICE.txt', 'pack.mcmeta'].each {
+                if (!(it in names)) problems << "missing ${it}"
+            }
+            def toml = zip.getEntry('META-INF/mods.toml') ? zip.getInputStream(zip.getEntry('META-INF/mods.toml')).getText('UTF-8') : ''
+            if (toml.contains('${')) problems << 'mods.toml contains unexpanded ${...} placeholders'
+            if (!toml.contains("modId=\"${modId}\"")) problems << "mods.toml does not declare modId=\"${modId}\""
+            toml.split(/\[\[dependencies\./).drop(1).each { block ->
+                def dep = (block =~ /modId\s*=\s*"([^"]+)"/)
+                def mandatory = (block =~ /mandatory\s*=\s*true/).find()
+                if (dep.find() && mandatory && !(dep.group(1) in ['forge', 'minecraft'])) {
+                    problems << "mandatory dependency other than forge/minecraft: ${dep.group(1)}"
+                }
+            }
+            def mcmeta = zip.getEntry('pack.mcmeta') ? zip.getInputStream(zip.getEntry('pack.mcmeta')).getText('UTF-8') : ''
+            if (mcmeta.contains('${')) problems << 'pack.mcmeta contains unexpanded ${...} placeholders'
+            // reobfuscation: Minecraft member names used by MineFantasy must be SRG names in the release jar
+            def classText = names.findAll { it.endsWith('.class') }.collect {
+                new String(zip.getInputStream(zip.getEntry(it)).bytes, 'ISO-8859-1')
+            }.join('\n')
+            ['getRecipeManager', 'getBlockState', 'addFreshEntity', 'noOcclusion'].each {
+                if (classText.contains(it)) problems << "official (mojmap) name '${it}' still present: jar is not reobfuscated"
+            }
+            if (!(classText =~ /m_\d+_/)) problems << 'no SRG method names found: jar is not reobfuscated'
+        } finally {
+            zip.close()
+        }
+        if (problems) {
+            throw new GradleException("Release jar check failed:\n - " + problems.join('\n - '))
+        }
+        logger.lifecycle("[mfr] verifyReleaseJar: OK (${jarFile.get().asFile.name})")
+    }
+}
+tasks.named('build') { dependsOn verifyReleaseJar }
+
+// GPL-3.0 notices (§5a): every distributed source file carries the port's attribution header.
+def licenseHeaderCheck = tasks.register('licenseHeaderCheck') {
+    group = 'verification'
+    description = 'Fails when a main source file lacks the attribution header.'
+    def sources = fileTree('src/main/java') { include '**/*.java' }
+    inputs.files(sources)
+    doLast {
+        def missing = sources.files.findAll { !it.getText('UTF-8').contains('This file is part of MineFantasy Reforged (1.20.1 port)') }
+        if (missing) {
+            throw new GradleException("Source files without the attribution header:\n - " + missing.collect { projectDir.toPath().relativize(it.toPath()) }.join('\n - '))
+        }
+        logger.lifecycle("[mfr] licenseHeaderCheck: OK (${sources.files.size()} files)")
+    }
+}
+tasks.named('check') { dependsOn licenseHeaderCheck }
+
+// Release bundle: the distributable files with SHA-256 and SHA-512 checksums in build/release. The checksums are
+// computed from the files that are distributed (the reobfuscated jar and the sources jar).
+tasks.register('releaseArtifacts') {
+    group = 'publishing'
+    description = 'Builds build/release: release jar, sources jar, SHA256SUMS, SHA512SUMS.'
+    dependsOn 'build', 'sourcesJar'
+    def outDir = layout.buildDirectory.dir('release')
+    def files = [tasks.named('jar', Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile }]
+    outputs.dir(outDir)
+    doLast {
+        def dir = outDir.get().asFile
+        project.delete(dir)
+        dir.mkdirs()
+        def copies = files.collect { it.get().asFile }.collect { f -> def t = new File(dir, f.name); t.bytes = f.bytes; t }
+        ['SHA-256': 'SHA256SUMS', 'SHA-512': 'SHA512SUMS'].each { alg, name ->
+            def lines = copies.sort { it.name }.collect { f ->
+                def md = java.security.MessageDigest.getInstance(alg)
+                md.digest(f.bytes).encodeHex().toString() + '  ' + f.name
+            }
+            new File(dir, name).text = lines.join('\n') + '\n'
+        }
+        logger.lifecycle("[mfr] releaseArtifacts: ${copies.size()} files with SHA256SUMS and SHA512SUMS in ${dir}")
+    }
 }

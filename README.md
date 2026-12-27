@@ -24,7 +24,7 @@ Each one activates only when its mod is installed; details and limitations are i
 | Legendary Survival Overhaul | temperature data for MineFantasy blocks, armour and food |
 | Better Combat | weapon animations and ranges for MineFantasy weapons |
 | Epic Fight | **not supported** (what happens if it is installed: [integration/06](integration/06_EPIC_FIGHT_INTEGRATION.md)) |
-| Ponder | **not supported** (under evaluation: [integration/08](integration/08_PONDER_INTEGRATION.md)) |
+| Ponder | **not supported yet** (planned as an optional integration: [integration/08](integration/08_PONDER_INTEGRATION.md)) |
 
 ## Credits
 - MineFantasy and MineFantasy 2 by AnonymousProductions.

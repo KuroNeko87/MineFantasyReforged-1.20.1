@@ -11,7 +11,7 @@ Status: I8, 2026-12-02. Re-run `python3 tools/audit_integration.py` after any ch
 | Legendary Survival Overhaul | data (LSO formats) + forge heat blockstate | done (I4) | started, no crash; values not tuned in play |
 | Better Combat | data (weapon attributes) + once-per-swing guard | done (I5) | yes, user, dev client |
 | Epic Fight | none | dropped (one combat mod) | — |
-| Ponder | none | deferred; not supported (see 08) | — |
+| Ponder | none yet | approved, milestone RP (see 08) | — |
 
 ## Requirements from the brief
 
@@ -46,5 +46,5 @@ Status: I8, 2026-12-02. Re-run `python3 tools/audit_integration.py` after any ch
 
 ## Left for later
 
-- Ponder (I7): under review (08).
+- Ponder (I7): milestone RP (08).
 - M9: advancements, Metallurgy materials, repair kits, remaining config, sounds.

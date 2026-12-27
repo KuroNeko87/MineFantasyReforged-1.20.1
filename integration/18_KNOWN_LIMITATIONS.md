@@ -2,7 +2,7 @@
 
 Status: grows with each milestone
 
-- Ponder is not supported: no scenes (08).
+- Ponder is not supported yet: no scenes (08; planned).
 - Epic Fight is not supported (I6 dropped): no MineFantasy data for it; what happens if it is installed is in 06.
 - JEI: no move-items button for the anvil (its metal must be hot). Recipe click areas only on the anvil, carpenter
   and kitchen bench screens, and their positions are estimates until checked in game.

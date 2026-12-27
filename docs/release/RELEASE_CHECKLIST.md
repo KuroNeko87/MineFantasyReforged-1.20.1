@@ -20,6 +20,8 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 
 ## Candidate 1.20.1-1.0.0-rc.1 (R7)
 - [ ] Every mandatory acceptance criterion of R0 met (or the candidate is not built).
+- [ ] Ponder (RP): every scene in `integration/15_PONDER_COVERAGE_MATRIX.md` present or its exclusion documented;
+      compatibility configurations PC-1…8 pass; no Ponder or Flywheel classes or jars in the MineFantasy jar.
 - [ ] `mod_version=1.20.1-1.0.0-rc.1`; `archivesName` = mod id (R1-05); CHANGELOG section.
 - [ ] Full verification run (`tools/verify/verify-mfr.ps1`): offline checks, clean build, GameTests, server,
       client, integrations, datapacks, release artifacts built twice and byte-identical.

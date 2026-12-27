@@ -20,17 +20,19 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | S-assets | `tools/check_assets.py`: every model, texture, blockstate, lang, research icon and advancement reference resolves | Pyrotech preflight (part) | ✅ |
 | S-integration | `tools/audit_integration.py`: compat isolation, optional dependencies, no bundled mods, coverage of weapon/armour data, conditioned compat recipes | Athenaeum V13 (source level) | ✅ |
 | S-privacy | public-tree audit: personal names, e-mail addresses, user paths, credentials, session links, AI-tool references other than the README line, local-only files | maintainer's `audit-public.ps1` | ✅ |
-| S-preflight | `tools/preflight.py`: registry names vs lang, loot tables, tags, recipe schemas per serializer, research keys, vanilla ids | Pyrotech `preflight.py` | ⏳ R2 |
-| S-inventory | machine-readable 1.12.2 inventories (registry, config, recipes, packets, events) and the parity overlay | Pyrotech/Athenaeum `audit/*.csv` | ⏳ R2/R3 |
-| S-boundary | bytecode check: other mods' classes only in `compat.<mod>`; no client classes reachable from common code | Athenaeum V13, `IntegrationBoundaryHarness` | ⏳ R2 |
+| S-preflight | `tools/preflight.py`: recipe types, grid patterns and keys, tool/skill/dynamic names, research names (a typo would count as unlocked), tag references; lang format specifiers and keys used in Java, advancements, death messages, entities, subtitles; sound files; worldgen chain; loot modifiers; Ponder schematics (check P, active once `compat/ponder` exists) | Pyrotech `preflight.py` | ✅ |
+| S-inventory | `tools/inventory.py`: `audit/inventory/port.csv` (everything registered or shipped) and `parity_registry.csv` (1.12.2 names → port) | Pyrotech/Athenaeum `audit/*.csv` | ✅ generated; parity review in R3 (R2-02) |
+| S-boundary | `tools/audit_classes.py`: other mods' classes (JEI, FD, LSO, Better Combat, Ponder, Flywheel, Create, Epic Fight) only in `compat/<mod>/`; client classes in common code only in `@OnlyIn(CLIENT)` members or reviewed allowlist entries | Athenaeum V13 | ✅ |
 
 ### Build and release (device, verification script)
 | ID | Check | Reference | Status |
 |---|---|---|---|
 | V0-jdk | the script's JDK is a JDK 17; no `org.gradle.java.home` in committed files | Athenaeum V0-jdk | ✅ (R1 script); repeated in R4 |
 | V1 | `gradlew clean build` from a **clean checkout** (fresh clone outside the working folder) | Athenaeum V1 | ✅ |
-| R-jar | `verifyReleaseJar`: no dev or test classes, expanded `mods.toml`, LICENSE and NOTICE in `META-INF`, SRG names, no embedded third-party jars | Athenaeum/Pyrotech `verifyReleaseJar` | ⏳ R2 |
-| R-release | `releaseArtifacts`: jar, sources jar, SHA256SUMS and SHA512SUMS; reproducible archives (built twice, byte-identical) | Athenaeum R-release | ⏳ R2 (task), R7 (run) |
+| R-jar | `verifyReleaseJar`: own classes only, no test code, no nested jars, resource namespaces, expanded `mods.toml` and `pack.mcmeta`, LICENSE and NOTICE, no mandatory dependency but Forge/Minecraft, SRG names | Athenaeum/Pyrotech `verifyReleaseJar` | ⏳ task written (R2); first device run at the R2 checkpoint |
+| R-release | `releaseArtifacts`: jar, sources jar, SHA256SUMS and SHA512SUMS | Athenaeum R-release | ⏳ task written (R2); device run at the R2 checkpoint |
+| R-repro | two clean builds give identical SHA-256 sums (reproducible archives) | Athenaeum D-A59 | ⏳ R2 checkpoint |
+| S-license | `licenseHeaderCheck`: every main source carries the attribution header | Athenaeum licence check | ✅ offline (355/355); Gradle task at the R2 checkpoint |
 | F-version | final jar differs from the last candidate only in version strings | Athenaeum F-version/F-diff | ⏳ R9 |
 | F-publish | published jar downloaded again; checksum equals the validated artifact | D-R1-15 | ⏳ R9 |
 
@@ -60,6 +62,20 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | Custom serializers | network round trip (`toNetwork` → `fromNetwork`) equals the JSON result for every recipe serializer |
 | Data and config | data maps load (fuels, heatables, carbon, blast fuels, armour weights, random drops); config defaults; loot modifiers; worldgen features registered; advancements parse |
 
+### Ponder compatibility (mandatory once RP is done, D-R2-02)
+| ID | Configuration | Expected |
+|---|---|---|
+| PC-1 | MineFantasy alone | starts; no Ponder classes loaded; no errors |
+| PC-2 | MineFantasy + standalone Ponder + Flywheel (test jars from the official Maven; see R2-01) | scenes registered and shown |
+| PC-3 | MineFantasy + Create 6.0.x | Create's Ponder used; scenes shown; one Ponder, one Flywheel |
+| PC-4 | MineFantasy + Create + another Ponder add-on | no duplicate registrations or conflicts |
+| PC-5 | MineFantasy + JEI + Ponder | both work; JEI recipes and Ponder scenes for the same blocks |
+| PC-6 | dedicated server without Ponder | starts and runs; clients with or without Ponder join |
+| PC-7 | dedicated server with Ponder (or Create) | starts; no client code loaded on the server |
+| PC-8 | client with Ponder, server without | joins (Ponder accepts an absent server channel); scenes work locally |
+Every configuration: no duplicate registrations, dependency conflicts, class-loading failures, missing scenes or
+server crashes (log analysis by the verification script).
+
 ### Datapacks (mandatory, D-R1-13; R6)
 For every recipe type — alloy, anvil, big furnace, blast furnace, bloomery, carpenter, kitchen bench, quern, roast,
 salvage, special, syringe, tanner, timber, transformation — and the data maps, with an external datapack:
@@ -83,7 +99,7 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 | C-integrations | README and `integration/` statements for JEI, Farmer's Delight, LSO, Better Combat | ⏳ V5, J-jei |
 | C-ctm | connected framed glass with Athena or CTM (R1-01) | ⏳ R4 or labelled untested |
 | C-scripting | KubeJS/CraftTweaker through recipe JSON (R1-01) | ⏳ R6 or labelled untested |
-| C-ponder | Ponder not supported, nothing advertises it | ✅ (R1, source and docs) |
+| C-ponder | until RP: Ponder not supported and nothing advertises it; after RP: every scene in the coverage matrix exists and is listed in the docs | ✅ until RP (R1) |
 
 ## Results log
 | Date | Milestone | Environment | Check | Result | Evidence |
@@ -92,4 +108,5 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 | 2026-12-27 | R1 | offline workspace, OpenJDK `--release 17`, Forge 47.3.0 and JEI 15.20.0.130 jars from the maintainer's Gradle cache | S-compile (355 files), S-assets, S-integration | **pass** (`FINAL: OK`) | R1_AUDIT §3 |
 | 2026-12-27 | R1 | maintainer's machine, Windows PowerShell, Temurin 17.0.21.1 | backup verified; S-privacy (4,975 files, private terms applied); V0-jdk; V1 clean-checkout `gradlew clean build` (1 m 29 s); jar inspection | **pass**; jar `minefantasyreforged-1.20.1-1.0.0-beta.1.jar` sha256 `8effa389bc17a2f036ea6318f2b43293c766bf2d3456f2e0de8d4ec0daf79acc` | local run report |
 | 2026-12-27 | R1 | offline workspace, fresh clone from GitHub after the push | published repository: 1 commit, KuroNeko87 noreply author and committer, no tags; S-privacy 0 findings; S-compile pass | **pass** | R1_AUDIT §6 |
+| 2026-12-27 | R2 | offline workspace | S-compile, S-assets, S-integration, S-preflight (1,180 recipes), S-boundary (504 classes, 12 allowlisted), S-license (355 files), S-inventory | **pass** (`FINAL: OK`); negative tests: preflight flagged 5/5 injected faults, boundary check 2/2 | R2_AUDIT §3 |
 | 2026-12-27 | R1 | offline workspace, fresh clone after the repository was recreated | 2 commits (KuroNeko87 noreply), no tags, S-privacy 0 findings; fetching the old head `0500b96` refused ("not our ref") | **pass** | R1_AUDIT §6 |

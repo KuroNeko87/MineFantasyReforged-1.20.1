@@ -1,0 +1,20 @@
+# Reviewed client-class references in common classes (tools/audit_classes.py, check B2).
+# Format: <class>#<member>  <reason>. A new reference fails the check until it is reviewed and listed here; an entry
+# that no longer matches fails too (B3), so the list stays current.
+#
+# IClientItemExtensions instances: created in Item#initializeClient, which Forge calls only on the physical client,
+# so these anonymous classes are never loaded on a dedicated server.
+minefantasy/mfr/archery/CrossbowItem$1#getCustomRenderer  initializeClient only (client)
+minefantasy/mfr/item/TannerMetalItem$1#renderer  initializeClient only (client)
+minefantasy/mfr/item/TannerMetalItem$1#getCustomRenderer  initializeClient only (client)
+minefantasy/mfr/item/BellowsItem$1#renderer  initializeClient only (client)
+minefantasy/mfr/item/BellowsItem$1#getCustomRenderer  initializeClient only (client)
+minefantasy/mfr/item/RenderedBlockItem$1#renderer  initializeClient only (client)
+minefantasy/mfr/item/RenderedBlockItem$1#getCustomRenderer  initializeClient only (client)
+minefantasy/mfr/item/BombPressItem$1#renderer  initializeClient only (client)
+minefantasy/mfr/item/BombPressItem$1#getCustomRenderer  initializeClient only (client)
+minefantasy/mfr/storage/StorageBoxItem$1#renderer  initializeClient only (client)
+minefantasy/mfr/storage/StorageBoxItem$1#getCustomRenderer  initializeClient only (client)
+# Tooltip code: appendHoverText runs only when a tooltip is built (client). The static call Screen.hasShiftDown() is
+# resolved only when executed, so the class loads on a dedicated server (confirmed by V3 in R4).
+minefantasy/mfr/food/MFRFoodItem#appendHoverText  tooltip only (client); Screen.hasShiftDown resolved lazily

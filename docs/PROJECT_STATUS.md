@@ -1,6 +1,7 @@
 # Project status
 
-**Current state (2026-12-27): R1 (baseline and hygiene) complete; public history consolidated and pushed. Next: R2.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
+**Current state (2026-12-27): R2 (static tooling) prepared offline; device checkpoint pending. Ponder approved as
+native optional integration (milestone RP); distribution limitation R2-01 reported.** The port itself (M1–M9, I1–I8) is complete; the release-preparation phase brings it to a
 verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_REGISTER.md`, checks and results
 `TEST_MATRIX.md`, release steps `release/RELEASE_CHECKLIST.md`, milestone audits `audits/`.
 
@@ -8,12 +9,12 @@ verified `1.20.1-1.0.0`. Records: decisions `DECISION_LOG.md`, findings `ISSUE_R
 |---|---|---|
 | R0 | assessment against the reference projects | ✅ delivered (`audits/R0_ASSESSMENT.md`); decisions taken (D-R1-01…17) |
 | R1 | baseline and hygiene: records, JDK fix, document cleanup, commit workflow, Ponder study, history backup and consolidation prepared locally | ✅ complete (`audits/R1_AUDIT.md`) |
-| R2 | static tooling: preflight, inventories, bytecode boundary check, `verifyReleaseJar`, release artifacts, reproducible archives | ⏳ |
+| R2 | static tooling: preflight, inventories, bytecode boundary check, `verifyReleaseJar`, release artifacts, reproducible archives, verification script | 🔨 offline checks pass (`audits/R2_AUDIT.md`); device checkpoint pending |
 | R3 | parity and code audit against 1.12.2 (findings presented before any gameplay change) | ⏳ |
 | R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | ⏳ |
 | R5 | approved remediation | ⏳ |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ⏳ |
-| RP | Ponder integration (proposed, needs approval; `audits/PONDER_FEASIBILITY.md`) | proposal |
+| RP | Ponder: native optional integration, no bundling (D-R2-01); scenes per coverage matrix; compatibility PC-1…8 | ⏳ approved; after R6, before R7 |
 | R7 | release candidate `1.20.1-1.0.0-rc.1` | ⏳ |
 | R8 | public documentation and repository: install, integrations, datapacks, known limitations, contributing, security, issue templates; CI evaluation | ⏳ |
 | R9 | final `1.20.1-1.0.0` and publication (needs approval) | ⏳ |

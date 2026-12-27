@@ -47,7 +47,7 @@ Not supported (06). It loads and doesn't crash; MineFantasy ships no data for it
 
 ## Ponder
 
-Not supported (08). Nothing to configure.
+Not supported yet (08; milestone RP). Nothing to configure.
 
 ## Scripting (KubeJS, CraftTweaker)
 

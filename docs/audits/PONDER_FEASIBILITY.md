@@ -1,7 +1,8 @@
 # Ponder feasibility study (R1)
 
-Status: investigation complete, 2026-12-27. **No implementation.** Ponder stays "not supported" until the
-maintainer approves an architecture (decision log D-R1-08). Epic Fight stays deferred and is out of scope here.
+Status: investigation complete, 2026-12-27. **Decided (D-R2-01): native, optional integration inside MineFantasy,
+without bundling Ponder or Flywheel.** Implementation in milestone RP (before R7); until then Ponder is not supported.
+The distribution check requested with the decision is §6. Epic Fight stays deferred and is out of scope here.
 
 Rule for the two tools, if Ponder is approved: **JEI explains what is required; Ponder demonstrates how to perform the
 process.**
@@ -122,6 +123,25 @@ About 18 scene groups, 25–35 scenes; P1 is 9 groups.
 
 The coverage matrix moves to `integration/15_PONDER_COVERAGE_MATRIX.md` and the README lists Ponder as supported
 only after RP.4 passes.
+
+## 6. Distribution check for players (R2, 2026-12-27)
+
+Question: can a player who does not use Create actually obtain and install a standalone Ponder runtime?
+
+| Source | Finding |
+|---|---|
+| Ponder GitHub repository | no releases, no downloadable jars |
+| Modrinth / CurseForge, official | no official Ponder project; Create's pages say Ponder "comes shipped with the create jar" |
+| Modrinth, Flywheel | the standalone project ("Flywheel (Legacy)") covers 1.18.2 and 1.19.2 only; Flywheel 1.0 for 1.20.1 ships inside Create |
+| "Create Ponder [Frozen]" (third party, MIT) | a fork of Create's older Ponder, frozen, documented as incompatible with Create; not the official library and not a target |
+| `maven.createmod.net` | official jars for Ponder and Flywheel exist, but a Maven repository is a developer channel, not a player download |
+| Mods that embed Ponder (Mekanism: Ponders, Warium Ponder & JEI, …) | carry Ponder and Flywheel through Jar-in-Jar; installing one of them makes Ponder available as a side effect |
+
+**Result: standalone installation is impractical for players (issue R2-01).** With the approved architecture, MineFantasy's
+scenes appear where Create or a Ponder-embedding mod is installed (configurations PC-3, PC-4) and in test setups with
+the Maven jars (PC-2); everyone else gets MineFantasy without scenes and without any error. The architecture itself is
+unaffected: the same code works with or without bundling, so the distribution choice can change later without code
+changes. Bundling is not reconsidered without the maintainer (D-R2-03).
 
 ## Sources
 - Ponder: `github.com/Creators-of-Create/Ponder` (branch `mc1.20.1/dev`), `maven.createmod.net`

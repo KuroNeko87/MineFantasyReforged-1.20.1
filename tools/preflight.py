@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""
+Preflight: static checks of the mod's data, assets and Java literals that a game run would only reveal one by one.
+Complements tools/check_assets.py (model, texture, blockstate, loot-table and lang coverage of registered things) and
+tools/audit_integration.py (optional-mod isolation). Exit code 1 when an error is found.
+
+Checks
+  R  recipes: known type; grid patterns rectangular, every symbol keyed, every key used; tool, skill and anvil
+     "dynamic" names valid; research names exist; tag references in MineFantasy's namespace exist
+  L  lang: only %s / %<n>$s / %% format specifiers; translation-key literals in Java exist; advancement texts,
+     damage-type death messages, entity names, sound subtitles exist
+  S  sounds: every file in sounds.json exists; every registered sound event has a sounds.json entry
+  W  worldgen: placed features -> configured features, biome modifiers -> placed features
+  G  global loot modifiers: every listed modifier has its file
+  P  Ponder (once compat/ponder exists): every scene's schematic exists, scene texts exist
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JAVA = os.path.join(ROOT, "src", "main", "java", "minefantasy", "mfr")
+RES = os.path.join(ROOT, "src", "main", "resources")
+MODID = "minefantasyreforged"
+DATA = os.path.join(RES, "data", MODID)
+ASSETS = os.path.join(RES, "assets", MODID)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import convert_assets as ca  # noqa: E402
+
+errors, notes = [], []
+
+
+def err(code, msg):
+    errors.append(f"[{code}] {msg}")
+
+
+def rel(path):
+    return os.path.relpath(path, ROOT).replace("\\", "/")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def json_files(root):
+    for dirpath, _, files in os.walk(root):
+        for f in sorted(files):
+            if f.endswith(".json"):
+                p = os.path.join(dirpath, f)
+                try:
+                    yield p, json.loads(read(p))
+                except json.JSONDecodeError as e:
+                    err("J", f"{rel(p)}: invalid JSON: {e}")
+
+
+def java_sources():
+    for dirpath, _, files in os.walk(JAVA):
+        for f in files:
+            if f.endswith(".java"):
+                p = os.path.join(dirpath, f)
+                yield p, read(p)
+
+
+def enum_names(path, pattern):
+    return {m.lower() for m in re.findall(pattern, read(os.path.join(JAVA, path)), re.M)}
+
+
+# ------------------------------------------------------------------------------------------------ known names
+reg = ca.Registry()
+TOOLS = enum_names("tool/Tool.java", r'^\s*[A-Z_]+\("([a-z_]+)"')
+SKILLS = enum_names("knowledge/Skill.java", r'^\s*[A-Z_]+\("([a-z_]+)"') | {"none"}
+DYNAMICS = {"none", "to_bar", "to_ingot"}
+_dyn = re.search(r"enum Dynamic \{\s*([A-Z_, ]+);", read(os.path.join(JAVA, "recipe/AnvilRecipe.java")))
+if _dyn:
+    DYNAMICS = {d.strip().lower() for d in _dyn.group(1).split(",")}
+SERIALIZERS = set(re.findall(r'SERIALIZERS\.register\("([a-z_]+)"', read(os.path.join(JAVA, "init/MFRRecipes.java"))))
+KNOWLEDGE = {e["name"] for e in json.loads(read(os.path.join(ASSETS, "knowledge", MODID, "entries.json")))["entries"]}
+LANG = json.loads(read(os.path.join(ASSETS, "lang", "en_us.json")))
+for name, label in ((TOOLS, "tools"), (SKILLS, "skills"), (SERIALIZERS, "recipe serializers"), (KNOWLEDGE, "research entries")):
+    if not name:
+        err("X", f"could not read the {label} from the source; the checks below would be meaningless")
+
+
+def tag_file(kind, rid):
+    ns, path = rid.split(":", 1)
+    for k in (kind, kind + "s"):
+        if os.path.exists(os.path.join(RES, "data", ns, "tags", k, path + ".json")):
+            return True
+    return False
+
+
+# ------------------------------------------------------------------------------------------------ R recipes
+GRID_KEYS = ("pattern", "key")
+recipe_count = 0
+for root in (os.path.join(DATA, "recipes"), os.path.join(RES, "data", "minecraft", "recipes")):
+    for path, r in json_files(root):
+        recipe_count += 1
+        t = r.get("type", "")
+        if t == "forge:conditional":
+            continue
+        ns, _, name = t.partition(":")
+        if ns == MODID and name not in SERIALIZERS:
+            err("R", f"{rel(path)}: unknown recipe type {t}")
+        elif ns not in (MODID, "minecraft", "forge", "farmersdelight") and "conditions" not in r:
+            err("R", f"{rel(path)}: recipe type {t} of another mod without a mod-loaded condition")
+        if ns == MODID:
+            if all(k in r for k in GRID_KEYS):
+                pattern, key = r["pattern"], r["key"]
+                if not pattern or len({len(row) for row in pattern}) != 1:
+                    err("R", f"{rel(path)}: pattern rows differ in width")
+                used = {c for row in pattern for c in row if c != " "}
+                for c in sorted(used - set(key)):
+                    err("R", f"{rel(path)}: pattern symbol '{c}' has no key")
+                for c in sorted(set(key) - used):
+                    err("R", f"{rel(path)}: key '{c}' is not used in the pattern")
+            if "tool" in r and str(r["tool"]).lower() not in TOOLS:
+                err("R", f"{rel(path)}: unknown tool '{r['tool']}'")
+            if "skill" in r and str(r["skill"]).lower() not in SKILLS:
+                err("R", f"{rel(path)}: unknown skill '{r['skill']}' (it would be ignored silently)")
+            if name == "anvil" and "dynamic" in r and str(r["dynamic"]).lower() not in DYNAMICS:
+                err("R", f"{rel(path)}: unknown anvil dynamic '{r['dynamic']}'")
+            if name == "carpenter" and "dynamic" in r and r["dynamic"] != "timber":
+                err("R", f"{rel(path)}: unknown carpenter dynamic '{r['dynamic']}'")
+            res = r.get("research", "")
+            # "tier" = the smelting research of the main metal (GridRecipe.TIER_RESEARCH); unknown names would count
+            # as unlocked at run time (ResearchLogic), so a typo silently removes the requirement
+            if res and res.lower() not in ("none", "tier") and res not in KNOWLEDGE:
+                err("R", f"{rel(path)}: unknown research '{res}' (would count as unlocked)")
+        for m in re.finditer(r'"tag"\s*:\s*"(%s:[^"]+)"' % MODID, json.dumps(r)):
+            if not tag_file("item", m.group(1)) and not tag_file("block", m.group(1)):
+                err("R", f"{rel(path)}: tag #{m.group(1)} does not exist")
+for path, d in json_files(os.path.join(RES, "data")):
+    if "/tags/" in path.replace("\\", "/"):
+        kind = path.replace("\\", "/").split("/tags/")[1].split("/")[0]
+        for v in d.get("values", []):
+            v = v if isinstance(v, str) else v.get("id", "")
+            if v.startswith("#" + MODID + ":") and not tag_file(kind.rstrip("s"), v[1:]):
+                err("R", f"{rel(path)}: nested tag {v} does not exist")
+
+# ------------------------------------------------------------------------------------------------ L lang
+VANILLA_KEY_ROOTS = {"gui", "attribute", "container", "key", "options", "chat", "commands", "menu",
+                     "selectWorld", "createWorld", "narrator", "enchantment", "potion", "stat", "subtitles"}
+bad_spec = re.compile(r"%(?!%|s|\d+\$s)")
+for k, v in LANG.items():
+    if bad_spec.search(v.replace("%%", "")):
+        err("L", f"en_us '{k}': format specifier other than %s / %n$s (the whole text would show raw): {v!r}")
+literal = re.compile(r'Component\.translatable(?:WithFallback)?\(\s*"([a-z0-9_.]+)"')
+for path, src in java_sources():
+    for m in literal.finditer(src):
+        key = m.group(1)
+        if key.endswith((".", "_")):
+            continue  # prefix completed at run time
+        if key.split(".")[0] in VANILLA_KEY_ROOTS or ".minecraft." in key:
+            continue  # Minecraft's own text
+        if key not in LANG:
+            err("L", f"{rel(path)}: translation key '{key}' has no en_us text")
+for path, adv in json_files(os.path.join(DATA, "advancements")):
+    disp = adv.get("display", {})
+    for part in ("title", "description"):
+        key = disp.get(part, {}).get("translate") if isinstance(disp.get(part), dict) else None
+        if key and key not in LANG:
+            err("L", f"{rel(path)}: advancement {part} key '{key}' has no en_us text")
+for path, dt in json_files(os.path.join(DATA, "damage_type")):
+    msg = dt.get("message_id")
+    if msg and f"death.attack.{msg}" not in LANG:
+        err("L", f"{rel(path)}: death message 'death.attack.{msg}' has no en_us text")
+for name in re.findall(r'ENTITIES\.register\("([a-z0-9_]+)"', read(os.path.join(JAVA, "init/MFREntities.java"))) \
+        if os.path.exists(os.path.join(JAVA, "init/MFREntities.java")) else []:
+    if f"entity.{MODID}.{name}" not in LANG:
+        err("L", f"entity {name}: no en_us name")
+
+# ------------------------------------------------------------------------------------------------ S sounds
+sounds_json = json.loads(read(os.path.join(ASSETS, "sounds.json")))
+for event, entry in sounds_json.items():
+    for s in entry.get("sounds", []):
+        sid = s if isinstance(s, str) else s.get("name", "")
+        if isinstance(s, dict) and s.get("type") == "event":
+            continue
+        ns, _, path = sid.partition(":") if ":" in sid else ("minecraft", "", sid)
+        if ns == MODID and not os.path.exists(os.path.join(ASSETS, "sounds", path + ".ogg")):
+            err("S", f"sounds.json {event}: missing file sounds/{path}.ogg")
+    sub = entry.get("subtitle")
+    if sub and sub not in LANG:
+        err("S", f"sounds.json {event}: subtitle '{sub}' has no en_us text")
+sound_src = os.path.join(JAVA, "init/MFRSounds.java")
+if os.path.exists(sound_src):
+    for name in re.findall(r'register\w*\("([a-z0-9_.]+)"', read(sound_src)):
+        if name not in sounds_json:
+            err("S", f"sound event {name} is registered but has no sounds.json entry")
+
+# ------------------------------------------------------------------------------------------------ W worldgen
+wg = os.path.join(DATA, "worldgen")
+
+
+def wg_exists(kind, rid):
+    if not isinstance(rid, str):
+        return True  # inline definition
+    ns, _, path = rid.partition(":")
+    return ns != MODID or os.path.exists(os.path.join(wg, kind, path + ".json"))
+
+
+for path, pf in json_files(os.path.join(wg, "placed_feature")):
+    if not wg_exists("configured_feature", pf.get("feature")):
+        err("W", f"{rel(path)}: configured feature {pf.get('feature')} does not exist")
+for path, bm in json_files(os.path.join(DATA, "forge", "biome_modifier")):
+    feats = bm.get("features", [])
+    for f in ([feats] if isinstance(feats, str) else feats):
+        if isinstance(f, str) and not f.startswith("#") and not wg_exists("placed_feature", f):
+            err("W", f"{rel(path)}: placed feature {f} does not exist")
+
+# ------------------------------------------------------------------------------------------------ G loot modifiers
+glm = os.path.join(RES, "data", "forge", "loot_modifiers", "global_loot_modifiers.json")
+if os.path.exists(glm):
+    for entry in json.loads(read(glm)).get("entries", []):
+        ns, _, path = entry.partition(":")
+        if not os.path.exists(os.path.join(RES, "data", ns, "loot_modifiers", path + ".json")):
+            err("G", f"global loot modifier {entry} has no file")
+
+# ------------------------------------------------------------------------------------------------ P Ponder
+ponder_java = os.path.join(JAVA, "compat", "ponder")
+if os.path.isdir(ponder_java):
+    scenes = 0
+    for path, src in java_sources():
+        if not path.startswith(ponder_java):
+            continue
+        for m in re.finditer(r'scene\s*\(\s*"([a-z0-9_/]+)"|showStructure|\.addStoryBoard\(\s*"([a-z0-9_/]+)"', src):
+            schematic = m.group(1) or m.group(2)
+            if schematic:
+                scenes += 1
+                if not os.path.exists(os.path.join(ASSETS, "ponder", schematic + ".nbt")):
+                    err("P", f"{rel(path)}: schematic ponder/{schematic}.nbt does not exist")
+    notes.append(f"Ponder: {scenes} scene schematics checked")
+else:
+    notes.append("Ponder: no compat/ponder package yet (check P inactive)")
+
+# ------------------------------------------------------------------------------------------------ report
+notes.insert(0, f"{recipe_count} recipes, {len(LANG)} lang keys, {len(sounds_json)} sound events, "
+                f"{len(SERIALIZERS)} serializers, {len(KNOWLEDGE)} research entries, tools {len(TOOLS)}, skills {len(SKILLS) - 1}")
+for n in notes:
+    print("preflight:", n)
+if errors:
+    print("\n".join(errors))
+    print(f"preflight: {len(errors)} error(s)")
+    sys.exit(1)
+print("preflight: OK")

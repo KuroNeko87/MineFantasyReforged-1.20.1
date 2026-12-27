@@ -1,0 +1,1112 @@
+kind,id,source
+advancement,minefantasyreforged:anvil,advancements
+advancement,minefantasyreforged:baker,advancements
+advancement,minefantasyreforged:black_steel,advancements
+advancement,minefantasyreforged:blackpowder,advancements
+advancement,minefantasyreforged:bomb,advancements
+advancement,minefantasyreforged:bronze,advancements
+advancement,minefantasyreforged:carpenter,advancements
+advancement,minefantasyreforged:cogwork,advancements
+advancement,minefantasyreforged:crossbow,advancements
+advancement,minefantasyreforged:dragon,advancements
+advancement,minefantasyreforged:dragonforged,advancements
+advancement,minefantasyreforged:first_research,advancements
+advancement,minefantasyreforged:forge,advancements
+advancement,minefantasyreforged:grandmaster,advancements
+advancement,minefantasyreforged:heavy_armour,advancements
+advancement,minefantasyreforged:iron,advancements
+advancement,minefantasyreforged:journeyman,advancements
+advancement,minefantasyreforged:kitchen,advancements
+advancement,minefantasyreforged:mason,advancements
+advancement,minefantasyreforged:master,advancements
+advancement,minefantasyreforged:minotaur,advancements
+advancement,minefantasyreforged:mythic,advancements
+advancement,minefantasyreforged:ornate,advancements
+advancement,minefantasyreforged:red_blue,advancements
+advancement,minefantasyreforged:repair,advancements
+advancement,minefantasyreforged:research_bench,advancements
+advancement,minefantasyreforged:root,advancements
+advancement,minefantasyreforged:steel,advancements
+biome_modifier,minefantasyreforged:ancient_altar,forge/biome_modifier
+biome_modifier,minefantasyreforged:ancient_forge,forge/biome_modifier
+biome_modifier,minefantasyreforged:berry_bush_patch,forge/biome_modifier
+biome_modifier,minefantasyreforged:borax_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:clay_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:coal_rich_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:dragon_nether_spawns,forge/biome_modifier
+biome_modifier,minefantasyreforged:dwarven_stronghold,forge/biome_modifier
+biome_modifier,minefantasyreforged:ebony_tree,forge/biome_modifier
+biome_modifier,minefantasyreforged:ironbark_tree,forge/biome_modifier
+biome_modifier,minefantasyreforged:kaolinite_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:limestone,forge/biome_modifier
+biome_modifier,minefantasyreforged:minotaur_nether_spawns,forge/biome_modifier
+biome_modifier,minefantasyreforged:minotaur_spawns,forge/biome_modifier
+biome_modifier,minefantasyreforged:mythic_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:nitre_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:silver_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:sulfur_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:tin_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:tungsten_ore,forge/biome_modifier
+biome_modifier,minefantasyreforged:yew_tree,forge/biome_modifier
+block,minefantasyreforged:adamantium_block,MFRBlocks (storage)
+block,minefantasyreforged:ammo_box_basic,MFRBlocks (storageBox)
+block,minefantasyreforged:anvil_black_steel,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_blue_steel,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_bronze,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_iron,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_red_steel,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_steel,MFRBlocks (anvil)
+block,minefantasyreforged:anvil_stone,MFRBlocks (anvil)
+block,minefantasyreforged:bellows,MFRBlocks (registerWithItem)
+block,minefantasyreforged:berry_bush,MFRBlocks (berryBush)
+block,minefantasyreforged:black_steel_bars,MFRBlocks (bars)
+block,minefantasyreforged:black_steel_block,MFRBlocks (storage)
+block,minefantasyreforged:blast_chamber,MFRBlocks (blastFurnace)
+block,minefantasyreforged:blast_heater,MFRBlocks (blastFurnace)
+block,minefantasyreforged:block_cogwork_chestplate,MFRBlocks (cogwork)
+block,minefantasyreforged:block_cogwork_helm,MFRBlocks (cogwork)
+block,minefantasyreforged:block_cogwork_legs,MFRBlocks (cogwork)
+block,minefantasyreforged:bloomery,MFRBlocks (bloomery)
+block,minefantasyreforged:blue_steel_bars,MFRBlocks (bars)
+block,minefantasyreforged:blue_steel_block,MFRBlocks (storage)
+block,minefantasyreforged:bomb_bench,MFRBlocks (register)
+block,minefantasyreforged:bomb_press,MFRBlocks (registerWithItem)
+block,minefantasyreforged:borax_ore,MFRBlocks (ore)
+block,minefantasyreforged:bronze_bars,MFRBlocks (bars)
+block,minefantasyreforged:bronze_block,MFRBlocks (storage)
+block,minefantasyreforged:cake_bf,MFRBlocks (cake)
+block,minefantasyreforged:cake_carrot,MFRBlocks (cake)
+block,minefantasyreforged:cake_chocolate,MFRBlocks (cake)
+block,minefantasyreforged:cake_vanilla,MFRBlocks (cake)
+block,minefantasyreforged:carpenter_bench,MFRBlocks (register)
+block,minefantasyreforged:cheese_wheel,MFRBlocks (cheese)
+block,minefantasyreforged:chimney_pipe_thin,MFRBlocks (chimneyPipe)
+block,minefantasyreforged:chimney_stone_extractor_wide,MFRBlocks (chimney)
+block,minefantasyreforged:chimney_stone_thin,MFRBlocks (chimney)
+block,minefantasyreforged:chimney_stone_wide,MFRBlocks (chimney)
+block,minefantasyreforged:clay_ore,MFRBlocks (register)
+block,minefantasyreforged:clay_wall,MFRBlocks (simple)
+block,minefantasyreforged:clay_wall_cross,MFRBlocks (simple)
+block,minefantasyreforged:clay_wall_left_diagonal,MFRBlocks (simple)
+block,minefantasyreforged:clay_wall_right_diagonal,MFRBlocks (simple)
+block,minefantasyreforged:clay_wall_slab,MFRBlocks (slab)
+block,minefantasyreforged:coal_rich_ore,MFRBlocks (ore)
+block,minefantasyreforged:cobble_brick,MFRBlocks (simple)
+block,minefantasyreforged:cobble_brick_slab,MFRBlocks (slab)
+block,minefantasyreforged:cobble_brick_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:cobblestone_road,MFRBlocks (road)
+block,minefantasyreforged:cobblestone_road_block,MFRBlocks (simple)
+block,minefantasyreforged:cobblestone_road_block_slab,MFRBlocks (slab)
+block,minefantasyreforged:cogwork_holder,MFRBlocks (blockOnly)
+block,minefantasyreforged:component,MFRBlocks (blockOnly)
+block,minefantasyreforged:crate_basic,MFRBlocks (storageBox)
+block,minefantasyreforged:crossbow_bench,MFRBlocks (register)
+block,minefantasyreforged:crucible_auto,MFRBlocks (crucible)
+block,minefantasyreforged:crucible_fireclay,MFRBlocks (crucible)
+block,minefantasyreforged:crucible_master,MFRBlocks (crucible)
+block,minefantasyreforged:crucible_mythic,MFRBlocks (crucible)
+block,minefantasyreforged:crucible_stone,MFRBlocks (crucible)
+block,minefantasyreforged:ebony_leaves,MFRBlocks (leaves)
+block,minefantasyreforged:ebony_planks,MFRBlocks (simple)
+block,minefantasyreforged:ebony_planks_slab,MFRBlocks (slab)
+block,minefantasyreforged:ebony_sapling,MFRBlocks (sapling)
+block,minefantasyreforged:ebony_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:enderforge_block,MFRBlocks (storage)
+block,minefantasyreforged:firebrick_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:firebricks,MFRBlocks (simple)
+block,minefantasyreforged:firebricks_slab,MFRBlocks (slab)
+block,minefantasyreforged:firepit,MFRBlocks (firepit)
+block,minefantasyreforged:food_box_basic,MFRBlocks (storageBox)
+block,minefantasyreforged:forge_metal,MFRBlocks (register)
+block,minefantasyreforged:forge_stone,MFRBlocks (register)
+block,minefantasyreforged:frame_block,MFRBlocks (register)
+block,minefantasyreforged:framed_glass,MFRBlocks (simple)
+block,minefantasyreforged:framed_glass_pane,MFRBlocks (pane)
+block,minefantasyreforged:furnace_heater,MFRBlocks (bigFurnace)
+block,minefantasyreforged:furnace_stone,MFRBlocks (bigFurnace)
+block,minefantasyreforged:ignotumite_block,MFRBlocks (storage)
+block,minefantasyreforged:iron_bars,MFRBlocks (bars)
+block,minefantasyreforged:ironbark_leaves,MFRBlocks (leaves)
+block,minefantasyreforged:ironbark_planks,MFRBlocks (simple)
+block,minefantasyreforged:ironbark_planks_slab,MFRBlocks (slab)
+block,minefantasyreforged:ironbark_sapling,MFRBlocks (sapling)
+block,minefantasyreforged:ironbark_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:kaolinite_ore,MFRBlocks (ore)
+block,minefantasyreforged:kitchen_bench_andesite,MFRBlocks (kitchenBench)
+block,minefantasyreforged:kitchen_bench_diorite,MFRBlocks (kitchenBench)
+block,minefantasyreforged:kitchen_bench_granite,MFRBlocks (kitchenBench)
+block,minefantasyreforged:limestone,MFRBlocks (simple)
+block,minefantasyreforged:limestone_brick,MFRBlocks (simple)
+block,minefantasyreforged:limestone_brick_slab,MFRBlocks (slab)
+block,minefantasyreforged:limestone_brick_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:limestone_cobble,MFRBlocks (simple)
+block,minefantasyreforged:limestone_cobble_slab,MFRBlocks (slab)
+block,minefantasyreforged:limestone_cobble_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:limestone_road,MFRBlocks (road)
+block,minefantasyreforged:limestone_road_block,MFRBlocks (simple)
+block,minefantasyreforged:limestone_road_block_slab,MFRBlocks (slab)
+block,minefantasyreforged:limestone_slab,MFRBlocks (slab)
+block,minefantasyreforged:limestone_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:log_ebony,MFRBlocks (log)
+block,minefantasyreforged:log_ironbark,MFRBlocks (log)
+block,minefantasyreforged:log_yew,MFRBlocks (log)
+block,minefantasyreforged:mithium_block,MFRBlocks (storage)
+block,minefantasyreforged:mithril_block,MFRBlocks (storage)
+block,minefantasyreforged:mud_brick,MFRBlocks (simple)
+block,minefantasyreforged:mud_brick_slab,MFRBlocks (slab)
+block,minefantasyreforged:mud_brick_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:mud_road,MFRBlocks (road)
+block,minefantasyreforged:mud_road_block,MFRBlocks (simple)
+block,minefantasyreforged:mud_road_block_slab,MFRBlocks (slab)
+block,minefantasyreforged:mythic_ore,MFRBlocks (register)
+block,minefantasyreforged:mythic_stone_decorated,MFRBlocks (simple)
+block,minefantasyreforged:mythic_stone_framed,MFRBlocks (simple)
+block,minefantasyreforged:nailed_planks,MFRBlocks (simple)
+block,minefantasyreforged:nailed_planks_slab,MFRBlocks (slab)
+block,minefantasyreforged:nailed_planks_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:nitre_ore,MFRBlocks (ore)
+block,minefantasyreforged:oven,MFRBlocks (roast)
+block,minefantasyreforged:pie_apple,MFRBlocks (pie)
+block,minefantasyreforged:pie_berry,MFRBlocks (pie)
+block,minefantasyreforged:pie_meat,MFRBlocks (pie)
+block,minefantasyreforged:pie_shepards,MFRBlocks (pie)
+block,minefantasyreforged:pig_iron_block,MFRBlocks (storage)
+block,minefantasyreforged:quern,MFRBlocks (quern)
+block,minefantasyreforged:rack_wood,MFRBlocks (registerWithItem)
+block,minefantasyreforged:red_steel_bars,MFRBlocks (bars)
+block,minefantasyreforged:red_steel_block,MFRBlocks (storage)
+block,minefantasyreforged:refined_planks,MFRBlocks (simple)
+block,minefantasyreforged:refined_planks_slab,MFRBlocks (slab)
+block,minefantasyreforged:refined_planks_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:reinforced_stone,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_brick_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:reinforced_stone_bricks,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_bricks_cracked,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_bricks_cracked_slab,MFRBlocks (slab)
+block,minefantasyreforged:reinforced_stone_bricks_mossy,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_bricks_mossy_slab,MFRBlocks (slab)
+block,minefantasyreforged:reinforced_stone_bricks_slab,MFRBlocks (slab)
+block,minefantasyreforged:reinforced_stone_engraved_0,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_engraved_1,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_engraved_2,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_engraved_3,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_framed,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_framed_iron,MFRBlocks (simple)
+block,minefantasyreforged:reinforced_stone_slab,MFRBlocks (slab)
+block,minefantasyreforged:reinforced_stone_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:repair_kit_advanced,MFRBlocks (repairKit)
+block,minefantasyreforged:repair_kit_basic,MFRBlocks (repairKit)
+block,minefantasyreforged:repair_kit_ornate,MFRBlocks (repairKit)
+block,minefantasyreforged:research_bench,MFRBlocks (register)
+block,minefantasyreforged:salvage_basic,MFRBlocks (salvage)
+block,minefantasyreforged:schematic_alloy,MFRBlocks (schematic)
+block,minefantasyreforged:schematic_bomb,MFRBlocks (schematic)
+block,minefantasyreforged:schematic_cogwork,MFRBlocks (schematic)
+block,minefantasyreforged:schematic_crossbow,MFRBlocks (schematic)
+block,minefantasyreforged:schematic_forge,MFRBlocks (schematic)
+block,minefantasyreforged:schematic_gears,MFRBlocks (schematic)
+block,minefantasyreforged:silver_block,MFRBlocks (storage)
+block,minefantasyreforged:silver_ore,MFRBlocks (ore)
+block,minefantasyreforged:steel_bars,MFRBlocks (bars)
+block,minefantasyreforged:steel_block,MFRBlocks (storage)
+block,minefantasyreforged:stove,MFRBlocks (roast)
+block,minefantasyreforged:sulfur_ore,MFRBlocks (ore)
+block,minefantasyreforged:tanner,MFRBlocks (tanningRack)
+block,minefantasyreforged:tanner_metal,MFRBlocks (registerWithItem)
+block,minefantasyreforged:tanner_refined,MFRBlocks (tanningRack)
+block,minefantasyreforged:thatch,MFRBlocks (simple)
+block,minefantasyreforged:thatch_slab,MFRBlocks (slab)
+block,minefantasyreforged:thatch_stairs,MFRBlocks (stairs)
+block,minefantasyreforged:tin_block,MFRBlocks (storage)
+block,minefantasyreforged:tin_ore,MFRBlocks (ore)
+block,minefantasyreforged:trough_wood,MFRBlocks (registerWithItem)
+block,minefantasyreforged:tungsten_ore,MFRBlocks (ore)
+block,minefantasyreforged:window,MFRBlocks (simple)
+block,minefantasyreforged:window_pane,MFRBlocks (pane)
+block,minefantasyreforged:world_gen_marker,MFRBlocks (blockOnly)
+block,minefantasyreforged:yew_leaves,MFRBlocks (leaves)
+block,minefantasyreforged:yew_planks,MFRBlocks (simple)
+block,minefantasyreforged:yew_planks_slab,MFRBlocks (slab)
+block,minefantasyreforged:yew_sapling,MFRBlocks (sapling)
+block,minefantasyreforged:yew_stairs,MFRBlocks (stairs)
+block_entity,minefantasyreforged:anvil,MFRBlockEntities
+block_entity,minefantasyreforged:bellows,MFRBlockEntities
+block_entity,minefantasyreforged:big_furnace,MFRBlockEntities
+block_entity,minefantasyreforged:blast_furnace,MFRBlockEntities
+block_entity,minefantasyreforged:bloomery,MFRBlockEntities
+block_entity,minefantasyreforged:bomb_bench,MFRBlockEntities
+block_entity,minefantasyreforged:bomb_press,MFRBlockEntities
+block_entity,minefantasyreforged:carpenter_bench,MFRBlockEntities
+block_entity,minefantasyreforged:chimney,MFRBlockEntities
+block_entity,minefantasyreforged:component,MFRBlockEntities
+block_entity,minefantasyreforged:crossbow_bench,MFRBlockEntities
+block_entity,minefantasyreforged:crucible,MFRBlockEntities
+block_entity,minefantasyreforged:firepit,MFRBlockEntities
+block_entity,minefantasyreforged:forge,MFRBlockEntities
+block_entity,minefantasyreforged:kitchen_bench,MFRBlockEntities
+block_entity,minefantasyreforged:quern,MFRBlockEntities
+block_entity,minefantasyreforged:rack,MFRBlockEntities
+block_entity,minefantasyreforged:research_bench,MFRBlockEntities
+block_entity,minefantasyreforged:roast,MFRBlockEntities
+block_entity,minefantasyreforged:storage_box,MFRBlockEntities
+block_entity,minefantasyreforged:tanning_rack,MFRBlockEntities
+block_entity,minefantasyreforged:trough,MFRBlockEntities
+block_entity,minefantasyreforged:world_gen_marker,MFRBlockEntities
+config,advancedDamageTypes,MFRConfig.java
+config,affectMining,MFRConfig.java
+config,affectSpeed,MFRConfig.java
+config,allowStoneAge,MFRConfig.java
+config,apparel,MFRConfig.java
+config,arrowBreakModifier,MFRConfig.java
+config,arrowsBreakOnGround,MFRConfig.java
+config,balance,MFRConfig.java
+config,benchDirtMax,MFRConfig.java
+config,betterCombat,CompatConfig.java
+config,blastFurnaceMaxHeight,MFRConfig.java
+config,bowModifier,MFRConfig.java
+config,breathSound,MFRConfig.java
+config,criticalLimp,MFRConfig.java
+config,decayModifier,MFRConfig.java
+config,deflectArrows,MFRConfig.java
+config,direction,MFRConfig.java
+config,dirtSkillModifier,MFRConfig.java
+config,dodgeCost,MFRConfig.java
+config,dodgeForce,MFRConfig.java
+config,dodgeShieldCost,MFRConfig.java
+config,dragonforgeTemperature,MFRConfig.java
+config,dropRawhide,MFRConfig.java
+config,durabilityModifier,MFRConfig.java
+config,easyResearch,MFRConfig.java
+config,eatDelayModifier,MFRConfig.java
+config,enabled,MFRConfig.java
+config,enabled,MFRConfig.java
+config,exhaustedDamageDealt,MFRConfig.java
+config,exhaustedDamageTaken,MFRConfig.java
+config,farmersDelight,CompatConfig.java
+config,farmersDelightProgression,CompatConfig.java
+config,fatModifier,MFRConfig.java
+config,fatThreshold,MFRConfig.java
+config,fuelModifier,MFRConfig.java
+config,giveResearchBook,MFRConfig.java
+config,grief,MFRConfig.java
+config,handpickBonus,MFRConfig.java
+config,handpickFortune,MFRConfig.java
+config,hardcoreIngots,MFRConfig.java
+config,hardcoreQuench,MFRConfig.java
+config,heavyToolRuinChance,MFRConfig.java
+config,hitSounds,MFRConfig.java
+config,hotBurn,MFRConfig.java
+config,hunterKnife,MFRConfig.java
+config,idleModifier,MFRConfig.java
+config,jei,CompatConfig.java
+config,jeiHideLockedRecipes,CompatConfig.java
+config,jeiRecipeTransfer,CompatConfig.java
+config,jump,MFRConfig.java
+config,lessHunt,MFRConfig.java
+config,levelAmount,MFRConfig.java
+config,levelSpeed,MFRConfig.java
+config,levelUp,MFRConfig.java
+config,levelUpDifficulty,MFRConfig.java
+config,lumberAxeMaxLogs,MFRConfig.java
+config,maxStamina,MFRConfig.java
+config,minSpeed,MFRConfig.java
+config,miningModifier,MFRConfig.java
+config,mythicOreMessage,MFRConfig.java
+config,overheat,MFRConfig.java
+config,parrySpeed,MFRConfig.java
+config,preventFurnaceCeramic,MFRConfig.java
+config,preventFurnaceFood,MFRConfig.java
+config,ratingModifier,MFRConfig.java
+config,regenModifier,MFRConfig.java
+config,regenSeconds,MFRConfig.java
+config,removeBooksCraft,MFRConfig.java
+config,removeCraftBread,MFRConfig.java
+config,removeCraftBucket,MFRConfig.java
+config,removeCraftCake,MFRConfig.java
+config,removeCraftFlintAndSteel,MFRConfig.java
+config,removeCraftPumpkinPie,MFRConfig.java
+config,removeTalismansCraft,MFRConfig.java
+config,repeatLimit,MFRConfig.java
+config,saveArrows,MFRConfig.java
+config,scaleWithDifficulty,MFRConfig.java
+config,showWeight,MFRConfig.java
+config,slowMovement,MFRConfig.java
+config,slowRate,MFRConfig.java
+config,sprintModifier,MFRConfig.java
+config,stepSound,MFRConfig.java
+config,stoveCooksBasics,MFRConfig.java
+config,syringeCooldown,MFRConfig.java
+config,unlockAll,MFRConfig.java
+config,vanillaArrowFirepower,MFRConfig.java
+config,vanillaArrowSpread,MFRConfig.java
+config,vanillaSpecialArrowFirepower,MFRConfig.java
+config,vanillaSpecialArrowSpread,MFRConfig.java
+config,weakVanillaItems,MFRConfig.java
+config,weaponModifier,MFRConfig.java
+config,xOrient,MFRConfig.java
+config,xPos,MFRConfig.java
+config,yOrient,MFRConfig.java
+config,yPos,MFRConfig.java
+configured_feature,minefantasyreforged:ancient_altar,worldgen/configured_feature
+configured_feature,minefantasyreforged:ancient_forge,worldgen/configured_feature
+configured_feature,minefantasyreforged:berry_bush_patch,worldgen/configured_feature
+configured_feature,minefantasyreforged:borax_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:clay_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:coal_rich_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:dwarven_stronghold,worldgen/configured_feature
+configured_feature,minefantasyreforged:ebony_tree,worldgen/configured_feature
+configured_feature,minefantasyreforged:ironbark_tree,worldgen/configured_feature
+configured_feature,minefantasyreforged:kaolinite_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:limestone,worldgen/configured_feature
+configured_feature,minefantasyreforged:mythic_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:nitre_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:silver_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:sulfur_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:tin_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:tungsten_ore,worldgen/configured_feature
+configured_feature,minefantasyreforged:yew_tree,worldgen/configured_feature
+damage_type,minefantasyreforged:acidblast,damage_type
+damage_type,minefantasyreforged:ashblast,damage_type
+damage_type,minefantasyreforged:bomb,damage_type
+damage_type,minefantasyreforged:bomb_fire,damage_type
+damage_type,minefantasyreforged:dragon_stomp,damage_type
+damage_type,minefantasyreforged:fireblast,damage_type
+damage_type,minefantasyreforged:frostblast,damage_type
+damage_type,minefantasyreforged:minotaur_beserk,damage_type
+damage_type,minefantasyreforged:minotaur_gore,damage_type
+damage_type,minefantasyreforged:minotaur_pound,damage_type
+data_map,minefantasyreforged:armour_weights,1 files
+data_map,minefantasyreforged:blast_fuels,4 files
+data_map,minefantasyreforged:carbon,4 files
+data_map,minefantasyreforged:forge_fuels,10 files
+data_map,minefantasyreforged:heatables,3 files
+data_map,minefantasyreforged:random_drops,30 files
+entity,minefantasyreforged:arrow,MFREntities
+entity,minefantasyreforged:bomb,MFREntities
+entity,minefantasyreforged:cogwork,MFREntities
+entity,minefantasyreforged:dragon,MFREntities
+entity,minefantasyreforged:dragon_breath,MFREntities
+entity,minefantasyreforged:hound,MFREntities
+entity,minefantasyreforged:mine,MFREntities
+entity,minefantasyreforged:minotaur,MFREntities
+entity,minefantasyreforged:parachute,MFREntities
+entity,minefantasyreforged:smoke,MFREntities
+item,minefantasyreforged:adamantium_ingot,MFRItems (simple)
+item,minefantasyreforged:ancient_jewel_adamant,MFRItems (jewel)
+item,minefantasyreforged:ancient_jewel_master,MFRItems (jewel)
+item,minefantasyreforged:ancient_jewel_mithril,MFRItems (jewel)
+item,minefantasyreforged:arrowhead,MFRItems (metal)
+item,minefantasyreforged:bandage_crude,MFRItems (bandage)
+item,minefantasyreforged:bandage_tough,MFRItems (bandage)
+item,minefantasyreforged:bandage_wool,MFRItems (bandage)
+item,minefantasyreforged:bar,MFRItems (metal)
+item,minefantasyreforged:berries,MFRItems (food)
+item,minefantasyreforged:berries_juicy,MFRItems (food)
+item,minefantasyreforged:bfcake_slice,MFRItems (food)
+item,minefantasyreforged:black_steel_ingot,MFRItems (simple)
+item,minefantasyreforged:black_steel_weak_ingot,MFRItems (simple)
+item,minefantasyreforged:blackpowder,MFRItems (bombPart)
+item,minefantasyreforged:blackpowder_advanced,MFRItems (bombPart)
+item,minefantasyreforged:blue_steel_ingot,MFRItems (simple)
+item,minefantasyreforged:blue_steel_weak_ingot,MFRItems (simple)
+item,minefantasyreforged:bodkin_head,MFRItems (metal)
+item,minefantasyreforged:bolt,MFRItems (simple)
+item,minefantasyreforged:bomb_casing_arrow,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_bolt,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_ceramic,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_crystal,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_iron,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_obsidian,MFRItems (bombPart)
+item,minefantasyreforged:bomb_casing_uncooked,MFRItems (simple)
+item,minefantasyreforged:bomb_crude,MFRItems (register)
+item,minefantasyreforged:bomb_custom,MFRItems (register)
+item,minefantasyreforged:bomb_fuse,MFRItems (bombPart)
+item,minefantasyreforged:bomb_fuse_long,MFRItems (bombPart)
+item,minefantasyreforged:bone_needle,MFRItems (fixedTool)
+item,minefantasyreforged:bowl_water_salt,MFRItems (simple)
+item,minefantasyreforged:bread_slice,MFRItems (food)
+item,minefantasyreforged:breadcrumbs,MFRItems (foodPart)
+item,minefantasyreforged:breadroll,MFRItems (food)
+item,minefantasyreforged:broad_head,MFRItems (metal)
+item,minefantasyreforged:bronze_gears,MFRItems (simple)
+item,minefantasyreforged:bronze_ingot,MFRItems (simple)
+item,minefantasyreforged:burnt_cake,MFRItems (burnt)
+item,minefantasyreforged:burnt_food,MFRItems (burnt)
+item,minefantasyreforged:burnt_pie,MFRItems (burnt)
+item,minefantasyreforged:burnt_pot,MFRItems (burnt)
+item,minefantasyreforged:cake_bf_raw,MFRItems (unfinished)
+item,minefantasyreforged:cake_bf_uniced,MFRItems (unfinished)
+item,minefantasyreforged:cake_carrot_raw,MFRItems (unfinished)
+item,minefantasyreforged:cake_carrot_uniced,MFRItems (unfinished)
+item,minefantasyreforged:cake_choc_raw,MFRItems (unfinished)
+item,minefantasyreforged:cake_choc_uniced,MFRItems (unfinished)
+item,minefantasyreforged:cake_raw,MFRItems (unfinished)
+item,minefantasyreforged:cake_simple_raw,MFRItems (unfinished)
+item,minefantasyreforged:cake_simple_uniced,MFRItems (unfinished)
+item,minefantasyreforged:cake_slice,MFRItems (food)
+item,minefantasyreforged:cake_tin,MFRItems (simple)
+item,minefantasyreforged:cake_uniced,MFRItems (unfinished)
+item,minefantasyreforged:carrotcake_slice,MFRItems (food)
+item,minefantasyreforged:chain_mesh,MFRItems (metal)
+item,minefantasyreforged:cheese_pot,MFRItems (unfinished)
+item,minefantasyreforged:cheese_roll,MFRItems (food)
+item,minefantasyreforged:cheese_slice,MFRItems (food)
+item,minefantasyreforged:choc_chips,MFRItems (foodPart)
+item,minefantasyreforged:choccake_slice,MFRItems (food)
+item,minefantasyreforged:chocolate,MFRItems (foodPart)
+item,minefantasyreforged:clay_brick,MFRItems (simple)
+item,minefantasyreforged:clay_pot,MFRItems (register)
+item,minefantasyreforged:clay_pot_uncooked,MFRItems (simple)
+item,minefantasyreforged:climbing_pick_basic,MFRItems (register)
+item,minefantasyreforged:coal_dust,MFRItems (simple)
+item,minefantasyreforged:coal_flux,MFRItems (simple)
+item,minefantasyreforged:coca_powder,MFRItems (foodPart)
+item,minefantasyreforged:cogwork_armour,MFRItems (register)
+item,minefantasyreforged:cogwork_pulley,MFRItems (simple)
+item,minefantasyreforged:cogwork_shaft,MFRItems (simple)
+item,minefantasyreforged:coke,MFRItems (simple)
+item,minefantasyreforged:composite_alloy_ingot,MFRItems (simple)
+item,minefantasyreforged:copper_coin,MFRItems (simple)
+item,minefantasyreforged:crossbow_ammo,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_arms_advanced,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_arms_basic,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_arms_heavy,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_arms_light,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_bayonet,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_custom,MFRItems (crossbow)
+item,minefantasyreforged:crossbow_handle_wood,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_scope,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_stock_iron,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_stock_wood,MFRItems (crossbowPart)
+item,minefantasyreforged:crossbow_string_loaded,MFRItems (special)
+item,minefantasyreforged:crossbow_string_unloaded,MFRItems (special)
+item,minefantasyreforged:curds,MFRItems (unfinished)
+item,minefantasyreforged:custard,MFRItems (foodPart)
+item,minefantasyreforged:diamond_shards,MFRItems (simple)
+item,minefantasyreforged:dough,MFRItems (unfinished)
+item,minefantasyreforged:dragon_heart,MFRItems (register)
+item,minefantasyreforged:dragon_spawn_egg,MFRItems (spawnEgg)
+item,minefantasyreforged:dragonforged_axe,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_battleaxe,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_bow,MFRItems (bow)
+item,minefantasyreforged:dragonforged_chain_boots,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_chain_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_chain_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_chain_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_dagger,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_greatsword,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_halbeard,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_hammer,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_handpick,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_heavy_hammer,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_heavy_pick,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_heavy_shovel,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_hoe,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_katana,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_knife,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_lance,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_lumber,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_mace,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_mattock,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_needle,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_pick,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_plate_boots,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_plate_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_plate_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_plate_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_saw,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_scale_boots,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_scale_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_scale_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_scale_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_scythe,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_shears,MFRItems (register)
+item,minefantasyreforged:dragonforged_spade,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_spanner,MFRItems (metalTool)
+item,minefantasyreforged:dragonforged_spear,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_splint_boots,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_splint_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_splint_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_splint_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:dragonforged_sword,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_tongs,MFRItems (register)
+item,minefantasyreforged:dragonforged_trow,MFRItems (digTool)
+item,minefantasyreforged:dragonforged_waraxe,MFRItems (weapon)
+item,minefantasyreforged:dragonforged_warhammer,MFRItems (weapon)
+item,minefantasyreforged:dryrocks,MFRItems (register)
+item,minefantasyreforged:eclair,MFRItems (multiFood)
+item,minefantasyreforged:eclair_empty,MFRItems (food)
+item,minefantasyreforged:eclair_raw,MFRItems (unfinished)
+item,minefantasyreforged:eclair_uniced,MFRItems (food)
+item,minefantasyreforged:encrusted_ingot,MFRItems (simple)
+item,minefantasyreforged:ender_ingot,MFRItems (simple)
+item,minefantasyreforged:engin_anvil_tools,MFRItems (register)
+item,minefantasyreforged:exploding_arrow,MFRItems (register)
+item,minefantasyreforged:exploding_bolt,MFRItems (register)
+item,minefantasyreforged:fireclay,MFRItems (simple)
+item,minefantasyreforged:fireclay_brick,MFRItems (simple)
+item,minefantasyreforged:fletching,MFRItems (simple)
+item,minefantasyreforged:flour,MFRItems (foodPart)
+item,minefantasyreforged:flux,MFRItems (simple)
+item,minefantasyreforged:flux_pot,MFRItems (simple)
+item,minefantasyreforged:flux_strong,MFRItems (simple)
+item,minefantasyreforged:generic_meat_chunk_cooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_chunk_uncooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_cooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_mince_cooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_mince_uncooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_strip_cooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_strip_uncooked,MFRItems (food)
+item,minefantasyreforged:generic_meat_uncooked,MFRItems (food)
+item,minefantasyreforged:gold_coin,MFRItems (simple)
+item,minefantasyreforged:guts,MFRItems (simple)
+item,minefantasyreforged:hide_boots,MFRItems (leatherArmour)
+item,minefantasyreforged:hide_chestplate,MFRItems (leatherArmour)
+item,minefantasyreforged:hide_helmet,MFRItems (leatherArmour)
+item,minefantasyreforged:hide_large,MFRItems (simple)
+item,minefantasyreforged:hide_leggings,MFRItems (leatherArmour)
+item,minefantasyreforged:hide_medium,MFRItems (simple)
+item,minefantasyreforged:hide_small,MFRItems (simple)
+item,minefantasyreforged:hinge,MFRItems (simple)
+item,minefantasyreforged:horse_cooked,MFRItems (food)
+item,minefantasyreforged:horse_raw,MFRItems (food)
+item,minefantasyreforged:hot_item,MFRItems (special)
+item,minefantasyreforged:hound_spawn_egg,MFRItems (spawnEgg)
+item,minefantasyreforged:icing,MFRItems (foodPart)
+item,minefantasyreforged:ignotumite_ingot,MFRItems (simple)
+item,minefantasyreforged:ingot_mould,MFRItems (simple)
+item,minefantasyreforged:ingot_mould_filled,MFRItems (special)
+item,minefantasyreforged:ingot_mould_uncooked,MFRItems (simple)
+item,minefantasyreforged:iron_frame,MFRItems (simple)
+item,minefantasyreforged:iron_strut,MFRItems (simple)
+item,minefantasyreforged:jerky,MFRItems (food)
+item,minefantasyreforged:jug_empty,MFRItems (jug)
+item,minefantasyreforged:jug_milk,MFRItems (jug)
+item,minefantasyreforged:jug_plant_oil,MFRItems (unfinished)
+item,minefantasyreforged:jug_uncooked,MFRItems (simple)
+item,minefantasyreforged:jug_water,MFRItems (jug)
+item,minefantasyreforged:kaolinite,MFRItems (simple)
+item,minefantasyreforged:kaolinite_dust,MFRItems (simple)
+item,minefantasyreforged:leather_apron,MFRItems (register)
+item,minefantasyreforged:leather_strip,MFRItems (simple)
+item,minefantasyreforged:loot_sack_common,MFRItems (lootSack)
+item,minefantasyreforged:loot_sack_exquisite,MFRItems (lootSack)
+item,minefantasyreforged:loot_sack_valuable,MFRItems (lootSack)
+item,minefantasyreforged:magma_cream_refined,MFRItems (bombPart)
+item,minefantasyreforged:meatpie_slice,MFRItems (food)
+item,minefantasyreforged:metal_hunk,MFRItems (metal)
+item,minefantasyreforged:mine_casing_ceramic,MFRItems (bombPart)
+item,minefantasyreforged:mine_casing_crystal,MFRItems (bombPart)
+item,minefantasyreforged:mine_casing_iron,MFRItems (bombPart)
+item,minefantasyreforged:mine_casing_obsidian,MFRItems (bombPart)
+item,minefantasyreforged:mine_casing_uncooked,MFRItems (simple)
+item,minefantasyreforged:mine_custom,MFRItems (register)
+item,minefantasyreforged:minotaur_spawn_egg,MFRItems (spawnEgg)
+item,minefantasyreforged:mithium_ingot,MFRItems (simple)
+item,minefantasyreforged:mithril_ingot,MFRItems (simple)
+item,minefantasyreforged:nail,MFRItems (simple)
+item,minefantasyreforged:nitre,MFRItems (simple)
+item,minefantasyreforged:oats,MFRItems (food)
+item,minefantasyreforged:obsidian_ingot,MFRItems (simple)
+item,minefantasyreforged:obsidian_rock,MFRItems (simple)
+item,minefantasyreforged:ornate_axe,MFRItems (digTool)
+item,minefantasyreforged:ornate_battleaxe,MFRItems (weapon)
+item,minefantasyreforged:ornate_bow,MFRItems (bow)
+item,minefantasyreforged:ornate_chain_boots,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_chain_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_chain_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_chain_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_dagger,MFRItems (weapon)
+item,minefantasyreforged:ornate_greatsword,MFRItems (weapon)
+item,minefantasyreforged:ornate_halbeard,MFRItems (weapon)
+item,minefantasyreforged:ornate_hammer,MFRItems (metalTool)
+item,minefantasyreforged:ornate_handpick,MFRItems (digTool)
+item,minefantasyreforged:ornate_heavy_hammer,MFRItems (metalTool)
+item,minefantasyreforged:ornate_heavy_pick,MFRItems (digTool)
+item,minefantasyreforged:ornate_heavy_shovel,MFRItems (digTool)
+item,minefantasyreforged:ornate_hoe,MFRItems (digTool)
+item,minefantasyreforged:ornate_items,MFRItems (simple)
+item,minefantasyreforged:ornate_katana,MFRItems (weapon)
+item,minefantasyreforged:ornate_knife,MFRItems (metalTool)
+item,minefantasyreforged:ornate_lance,MFRItems (weapon)
+item,minefantasyreforged:ornate_lumber,MFRItems (digTool)
+item,minefantasyreforged:ornate_mace,MFRItems (weapon)
+item,minefantasyreforged:ornate_mattock,MFRItems (digTool)
+item,minefantasyreforged:ornate_needle,MFRItems (metalTool)
+item,minefantasyreforged:ornate_pick,MFRItems (digTool)
+item,minefantasyreforged:ornate_plate_boots,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_plate_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_plate_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_plate_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_saw,MFRItems (metalTool)
+item,minefantasyreforged:ornate_scale_boots,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_scale_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_scale_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_scale_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_scythe,MFRItems (digTool)
+item,minefantasyreforged:ornate_shears,MFRItems (register)
+item,minefantasyreforged:ornate_spade,MFRItems (digTool)
+item,minefantasyreforged:ornate_spanner,MFRItems (metalTool)
+item,minefantasyreforged:ornate_spear,MFRItems (weapon)
+item,minefantasyreforged:ornate_splint_boots,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_splint_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_splint_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_splint_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:ornate_sword,MFRItems (weapon)
+item,minefantasyreforged:ornate_tongs,MFRItems (register)
+item,minefantasyreforged:ornate_trow,MFRItems (digTool)
+item,minefantasyreforged:ornate_waraxe,MFRItems (weapon)
+item,minefantasyreforged:ornate_warhammer,MFRItems (weapon)
+item,minefantasyreforged:padded_boots,MFRItems (leatherArmour)
+item,minefantasyreforged:padded_chestplate,MFRItems (leatherArmour)
+item,minefantasyreforged:padded_helmet,MFRItems (leatherArmour)
+item,minefantasyreforged:padded_leggings,MFRItems (leatherArmour)
+item,minefantasyreforged:paint_brush,MFRItems (register)
+item,minefantasyreforged:parachute,MFRItems (register)
+item,minefantasyreforged:pastry,MFRItems (unfinished)
+item,minefantasyreforged:persistent_component_flag,MFRItems (simple)
+item,minefantasyreforged:pie_apple_cooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_apple_uncooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_berry_cooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_berry_uncooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_meat_cooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_meat_uncooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_pumpkin_cooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_pumpkin_uncooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_shepard_cooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_shepard_uncooked,MFRItems (unfinished)
+item,minefantasyreforged:pie_tray,MFRItems (simple)
+item,minefantasyreforged:pie_tray_uncooked,MFRItems (simple)
+item,minefantasyreforged:pieslice_apple,MFRItems (food)
+item,minefantasyreforged:pieslice_berry,MFRItems (food)
+item,minefantasyreforged:pieslice_shepards,MFRItems (food)
+item,minefantasyreforged:pig_iron_ingot,MFRItems (simple)
+item,minefantasyreforged:plate,MFRItems (metal)
+item,minefantasyreforged:plate_huge,MFRItems (metal)
+item,minefantasyreforged:prepared_coal,MFRItems (simple)
+item,minefantasyreforged:prepared_iron,MFRItems (simple)
+item,minefantasyreforged:raw_bread,MFRItems (unfinished)
+item,minefantasyreforged:raw_silver,MFRItems (simple)
+item,minefantasyreforged:raw_tin,MFRItems (simple)
+item,minefantasyreforged:raw_tungsten,MFRItems (simple)
+item,minefantasyreforged:rawhide_large,MFRItems (simple)
+item,minefantasyreforged:rawhide_medium,MFRItems (simple)
+item,minefantasyreforged:rawhide_small,MFRItems (simple)
+item,minefantasyreforged:red_steel_ingot,MFRItems (simple)
+item,minefantasyreforged:red_steel_weak_ingot,MFRItems (simple)
+item,minefantasyreforged:research_book,MFRItems (register)
+item,minefantasyreforged:rivet,MFRItems (simple)
+item,minefantasyreforged:rough_leather_boots,MFRItems (leatherArmour)
+item,minefantasyreforged:rough_leather_chestplate,MFRItems (leatherArmour)
+item,minefantasyreforged:rough_leather_helmet,MFRItems (leatherArmour)
+item,minefantasyreforged:rough_leather_leggings,MFRItems (leatherArmour)
+item,minefantasyreforged:salt,MFRItems (foodPart)
+item,minefantasyreforged:sandwitch_big,MFRItems (multiFood)
+item,minefantasyreforged:sandwitch_meat,MFRItems (multiFood)
+item,minefantasyreforged:saussage_cooked,MFRItems (food)
+item,minefantasyreforged:saussage_raw,MFRItems (food)
+item,minefantasyreforged:scale_mesh,MFRItems (metal)
+item,minefantasyreforged:sharp_rock,MFRItems (simple)
+item,minefantasyreforged:shrapnel,MFRItems (bombPart)
+item,minefantasyreforged:silver_coin,MFRItems (simple)
+item,minefantasyreforged:silver_ingot,MFRItems (simple)
+item,minefantasyreforged:skillbook_artisanry,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_artisanry_max,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_combat,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_combat_max,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_construction,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_construction_max,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_engineering,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_engineering_max,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_provisioning,MFRItems (skillBook)
+item,minefantasyreforged:skillbook_provisioning_max,MFRItems (skillBook)
+item,minefantasyreforged:splint_mesh,MFRItems (metal)
+item,minefantasyreforged:spyglass,MFRItems (register)
+item,minefantasyreforged:standard_arrow,MFRItems (arrow)
+item,minefantasyreforged:standard_arrow_bodkin,MFRItems (arrow)
+item,minefantasyreforged:standard_arrow_broad,MFRItems (arrow)
+item,minefantasyreforged:standard_axe,MFRItems (digTool)
+item,minefantasyreforged:standard_battleaxe,MFRItems (weapon)
+item,minefantasyreforged:standard_bolt,MFRItems (arrow)
+item,minefantasyreforged:standard_bow,MFRItems (bow)
+item,minefantasyreforged:standard_chain_boots,MFRItems (metalArmour)
+item,minefantasyreforged:standard_chain_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:standard_chain_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:standard_chain_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:standard_dagger,MFRItems (weapon)
+item,minefantasyreforged:standard_greatsword,MFRItems (weapon)
+item,minefantasyreforged:standard_halbeard,MFRItems (weapon)
+item,minefantasyreforged:standard_hammer,MFRItems (metalTool)
+item,minefantasyreforged:standard_handpick,MFRItems (digTool)
+item,minefantasyreforged:standard_heavy_hammer,MFRItems (metalTool)
+item,minefantasyreforged:standard_heavy_pick,MFRItems (digTool)
+item,minefantasyreforged:standard_heavy_shovel,MFRItems (digTool)
+item,minefantasyreforged:standard_hoe,MFRItems (digTool)
+item,minefantasyreforged:standard_katana,MFRItems (weapon)
+item,minefantasyreforged:standard_knife,MFRItems (metalTool)
+item,minefantasyreforged:standard_lance,MFRItems (weapon)
+item,minefantasyreforged:standard_lumber,MFRItems (digTool)
+item,minefantasyreforged:standard_mace,MFRItems (weapon)
+item,minefantasyreforged:standard_mallet,MFRItems (woodTool)
+item,minefantasyreforged:standard_mattock,MFRItems (digTool)
+item,minefantasyreforged:standard_needle,MFRItems (metalTool)
+item,minefantasyreforged:standard_pick,MFRItems (digTool)
+item,minefantasyreforged:standard_plate_boots,MFRItems (metalArmour)
+item,minefantasyreforged:standard_plate_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:standard_plate_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:standard_plate_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:standard_saw,MFRItems (metalTool)
+item,minefantasyreforged:standard_scale_boots,MFRItems (metalArmour)
+item,minefantasyreforged:standard_scale_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:standard_scale_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:standard_scale_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:standard_scythe,MFRItems (digTool)
+item,minefantasyreforged:standard_shears,MFRItems (register)
+item,minefantasyreforged:standard_spade,MFRItems (digTool)
+item,minefantasyreforged:standard_spanner,MFRItems (metalTool)
+item,minefantasyreforged:standard_spear,MFRItems (weapon)
+item,minefantasyreforged:standard_splint_boots,MFRItems (metalArmour)
+item,minefantasyreforged:standard_splint_chestplate,MFRItems (metalArmour)
+item,minefantasyreforged:standard_splint_helmet,MFRItems (metalArmour)
+item,minefantasyreforged:standard_splint_leggings,MFRItems (metalArmour)
+item,minefantasyreforged:standard_spoon,MFRItems (woodTool)
+item,minefantasyreforged:standard_sword,MFRItems (weapon)
+item,minefantasyreforged:standard_tongs,MFRItems (register)
+item,minefantasyreforged:standard_trow,MFRItems (digTool)
+item,minefantasyreforged:standard_waraxe,MFRItems (weapon)
+item,minefantasyreforged:standard_warhammer,MFRItems (weapon)
+item,minefantasyreforged:steel_ingot,MFRItems (simple)
+item,minefantasyreforged:steel_tube,MFRItems (simple)
+item,minefantasyreforged:stew,MFRItems (food)
+item,minefantasyreforged:stone_axe,MFRItems (digTool)
+item,minefantasyreforged:stone_hammer,MFRItems (fixedTool)
+item,minefantasyreforged:stone_hoe,MFRItems (digTool)
+item,minefantasyreforged:stone_knife,MFRItems (fixedTool)
+item,minefantasyreforged:stone_mace,MFRItems (weapon)
+item,minefantasyreforged:stone_pick,MFRItems (digTool)
+item,minefantasyreforged:stone_spade,MFRItems (digTool)
+item,minefantasyreforged:stone_spear,MFRItems (weapon)
+item,minefantasyreforged:stone_sword,MFRItems (weapon)
+item,minefantasyreforged:stone_tongs,MFRItems (register)
+item,minefantasyreforged:stone_waraxe,MFRItems (weapon)
+item,minefantasyreforged:strong_brick,MFRItems (simple)
+item,minefantasyreforged:strong_leather_boots,MFRItems (leatherArmour)
+item,minefantasyreforged:strong_leather_chestplate,MFRItems (leatherArmour)
+item,minefantasyreforged:strong_leather_helmet,MFRItems (leatherArmour)
+item,minefantasyreforged:strong_leather_leggings,MFRItems (leatherArmour)
+item,minefantasyreforged:stud_leather_boots,MFRItems (leatherArmour)
+item,minefantasyreforged:stud_leather_chestplate,MFRItems (leatherArmour)
+item,minefantasyreforged:stud_leather_helmet,MFRItems (leatherArmour)
+item,minefantasyreforged:stud_leather_leggings,MFRItems (leatherArmour)
+item,minefantasyreforged:sugar_pot,MFRItems (foodPart)
+item,minefantasyreforged:sulfur,MFRItems (simple)
+item,minefantasyreforged:sweetroll,MFRItems (multiFood)
+item,minefantasyreforged:sweetroll_raw,MFRItems (unfinished)
+item,minefantasyreforged:sweetroll_uniced,MFRItems (food)
+item,minefantasyreforged:syringe,MFRItems (register)
+item,minefantasyreforged:syringe_empty,MFRItems (simple)
+item,minefantasyreforged:talisman_greater,MFRItems (simple)
+item,minefantasyreforged:talisman_lesser,MFRItems (simple)
+item,minefantasyreforged:thread,MFRItems (simple)
+item,minefantasyreforged:timber,MFRItems (wood)
+item,minefantasyreforged:timber_cut,MFRItems (wood)
+item,minefantasyreforged:timber_pane,MFRItems (wood)
+item,minefantasyreforged:tin_ingot,MFRItems (simple)
+item,minefantasyreforged:tinderbox,MFRItems (register)
+item,minefantasyreforged:training_mace,MFRItems (weapon)
+item,minefantasyreforged:training_spear,MFRItems (weapon)
+item,minefantasyreforged:training_sword,MFRItems (weapon)
+item,minefantasyreforged:training_waraxe,MFRItems (weapon)
+item,minefantasyreforged:trilogy_jewel,MFRItems (jewel)
+item,minefantasyreforged:tungsten_gears,MFRItems (simple)
+item,minefantasyreforged:tungsten_ingot,MFRItems (simple)
+item,minefantasyreforged:vine,MFRItems (simple)
+item,minefantasyreforged:wash_cloth_wool,MFRItems (register)
+item,minefantasyreforged:wolf_cooked,MFRItems (food)
+item,minefantasyreforged:wolf_raw,MFRItems (food)
+item,minefantasyreforged:world_gen_ancient_altar,MFRItems (placer)
+item,minefantasyreforged:world_gen_ancient_forge,MFRItems (placer)
+item,minefantasyreforged:world_gen_dwarven_stronghold,MFRItems (placer)
+loot_modifier,minefantasyreforged:inject_abandoned_mineshaft,loot_modifiers
+loot_modifier,minefantasyreforged:inject_desert_pyramid,loot_modifiers
+loot_modifier,minefantasyreforged:inject_jungle_temple,loot_modifiers
+loot_modifier,minefantasyreforged:inject_simple_dungeon,loot_modifiers
+loot_modifier,minefantasyreforged:inject_stronghold_corridor,loot_modifiers
+loot_modifier,minefantasyreforged:inject_stronghold_crossing,loot_modifiers
+loot_modifier,minefantasyreforged:inject_stronghold_library,loot_modifiers
+loot_modifier,minefantasyreforged:inject_village_armorer,loot_modifiers
+loot_modifier,minefantasyreforged:inject_village_toolsmith,loot_modifiers
+loot_modifier,minefantasyreforged:inject_village_weaponsmith,loot_modifiers
+menu,minefantasyreforged:anvil,MFRMenus
+menu,minefantasyreforged:big_furnace,MFRMenus
+menu,minefantasyreforged:blast_furnace,MFRMenus
+menu,minefantasyreforged:bloomery,MFRMenus
+menu,minefantasyreforged:bomb_bench,MFRMenus
+menu,minefantasyreforged:carpenter_bench,MFRMenus
+menu,minefantasyreforged:crossbow_bench,MFRMenus
+menu,minefantasyreforged:crucible,MFRMenus
+menu,minefantasyreforged:forge,MFRMenus
+menu,minefantasyreforged:kitchen_bench,MFRMenus
+menu,minefantasyreforged:quern,MFRMenus
+menu,minefantasyreforged:research_bench,MFRMenus
+packet,BalancePacket,MFRNetwork
+packet,DodgePacket,MFRNetwork
+packet,LevelUpPacket,MFRNetwork
+packet,RemoveOffhandPacket,MFRNetwork
+packet,ResearchPurchasePacket,MFRNetwork
+packet,StaminaSyncPacket,MFRNetwork
+packet,SyncPlayerDataPacket,MFRNetwork
+placed_feature,minefantasyreforged:ancient_altar,worldgen/placed_feature
+placed_feature,minefantasyreforged:ancient_forge,worldgen/placed_feature
+placed_feature,minefantasyreforged:berry_bush_patch,worldgen/placed_feature
+placed_feature,minefantasyreforged:borax_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:clay_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:coal_rich_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:dwarven_stronghold,worldgen/placed_feature
+placed_feature,minefantasyreforged:ebony_tree,worldgen/placed_feature
+placed_feature,minefantasyreforged:ironbark_tree,worldgen/placed_feature
+placed_feature,minefantasyreforged:kaolinite_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:limestone,worldgen/placed_feature
+placed_feature,minefantasyreforged:mythic_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:nitre_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:silver_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:sulfur_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:tin_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:tungsten_ore,worldgen/placed_feature
+placed_feature,minefantasyreforged:yew_tree,worldgen/placed_feature
+recipe_count,minecraft:blasting,2
+recipe_count,minecraft:crafting_shaped,71
+recipe_count,minecraft:crafting_shapeless,64
+recipe_count,minecraft:smelting,28
+recipe_count,minefantasyreforged:alloy,13
+recipe_count,minefantasyreforged:anvil,132
+recipe_count,minefantasyreforged:big_furnace,5
+recipe_count,minefantasyreforged:blast_furnace,4
+recipe_count,minefantasyreforged:bloomery,5
+recipe_count,minefantasyreforged:carpenter,144
+recipe_count,minefantasyreforged:kitchen_bench,41
+recipe_count,minefantasyreforged:quern,10
+recipe_count,minefantasyreforged:roast,30
+recipe_count,minefantasyreforged:salvage,458
+recipe_count,minefantasyreforged:special,94
+recipe_count,minefantasyreforged:syringe,1
+recipe_count,minefantasyreforged:tanner,4
+recipe_count,minefantasyreforged:timber,1
+recipe_count,minefantasyreforged:transformation,47
+recipe_serializer,minefantasyreforged:alloy,MFRRecipes
+recipe_serializer,minefantasyreforged:anvil,MFRRecipes
+recipe_serializer,minefantasyreforged:big_furnace,MFRRecipes
+recipe_serializer,minefantasyreforged:blast_furnace,MFRRecipes
+recipe_serializer,minefantasyreforged:bloomery,MFRRecipes
+recipe_serializer,minefantasyreforged:carpenter,MFRRecipes
+recipe_serializer,minefantasyreforged:kitchen_bench,MFRRecipes
+recipe_serializer,minefantasyreforged:quern,MFRRecipes
+recipe_serializer,minefantasyreforged:roast,MFRRecipes
+recipe_serializer,minefantasyreforged:salvage,MFRRecipes
+recipe_serializer,minefantasyreforged:special,MFRRecipes
+recipe_serializer,minefantasyreforged:syringe,MFRRecipes
+recipe_serializer,minefantasyreforged:tanner,MFRRecipes
+recipe_serializer,minefantasyreforged:timber,MFRRecipes
+recipe_serializer,minefantasyreforged:transformation,MFRRecipes
+recipe_type,minefantasyreforged:alloy,MFRRecipes
+recipe_type,minefantasyreforged:anvil,MFRRecipes
+recipe_type,minefantasyreforged:big_furnace,MFRRecipes
+recipe_type,minefantasyreforged:blast_furnace,MFRRecipes
+recipe_type,minefantasyreforged:bloomery,MFRRecipes
+recipe_type,minefantasyreforged:carpenter,MFRRecipes
+recipe_type,minefantasyreforged:kitchen_bench,MFRRecipes
+recipe_type,minefantasyreforged:quern,MFRRecipes
+recipe_type,minefantasyreforged:roast,MFRRecipes
+recipe_type,minefantasyreforged:salvage,MFRRecipes
+recipe_type,minefantasyreforged:special,MFRRecipes
+recipe_type,minefantasyreforged:tanner,MFRRecipes
+recipe_type,minefantasyreforged:transformation,MFRRecipes
+research,advanced_blackpowder,knowledge/entries.json
+research,advanced_crucible,knowledge/entries.json
+research,advanced_forge,knowledge/entries.json
+research,ammo_box,knowledge/entries.json
+research,anvil,knowledge/entries.json
+research,apple_pie,knowledge/entries.json
+research,apron,knowledge/entries.json
+research,armour_pro,knowledge/entries.json
+research,arrows,knowledge/entries.json
+research,arrows_bodkin,knowledge/entries.json
+research,arrows_broad,knowledge/entries.json
+research,auto_parry,knowledge/entries.json
+research,bandage,knowledge/entries.json
+research,bandage_advanced,knowledge/entries.json
+research,bar,knowledge/entries.json
+research,bars,knowledge/entries.json
+research,bellows,knowledge/entries.json
+research,berry,knowledge/entries.json
+research,berry_pie,knowledge/entries.json
+research,big_box,knowledge/entries.json
+research,big_furnace,knowledge/entries.json
+research,black_forest_cake,knowledge/entries.json
+research,blackpowder,knowledge/entries.json
+research,blast_furnace,knowledge/entries.json
+research,bloomery,knowledge/entries.json
+research,bomb_arrow,knowledge/entries.json
+research,bomb_ceramic,knowledge/entries.json
+research,bomb_crystal,knowledge/entries.json
+research,bomb_fuse,knowledge/entries.json
+research,bomb_iron,knowledge/entries.json
+research,bomb_obsidian,knowledge/entries.json
+research,bomb_press,knowledge/entries.json
+research,bombs,knowledge/entries.json
+research,bread,knowledge/entries.json
+research,brickworks,knowledge/entries.json
+research,cake,knowledge/entries.json
+research,carpenter,knowledge/entries.json
+research,carrot_cake,knowledge/entries.json
+research,cheese,knowledge/entries.json
+research,cheese_roll,knowledge/entries.json
+research,chimney,knowledge/entries.json
+research,chocolate_cake,knowledge/entries.json
+research,clay_wall,knowledge/entries.json
+research,climber,knowledge/entries.json
+research,coal_flux,knowledge/entries.json
+research,cogwork_armour,knowledge/entries.json
+research,coke,knowledge/entries.json
+research,combat,knowledge/entries.json
+research,commodities,knowledge/entries.json
+research,composite_alloy,knowledge/entries.json
+research,construction_parts,knowledge/entries.json
+research,cooking_utensils,knowledge/entries.json
+research,counter_attack,knowledge/entries.json
+research,craft_advanced_tools,knowledge/entries.json
+research,craft_advanced_weapons,knowledge/entries.json
+research,craft_armour_basic,knowledge/entries.json
+research,craft_armour_heavy,knowledge/entries.json
+research,craft_armour_light,knowledge/entries.json
+research,craft_armour_medium,knowledge/entries.json
+research,craft_crafters,knowledge/entries.json
+research,craft_ornate,knowledge/entries.json
+research,craft_tools,knowledge/entries.json
+research,craft_weapons,knowledge/entries.json
+research,crafting_HCC_tools,knowledge/entries.json
+research,crossbow_ammo,knowledge/entries.json
+research,crossbow_bayonet,knowledge/entries.json
+research,crossbow_head_advanced,knowledge/entries.json
+research,crossbow_heads,knowledge/entries.json
+research,crossbow_scope,knowledge/entries.json
+research,crossbow_shaft_advanced,knowledge/entries.json
+research,crossbow_shafts,knowledge/entries.json
+research,crossbows,knowledge/entries.json
+research,crucible,knowledge/entries.json
+research,decorated_stone,knowledge/entries.json
+research,doctor,knowledge/entries.json
+research,dragons,knowledge/entries.json
+research,dust,knowledge/entries.json
+research,eclair,knowledge/entries.json
+research,engineering_components,knowledge/entries.json
+research,engineering_tanner,knowledge/entries.json
+research,engineering_tools,knowledge/entries.json
+research,firebomb,knowledge/entries.json
+research,firebrick_crucible,knowledge/entries.json
+research,firemaker,knowledge/entries.json
+research,firepit,knowledge/entries.json
+research,first_aid,knowledge/entries.json
+research,fitness,knowledge/entries.json
+research,food_box,knowledge/entries.json
+research,forge,knowledge/entries.json
+research,generic_meat,knowledge/entries.json
+research,getting_started,knowledge/entries.json
+research,glass,knowledge/entries.json
+research,icing,knowledge/entries.json
+research,jerky,knowledge/entries.json
+research,jug,knowledge/entries.json
+research,kitchen_bench,knowledge/entries.json
+research,meatpie,knowledge/entries.json
+research,mine_ceramic,knowledge/entries.json
+research,mine_crystal,knowledge/entries.json
+research,mine_iron,knowledge/entries.json
+research,mine_obsidian,knowledge/entries.json
+research,minotaurs,knowledge/entries.json
+research,oats,knowledge/entries.json
+research,ores,knowledge/entries.json
+research,paint_brush,knowledge/entries.json
+research,parachute,knowledge/entries.json
+research,parry_pro,knowledge/entries.json
+research,plants,knowledge/entries.json
+research,refined_planks,knowledge/entries.json
+research,reinforced_stone,knowledge/entries.json
+research,repair_advanced,knowledge/entries.json
+research,repair_basic,knowledge/entries.json
+research,repair_ornate,knowledge/entries.json
+research,research,knowledge/entries.json
+research,salt,knowledge/entries.json
+research,salvage,knowledge/entries.json
+research,sandwitch,knowledge/entries.json
+research,sandwitch_big,knowledge/entries.json
+research,sausage,knowledge/entries.json
+research,scrapper,knowledge/entries.json
+research,shepard_pie,knowledge/entries.json
+research,shrapnel,knowledge/entries.json
+research,smelt_adamantium,knowledge/entries.json
+research,smelt_black_steel,knowledge/entries.json
+research,smelt_blue_steel,knowledge/entries.json
+research,smelt_bronze,knowledge/entries.json
+research,smelt_copper,knowledge/entries.json
+research,smelt_dragonforged,knowledge/entries.json
+research,smelt_encrusted,knowledge/entries.json
+research,smelt_ender,knowledge/entries.json
+research,smelt_ignotumite,knowledge/entries.json
+research,smelt_iron,knowledge/entries.json
+research,smelt_master,knowledge/entries.json
+research,smelt_mithium,knowledge/entries.json
+research,smelt_mithril,knowledge/entries.json
+research,smelt_obsidian,knowledge/entries.json
+research,smelt_pig_iron,knowledge/entries.json
+research,smelt_red_steel,knowledge/entries.json
+research,smelt_steel,knowledge/entries.json
+research,spyglass,knowledge/entries.json
+research,stamina,knowledge/entries.json
+research,stew,knowledge/entries.json
+research,sticky_bomb,knowledge/entries.json
+research,sweetroll,knowledge/entries.json
+research,syringe,knowledge/entries.json
+research,talisman,knowledge/entries.json
+research,tanning,knowledge/entries.json
+research,thatch,knowledge/entries.json
+research,tool_rack,knowledge/entries.json
+research,toughness,knowledge/entries.json
+research,trough,knowledge/entries.json
+research,tungsten,knowledge/entries.json
+research,wild_meat,knowledge/entries.json
+sound_event,minefantasyreforged:block.anvilfail,MFRSounds
+sound_event,minefantasyreforged:block.anvilsucceed,MFRSounds
+sound_event,minefantasyreforged:block.bellows,MFRSounds
+sound_event,minefantasyreforged:block.carpentermallet,MFRSounds
+sound_event,minefantasyreforged:block.craftprimitive,MFRSounds
+sound_event,minefantasyreforged:block.flip_page,MFRSounds
+sound_event,minefantasyreforged:block.furnace_close,MFRSounds
+sound_event,minefantasyreforged:block.furnace_open,MFRSounds
+sound_event,minefantasyreforged:block.hammercarpenter,MFRSounds
+sound_event,minefantasyreforged:block.mythicore,MFRSounds
+sound_event,minefantasyreforged:block.quern,MFRSounds
+sound_event,minefantasyreforged:block.sawcarpenter,MFRSounds
+sound_event,minefantasyreforged:block.twistbolt,MFRSounds
+sound_event,minefantasyreforged:entity.cogwork.idle,MFRSounds
+sound_event,minefantasyreforged:entity.cogwork.toot,MFRSounds
+sound_event,minefantasyreforged:mob.dragon.bite,MFRSounds
+sound_event,minefantasyreforged:mob.dragon.fire,MFRSounds
+sound_event,minefantasyreforged:mob.dragon.hurt,MFRSounds
+sound_event,minefantasyreforged:mob.dragon.say,MFRSounds
+sound_event,minefantasyreforged:mob.dragon.step,MFRSounds
+sound_event,minefantasyreforged:mob.minotaur.death,MFRSounds
+sound_event,minefantasyreforged:mob.minotaur.hurt,MFRSounds
+sound_event,minefantasyreforged:mob.minotaur.say,MFRSounds
+sound_event,minefantasyreforged:update_research,MFRSounds
+sound_event,minefantasyreforged:weapon.arrow_hit,MFRSounds
+sound_event,minefantasyreforged:weapon.bow_fire,MFRSounds
+sound_event,minefantasyreforged:weapon.critical,MFRSounds
+sound_event,minefantasyreforged:weapon.crossbow_fire,MFRSounds
+sound_event,minefantasyreforged:weapon.crossbowload,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blade.metal,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blade.stone,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blade.wood,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blunt.metal,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blunt.stone,MFRSounds
+sound_event,minefantasyreforged:weapon.hit.blunt.wood,MFRSounds
+sound_event,minefantasyreforged:weapon.wood_parry,MFRSounds

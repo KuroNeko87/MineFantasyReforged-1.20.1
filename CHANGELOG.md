@@ -6,6 +6,8 @@
 - The build uses the JDK 17 in `JAVA_HOME` and no longer points at a machine-specific JDK folder.
 - Ponder is listed as not supported: the unused client `[compat] ponder` switch and the optional `ponder` entry in
   `mods.toml` are gone (no scenes ever existed).
+- Build: reproducible jars, a sources jar, a release-jar check, a licence-header check and checksummed release
+  files (`gradlew releaseArtifacts`).
 - Project records moved under `docs/` (post-port audit, integration roadmap; new status, decision log, issue register
   and test matrix).
 
