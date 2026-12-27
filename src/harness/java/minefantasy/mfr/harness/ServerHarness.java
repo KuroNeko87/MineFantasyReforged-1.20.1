@@ -92,7 +92,12 @@ public final class ServerHarness {
 			entity.discard();
 		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
 		Stamina.refill(player);
-		PlayerData.get(player).removeResearch(StringArgumentType.getString(context, "research"));
+		String research = StringArgumentType.getString(context, "research");
+		PlayerData.get(player).removeResearch(research);
+		// the entry's skill levels, so the purchase requests in the flood are legitimate
+		minefantasy.mfr.knowledge.KnowledgeEntry entry = minefantasy.mfr.knowledge.KnowledgeRegistry.get(research);
+		if (entry != null)
+			entry.getSkillRequirements().forEach((skill, level) -> minefantasy.mfr.knowledge.Skills.setLevel(player, skill, level));
 		MFRNetwork.syncPlayerData(player);
 		player.inventoryMenu.broadcastChanges();
 		HarnessLog.info("server " + SERVER_ID + ": reset");

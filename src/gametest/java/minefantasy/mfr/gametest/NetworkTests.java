@@ -194,15 +194,15 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_researchOnServerThread(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void researchOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		String harness = Gt.offThreadDeliveryProblem(player);
 		if (harness != null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "r5_researchOnServerThread", List.of("harness: " + harness), "");
+			Gt.check(helper, "researchOnServerThread", List.of("harness: " + harness), "");
 			return;
 		}
 		List<String> problems = new ArrayList<>();
@@ -210,7 +210,7 @@ public final class NetworkTests {
 		if (entry == null)
 		{
 			Gt.remove(player);
-			Gt.pending(helper, "R4-03 research-thread", List.of("no purchasable research entry"));
+			Gt.check(helper, "researchOnServerThread", List.of("no purchasable research entry"), "handled on the server thread, after the delivering thread returned");
 			return;
 		}
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new ResearchPurchasePacket(entry.getName())));
@@ -220,19 +220,24 @@ public final class NetworkTests {
 			if (!PlayerData.get(player).hasResearch(entry.getName()))
 				problems.add("research never unlocked");
 			Gt.remove(player);
-			Gt.pending(helper, "R4-03 research-thread", problems);
+			Gt.check(helper, "researchOnServerThread", problems, "handled on the server thread, after the delivering thread returned");
 		});
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_researchAfterDisconnect(GameTestHelper helper)
+	@GameTest(template = "empty")
+	/*
+	 * Note (run 20261227-173108): the queued purchase does run after the disconnect, but the removed player's
+	 * capability is already invalidated, so PlayerData.get hands back a throwaway object (MFR-024's fallback) and
+	 * nothing persists. The outcome is right and must stay right; the off-hand case below shows the real gap.
+	 */
+	public static void researchAfterDisconnect(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		String harness = Gt.offThreadDeliveryProblem(player);
 		if (harness != null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "r5_researchAfterDisconnect", List.of("harness: " + harness), "");
+			Gt.check(helper, "researchAfterDisconnect", List.of("harness: " + harness), "");
 			return;
 		}
 		List<String> problems = new ArrayList<>();
@@ -240,7 +245,7 @@ public final class NetworkTests {
 		if (entry == null)
 		{
 			Gt.remove(player);
-			Gt.pending(helper, "R4-03 research-disconnect", List.of("no purchasable research entry"));
+			Gt.check(helper, "researchAfterDisconnect", List.of("no purchasable research entry"), "nothing applied to the disconnected player");
 			return;
 		}
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new ResearchPurchasePacket(entry.getName())));
@@ -248,7 +253,7 @@ public final class NetworkTests {
 		helper.runAfterDelay(SETTLE, () -> {
 			if (PlayerData.get(player).hasResearch(entry.getName()))
 				problems.add("research was applied to a player whose disconnect was already handled (work not queued, or not skipped)");
-			Gt.pending(helper, "R4-03 research-disconnect", problems);
+			Gt.check(helper, "researchAfterDisconnect", problems, "nothing applied to the disconnected player");
 		});
 	}
 
@@ -346,15 +351,15 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_offhandOnServerThread(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void offhandOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		String harness = Gt.offThreadDeliveryProblem(player);
 		if (harness != null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "r5_offhandOnServerThread", List.of("harness: " + harness), "");
+			Gt.check(helper, "offhandOnServerThread", List.of("harness: " + harness), "");
 			return;
 		}
 		List<String> problems = new ArrayList<>();
@@ -366,7 +371,7 @@ public final class NetworkTests {
 			if (!player.getOffhandItem().isEmpty())
 				problems.add("off-hand never emptied");
 			Gt.remove(player);
-			Gt.pending(helper, "R4-03 offhand-thread", problems);
+			Gt.check(helper, "offhandOnServerThread", problems, "handled on the server thread, after the delivering thread returned");
 		});
 	}
 
@@ -492,15 +497,15 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_dodgeOnServerThread(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void dodgeOnServerThread(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		String harness = Gt.offThreadDeliveryProblem(player);
 		if (harness != null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "r5_dodgeOnServerThread", List.of("harness: " + harness), "");
+			Gt.check(helper, "dodgeOnServerThread", List.of("harness: " + harness), "");
 			return;
 		}
 		List<String> problems = new ArrayList<>();
@@ -513,7 +518,7 @@ public final class NetworkTests {
 			if (Stamina.affects(player) && Stamina.getValue(player) >= start)
 				problems.add("dodge never charged");
 			Gt.remove(player);
-			Gt.pending(helper, "R4-03 dodge-thread", problems);
+			Gt.check(helper, "dodgeOnServerThread", problems, "handled on the server thread, after the delivering thread returned");
 		});
 	}
 

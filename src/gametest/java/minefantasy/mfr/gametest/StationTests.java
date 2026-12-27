@@ -274,16 +274,14 @@ public final class StationTests {
 	 * ore and turns all of it into a bloom of as many results, using up ore and carbon; hammer blows knock out at most
 	 * one bar each, so the bars that come out plus those left always equal the bloom.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 200)
+	@GameTest(template = "empty", timeoutTicks = 300)
 	public static void bloomeryRun(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
-		List<String> problems = new ArrayList<>();
 		ServerLevel level = helper.getLevel();
 		BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
 		level.setBlockAndUpdate(pos, MFRBlocks.BLOOMERY.get().defaultBlockState());
-		String what = "";
-		// the bloomery needs open sky (1.12.2 too); the test area's enclosure may roof it over: open the column above it
+		// the bloomery needs open sky (1.12.2 too); open the column above it and give sky light time to settle
 		java.util.Map<BlockPos, BlockState> roof = new java.util.LinkedHashMap<>();
 		for (BlockPos above = pos.above(); above.getY() < level.getMaxBuildHeight(); above = above.above())
 			if (!level.getBlockState(above).isAir())
@@ -291,6 +289,14 @@ public final class StationTests {
 				roof.put(above.immutable(), level.getBlockState(above));
 				level.setBlockAndUpdate(above, Blocks.AIR.defaultBlockState());
 			}
+		helper.runAfterDelay(40, () -> bloomeryAfterLight(helper, player, pos, roof));
+	}
+
+	private static void bloomeryAfterLight(GameTestHelper helper, ServerPlayer player, BlockPos pos, java.util.Map<BlockPos, BlockState> roof)
+	{
+		List<String> problems = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		String what = "";
 		try
 		{
 			if (!(level.getBlockEntity(pos) instanceof BloomeryBlockEntity bloomery))
@@ -325,7 +331,8 @@ public final class StationTests {
 			if (bloomery.getCurrentRecipe() == null)
 				problems.add("no recipe with " + ore + " ore and exactly " + needed + " carbon (" + uses + " uses each)");
 			else if (!level.canSeeSky(pos.above()))
-				problems.add("test position has no open sky (harness)");
+				problems.add("test position has no open sky (harness; sky light " + level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos.above())
+						+ ", " + roof.size() + " blocks cleared above)");
 			else if (!bloomery.ignite())
 				problems.add("does not light with exactly " + needed + " carbon");
 			BlockState state = level.getBlockState(pos);

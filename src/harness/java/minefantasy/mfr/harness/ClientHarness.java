@@ -195,8 +195,8 @@ public final class ClientHarness {
 		command("a-peaceful", "difficulty peaceful");
 		wait("a-settle", 60);
 		add("a-login-sync", 5, () -> {
-			HarnessLog.pending("R4-03 login-sync", hasResearch("harness_seed_a") ? List.of()
-					: List.of("research seeded before the login sync is missing on the client"));
+			HarnessLog.check("login-sync", hasResearch("harness_seed_a") ? List.of()
+					: List.of("research seeded before the login sync is missing on the client"), "server A's login data on the client");
 			return true;
 		});
 		probes();
@@ -207,16 +207,16 @@ public final class ClientHarness {
 		respawn("a-respawn");
 		wait("a-respawn-settle", 60);
 		add("a-respawn-sync", 5, () -> {
-			HarnessLog.pending("R4-03 respawn-sync", hasResearch("harness_seed_a") ? List.of()
-					: List.of("research missing on the client after respawning"));
+			HarnessLog.check("respawn-sync", hasResearch("harness_seed_a") ? List.of()
+					: List.of("research missing on the client after respawning"), "research kept on the client through a respawn");
 			return true;
 		});
 		command("a-to-nether", "execute in minecraft:the_nether run tp @s 0 128 0");
 		add("a-in-nether", 400, () -> mc().level != null && mc().level.dimension() == Level.NETHER && mc().player != null);
 		wait("a-nether-settle", 60);
 		add("a-dimension-sync", 5, () -> {
-			HarnessLog.pending("R4-03 dimension-sync", hasResearch("harness_seed_a") ? List.of()
-					: List.of("research missing on the client after changing dimension"));
+			HarnessLog.check("dimension-sync", hasResearch("harness_seed_a") ? List.of()
+					: List.of("research missing on the client after changing dimension"), "research kept on the client through a dimension change");
 			return true;
 		});
 		command("a-kill-2", "kill @s");
@@ -230,7 +230,7 @@ public final class ClientHarness {
 			steel(problems, STEEL_A, "server A");
 			if (CustomMaterialRegistry.getMaterial("bronze") == CustomMaterialRegistry.NONE)
 				problems.add("bronze missing on server A");
-			HarnessLog.pending("R4-02 materials-server-a", problems);
+			HarnessLog.pending("MFR-025 materials-server-a", problems);
 			return true;
 		});
 		command("a-stop", "stop");
@@ -242,8 +242,8 @@ public final class ClientHarness {
 		add("b-checks", 5, () -> {
 			HarnessLog.check("b-no-stale-research", hasResearch("harness_seed_a") ? List.of("server A's research still on the client")
 					: List.of(), "nothing from server A");
-			HarnessLog.pending("R4-03 login-sync-b", hasResearch("harness_seed_b") ? List.of()
-					: List.of("research seeded before the login sync is missing on the client"));
+			HarnessLog.check("login-sync-b", hasResearch("harness_seed_b") ? List.of()
+					: List.of("research seeded before the login sync is missing on the client"), "server B's login data on the client");
 			List<String> problems = new ArrayList<>();
 			steel(problems, STEEL_B, "server B");
 			if (CustomMaterialRegistry.getMaterial("bronze") != CustomMaterialRegistry.NONE)
@@ -251,7 +251,7 @@ public final class ClientHarness {
 			int bronze = tabStacks("bronze");
 			if (bronze > 0)
 				problems.add(bronze + " bronze items still in the creative tabs on server B");
-			HarnessLog.pending("R4-02 materials-server-b", problems);
+			HarnessLog.pending("MFR-025 materials-server-b", problems);
 			return true;
 		});
 		command("b-stop", "stop");
@@ -380,7 +380,7 @@ public final class ClientHarness {
 
 	private static void probe(String name, BooleanSupplier deliverAndCheckEarly, BooleanSupplier applied, Runnable restore)
 	{
-		String finding = "R4-03 client-thread-" + name + (name.equals("smithing-data") ? " (R4-02)" : "");
+		String id = "client-thread-" + name;
 		add("probe-" + name + "-start", 5, () -> {
 			probeTries = 0;
 			probeProblems = new ArrayList<>();
@@ -403,13 +403,13 @@ public final class ClientHarness {
 				restore.run();
 				if (ok || !probeProblems.isEmpty())
 				{
-					HarnessLog.pending(finding, probeProblems);
+					HarnessLog.check(id, probeProblems, "handled on the client thread at the next tick");
 					probeProblems = null;
 				}
 				else if (probeTries >= 3)
 				{
 					probeProblems.add("never applied (3 tries)");
-					HarnessLog.pending(finding, probeProblems);
+					HarnessLog.check(id, probeProblems, "");
 					probeProblems = null;
 				}
 				return true;
@@ -516,6 +516,8 @@ public final class ClientHarness {
 		});
 		wait("flood-reset-settle", 20);
 		add("flood", 70, () -> {
+			if (spamResearch == null)
+				return true;
 			for (int i = 0; i < 2; i++)
 			{
 				MFRNetwork.sendToServer(new RemoveOffhandPacket());
@@ -547,6 +549,8 @@ public final class ClientHarness {
 		});
 		wait("cut-reset-settle", 20);
 		add("cut", 5, () -> {
+			if (spamResearch == null)
+				return true;
 			for (int i = 0; i < 40; i++)
 			{
 				MFRNetwork.sendToServer(new RemoveOffhandPacket());
@@ -590,9 +594,8 @@ public final class ClientHarness {
 	private static String pickResearch()
 	{
 		for (KnowledgeEntry entry : KnowledgeRegistry.getAll())
-			if (ResearchLogic.isEasy(entry) && !ResearchLogic.isPreUnlocked(entry) && ResearchLogic.canUnlock(mc().player, entry)
-					&& ResearchLogic.hasSkills(mc().player, entry))
-				return entry.getName();
+			if (ResearchLogic.isEasy(entry) && !ResearchLogic.isPreUnlocked(entry) && ResearchLogic.canUnlock(mc().player, entry))
+				return entry.getName();   // its skill levels are granted by /mfrharness reset on the server
 		return null;
 	}
 

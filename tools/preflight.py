@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import convert_assets as ca  # noqa: E402
 
 errors, notes, pending = [], [], []
-PENDING = {"N": "R4-03"}
+PENDING = {}
 
 
 def err(code, msg):
@@ -246,10 +246,13 @@ else:
     notes.append("Ponder: no compat/ponder package yet (check P inactive)")
 
 # ------------------------------------------------------------------------------------------------ N packet handlers
+# Every message on a SimpleChannel must run on the game thread: registered with consumerMainThread (Forge wraps the
+# handler in enqueueWork), or with consumerNetworkThread / consumer and a handler that queues its own work. The first
+# version of this check read only the handler bodies and missed consumerMainThread (R4-03, corrected 2026-12-27).
 handlers = 0
+handler_files = {}
 for path, src in java_sources():
     for m in re.finditer(r"void\s+handle\s*\(\s*Supplier<NetworkEvent\.Context>", src):
-        handlers += 1
         start = src.index("{", m.end())
         depth, end = 0, start
         for i in range(start, len(src)):
@@ -257,9 +260,21 @@ for path, src in java_sources():
             if depth == 0:
                 end = i
                 break
-        if "enqueueWork" not in src[start:end]:
-            err("N", f"{rel(path)}: handle() runs on the network thread (no enqueueWork)")
-notes.append(f"{handlers} packet handlers checked")
+        handler_files.setdefault(path, []).append("enqueueWork" in src[start:end])
+for path, src in java_sources():
+    if "/gametest/" in path.replace("\\", "/"):
+        continue
+    for m in re.finditer(r"messageBuilder\(\s*([\w.]+)\.class[^;]*?\.(consumerMainThread|consumerNetworkThread|consumer)\(\s*([\w.]+)::handle\s*\)", src, re.S):
+        handlers += 1
+        message, mode = m.group(1).split(".")[-1], m.group(2)
+        if mode == "consumerMainThread":
+            continue
+        owner = [p for p in handler_files if p.endswith(os.sep + message.split("$")[0] + ".java") or message in read(p)]
+        if not any(all(flags) for p in owner for flags in [handler_files[p]]):
+            err("N", f"{rel(path)}: {message} is handled on the network thread ({mode} without enqueueWork in its handler)")
+if handlers == 0:
+    err("N", "no packet registrations found (check N would prove nothing)")
+notes.append(f"{handlers} packet registrations checked for game-thread handling")
 
 # ------------------------------------------------------------------------------------------------ T: GameTest status
 # Tests named r5_* wait for approved R5 fixes and must be optional (required = false); every other test is required.

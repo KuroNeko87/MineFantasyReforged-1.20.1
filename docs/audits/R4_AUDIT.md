@@ -136,7 +136,22 @@ required failures; V4/V10 never started the client.
 
 Not established yet: whether the bloomery failure was only the missing sky; the rerun's diagnostics will show it.
 
-## 9. Next in R4
+## 9. Combined R4 run 2 (verification 20261227-173108), classified
+
+All build, release, V3 and V4 checks passed; V2 had 2 required failures, V10 6 failed checks.
+
+| Class | Items |
+|---|---|
+| Passed | 44 GameTests (incl. carpenter, anvil work and quality, dodge legitimate/repeated now that the harness delivers off-thread); V10: client start, joins to both servers, `/reload` (fuel removed and restored), item kept once across a disconnect during a flood, no stale research on server B, singleplayer defaults restored, stamina consistent after the flood |
+| Expected failures awaiting R5 | R3-01 ×2, R3-02, R3-03 (GameTest and V10 ×2), R4-01 ×7, MFR-024, R4-04 ×3, R4-03 off-hand after disconnect, MFR-025 server A and B material sets (steel hardness, disabled bronze, 153 bronze items in the creative tabs) |
+| "R5 test now passes" (WARN), root cause established | the GameTest thread tests (research, off-hand, dodge, research after disconnect) and the V10 client probes and sync checks (9): the handlers are registered with `consumerMainThread`, so they never ran off-thread. **R4-03's thread part and R4-02 were false findings** (D-R4-19); these tests are now required |
+| New implementation defects | none |
+| Test defects (fixed) | `armourReductionByType`: 1.12.2 and the port build plate armour on the field plate design; the test looked for the unused plate design. `bloomeryRun`: still no sky after clearing the column above it, probably because sky light updates after the change; the test now waits 40 ticks and reports the light level. V10 flood: no research entry the client could buy (all need skills); the server's reset now grants the chosen entry's skill levels, and the flood steps skip cleanly if none was found |
+| Infrastructure | none |
+
+Also withdrawn after re-reading 1.12.2: R4-05 (plate-and-fall rule targeted a design no item used).
+
+## 10. Next in R4
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

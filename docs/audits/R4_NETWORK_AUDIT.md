@@ -1,5 +1,14 @@
 # R4 network packet audit
 
+> **Correction (2026-12-27, run 20261227-173108, D-R4-19).** The central finding below was wrong. All 8 messages are
+> registered in `MFRNetwork.register()` with `consumerMainThread`, which makes Forge wrap each handler in
+> `enqueueWork`: every handler already runs on the game thread, in arrival order with vanilla packets. The audit read
+> the handler bodies, not the registrations. Runtime evidence: the probe-calibrated GameTest thread tests and the V10
+> client probes show game-thread handling for all 8, and the login, respawn and dimension syncs arrive. Withdrawn:
+> R4-02, the thread-safety part of R4-03, and the client ordering defect of §2.4. Still valid: §1's disconnect point
+> (queued work runs on a player whose disconnect was already handled; `r5_offhandAfterDisconnect`), the authority and
+> validation results (no defect), and R4-04. The text below is kept as written, for the record.
+
 Scope: the mod's channel `minefantasyreforged:main` (8 packets, `network/MFRNetwork.java`), each handler's whole
 execution path including the methods it calls, compared with the 1.12.2 packets
 (`DodgeCommandPacket`, `RemoveOffhandPacket`, `ResearchRequestPacket`, `PlayerDataPacket`, `LevelUpPacket`,

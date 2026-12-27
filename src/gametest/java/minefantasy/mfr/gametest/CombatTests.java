@@ -55,14 +55,14 @@ public final class CombatTests {
 		net.minecraft.server.level.ServerPlayer attacker = Gt.serverPlayer(helper);
 		minefantasy.mfr.armour.MFRArmourItem plate = null;
 		for (Item item : ForgeRegistries.ITEMS)
-			if (item instanceof minefantasy.mfr.armour.MFRArmourItem armour && "plate".equals(armour.getDesign().getName())
+			if (item instanceof minefantasy.mfr.armour.MFRArmourItem armour && "fieldplate".equals(armour.getDesign().getName())
 					&& armour.getType() == net.minecraft.world.item.ArmorItem.Type.CHESTPLATE)
 			{
 				plate = armour;
 				break;
 			}
 		if (plate == null)
-			problems.add("no plate chestplate");
+			problems.add("no plate chestplate (field plate design, as in 1.12.2)");
 		else
 		{
 			for (WeaponType type : new WeaponType[] {WeaponType.SWORD, WeaponType.MACE, WeaponType.SPEAR})
@@ -107,10 +107,10 @@ public final class CombatTests {
 						problems.add(type + " vs " + condition + " plate: share " + actual + ", 1.12.2 " + expected);
 				}
 			}
-			// plate's traits (cutting 1.0, blunt 1.0, piercing 0.6): a piercing blow gets more through than a cutting one
+			// 1.12.2 plate armour items use the field plate design (cutting 1.25, blunt 1.25, piercing 1.0)
 			ItemStack piece = MaterialHelper.construct(plate, "steel");
 			if (ArmourCalculator.advancedDamageTypes() && !(plate.getTrait(piece, 2) < plate.getTrait(piece, 0)))
-				problems.add("plate piercing trait " + plate.getTrait(piece, 2) + " not below cutting " + plate.getTrait(piece, 0) + " (1.12.2 0.6 vs 1.0)");
+				problems.add("plate piercing trait " + plate.getTrait(piece, 2) + " not below cutting " + plate.getTrait(piece, 0) + " (1.12.2 field plate 1.0 vs 1.25)");
 		}
 		Gt.remove(wearer);
 		Gt.remove(attacker);
