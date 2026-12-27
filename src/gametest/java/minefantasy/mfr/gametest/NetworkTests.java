@@ -53,8 +53,7 @@ import java.util.function.Predicate;
  * {@link Gt#receiveOffThread}); and the server-to-client syncs, captured on the test channel. Audit:
  * docs/audits/R4_NETWORK_AUDIT.md.
  *
- * Tests named r5_* belong to approved findings (R4-03, R4-04) and stay optional until R5 fixes them. Every other test
- * here describes behaviour that is already correct and must keep passing through the fix.
+ * Every test here is required (the R4-03 and R4-10 corrections landed in R5).
  */
 @GameTestHolder(MineFantasyReforged.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -375,25 +374,100 @@ public final class NetworkTests {
 		});
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_offhandAfterDisconnect(GameTestHelper helper)
+	/**
+	 * R4-03: a request queued before the disconnect is handled must not touch the departed player, while a connected
+	 * player's request in the same tick still applies; the departed player's saved data keeps the item where it was.
+	 */
+	@GameTest(template = "empty")
+	public static void offhandAfterDisconnect(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
+		ServerPlayer stays = Gt.serverPlayer(helper);
 		String harness = Gt.offThreadDeliveryProblem(player);
 		if (harness != null)
 		{
 			Gt.remove(player);
-			Gt.check(helper, "r5_offhandAfterDisconnect", List.of("harness: " + harness), "");
+			Gt.remove(stays);
+			Gt.check(helper, "offhandAfterDisconnect", List.of("harness: " + harness), "");
 			return;
 		}
 		List<String> problems = new ArrayList<>();
 		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
+		stays.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.STONE_SWORD));
 		noThrow(problems, "delivery", Gt.receiveOffThread(player, new RemoveOffhandPacket()));
+		noThrow(problems, "connected delivery", Gt.receiveOffThread(stays, new RemoveOffhandPacket()));
 		Gt.disconnect(player);
 		helper.runAfterDelay(SETTLE, () -> {
 			if (!player.getOffhandItem().is(Items.IRON_SWORD))
 				problems.add("inventory of a player whose disconnect was already handled was changed (work not queued, or not skipped)");
-			Gt.pending(helper, "R4-03 offhand-disconnect", problems);
+			if (count(player, Items.IRON_SWORD) + droppedNear(player, Items.IRON_SWORD) != 1)
+				problems.add("departed player's sword was duplicated or lost");
+			net.minecraft.nbt.CompoundTag saved = player.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+			if (!saved.toString().contains("minecraft:iron_sword"))
+				problems.add("saved data of the departed player lost the sword: " + saved.getList("Inventory", 10));
+			if (!stays.getOffhandItem().isEmpty() || count(stays, Items.STONE_SWORD) != 1)
+				problems.add("connected player's request did not apply: off-hand " + stays.getOffhandItem() + ", stone swords " + count(stays, Items.STONE_SWORD));
+			connected(problems, stays);
+			Gt.remove(stays);
+			Gt.check(helper, "offhandAfterDisconnect", problems, "departed player untouched and saved intact, connected player's request applied");
+		});
+	}
+
+	/**
+	 * R4-10: the handler leaves client updates to the menu sync. A raw inventory slot packet (container id -2) from the
+	 * handler put the item in a different slot on the client than on the server; it must not be sent any more.
+	 */
+	@GameTest(template = "empty")
+	public static void offhandNoRawSlotPacket(GameTestHelper helper)
+	{
+		ServerPlayer player = Gt.serverPlayer(helper);
+		List<String> problems = new ArrayList<>();
+		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
+		Gt.drainOutbound(player);
+		noThrow(problems, "delivery", Gt.receiveOffThread(player, new RemoveOffhandPacket()));
+		helper.runAfterDelay(SETTLE, () -> {
+			for (Object packet : Gt.drainOutbound(player))
+				if (packet instanceof net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket slot && slot.getContainerId() == -2)
+					problems.add("raw inventory slot packet sent: slot " + slot.getSlot() + " " + slot.getItem());
+			if (!player.getOffhandItem().isEmpty() || count(player, Items.IRON_SWORD) != 1)
+				problems.add("removal did not apply: off-hand " + player.getOffhandItem() + ", swords " + count(player, Items.IRON_SWORD));
+			player.containerMenu.broadcastChanges();
+			Gt.remove(player);
+			Gt.check(helper, "offhandNoRawSlotPacket", problems, "no container -2 packet; the menu sync carries the change");
+		});
+	}
+
+	/** R4-10: partly filled inventory; the item lands in the first free slot with its damage, name and enchantments intact */
+	@GameTest(template = "empty")
+	public static void offhandPartialInventoryKeepsData(GameTestHelper helper)
+	{
+		ServerPlayer player = Gt.serverPlayer(helper);
+		List<String> problems = new ArrayList<>();
+		var items = player.getInventory().items;
+		for (int i = 0; i < items.size(); i += 2)
+			items.set(i, new ItemStack(Items.DIRT, 1 + i));
+		ItemStack sword = new ItemStack(Items.IRON_SWORD);
+		sword.setDamageValue(37);
+		sword.setHoverName(net.minecraft.network.chat.Component.literal("gt blade"));
+		sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 3);
+		ItemStack expected = sword.copy();
+		player.setItemSlot(EquipmentSlot.OFFHAND, sword);
+		int firstFree = player.getInventory().getFreeSlot();
+		noThrow(problems, "delivery", Gt.receiveOffThread(player, new RemoveOffhandPacket()));
+		helper.runAfterDelay(SETTLE, () -> {
+			ItemStack placed = items.get(firstFree);
+			if (!ItemStack.matches(placed, expected))
+				problems.add("slot " + firstFree + " holds " + placed + " " + placed.getTag() + ", expected " + expected + " " + expected.getTag());
+			if (count(player, Items.IRON_SWORD) != 1 || droppedNear(player, Items.IRON_SWORD) != 0)
+				problems.add("swords: " + count(player, Items.IRON_SWORD) + " held, " + droppedNear(player, Items.IRON_SWORD) + " dropped");
+			for (int i = 0; i < items.size(); i += 2)
+				if (!items.get(i).is(Items.DIRT) || items.get(i).getCount() != 1 + i)
+					problems.add("slot " + i + " changed to " + items.get(i));
+			if (!player.getOffhandItem().isEmpty())
+				problems.add("off-hand still holds " + player.getOffhandItem());
+			connected(problems, player);
+			Gt.remove(player);
+			Gt.check(helper, "offhandPartialInventoryKeepsData", problems, "slot " + firstFree + ", item data intact");
 		});
 	}
 

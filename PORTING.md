@@ -46,6 +46,21 @@ those folders into the atlas) and turns the `.lang` files into JSON with the new
 - CodeChickenLib and MixinBooter are dropped: everything is vanilla rendering and Forge events (the port uses no Mixins).
 - 1.12.2 integrations with mods that don't exist on 1.20.1 (Thaumcraft, Astral Sorcery, Atum...) are not ported.
 
+## Intentional differences from 1.12.2 (decided during the R4 parity audit)
+- **Wood craft-time modifiers keep their fractions** (D-R4-10): 1.12.2 rounded `craft_time_modifier × 4` down to a
+  whole number; the port keeps the exact value.
+- **Blast furnace results without a crucible under the heater** (R4-07, D-R4-21): with Hardcore Ingots on (the
+  default) 1 result in 3 is dropped and the rest lost, as in 1.12.2. With it off, every result is dropped next to the
+  heater; 1.12.2 destroyed them.
+- **Big furnace without its heater** (R4-08, D-R4-21): the furnace's heat falls to 0 and stops there. 1.12.2 let it
+  fall without limit and kept adding the negative heat to the progress, so a furnace that had lost its heater for a
+  while stalled long after the heater was restored.
+- **Flint and steel salvage** (R3-02, D-R5-03): 1.12.2 had two salvage recipes with the same input and condition, of
+  which only one could match; the port keeps the MineFantasy one (2 steel bars, flint, coal).
+- **Materials come from the server** (MFR-025, D-R5-01): 1.12.2 read material files on each side separately. The port's
+  server also reads datapacks (`data/<namespace>/minefantasyreforged/materials/`) and sends its table to clients;
+  the config folder and the jars' `assets/minefantasyreforged/materials/` folders keep working as before.
+
 ## Upstream issues
 - #76 roast recipes added to a synced registry at runtime -> fixed by design: roast/stove recipes are datapack recipes,
   and "cook any vanilla food on the stove" uses the vanilla smelting/campfire recipe lookup at runtime without

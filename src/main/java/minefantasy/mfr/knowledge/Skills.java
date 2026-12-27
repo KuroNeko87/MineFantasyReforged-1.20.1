@@ -43,9 +43,8 @@ public final class Skills {
 	{
 		if (!isEnabled() || !(player instanceof ServerPlayer serverPlayer))
 			return;
+		// no early return for 0: like 1.12.2, a grant of 0 still levels up a bar that already holds a surplus (R4-01)
 		int scaled = (int) (MFRConfig.get(MFRConfig.LEVEL_SPEED) * xp);
-		if (scaled == 0)
-			return;
 		SkillProgress progress = PlayerData.get(player).getSkill(skill);
 		int before = progress.getLevel();
 		int gained = progress.add(scaled);

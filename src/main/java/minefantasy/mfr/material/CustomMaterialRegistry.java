@@ -23,6 +23,18 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.forgespi.language.IModFileInfo;
 
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.network.NetworkEvent;
+
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -34,6 +46,7 @@ import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
@@ -42,11 +55,20 @@ import java.util.stream.Stream;
  * Sources, in order (the first definition of a name wins, as in 1.12.2):
  * <ol>
  *     <li>{@code config/minefantasyreforged/custom/materials/<modid>/<type>.json}</li>
- *     <li>{@code assets/minefantasyreforged/materials/<modid>/<type>.json} inside every mod jar</li>
+ *     <li>on a server, datapacks: {@code data/<namespace>/minefantasyreforged/materials/*.json}, with the same content
+ *     as a type file ({@code {"metal_material": [...], "wood_material": [...]}}, any of the type keys), files in id
+ *     order; a higher datapack replaces a file with the same id</li>
+ *     <li>{@code assets/minefantasyreforged/materials/<modid>/<type>.json} inside every mod jar (the built-in set)</li>
  * </ol>
  * A {@code <modid>} folder is only read when that mod is loaded, so materials for other mods can ship here safely.
- * Materials are loaded once during mod construction: they are not datapack driven, because items, tooltips and colours
- * need them on both sides from the start. Client and server must have the same files.
+ * Materials named in the config's disabled list are left out.
+ * <p>
+ * The client's own table (config and jars) is read during mod construction, because items, tooltips and colours need
+ * materials from the start. A server rebuilds its table on every (re)load and sends it to clients on login and after
+ * {@code /reload} (MFR-025): a client always shows the server's definitions and returns to its own table when it
+ * leaves. Items keep only the material's name, so existing items show the current definition; an unknown name falls
+ * back to {@link #NONE}. Each table is immutable and replaced in one step, so the integrated server and the client can
+ * read it from different threads.
  */
 public final class CustomMaterialRegistry {
 
@@ -57,34 +79,99 @@ public final class CustomMaterialRegistry {
 	private static final String ASSET_DIR = "materials";
 	private static final Path CONFIG_DIR = FMLPaths.CONFIGDIR.get().resolve(MineFantasyReforged.MOD_ID).resolve("custom").resolve("materials");
 
-	private static final Map<String, CustomMaterial> MATERIALS = new LinkedHashMap<>();
-	private static final Map<CustomMaterialType, List<CustomMaterial>> BY_TYPE = new EnumMap<>(CustomMaterialType.class);
+	/** One complete material set; never changed once built */
+	private record Table(Map<String, CustomMaterial> byName, Map<CustomMaterialType, List<CustomMaterial>> byType) {}
 
-	private static boolean loaded;
+	/** Collects materials in source order: disabled and already defined names are skipped */
+	private static final class Builder {
+
+		private final Map<String, CustomMaterial> byName = new LinkedHashMap<>();
+		private final Map<CustomMaterialType, List<CustomMaterial>> byType = new EnumMap<>(CustomMaterialType.class);
+		private final boolean quiet;
+
+		Builder(boolean quiet)
+		{
+			this.quiet = quiet;
+			for (CustomMaterialType type : CustomMaterialType.values())
+				byType.put(type, new ArrayList<>());
+		}
+
+		void add(CustomMaterial material)
+		{
+			if (MFRConfig.isMaterialDisabled(material.getName()))
+			{
+				if (!quiet)
+					MineFantasyReforged.LOG.info("Material {} is disabled in the config", material.getName());
+				return;
+			}
+			if (byName.containsKey(material.getName()))
+			{
+				if (!quiet)
+					MineFantasyReforged.LOG.info("Material {} already registered, skipping second instance", material.getName());
+				return;
+			}
+			byName.put(material.getName(), material);
+			byType.get(material.getType()).add(material);
+		}
+
+		Table build()
+		{
+			Map<CustomMaterialType, List<CustomMaterial>> lists = new EnumMap<>(CustomMaterialType.class);
+			byType.forEach((type, list) -> lists.put(type, List.copyOf(list)));
+			return new Table(Collections.unmodifiableMap(new LinkedHashMap<>(byName)), Collections.unmodifiableMap(lists));
+		}
+	}
+
+	/** The client's own definitions (config and jars), restored when it leaves a server */
+	private static Table local;
+	/** The table in use */
+	private static volatile Table active = new Builder(true).build();
+	/** Bumped whenever the table in use changes */
+	private static volatile int version;
 
 	private CustomMaterialRegistry() {}
 
 	public static void load()
 	{
-		if (loaded)
+		if (local != null)
 			return;
-		loaded = true;
-		for (CustomMaterialType type : CustomMaterialType.values())
-			BY_TYPE.put(type, new ArrayList<>());
-
 		createConfigDir();
-		loadFrom(CONFIG_DIR, "config");
-		for (IModFileInfo modFile : ModList.get().getModFiles())
-		{
-			Path root = modFile.getFile().findResource("assets", MineFantasyReforged.MOD_ID, ASSET_DIR);
-			loadFrom(root, modFile.getFile().getFileName());
-		}
-		MineFantasyReforged.LOG.info("Loaded {} custom materials ({} metals, {} woods, {} leathers)", MATERIALS.size(),
+		Builder builder = new Builder(false);
+		readFiles(builder);
+		local = builder.build();
+		install(local);
+		MineFantasyReforged.LOG.info("Loaded {} custom materials ({} metals, {} woods, {} leathers)", local.byName().size(),
 				getList(CustomMaterialType.METAL_MATERIAL).size(), getList(CustomMaterialType.WOOD_MATERIAL).size(),
 				getList(CustomMaterialType.LEATHER_MATERIAL).size());
 
 		// Tag based ingredients cache their items: refresh them whenever tags change
-		MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> MATERIALS.values().forEach(CustomMaterial::invalidateIngredient));
+		MinecraftForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> active.byName().values().forEach(CustomMaterial::invalidateIngredient));
+		MinecraftForge.EVENT_BUS.addListener(CustomMaterialRegistry::addReloadListener);
+		MinecraftForge.EVENT_BUS.addListener(CustomMaterialRegistry::onDatapackSync);
+	}
+
+	private static void install(Table table)
+	{
+		table.byName().values().forEach(CustomMaterial::invalidateIngredient);
+		active = table;
+		version++;
+	}
+
+	/** Back to the client's own definitions (the client leaving a server) */
+	public static void restoreLocal()
+	{
+		if (local != null && active != local)
+			install(local);
+	}
+
+	public static boolean isLocal()
+	{
+		return active == local;
+	}
+
+	public static int version()
+	{
+		return version;
 	}
 
 	private static void createConfigDir()
@@ -99,7 +186,23 @@ public final class CustomMaterialRegistry {
 		}
 	}
 
-	private static void loadFrom(Path root, String source)
+	/** The client's own sources: the config folder, then every mod jar */
+	private static void readFiles(Builder builder)
+	{
+		loadFrom(builder, CONFIG_DIR, "config");
+		readJars(builder);
+	}
+
+	private static void readJars(Builder builder)
+	{
+		for (IModFileInfo modFile : ModList.get().getModFiles())
+		{
+			Path root = modFile.getFile().findResource("assets", MineFantasyReforged.MOD_ID, ASSET_DIR);
+			loadFrom(builder, root, modFile.getFile().getFileName());
+		}
+	}
+
+	private static void loadFrom(Builder builder, Path root, String source)
 	{
 		if (root == null || !Files.isDirectory(root))
 			return;
@@ -121,7 +224,7 @@ public final class CustomMaterialRegistry {
 						continue;
 					Path file = modDir.resolve(type.getFileName() + ".json");
 					if (Files.exists(file))
-						loadFile(file, type);
+						loadFile(builder, file, type);
 				}
 			}
 		}
@@ -136,25 +239,183 @@ public final class CustomMaterialRegistry {
 		return name.endsWith("/") ? name.substring(0, name.length() - 1) : name;
 	}
 
-	private static void loadFile(Path file, CustomMaterialType type)
+	private static void loadFile(Builder builder, Path file, CustomMaterialType type)
 	{
 		try (Reader reader = Files.newBufferedReader(file))
 		{
 			JsonObject json = GSON.fromJson(reader, JsonObject.class);
-			JsonArray array = GsonHelper.getAsJsonArray(json, type.getName());
-			for (JsonElement element : array)
-			{
-				JsonObject entry = element.getAsJsonObject();
-				if (!CraftingHelper.processConditions(entry, "conditions", ICondition.IContext.EMPTY))
-					continue;
-				add(parse(entry, type));
-			}
+			addAll(builder, GsonHelper.getAsJsonArray(json, type.getName()), type, ICondition.IContext.EMPTY, file.toString());
 		}
 		catch (Exception e)
 		{
 			MineFantasyReforged.LOG.error("Could not load custom materials from {}", file, e);
 		}
 	}
+
+	private static void addAll(Builder builder, JsonArray array, CustomMaterialType type, ICondition.IContext context, String source)
+	{
+		for (JsonElement element : array)
+		{
+			try
+			{
+				JsonObject entry = GsonHelper.convertToJsonObject(element, type.getName() + " entry");
+				if (!CraftingHelper.processConditions(entry, "conditions", context))
+					continue;
+				builder.add(parse(entry, type));
+			}
+			catch (Exception e)
+			{
+				MineFantasyReforged.LOG.error("Skipping a material in {}: {}", source, e.getMessage());
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------ server: reload and sync
+
+	private static void addReloadListener(AddReloadListenerEvent event)
+	{
+		event.addListener(new Loader(event.getConditionContext()));
+	}
+
+	private static final class Loader extends SimpleJsonResourceReloadListener {
+
+		private final ICondition.IContext context;
+
+		Loader(ICondition.IContext context)
+		{
+			super(GSON, MineFantasyReforged.MOD_ID + "/" + ASSET_DIR);
+			this.context = context;
+		}
+
+		@Override
+		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		{
+			Builder builder = new Builder(true);
+			loadFrom(builder, CONFIG_DIR, "config");
+			files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
+				if (!file.getValue().isJsonObject())
+				{
+					MineFantasyReforged.LOG.error("Skipping material file {}: not a JSON object", file.getKey());
+					return;
+				}
+				JsonObject json = file.getValue().getAsJsonObject();
+				for (String key : json.keySet())
+				{
+					if (key.equals("mod"))
+						continue;   // informational in the jar files too
+					CustomMaterialType type = typeByName(key);
+					if (type == null || type == CustomMaterialType.NONE || !json.get(key).isJsonArray())
+						MineFantasyReforged.LOG.error("Material file {}: \"{}\" is not a material type list", file.getKey(), key);
+					else
+						addAll(builder, json.getAsJsonArray(key), type, context, file.getKey().toString());
+				}
+			});
+			readJars(builder);
+			install(builder.build());
+			MineFantasyReforged.LOG.info("Server material table: {} materials ({} from datapacks)", active.byName().size(), files.size());
+		}
+	}
+
+	private static CustomMaterialType typeByName(String name)
+	{
+		for (CustomMaterialType type : CustomMaterialType.values())
+			if (type.getName().equals(name))
+				return type;
+		return null;
+	}
+
+	private static void onDatapackSync(OnDatapackSyncEvent event)
+	{
+		SyncPacket packet = new SyncPacket(List.copyOf(active.byName().values()));
+		if (event.getPlayer() != null)
+			minefantasy.mfr.network.MFRNetwork.sendTo(event.getPlayer(), packet);
+		else
+			for (ServerPlayer player : event.getPlayerList().getPlayers())
+				minefantasy.mfr.network.MFRNetwork.sendTo(player, packet);
+	}
+
+	/** The server's complete material table (registered with consumerMainThread) */
+	public record SyncPacket(List<CustomMaterial> materials) {
+
+		public void encode(FriendlyByteBuf buf)
+		{
+			buf.writeVarInt(materials.size());
+			for (CustomMaterial m : materials)
+			{
+				buf.writeUtf(m.getName());
+				buf.writeEnum(m.getType());
+				JsonElement ingredient = m.getIngredientJson();
+				buf.writeBoolean(ingredient != null && !ingredient.isJsonNull());
+				if (ingredient != null && !ingredient.isJsonNull())
+					buf.writeUtf(ingredient.toString(), 262144);
+				buf.writeInt(m.getColour());
+				buf.writeFloat(m.getHardness());
+				buf.writeFloat(m.getDurability());
+				buf.writeFloat(m.getFlexibility());
+				buf.writeFloat(m.getSharpness());
+				buf.writeFloat(m.getResistance());
+				buf.writeFloat(m.getDensity());
+				buf.writeVarInt(m.getTier());
+				buf.writeEnum(m.getRarity());
+				buf.writeVarInt(m.getEnchantability());
+				buf.writeVarInt(m.getCrafterTier());
+				buf.writeInt(m.getCrafterAnvilTier());
+				buf.writeFloat(m.getCraftTimeModifier());
+				buf.writeInt(m.getMeltingPoint());
+				for (int i = 0; i < 3; i++)
+					buf.writeFloat(m.getArmourProtection(i));
+				buf.writeBoolean(m.isUnbreakable());
+			}
+		}
+
+		public static SyncPacket decode(FriendlyByteBuf buf)
+		{
+			int size = buf.readVarInt();
+			List<CustomMaterial> materials = new ArrayList<>(size);
+			for (int i = 0; i < size; i++)
+			{
+				String name = buf.readUtf();
+				CustomMaterialType type = buf.readEnum(CustomMaterialType.class);
+				JsonElement ingredient = buf.readBoolean() ? GSON.fromJson(buf.readUtf(262144), JsonElement.class) : null;
+				int colour = buf.readInt();
+				float hardness = buf.readFloat(), durability = buf.readFloat(), flexibility = buf.readFloat(), sharpness = buf.readFloat(),
+						resistance = buf.readFloat(), density = buf.readFloat();
+				int tier = buf.readVarInt();
+				MFRRarity rarity = buf.readEnum(MFRRarity.class);
+				int enchantability = buf.readVarInt(), crafterTier = buf.readVarInt(), crafterAnvilTier = buf.readInt();
+				float craftTime = buf.readFloat();
+				int meltingPoint = buf.readInt();
+				float[] armour = {buf.readFloat(), buf.readFloat(), buf.readFloat()};
+				boolean unbreakable = buf.readBoolean();
+				materials.add(new CustomMaterial(name, type, ingredient, colour, hardness, durability, flexibility, sharpness, resistance,
+						density, tier, rarity, enchantability, crafterTier, crafterAnvilTier, craftTime, meltingPoint, armour, unbreakable));
+			}
+			return new SyncPacket(materials);
+		}
+
+		public void handle(Supplier<NetworkEvent.Context> context)
+		{
+			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> minefantasy.mfr.client.ClientMaterials.received(this));
+			context.get().setPacketHandled(true);
+		}
+
+		/** Makes the received set the table in use (client side; the config's disabled list was applied by the server) */
+		public void install()
+		{
+			Map<String, CustomMaterial> byName = new LinkedHashMap<>();
+			Map<CustomMaterialType, List<CustomMaterial>> byType = new EnumMap<>(CustomMaterialType.class);
+			for (CustomMaterialType type : CustomMaterialType.values())
+				byType.put(type, new ArrayList<>());
+			for (CustomMaterial material : materials)
+				if (byName.putIfAbsent(material.getName(), material) == null)
+					byType.get(material.getType()).add(material);
+			Map<CustomMaterialType, List<CustomMaterial>> lists = new EnumMap<>(CustomMaterialType.class);
+			byType.forEach((type, list) -> lists.put(type, List.copyOf(list)));
+			CustomMaterialRegistry.install(new Table(Collections.unmodifiableMap(byName), Collections.unmodifiableMap(lists)));
+		}
+	}
+
+	// ------------------------------------------------------------------ parsing and lookups
 
 	private static CustomMaterial parse(JsonObject json, CustomMaterialType type)
 	{
@@ -208,25 +469,9 @@ public final class CustomMaterialRegistry {
 		};
 	}
 
-	public static void add(CustomMaterial material)
-	{
-		if (MFRConfig.isMaterialDisabled(material.getName()))
-		{
-			MineFantasyReforged.LOG.info("Material {} is disabled in the config", material.getName());
-			return;
-		}
-		if (MATERIALS.containsKey(material.getName()))
-		{
-			MineFantasyReforged.LOG.info("Material {} already registered, skipping second instance", material.getName());
-			return;
-		}
-		MATERIALS.put(material.getName(), material);
-		BY_TYPE.get(material.getType()).add(material);
-	}
-
 	public static Collection<CustomMaterial> getValues()
 	{
-		return Collections.unmodifiableCollection(MATERIALS.values());
+		return active.byName().values();
 	}
 
 	/** @return the material, or {@link #NONE} when it doesn't exist */
@@ -234,11 +479,11 @@ public final class CustomMaterialRegistry {
 	{
 		if (name == null || name.isEmpty())
 			return NONE;
-		return MATERIALS.getOrDefault(name.toLowerCase(), NONE);
+		return active.byName().getOrDefault(name.toLowerCase(), NONE);
 	}
 
 	public static List<CustomMaterial> getList(CustomMaterialType type)
 	{
-		return Collections.unmodifiableList(BY_TYPE.getOrDefault(type, List.of()));
+		return active.byType().getOrDefault(type, List.of());
 	}
 }

@@ -115,6 +115,13 @@ public class CustomMaterial {
 		return ingredient;
 	}
 
+	/** The ingredient as defined (sent to clients with the material table) */
+	@Nullable
+	JsonElement getIngredientJson()
+	{
+		return ingredientJson;
+	}
+
 	/** Tags are rebound on datapack reload, so a cached ingredient has to be thrown away */
 	void invalidateIngredient()
 	{

@@ -20,6 +20,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -27,6 +29,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 /**
  * Weight and class of armour that isn't MFR's: vanilla and other mods' (1.12.2 CustomArmourEntry,
@@ -51,6 +54,54 @@ public final class ArmourWeights {
 	public static void addReloadListener(AddReloadListenerEvent event)
 	{
 		event.addListener(new Loader());
+	}
+
+	/**
+	 * Clients need the weights too (tooltips, the client half of movement and dodging): sent on join and after every
+	 * reload, like the smithing data (R3-03). In singleplayer the client receives an equal copy of the same map.
+	 */
+	@SubscribeEvent
+	public static void onDatapackSync(OnDatapackSyncEvent event)
+	{
+		SyncPacket packet = new SyncPacket(entries);
+		if (event.getPlayer() != null)
+			minefantasy.mfr.network.MFRNetwork.sendTo(event.getPlayer(), packet);
+		else
+			for (net.minecraft.server.level.ServerPlayer player : event.getPlayerList().getPlayers())
+				minefantasy.mfr.network.MFRNetwork.sendTo(player, packet);
+	}
+
+	/** The server's armour weights, replacing the client's (registered with consumerMainThread) */
+	public record SyncPacket(Map<Item, Entry> weights) {
+
+		public void encode(net.minecraft.network.FriendlyByteBuf buf)
+		{
+			buf.writeVarInt(weights.size());
+			weights.forEach((item, entry) -> {
+				buf.writeRegistryIdUnsafe(ForgeRegistries.ITEMS, item);
+				buf.writeFloat(entry.weight());
+				buf.writeEnum(entry.weightClass());
+				buf.writeBoolean(entry.slows());
+			});
+		}
+
+		public static SyncPacket decode(net.minecraft.network.FriendlyByteBuf buf)
+		{
+			int size = buf.readVarInt();
+			Map<Item, Entry> weights = new HashMap<>();
+			for (int i = 0; i < size; i++)
+			{
+				Item item = buf.readRegistryIdUnsafe(ForgeRegistries.ITEMS);
+				weights.put(item, new Entry(buf.readFloat(), buf.readEnum(ArmourDesign.WeightClass.class), buf.readBoolean()));
+			}
+			return new SyncPacket(weights);
+		}
+
+		public void handle(Supplier<NetworkEvent.Context> context)
+		{
+			entries = Map.copyOf(weights);
+			context.get().setPacketHandled(true);
+		}
 	}
 
 	@Nullable

@@ -39,7 +39,7 @@ public record ResearchPurchasePacket(String entry) {
 	{
 		ServerPlayer player = context.get().getSender();
 		context.get().setPacketHandled(true);
-		if (player == null)
+		if (player == null || player.hasDisconnected())   // R4-03: never change a disconnected player
 			return;
 		KnowledgeEntry knowledge = KnowledgeRegistry.get(entry);
 		if (knowledge == null || !ResearchLogic.isEasy(knowledge) || !ResearchLogic.canPurchase(player, knowledge)

@@ -277,19 +277,26 @@ if handlers == 0:
 notes.append(f"{handlers} packet registrations checked for game-thread handling")
 
 # ------------------------------------------------------------------------------------------------ T: GameTest status
-# Tests named r5_* wait for approved R5 fixes and must be optional (required = false); every other test is required.
-# Keeps expected failures from counting as unexpected and unexpected ones from hiding as expected.
+# Since R5 every GameTest is required: no optional tests, no r5_* names, no pending helper (an expected failure must
+# never hide an unexpected one).
 gt_tests = 0
 for path in sorted(glob.glob(os.path.join(ROOT, "src", "gametest", "java", "**", "*.java"), recursive=True)):
     src = read(path)
-    for m in re.finditer(r"@GameTest\(([^)]*)\)\s*public\s+static\s+void\s+(\w+)", src):
+    # comments or other annotations may stand between @GameTest and the method
+    for m in re.finditer(r"@GameTest\(([^)]*)\)(?:(?!@GameTest\().)*?public\s+static\s+void\s+(\w+)", src, re.S):
         gt_tests += 1
         args, name = m.group(1), m.group(2)
         optional = re.search(r"required\s*=\s*false", args) is not None
-        if name.startswith("r5_") and not optional:
-            err("T", f"{rel(path)}: {name} waits for R5 but is required (add required = false)")
-        if not name.startswith("r5_") and optional:
-            err("T", f"{rel(path)}: {name} is optional but not an r5_ test")
+        if optional or name.startswith("r5_"):
+            err("T", f"{rel(path)}: {name} is optional or named r5_*; every test must be required")
+    if re.search(r"\bGt\.pending\(|HarnessLog\.pending\(", src):
+        err("T", f"{rel(path)}: uses a pending (expected-failure) helper")
+for path in sorted(glob.glob(os.path.join(ROOT, "src", "harness", "java", "**", "*.java"), recursive=True)):
+    if re.search(r"HarnessLog\.pending\(|R5-PENDING", read(path)):
+        err("T", f"{rel(path)}: harness check reported as pending (expected failure)")
+declared = sum(len(re.findall(r"@GameTest\(", read(p_))) for p_ in glob.glob(os.path.join(ROOT, "src", "gametest", "java", "**", "*.java"), recursive=True))
+if declared != gt_tests:
+    err("T", f"{declared} @GameTest annotations but {gt_tests} test methods matched (check T would miss some)")
 notes.append(f"{gt_tests} GameTests checked for required/optional status")
 
 # ------------------------------------------------------------------------------------------------ report

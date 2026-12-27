@@ -73,7 +73,8 @@ public final class ServerHarness {
 	{
 		event.getDispatcher().register(Commands.literal("mfrharness").requires(source -> source.hasPermission(2))
 				.then(Commands.literal("reset")
-						.then(Commands.argument("research", StringArgumentType.word()).executes(ServerHarness::reset)))
+						.then(Commands.argument("research", StringArgumentType.word()).executes(ServerHarness::reset)
+								.then(Commands.argument("fill", StringArgumentType.word()).executes(ServerHarness::reset))))
 				.then(Commands.literal("slots").then(Commands.argument("id", StringArgumentType.word()).executes(ServerHarness::slots)))
 				.then(Commands.literal("resync").executes(ServerHarness::resync))
 				.then(Commands.literal("expect").then(Commands.argument("id", StringArgumentType.word())
@@ -81,10 +82,15 @@ public final class ServerHarness {
 								.then(Commands.argument("n", IntegerArgumentType.integer(0)).executes(ServerHarness::expectCount))))
 						.then(Commands.literal("research").then(Commands.argument("name", StringArgumentType.word())
 								.executes(ServerHarness::expectResearch)))
-						.then(Commands.literal("stamina").executes(ServerHarness::expectStamina)))));
+						.then(Commands.literal("stamina").executes(ServerHarness::expectStamina))
+						.then(Commands.literal("slots").then(Commands.argument("client", StringArgumentType.word())
+								.executes(ServerHarness::expectSlots))))));
 	}
 
-	/** Empty inventory, an iron sword in the off-hand, full stamina, the given research removed (and synced) */
+	/**
+	 * Empty inventory (or with "partial": cobblestone in every other main slot, or "full": every main slot), an iron
+	 * sword with damage 37 and a custom name in the off-hand, full stamina, the given research removed (and synced)
+	 */
 	private static int reset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
 	{
 		ServerPlayer player = context.getSource().getPlayerOrException();
@@ -92,7 +98,22 @@ public final class ServerHarness {
 		player.containerMenu.setCarried(ItemStack.EMPTY);
 		for (ItemEntity entity : player.level().getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(32)))
 			entity.discard();
-		player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_SWORD));
+		String fill = "none";
+		try
+		{
+			fill = StringArgumentType.getString(context, "fill");
+		}
+		catch (IllegalArgumentException absent)
+		{
+			// no fill argument
+		}
+		for (int i = 0; i < player.getInventory().items.size(); i++)
+			if (fill.equals("full") || fill.equals("partial") && i % 2 == 0)
+				player.getInventory().items.set(i, new ItemStack(Items.COBBLESTONE, 1 + i));
+		ItemStack sword = new ItemStack(Items.IRON_SWORD);
+		sword.setDamageValue(37);
+		sword.setHoverName(net.minecraft.network.chat.Component.literal("harness blade"));
+		player.setItemSlot(EquipmentSlot.OFFHAND, sword);
 		Stamina.refill(player);
 		String research = StringArgumentType.getString(context, "research");
 		PlayerData.get(player).removeResearch(research);
@@ -102,7 +123,7 @@ public final class ServerHarness {
 			entry.getSkillRequirements().forEach((skill, level) -> minefantasy.mfr.knowledge.Skills.setLevel(player, skill, level));
 		MFRNetwork.syncPlayerData(player);
 		player.inventoryMenu.broadcastChanges();
-		HarnessLog.info("server " + SERVER_ID + ": reset");
+		HarnessLog.info("server " + SERVER_ID + ": reset (" + fill + ")");
 		return 1;
 	}
 
@@ -123,12 +144,23 @@ public final class ServerHarness {
 		return 1;
 	}
 
+	public static String slotHash(String slotList)
+	{
+		return Integer.toHexString(slotList.hashCode());
+	}
+
 	public static String slotList(net.minecraft.world.entity.player.Inventory inventory)
 	{
 		StringBuilder out = new StringBuilder();
 		for (int i = 0; i < inventory.getContainerSize(); i++)
 			if (!inventory.getItem(i).isEmpty())
-				out.append(i).append('=').append(ForgeRegistries.ITEMS.getKey(inventory.getItem(i).getItem()).getPath()).append('x').append(inventory.getItem(i).getCount()).append(' ');
+			{
+				ItemStack stack = inventory.getItem(i);
+				out.append(i).append('=').append(ForgeRegistries.ITEMS.getKey(stack.getItem()).getPath()).append('x').append(stack.getCount());
+				if (stack.getTag() != null)
+					out.append('#').append(Integer.toHexString(stack.getTag().hashCode()));   // damage, name, enchantments...
+				out.append(' ');
+			}
 		return out.length() == 0 ? "(empty)" : out.toString().trim();
 	}
 
@@ -154,6 +186,23 @@ public final class ServerHarness {
 		if (held + dropped != expected)
 			problems.add(itemId + ": " + held + " held + " + dropped + " dropped, expected " + expected);
 		HarnessLog.check(SERVER_ID + "-" + id, problems, itemId + " x" + expected);
+		return 1;
+	}
+
+	/**
+	 * R4-10: the client's slots must equal the server's, item data included. Commands are limited to 256 characters,
+	 * so the client sends {@link #slotHash} of its {@link #slotList} and logs the list itself.
+	 */
+	private static int expectSlots(CommandContext<CommandSourceStack> context) throws CommandSyntaxException
+	{
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		String id = StringArgumentType.getString(context, "id");
+		String client = StringArgumentType.getString(context, "client");
+		String server = slotList(player.getInventory());
+		List<String> problems = new ArrayList<>();
+		if (!client.equals(slotHash(server)))
+			problems.add("client slot hash " + client + " differs; server slots [" + server + "] (the client's list is in its log)");
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "client and server slots agree: " + server);
 		return 1;
 	}
 

@@ -297,7 +297,9 @@ public final class Stamina {
 			value = item.getStaminaDrainOnHit(weapon);
 		else if (weapon.getItem() instanceof SwordItem)
 			value = 5F;
-		else if (weapon.getItem() instanceof DiggerItem)
+		// 1.12.2 charged 10 for ItemTool (pickaxe, axe, shovel); a hoe wasn't an ItemTool there and cost 2. In 1.20.1
+		// HoeItem is a DiggerItem, so it is left out explicitly (R4-09)
+		else if (weapon.getItem() instanceof DiggerItem && !(weapon.getItem() instanceof net.minecraft.world.item.HoeItem))
 			value = 10F;
 		return value * MFRConfig.getF(MFRConfig.STAMINA_WEAPON) * getDecayModifier(player, true, true);
 	}

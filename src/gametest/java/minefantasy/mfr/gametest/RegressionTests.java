@@ -239,8 +239,8 @@ public final class RegressionTests {
 	}
 
 	/** MFR-024: the player-data capability must invalidate the LazyOptional it handed out when the player's caps go */
-	@GameTest(template = "empty", required = false)
-	public static void r5_playerDataInvalidated(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void playerDataInvalidated(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		List<String> problems = new ArrayList<>();
@@ -252,7 +252,7 @@ public final class RegressionTests {
 			problems.add("LazyOptional handed out before invalidateCaps is still present afterwards");
 		player.reviveCaps();
 		Gt.remove(player);
-		Gt.pending(helper, "MFR-024 player-data-invalidate", problems);
+		Gt.check(helper, "MFR-024 player-data-invalidate", problems, "fixed in R5");
 	}
 
 	/** Optional integrations that aren't installed are inactive; nothing registered under their namespaces */

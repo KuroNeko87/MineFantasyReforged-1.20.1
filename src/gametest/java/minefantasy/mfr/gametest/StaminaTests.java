@@ -99,7 +99,9 @@ public final class StaminaTests {
 				break;
 			}
 		Object[][] cases = {{ItemStack.EMPTY, 0F}, {new ItemStack(Items.STICK), 2F}, {new ItemStack(Items.IRON_SWORD), 5F},
-				{new ItemStack(Items.IRON_PICKAXE), 10F}, {new ItemStack(Items.IRON_AXE), 10F}, {new ItemStack(Items.IRON_SHOVEL), 10F}};
+				{new ItemStack(Items.IRON_PICKAXE), 10F}, {new ItemStack(Items.IRON_AXE), 10F}, {new ItemStack(Items.IRON_SHOVEL), 10F},
+				// R4-09: hoes are DiggerItems in 1.20.1 but cost what any other item costs in 1.12.2 (ItemHoe was no ItemTool)
+				{new ItemStack(Items.IRON_HOE), 2F}, {new ItemStack(Items.DIAMOND_HOE), 2F}};
 		for (Object[] c : cases)
 		{
 			ItemStack held = (ItemStack) c[0];
@@ -117,7 +119,17 @@ public final class StaminaTests {
 			if (!Gt.near(Stamina.getHitCost(player), expected))
 				problems.add(mfrWeapon + ": " + Stamina.getHitCost(player) + ", expected its own drain " + expected);
 		}
+		// the hoe exclusion is for combat only: a hoe still tills
+		net.minecraft.core.BlockPos soil = helper.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+		helper.getLevel().setBlockAndUpdate(soil, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+		helper.getLevel().setBlockAndUpdate(soil.above(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_HOE));
+		net.minecraft.world.phys.BlockHitResult hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(soil).add(0, 0.5, 0),
+				net.minecraft.core.Direction.UP, soil, false);
+		player.getMainHandItem().useOn(new net.minecraft.world.item.context.UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+		if (!helper.getLevel().getBlockState(soil).is(net.minecraft.world.level.block.Blocks.FARMLAND))
+			problems.add("an iron hoe no longer tills dirt: " + helper.getLevel().getBlockState(soil));
 		Gt.remove(player);
-		Gt.check(helper, "hitCosts", problems, "empty, other item, sword, digging tools, MineFantasy weapon");
+		Gt.check(helper, "hitCosts", problems, "empty, other item, sword, digging tools, hoes (R4-09), MineFantasy weapon; hoe tills");
 	}
 }

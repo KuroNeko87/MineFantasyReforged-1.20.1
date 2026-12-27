@@ -36,8 +36,31 @@ public final class SavedArrows {
 
 	private static final String TAG = "MF_StuckArrows";
 	private static final int MAX = 32;
-	/** AbstractArrow.getPickupItem (SRG m_7941_) */
-	private static final Method PICKUP_ITEM = ObfuscationReflectionHelper.findMethod(AbstractArrow.class, "m_7941_");
+	/** AbstractArrow.getPickupItem (SRG m_7941_); null when it can't be found */
+	private static final Method PICKUP_ITEM = findPickupItem();
+	private static boolean failureLogged;
+
+	private static Method findPickupItem()
+	{
+		try
+		{
+			return ObfuscationReflectionHelper.findMethod(AbstractArrow.class, "m_7941_");
+		}
+		catch (RuntimeException e)
+		{
+			logFailure(e);
+			return null;
+		}
+	}
+
+	/** Saved arrows switch themselves off when the lookup fails: say so once instead of failing silently (R3-04) */
+	private static void logFailure(Throwable cause)
+	{
+		if (failureLogged)
+			return;
+		failureLogged = true;
+		MineFantasyReforged.LOG.warn("Saved arrows are disabled: AbstractArrow.getPickupItem could not be called ({}). Logged once.", cause.toString());
+	}
 
 	private SavedArrows() {}
 
@@ -48,6 +71,8 @@ public final class SavedArrows {
 		if (target.level().isClientSide || !(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)
 				|| arrow.pickup != AbstractArrow.Pickup.ALLOWED || !MFRConfig.get(MFRConfig.SAVE_ARROWS))
 			return;
+		if (PICKUP_ITEM == null)
+			return;
 		ItemStack stack;
 		try
 		{
@@ -55,6 +80,7 @@ public final class SavedArrows {
 		}
 		catch (ReflectiveOperationException | RuntimeException e)
 		{
+			logFailure(e);
 			return;
 		}
 		if (stack.isEmpty())

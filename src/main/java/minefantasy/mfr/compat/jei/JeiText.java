@@ -45,8 +45,17 @@ final class JeiText {
 	}
 
 	/** Every registered item of a crafting tool type (hammers, saws, ...), in registry order */
+	private static int toolsVersion = -1;
+
 	static List<ItemStack> toolStacks(Tool tool)
 	{
+		// datapack tool mappings (R3-01) and the material table (MFR-025) change on reload and on joining a server
+		int current = minefantasy.mfr.tool.ExternalTools.version() * 31 + minefantasy.mfr.material.CustomMaterialRegistry.version();
+		if (toolsVersion != current)
+		{
+			TOOLS.clear();
+			toolsVersion = current;
+		}
 		return TOOLS.computeIfAbsent(tool, t -> {
 			List<ItemStack> list = new ArrayList<>();
 			for (Item item : ForgeRegistries.ITEMS)

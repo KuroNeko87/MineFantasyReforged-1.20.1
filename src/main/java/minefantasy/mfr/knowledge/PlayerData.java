@@ -51,9 +51,23 @@ public class PlayerData {
 	}
 
 	/** Never null for players: the capability is attached to every player */
+	private static boolean fallbackLogged;
+
+	/**
+	 * The player's data. Without the capability (a player whose capabilities were invalidated, i.e. removed and not
+	 * revived) this returns a detached object whose changes are not kept; that is logged once (MFR-024).
+	 */
 	public static PlayerData get(Player player)
 	{
-		return player.getCapability(CAPABILITY).orElseGet(PlayerData::new);
+		return player.getCapability(CAPABILITY).orElseGet(() -> {
+			if (!fallbackLogged)
+			{
+				fallbackLogged = true;
+				MineFantasyReforged.LOG.warn("Player data requested for {} without its capability (player removed?); changes to it are not kept. Logged once.",
+						player.getGameProfile().getName());
+			}
+			return new PlayerData();
+		});
 	}
 
 	public SkillProgress getSkill(Skill skill)
@@ -161,11 +175,23 @@ public class PlayerData {
 	public static class Provider implements ICapabilitySerializable<CompoundTag> {
 
 		private final PlayerData data = new PlayerData();
-		private final LazyOptional<PlayerData> optional = LazyOptional.of(() -> data);
+		private LazyOptional<PlayerData> optional = LazyOptional.of(() -> data);
+
+		/**
+		 * Called when the player's capabilities are invalidated (removal, death, dimension change): every LazyOptional
+		 * handed out so far stops resolving (MFR-024). Forge answers queries with an empty optional while the
+		 * capabilities are invalid; after reviveCaps (used by the clone event) a fresh one is handed out.
+		 */
+		public void invalidate()
+		{
+			optional.invalidate();
+		}
 
 		@Override
 		public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side)
 		{
+			if (!optional.isPresent())
+				optional = LazyOptional.of(() -> data);
 			return CAPABILITY.orEmpty(capability, optional);
 		}
 

@@ -32,12 +32,8 @@ import java.util.UUID;
 
 /**
  * Shared GameTest helpers. Every result is also logged with the marker "[mfr-gt]" so tools/verify/verify-mfr.ps1 can
- * list passes, failures and the tests that wait for R5 (docs/TEST_MATRIX.md, GameTests).
- * <ul>
- * <li>{@link #check}: a regular test; problems fail it.</li>
- * <li>{@link #pending}: a regression test for a known finding fixed in R5 (registered with required = false). It is
- * expected to fail until the fix ("R5-PENDING"); once it passes it logs "R5-PENDING-PASSES" and becomes required.</li>
- * </ul>
+ * list passes and failures (docs/TEST_MATRIX.md, GameTests). {@link #check} reports a test: any problem fails it. Every
+ * test is required; there are no expected failures (since R5).
  * Expected values come from the 1.12.2 source (cited per test), never from the port's own code or data.
  */
 public final class Gt {
@@ -57,19 +53,6 @@ public final class Gt {
 		for (String problem : problems)
 			LOG.warn("[mfr-gt] FAIL {}: {}", test, problem);
 		helper.fail(test + ": " + problems.size() + " problem(s), first: " + problems.get(0));
-	}
-
-	public static void pending(GameTestHelper helper, String finding, List<String> problems)
-	{
-		if (problems.isEmpty())
-		{
-			LOG.info("[mfr-gt] R5-PENDING-PASSES {} (fixed: make this test required)", finding);
-			helper.succeed();
-			return;
-		}
-		for (String problem : problems)
-			LOG.info("[mfr-gt] R5-PENDING {}: {}", finding, problem);
-		helper.fail("R5-PENDING " + finding + ": " + problems.get(0));
 	}
 
 	/**

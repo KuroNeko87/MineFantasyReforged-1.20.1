@@ -33,13 +33,18 @@ public record RemoveOffhandPacket() {
 	public void handle(Supplier<NetworkEvent.Context> context)
 	{
 		ServerPlayer player = context.get().getSender();
-		if (player != null)
+		// queued work (consumerMainThread) can run after the player's disconnect was handled and the player saved:
+		// never change a disconnected player (R4-03)
+		if (player != null && !player.hasDisconnected())
 		{
 			ItemStack offhand = player.getOffhandItem();
 			if (!offhand.isEmpty() && offhand.getMaxStackSize() == 1)
 			{
 				player.getInventory().offhand.set(0, ItemStack.EMPTY);
-				player.getInventory().placeItemBackInInventory(offhand);
+				// no separate slot packet: the inventory menu sends the changed slots on its next sync, which keeps its
+				// record of the client's view correct; the packet that placeItemBackInInventory(stack) sends would not
+				// update that record, leaving a stale copy on the client after a quick hand swap (R4-10)
+				player.getInventory().placeItemBackInInventory(offhand, false);
 			}
 		}
 		context.get().setPacketHandled(true);

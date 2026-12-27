@@ -30,7 +30,7 @@ public record DodgePacket(int direction) {
 	public void handle(Supplier<NetworkEvent.Context> context)
 	{
 		ServerPlayer player = context.get().getSender();
-		if (player != null)
+		if (player != null && !player.hasDisconnected())   // R4-03: never change a disconnected player
 			StaminaEvents.onDodge(player, direction);
 		context.get().setPacketHandled(true);
 	}

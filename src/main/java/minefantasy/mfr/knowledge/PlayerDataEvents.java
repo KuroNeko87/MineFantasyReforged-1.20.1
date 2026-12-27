@@ -31,7 +31,11 @@ public final class PlayerDataEvents {
 	public static void attach(AttachCapabilitiesEvent<Entity> event)
 	{
 		if (event.getObject() instanceof Player)
-			event.addCapability(PlayerData.ID, new PlayerData.Provider());
+		{
+			PlayerData.Provider provider = new PlayerData.Provider();
+			event.addCapability(PlayerData.ID, provider);
+			event.addListener(provider::invalidate);
+		}
 	}
 
 	/** Everything persists through death and dimension changes (1.12.2 Persistence.ALWAYS) */

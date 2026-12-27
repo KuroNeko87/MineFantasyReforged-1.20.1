@@ -56,16 +56,6 @@ public final class HarnessLog {
 				line("[mfr-net] FAIL " + id + ": " + problem);
 	}
 
-	/** An approved finding not fixed yet (R5): failing is expected, passing means the test should become required */
-	public static void pending(String finding, List<String> problems)
-	{
-		if (problems.isEmpty())
-			line("[mfr-net] R5-PENDING-PASSES " + finding + " (fixed: make this check required)");
-		else
-			for (String problem : problems)
-				line("[mfr-net] R5-PENDING " + finding + ": " + problem);
-	}
-
 	public static void info(String text)
 	{
 		line("[mfr-net] INFO " + text);

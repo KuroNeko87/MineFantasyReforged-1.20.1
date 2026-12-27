@@ -306,8 +306,9 @@ public class BlastFurnaceBlockEntity extends SyncedBlockEntity implements MenuPr
 	}
 
 	/**
-	 * Into a crucible's output under the heater, else onto the ground. With hardcore ingots 2 in 3 of the results
-	 * that miss a crucible are lost (1.12.2 dropped only 1 in 3 with hardcore ingots, and nothing without them)
+	 * Into a crucible's output under the heater, else onto the ground. With hardcore ingots, as in 1.12.2, 2 in 3 of
+	 * the results that miss a crucible are lost; without hardcore ingots they all drop, where 1.12.2 destroyed them
+	 * (intentional difference R4-07, see PORTING.md)
 	 */
 	private void output(ItemStack result)
 	{

@@ -33,6 +33,9 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
       client, integrations, datapacks, release artifacts built twice and byte-identical.
 - [ ] Production jar on a clean server from the official Forge installer and in a clean client instance
       (CS-install); example datapack against the production jar (D-example).
+- [ ] In an ordinary world (part of the run above, not a separate session): a bloomery under open sky lights and
+      smelts; one with a block above it refuses to light, and goes out when the sky is covered while it burns
+      (the GameTest world gives its test positions no sky light, D-R4-21).
 - [ ] Release notes, known limitations, installation, integration and datapack documentation current.
 - [ ] Further candidates: increment N (`rc.2`, …) for any change after a candidate.
 

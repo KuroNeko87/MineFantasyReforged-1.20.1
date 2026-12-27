@@ -1,9 +1,9 @@
 # Project status
 
-**Current state (2026-12-27): R4 combined run 2 done and classified; a third run confirms the last fixes.** No
-implementation defect found at runtime. R4-03's thread part and R4-02 withdrawn (handlers already run on the game
-thread); R4-03 is now only the missing disconnect check (Low). R4-05 withdrawn. Approved for R5: R3-01…04, MFR-024,
-MFR-025, R4-01, R4-03 (disconnect check), R4-04; R4-06…R4-09 await a decision.
+**Current state (2026-12-27): R4 closed (D-R4-21); R5 remediation implemented, awaiting the consolidated
+post-remediation verification run.** Implemented: R3-01…04, MFR-024, MFR-025, R4-01, R4-03 (disconnect check), R4-04
+(with the cogwork bulk), R4-09, R4-10; R4-07 and R4-08 documented as intentional differences with tests. No expected
+failures remain (`audits/R5_AUDIT.md`).
 
 | Milestone | Scope | Status |
 |---|---|---|
@@ -11,8 +11,8 @@ MFR-025, R4-01, R4-03 (disconnect check), R4-04; R4-06…R4-09 await a decision.
 | R1 | baseline and hygiene: records, JDK fix, document cleanup, commit workflow, Ponder study, history backup and consolidation prepared locally | ✅ complete (`audits/R1_AUDIT.md`) |
 | R2 | static tooling: preflight, inventories, bytecode boundary check, `verifyReleaseJar`, release artifacts, reproducible archives, verification script | ✅ complete (`audits/R2_AUDIT.md`; checkpoint 2026-12-27) |
 | R3 | parity and code audit against 1.12.2 (findings presented before any gameplay change) | ✅ static parity complete (`audits/R3_AUDIT.md`); mechanic values verified by R4's GameTests |
-| R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | 🔨 infrastructure, first suites, network audit and harness (`audits/R4_AUDIT.md`, `audits/R4_NETWORK_AUDIT.md`) |
-| R5 | approved remediation: R3-01…04, MFR-024, material sync (MFR-025), R4-01, R4-03 (disconnect check), R4-04; Forge range at release | ⏳ |
+| R4 | GameTests and the verification script `tools/verify/verify-mfr.ps1` (build, GameTests, server, client, integrations) | ✅ closed (D-R4-21; `audits/R4_AUDIT.md`, `audits/R4_NETWORK_AUDIT.md`) |
+| R5 | approved remediation: R3-01…04, MFR-024, material sync (MFR-025), R4-01, R4-03 (disconnect check), R4-04, R4-09, R4-10; Forge range at release | 🔨 implemented; consolidated verification run pending (`audits/R5_AUDIT.md`) |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ⏳ |
 | RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07, plan approved D-R2-09); scenes per coverage matrix, checked against the post-R5 gameplay; compatibility PC-1…12; functional scene checks PF-1…7 | ⏳ approved; after R6, before R7 |
 | R7 | release candidate `1.20.1-1.0.0-rc.1` | ⏳ |

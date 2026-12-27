@@ -30,40 +30,44 @@ public final class SkillProgress {
 		return Skill.getLevelXP(level);
 	}
 
+	/** Level clamped to 1..100; the XP is kept as given, negative included (1.12.2 stores it, R4-01) */
 	void set(int level, int xp)
 	{
 		this.level = Math.max(Skill.START_LEVEL, Math.min(Skill.MAX_LEVEL, level));
-		this.xp = Math.max(0, xp);
+		this.xp = xp;
 	}
 
 	/**
-	 * Adds (or with a negative value removes) XP, carrying over into the next or previous level like 1.12.2.
-	 * @return the levels gained (negative for levels lost)
+	 * Adds (or with a negative value removes) XP exactly like 1.12.2 Skill.addXP (R4-01, D-R4-07): nothing changes at
+	 * level 100; one grant raises or lowers at most one level, keeping the rest in the bar (which may stay above the
+	 * next threshold or below zero); at level 1 a negative bar is stored as it is.
+	 * @return the levels gained (1), lost (-1) or 0
 	 */
 	int add(int amount)
 	{
-		if (level >= Skill.MAX_LEVEL && amount > 0)
+		int max = getXPForLevel();
+		if (max <= 0 || level >= Skill.MAX_LEVEL)
 			return 0;
-		int start = level;
-		xp += amount;
-		while (xp >= getXPForLevel() && level < Skill.MAX_LEVEL)
+		int value = xp + amount;
+		if (value >= max)
 		{
-			xp -= getXPForLevel();
 			level++;
+			xp = value - max;
+			return 1;
 		}
-		if (level >= Skill.MAX_LEVEL)
-			xp = 0;
-		while (xp < 0)
+		if (value < 0)
 		{
-			if (level <= Skill.START_LEVEL)
+			if (level - 1 < Skill.START_LEVEL)
 			{
-				xp = 0;
-				break;
+				xp = value;
+				return 0;
 			}
 			level--;
-			xp += getXPForLevel();
+			xp = value + getXPForLevel();
+			return -1;
 		}
-		return level - start;
+		xp = value;
+		return 0;
 	}
 
 	CompoundTag save()

@@ -40,8 +40,8 @@ import java.util.List;
 public class FindingTests {
 
 	/** R3-01: data map crafter_tools (fixture gt_debug_stick: needle, tier 2, efficiency 1.5; 1.12.2 Item_Registry "Crafter Registry") */
-	@GameTest(template = "empty", required = false)
-	public static void r5_externalCrafterTool(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void externalCrafterTool(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		ItemStack stick = new ItemStack(Items.DEBUG_STICK);
@@ -53,12 +53,12 @@ public class FindingTests {
 			problems.add("debug stick efficiency " + ToolHelper.getCrafterEfficiency(stick) + ", fixture says 1.5");
 		if (ToolHelper.getToolType(new ItemStack(Items.STICK)) != Tool.OTHER)
 			problems.add("an unmapped item must stay OTHER");
-		Gt.pending(helper, "R3-01 crafter_tools", problems);
+		Gt.check(helper, "R3-01 crafter_tools", problems, "fixed in R5");
 	}
 
 	/** R3-01: data map damage_ratios (fixture gt_debug_stick: cutting 1, blunt 2, piercing 3; 1.12.2 "Custom Damage Ratios") */
-	@GameTest(template = "empty", required = false)
-	public static void r5_externalDamageRatio(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void externalDamageRatio(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		float[] ratio = ArmourCalculator.getRatioForWeapon(null, new ItemStack(Items.DEBUG_STICK));
@@ -68,12 +68,12 @@ public class FindingTests {
 		expected[ArmourCalculator.PIERCING] = 3F;
 		if (ratio == null || ratio.length != 3 || !Gt.near(ratio[0], expected[0]) || !Gt.near(ratio[1], expected[1]) || !Gt.near(ratio[2], expected[2]))
 			problems.add("debug stick ratio " + Arrays.toString(ratio) + ", fixture says " + Arrays.toString(expected));
-		Gt.pending(helper, "R3-01 damage_ratios", problems);
+		Gt.check(helper, "R3-01 damage_ratios", problems, "fixed in R5");
 	}
 
 	/** R3-02: flint and steel can be salvaged; by default (vanilla recipe removed) into what the anvil recipe used: 2 steel bars, coal, flint */
-	@GameTest(template = "empty", required = false)
-	public static void r5_flintAndSteelSalvage(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void flintAndSteelSalvage(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		ItemStack input = new ItemStack(Items.FLINT_AND_STEEL);
@@ -99,12 +99,12 @@ public class FindingTests {
 			if (bars != 2 || !coal || !flint)
 				problems.add("outputs " + found.getOutputs() + ", expected 2 steel bars, coal and flint");
 		}
-		Gt.pending(helper, "R3-02", problems);
+		Gt.check(helper, "R3-02", problems, "fixed in R5");
 	}
 
 	/** R3-03: armour weights reach clients (sent on datapack sync, like the smithing data) */
-	@GameTest(template = "empty", required = false)
-	public static void r5_armourWeightsSynced(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void armourWeightsSynced(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		boolean listens = false;
@@ -113,6 +113,27 @@ public class FindingTests {
 				listens = true;
 		if (!listens)
 			problems.add("ArmourWeights has no OnDatapackSyncEvent handler");
-		Gt.pending(helper, "R3-03", problems);
+		// the packet carries every field unchanged (the harness checks a real client after joining and after /reload)
+		java.util.Map<net.minecraft.world.item.Item, ArmourWeights.Entry> sent = new java.util.LinkedHashMap<>();
+		sent.put(Items.TURTLE_HELMET, new ArmourWeights.Entry(2.5F, minefantasy.mfr.armour.ArmourDesign.WeightClass.HEAVY, true));
+		sent.put(Items.LEATHER_BOOTS, new ArmourWeights.Entry(0.25F, minefantasy.mfr.armour.ArmourDesign.WeightClass.LIGHT, false));
+		io.netty.buffer.ByteBuf raw = io.netty.buffer.Unpooled.buffer();
+		try
+		{
+			net.minecraft.network.FriendlyByteBuf buf = new net.minecraft.network.FriendlyByteBuf(raw);
+			new ArmourWeights.SyncPacket(sent).encode(buf);
+			ArmourWeights.SyncPacket received = ArmourWeights.SyncPacket.decode(buf);
+			if (!received.weights().equals(sent))
+				problems.add("sync packet round trip changed the entries: " + received.weights() + " vs " + sent);
+			if (buf.readableBytes() != 0)
+				problems.add(buf.readableBytes() + " unread byte(s) after decoding");
+		}
+		finally
+		{
+			raw.release();
+		}
+		if (Gt.indexOf(new ArmourWeights.SyncPacket(java.util.Map.of()), net.minecraftforge.network.NetworkDirection.PLAY_TO_CLIENT) < 0)
+			problems.add("ArmourWeights.SyncPacket is not registered as a server-to-client message");
+		Gt.check(helper, "armourWeightsSynced", problems, "handler, registration and round trip");
 	}
 }

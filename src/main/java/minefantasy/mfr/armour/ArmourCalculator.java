@@ -126,9 +126,22 @@ public final class ArmourCalculator {
 		if (attacker != null && direct != null)
 		{
 			if (attacker == direct && attacker instanceof LivingEntity living)
+			{
+				// an unarmed creature mapped by datapacks (R3-01); a held weapon decides otherwise
+				if (living.getMainHandItem().isEmpty())
+				{
+					float[] creature = minefantasy.mfr.tool.ExternalTools.ratio(living);
+					if (creature != null)
+						return creature;
+				}
 				return getRatioForMelee(living, living.getMainHandItem());
+			}
 			if (direct instanceof minefantasy.mfr.archery.MFRArrowEntity arrow)
 				return arrow.getDamageRatio();
+			// projectiles and creatures mapped by datapacks (R3-01)
+			float[] external = minefantasy.mfr.tool.ExternalTools.ratio(direct);
+			if (external != null)
+				return external;
 			if (direct instanceof AbstractArrow)
 				return PIERCE;
 			return NEUTRAL;
@@ -159,6 +172,10 @@ public final class ArmourCalculator {
 			Tool type = tool.getToolType(weapon);
 			return type == Tool.SAW || type == Tool.KNIFE || type == Tool.SHEARS ? CUT : BLUNT_ONLY;
 		}
+		// other mods' weapons mapped by datapacks come before the vanilla class defaults (R3-01)
+		float[] external = minefantasy.mfr.tool.ExternalTools.ratio(weapon);
+		if (external != null)
+			return external;
 		if (weapon.getItem() instanceof SwordItem)
 			return CUT;
 		if (weapon.getItem() instanceof AxeItem)
@@ -360,15 +377,24 @@ public final class ArmourCalculator {
 		return Math.max(MFRConfig.getF(MFRConfig.ARMOUR_MIN_SPEED), speed);
 	}
 
+	/**
+	 * 1.12.2 getTotalBulk: 5 while riding a cogwork suit, otherwise the worn armour's bulk. Used where 1.12.2 used it:
+	 * dodging and parrying (R4-04).
+	 */
+	public static float getTotalBulk(LivingEntity entity)
+	{
+		return minefantasy.mfr.cogwork.PowerArmour.isWearing(entity) ? 5F : getBulk(entity);
+	}
+
 	/** Parrying in bulky armour is harder: half the arc in full heavy (1.12.2 getParryModifier) */
 	public static float getParryModifier(LivingEntity entity)
 	{
-		return 1F / (getBulk(entity) * 0.5F + 1F);
+		return 1F / (getTotalBulk(entity) * 0.5F + 1F);
 	}
 
 	/** Plate adds up to 10 ticks to a parry's recovery, never under 5 (1.12.2 modifyParryCooldown) */
 	public static int modifyParryCooldown(LivingEntity entity, int ticks)
 	{
-		return (int) Math.max(5, ticks + getBulk(entity) * 5F);
+		return (int) Math.max(5, ticks + getTotalBulk(entity) * 5F);
 	}
 }

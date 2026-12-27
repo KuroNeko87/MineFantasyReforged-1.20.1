@@ -230,7 +230,7 @@ public final class ClientHarness {
 			steel(problems, STEEL_A, "server A");
 			if (CustomMaterialRegistry.getMaterial("bronze") == CustomMaterialRegistry.NONE)
 				problems.add("bronze missing on server A");
-			HarnessLog.pending("MFR-025 materials-server-a", problems);
+			HarnessLog.check("materials-server-a", problems, "server A's material table on the client");
 			return true;
 		});
 		command("a-stop", "stop");
@@ -251,7 +251,7 @@ public final class ClientHarness {
 			int bronze = tabStacks("bronze");
 			if (bronze > 0)
 				problems.add(bronze + " bronze items still in the creative tabs on server B");
-			HarnessLog.pending("MFR-025 materials-server-b", problems);
+			HarnessLog.check("materials-server-b", problems, "server B's material table on the client, nothing kept from A");
 			return true;
 		});
 		command("b-stop", "stop");
@@ -466,7 +466,7 @@ public final class ClientHarness {
 	{
 		add("reload-initial", 5, () -> {
 			HarnessLog.check("reload-initial", kelpFuel() ? List.of() : List.of("forge fuel from the server's datapack missing on the client"), "datapack fuel synced on join");
-			HarnessLog.pending("R3-03 armour-weights-initial", turtleHeavy() ? List.of() : List.of("armour weight from the server's datapack missing on the client"));
+			HarnessLog.check("armour-weights-initial", turtleHeavy() ? List.of() : List.of("armour weight from the server's datapack missing on the client"), "armour weight synced on login");
 			return true;
 		});
 		command("reload-disable", "datapack disable \"file/mfr_harness_reload\"");
@@ -481,7 +481,7 @@ public final class ClientHarness {
 			if (!kelpFuel())
 				return false;
 			HarnessLog.check("reload-enable", List.of(), "fuel back on the client after /datapack enable");
-			HarnessLog.pending("R3-03 armour-weights-reload", turtleHeavy() ? List.of() : List.of("armour weight not resynced after the reload"));
+			HarnessLog.check("armour-weights-reload", turtleHeavy() ? List.of() : List.of("armour weight not resynced after the reload"), "armour weight resynced after the reload");
 			return true;
 		});
 	}
@@ -534,18 +534,37 @@ public final class ClientHarness {
 			mc().player.connection.sendCommand("mfrharness expect flood-stamina stamina");
 			int swords = clientSwords();
 			HarnessLog.check("flood-client-view", swords == 1 ? List.of() : List.of("client shows " + swords + " iron swords, expected 1"),
-					"client inventory agrees");
-			// diagnostics for a disagreement: both sides' slots, then the client again after a full resend
-			HarnessLog.info("client slots flood: " + ServerHarness.slotList(mc().player.getInventory()));
-			mc().player.connection.sendCommand("mfrharness slots flood");
-			mc().player.connection.sendCommand("mfrharness resync");
+					"client inventory agrees without a resend");
+			expectSlots("flood-slots");
 			return true;
 		});
 		wait("flood-expect-settle", 20);
-		add("flood-after-resync", 5, () -> {
-			HarnessLog.info("client slots after resync: " + ServerHarness.slotList(mc().player.getInventory()) + " (" + clientSwords() + " iron swords)");
+		single("partial");
+		single("full");
+	}
+
+	/** R4-10: one removal with a partly filled or full inventory; client and server must agree slot for slot, item data included */
+	private static void single(String fill)
+	{
+		add("single-" + fill + "-reset", 5, () -> {
+			mc().player.connection.sendCommand("mfrharness reset " + spamResearch + " " + fill);
 			return true;
 		});
+		wait("single-" + fill + "-reset-settle", 20);
+		add("single-" + fill, 5, () -> {
+			MFRNetwork.sendToServer(new RemoveOffhandPacket());
+			return true;
+		});
+		wait("single-" + fill + "-settle", 20);
+		add("single-" + fill + "-expect", 5, () -> {
+			mc().player.connection.sendCommand("mfrharness expect single-" + fill + "-items count minecraft:iron_sword 1");
+			expectSlots("single-" + fill + "-slots");
+			boolean offhandEmpty = mc().player.getOffhandItem().isEmpty();
+			HarnessLog.check("single-" + fill + "-client-view", offhandEmpty ? List.of() : List.of("client off-hand still shows " + mc().player.getOffhandItem()),
+					"off-hand emptied on the client");
+			return true;
+		});
+		wait("single-" + fill + "-expect-settle", 20);
 	}
 
 	/** A burst of requests, then leave at once; rejoin and check that nothing was lost or doubled */
@@ -579,9 +598,18 @@ public final class ClientHarness {
 			int swords = clientSwords();
 			HarnessLog.check("cut-client-view", swords == 1 ? List.of() : List.of("client shows " + swords + " iron swords after rejoining, expected 1"),
 					"item kept once across the disconnect");
+			expectSlots("cut-slots");
 			return true;
 		});
 		wait("cut-expect-settle", 20);
+	}
+
+	/** Asks the server to compare its slots with the client's (sent as a hash); the client's list goes to the log */
+	private static void expectSlots(String id)
+	{
+		String slots = ServerHarness.slotList(mc().player.getInventory());
+		HarnessLog.info("client slots " + id + ": " + slots);
+		mc().player.connection.sendCommand("mfrharness expect " + id + " slots " + ServerHarness.slotHash(slots));
 	}
 
 	private static void swapHands()

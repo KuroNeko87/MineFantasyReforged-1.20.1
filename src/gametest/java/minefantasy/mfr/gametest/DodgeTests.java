@@ -52,8 +52,8 @@ public final class DodgeTests {
 	 * Armour combinations (pieces of light / medium / heavy, from no armour to bulk above 1) x the three directions x
 	 * shield or not x cost multipliers 1.0, 1.5 and 0.7 (fractional intermediates), plus riding a cogwork suit.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 200, required = false)
-	public static void r5_dodgeCostMatrix(GameTestHelper helper)
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void dodgeCostMatrix(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		List<String> problems = new ArrayList<>();
@@ -117,12 +117,12 @@ public final class DodgeTests {
 			MFRConfig.STAMINA_DODGE_COST.set(oldModifier);
 			Gt.remove(player);
 		}
-		Gt.pending(helper, "R4-04 dodge-cost-matrix (" + cases + " cases)", problems);
+		Gt.check(helper, "R4-04 dodge-cost-matrix (" + cases + " cases)", problems, "fixed in R5");
 	}
 
 	/** Stamina exactly equal to the cost is enough (1.12.2: value >= cost); a hair less refuses and charges nothing */
-	@GameTest(template = "empty", required = false)
-	public static void r5_dodgeExactStamina(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void dodgeExactStamina(GameTestHelper helper)
 	{
 		ServerPlayer enough = Gt.serverPlayer(helper);
 		ServerPlayer short_ = Gt.serverPlayer(helper);
@@ -144,13 +144,13 @@ public final class DodgeTests {
 				problems.add("with " + (costs[1] - 0.01F) + " stamina (cost " + costs[1] + ") the dodge charged " + (costs[1] - 0.01F - Stamina.getValue(short_)));
 			Gt.remove(enough);
 			Gt.remove(short_);
-			Gt.pending(helper, "R4-04 dodge-exact-stamina", problems);
+			Gt.check(helper, "R4-04 dodge-exact-stamina", problems, "fixed in R5");
 		});
 	}
 
 	/** Repeated sideways dodges in one medium piece: 1.12.2 charges (int) 12.5 = 12 base each until stamina runs short */
-	@GameTest(template = "empty", required = false)
-	public static void r5_dodgeRepeatedFractional(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void dodgeRepeatedFractional(GameTestHelper helper)
 	{
 		ServerPlayer player = Gt.serverPlayer(helper);
 		List<String> problems = new ArrayList<>();
@@ -169,7 +169,7 @@ public final class DodgeTests {
 			if (Math.abs(Stamina.getValue(player) - expectedFinal) > 0.01F)
 				problems.add(requests + " dodges from " + start + " left " + Stamina.getValue(player) + ", 1.12.2 " + expectedFinal + " (" + cost + " each)");
 			Gt.remove(player);
-			Gt.pending(helper, "R4-04 dodge-repeated", problems);
+			Gt.check(helper, "R4-04 dodge-repeated", problems, "fixed in R5");
 		});
 	}
 

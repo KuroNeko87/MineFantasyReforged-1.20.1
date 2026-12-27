@@ -18,7 +18,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 /** The mod's packet channel (1.12.2 NetworkHandler) */
 public final class MFRNetwork {
 
-	private static final String VERSION = "3";
+	private static final String VERSION = "4";
 
 	public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(MineFantasyReforged.id("main"),
 			() -> VERSION, VERSION::equals, VERSION::equals);
@@ -52,6 +52,16 @@ public final class MFRNetwork {
 		CHANNEL.messageBuilder(minefantasy.mfr.heating.SmithingData.SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
 				.encoder(minefantasy.mfr.heating.SmithingData.SyncPacket::encode).decoder(minefantasy.mfr.heating.SmithingData.SyncPacket::decode)
 				.consumerMainThread(minefantasy.mfr.heating.SmithingData.SyncPacket::handle).add();
+		CHANNEL.messageBuilder(minefantasy.mfr.armour.ArmourWeights.SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+				.encoder(minefantasy.mfr.armour.ArmourWeights.SyncPacket::encode).decoder(minefantasy.mfr.armour.ArmourWeights.SyncPacket::decode)
+				.consumerMainThread(minefantasy.mfr.armour.ArmourWeights.SyncPacket::handle).add();
+		CHANNEL.messageBuilder(minefantasy.mfr.tool.ExternalTools.SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+				.encoder(minefantasy.mfr.tool.ExternalTools.SyncPacket::encode).decoder(minefantasy.mfr.tool.ExternalTools.SyncPacket::decode)
+				.consumerMainThread(minefantasy.mfr.tool.ExternalTools.SyncPacket::handle).add();
+		CHANNEL.messageBuilder(minefantasy.mfr.material.CustomMaterialRegistry.SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+				.encoder(minefantasy.mfr.material.CustomMaterialRegistry.SyncPacket::encode)
+				.decoder(minefantasy.mfr.material.CustomMaterialRegistry.SyncPacket::decode)
+				.consumerMainThread(minefantasy.mfr.material.CustomMaterialRegistry.SyncPacket::handle).add();
 	}
 
 	public static void sendTo(ServerPlayer player, Object packet)

@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:flint_and_steel"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 2,
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "minefantasyreforged:config",
+      "option": "remove_craft_flint_and_steel"
+    }
+  ]
+}

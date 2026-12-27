@@ -144,19 +144,25 @@ public final class StaminaEvents {
 	// ------------------------------------------------------------------ dodging
 
 	/** What a dodge costs before load scaling: 15 back, 10 to the side, more in medium armour or with a shield */
+	/**
+	 * Base stamina cost of a dodge, before the decay modifiers, in 1.12.2's whole-number arithmetic
+	 * (CombatMechanics.initDodge, R4-04): the base is rounded down, the shield cost added as a whole number, and the
+	 * multiplied cost rounded down again.
+	 */
 	public static float getDodgeCost(Player player, int direction)
 	{
-		float bulk = ArmourLoad.getBulk(player);
-		float cost = (direction == 0 ? 15F : 10F) * (bulk + 1F);
+		float bulk = minefantasy.mfr.armour.ArmourCalculator.getTotalBulk(player);
+		int cost = (int) ((direction == 0 ? 15 : 10) * (bulk + 1));
 		if (player.getOffhandItem().canPerformAction(net.minecraftforge.common.ToolActions.SHIELD_BLOCK))
-			cost += minefantasy.mfr.config.MFRConfig.getF(minefantasy.mfr.config.MFRConfig.STAMINA_DODGE_SHIELD_COST);
-		return cost * minefantasy.mfr.config.MFRConfig.getF(minefantasy.mfr.config.MFRConfig.STAMINA_DODGE_COST);
+			cost += (int) minefantasy.mfr.config.MFRConfig.getF(minefantasy.mfr.config.MFRConfig.STAMINA_DODGE_SHIELD_COST);
+		cost *= minefantasy.mfr.config.MFRConfig.getF(minefantasy.mfr.config.MFRConfig.STAMINA_DODGE_COST);
+		return cost;
 	}
 
 	/** Heavy armour can't dodge */
 	public static boolean canDodge(Player player)
 	{
-		return ArmourLoad.getBulk(player) <= 1F;
+		return minefantasy.mfr.armour.ArmourCalculator.getTotalBulk(player) <= 1F;
 	}
 
 	/** Server half of a dodge the client already made: pay for it (1.12.2 DodgeCommandPacket) */

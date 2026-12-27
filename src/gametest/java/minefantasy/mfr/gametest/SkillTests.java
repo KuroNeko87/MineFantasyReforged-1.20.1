@@ -40,7 +40,7 @@ import java.util.List;
 /**
  * Skills, research and player-data persistence against 1.12.2 (constants.Skill, mechanics.RPGElements, PlayerData).
  * XP behaviour is compared step by step with {@link UpstreamSkill}, a line-for-line copy of 1.12.2 Skill.addXP.
- * The r5_* tests cover finding R4-01 (one level per XP grant) and are expected to fail until R5.
+ * Finding R4-01 (one level per XP grant, surplus kept, negative bar allowed) was fixed in R5; these tests are required.
  */
 @GameTestHolder(MineFantasyReforged.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -103,7 +103,7 @@ public class SkillTests {
 			Gt.remove(player);
 		}
 		if (awaitsR5)
-			Gt.pending(helper, "R4-01 " + testCase, problems);
+			Gt.check(helper, "R4-01 " + testCase, problems, "fixed in R5");
 		else
 			Gt.check(helper, "skill XP " + testCase, problems, grants.length + " grants");
 	}
@@ -127,32 +127,32 @@ public class SkillTests {
 		compareGrants(helper, "exact threshold", false, 5, UpstreamSkill.getLvlXP(5));
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_xpForSeveralLevels(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void xpForSeveralLevels(GameTestHelper helper)
 	{
 		compareGrants(helper, "several levels in one grant", true, 5, 1000);
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_repeatedLargeGrants(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void repeatedLargeGrants(GameTestHelper helper)
 	{
 		compareGrants(helper, "repeated large grants", true, 5, 1000, 1000, 1000, 1);
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_largeNegativeGrants(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void largeNegativeGrants(GameTestHelper helper)
 	{
 		compareGrants(helper, "large negative grants", true, 10, -1000, -1000, 5);
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_minimumLevelBoundary(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void minimumLevelBoundary(GameTestHelper helper)
 	{
 		compareGrants(helper, "level 1 boundary", true, 1, -3, -50, 100);
 	}
 
-	@GameTest(template = "empty", required = false)
-	public static void r5_maximumLevelBoundary(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void maximumLevelBoundary(GameTestHelper helper)
 	{
 		compareGrants(helper, "level 99 to 100, then XP at 100", true, 99, 10000, 5, -5, -100000);
 	}
@@ -198,8 +198,8 @@ public class SkillTests {
 	}
 
 	/** High-XP craft: GridRecipe.giveXp adds skill XP through Skills.addXP (1.12.2 giveSkillXp -> Skill.addXP) */
-	@GameTest(template = "empty", required = false)
-	public static void r5_highXpCraft(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void highXpCraft(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		AnvilRecipe recipe = null;
@@ -229,12 +229,12 @@ public class SkillTests {
 				Gt.remove(player);
 			}
 		}
-		Gt.pending(helper, "R4-01 high-XP craft", problems);
+		Gt.check(helper, "R4-01 high-XP craft", problems, "fixed in R5");
 	}
 
 	/** Surplus XP (1.12.2 keeps it in the bar) survives save and load and the client sync packet unchanged */
-	@GameTest(template = "empty", required = false)
-	public static void r5_surplusXpSaveAndSync(GameTestHelper helper)
+	@GameTest(template = "empty")
+	public static void surplusXpSaveAndSync(GameTestHelper helper)
 	{
 		List<String> problems = new ArrayList<>();
 		ServerPlayer player = Gt.serverPlayer(helper);
@@ -262,7 +262,7 @@ public class SkillTests {
 		{
 			Gt.remove(player);
 		}
-		Gt.pending(helper, "R4-01 save and sync", problems);
+		Gt.check(helper, "R4-01 save and sync", problems, "fixed in R5");
 	}
 
 	// ------------------------------------------------------------------ persistence

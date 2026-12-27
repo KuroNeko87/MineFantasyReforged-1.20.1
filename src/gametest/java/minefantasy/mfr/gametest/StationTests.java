@@ -99,7 +99,7 @@ public final class StationTests {
 				if (candidate.getBenchTier() > CarpenterBlockEntity.TIER || candidate.getTool() == Tool.HANDS)
 					continue;
 				ItemStack found = tool(candidate.getTool(), candidate.getToolTier());
-				if (found.isEmpty() || !fill(bench.getInventory(), CarpenterBlockEntity.WIDTH, CarpenterBlockEntity.HEIGHT, candidate))
+				if (found.isEmpty() || !fillGrid(bench.getInventory(), CarpenterBlockEntity.WIDTH, CarpenterBlockEntity.HEIGHT, candidate))
 					continue;
 				bench.updateCraftingData();
 				if (bench.canCraft() && candidate.getTime() > 3 * Math.max(0.2F, ToolHelper.getCrafterEfficiency(found)))
@@ -108,7 +108,7 @@ public final class StationTests {
 					tool = found;
 					break;
 				}
-				clear(bench.getInventory(), CarpenterBlockEntity.OUTPUT);
+				clearGrid(bench.getInventory(), CarpenterBlockEntity.OUTPUT);
 			}
 			if (recipe == null)
 				throw new NoSuchFieldException("no carpenter recipe with research and a tool could be laid out");
@@ -201,7 +201,7 @@ public final class StationTests {
 			{
 				if (candidate.getCrucibleTier() > crucible.getTier())
 					continue;
-				clear(crucible.getInventory(), CrucibleBlockEntity.OUTPUT);
+				clearGrid(crucible.getInventory(), CrucibleBlockEntity.OUTPUT);
 				int slot = 0;
 				boolean ok = true;
 				for (AlloyRecipe.Part part : candidate.getRatio())
@@ -599,13 +599,184 @@ public final class StationTests {
 
 	// ---------------------------------------------------------------------------------------------------------------
 
+	/**
+	 * R4-07 (intentional difference, D-R4-21): blast furnace results that miss a crucible. Hardcore ingots on: as in
+	 * 1.12.2, 1 in 3 drops and the rest is lost. Hardcore ingots off: every result drops (1.12.2 destroyed them all).
+	 * The config is switched and restored within this one tick.
+	 */
+	@GameTest(template = "empty")
+	public static void blastFurnaceOutputWithoutCrucible(GameTestHelper helper)
+	{
+		List<String> problems = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		BlockPos heaterPos = helper.absolutePos(new BlockPos(2, 2, 2));
+		List<BlockPos> placed = new ArrayList<>();
+		boolean original = minefantasy.mfr.config.MFRConfig.get(minefantasy.mfr.config.MFRConfig.HARDCORE_INGOTS);
+		String summary = "";
+		try
+		{
+			set(level, placed, heaterPos, MFRBlocks.BLAST_HEATER.get().defaultBlockState());
+			if (!(level.getBlockEntity(heaterPos) instanceof BlastFurnaceBlockEntity heater))
+				throw new NoSuchFieldException("blast heater block entity missing");
+			Method output = BlastFurnaceBlockEntity.class.getDeclaredMethod("output", ItemStack.class);
+			output.setAccessible(true);
+			net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(heaterPos).inflate(3);
+			clearDrops(level, area);
+			int runs = 300;
+			minefantasy.mfr.config.MFRConfig.HARDCORE_INGOTS.set(true);
+			for (int i = 0; i < runs; i++)
+				output.invoke(heater, new ItemStack(Items.IRON_INGOT));
+			int hardcoreDropped = clearDrops(level, area);
+			// binomial(300, 1/3): mean 100, sd 8.2; 60..140 is about five standard deviations
+			if (hardcoreDropped < 60 || hardcoreDropped > 140)
+				problems.add("hardcore ingots on: " + hardcoreDropped + " of " + runs + " results dropped, 1.12.2 drops 1 in 3 (expected 60..140)");
+			minefantasy.mfr.config.MFRConfig.HARDCORE_INGOTS.set(false);
+			for (int i = 0; i < 50; i++)
+				output.invoke(heater, new ItemStack(Items.IRON_INGOT, 2));
+			int plainDropped = clearDrops(level, area);
+			if (plainDropped != 100)
+				problems.add("hardcore ingots off: " + plainDropped + " of 100 ingots dropped, expected every one");
+			summary = "on: " + hardcoreDropped + "/" + runs + " dropped; off: " + plainDropped + "/100";
+		}
+		catch (ReflectiveOperationException e)
+		{
+			problems.add(e.getMessage() == null ? e.toString() : e.getMessage());
+		}
+		finally
+		{
+			minefantasy.mfr.config.MFRConfig.HARDCORE_INGOTS.set(original);
+			for (BlockPos p : placed)
+				level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+		}
+		Gt.check(helper, "blastFurnaceOutputWithoutCrucible", problems, summary);
+	}
+
+	private static int clearDrops(ServerLevel level, net.minecraft.world.phys.AABB area)
+	{
+		int count = 0;
+		for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, area))
+		{
+			count += drop.getItem().getCount();
+			drop.discard();
+		}
+		return count;
+	}
+
+	/**
+	 * R4-08 (intentional correction, D-R4-21): without its heater the big furnace's heat falls by 4 per tick and stops
+	 * at 0 (1.12.2 kept going negative, so progress shrank and a restored heater first had to climb back). Checks: the
+	 * falling heat adds exactly what 1.12.2 added while it was positive, nothing once it is 0, the restored heater's
+	 * heat applies on the next tick, and the furnace then smelts exactly one item when progress gets there.
+	 */
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void bigFurnaceHeaterRemovedAndRestored(GameTestHelper helper)
+	{
+		List<String> problems = new ArrayList<>();
+		ServerLevel level = helper.getLevel();
+		BlockPos heaterPos = helper.absolutePos(new BlockPos(4, 1, 4));
+		BlockPos furnacePos = heaterPos.above();
+		List<BlockPos> placed = new ArrayList<>();
+		try
+		{
+			set(level, placed, heaterPos, MFRBlocks.FURNACE_HEATER.get().defaultBlockState());
+			set(level, placed, furnacePos, MFRBlocks.FURNACE_STONE.get().defaultBlockState());
+			Direction facing = level.getBlockState(furnacePos).getValue(HorizontalDirectionalBlock.FACING);
+			for (BlockPos base : List.of(heaterPos, furnacePos))
+				for (Direction side : List.of(facing.getClockWise(), facing.getCounterClockWise(), facing.getOpposite()))
+					set(level, placed, base.relative(side), MFRBlocks.FIREBRICKS.get().defaultBlockState());
+			set(level, placed, furnacePos.above(), MFRBlocks.FIREBRICKS.get().defaultBlockState());
+			if (!(level.getBlockEntity(heaterPos) instanceof BigFurnaceBlockEntity heater) || !(level.getBlockEntity(furnacePos) instanceof BigFurnaceBlockEntity furnace))
+				throw new NoSuchFieldException("big furnace block entities missing");
+			Field heat = BigFurnaceBlockEntity.class.getDeclaredField("heat");
+			Field progress = BigFurnaceBlockEntity.class.getDeclaredField("progress");
+			heat.setAccessible(true);
+			progress.setAccessible(true);
+			furnace.getInventory().setStackInSlot(0, new ItemStack(Items.COBBLESTONE, 2));
+
+			// phase 1: heater at 200
+			for (int i = 0; i < 10; i++)
+			{
+				heat.setInt(heater, 200);
+				BigFurnaceBlockEntity.serverTick(level, furnacePos, level.getBlockState(furnacePos), furnace);
+			}
+			int base = progress.getInt(furnace);
+			if (heat.getInt(furnace) != 200)
+				problems.add("furnace heat " + heat.getInt(furnace) + " with the heater at 200");
+
+			// phase 2: heater gone; 196 + 192 + ... + 4 = 4900, then nothing
+			level.setBlockAndUpdate(heaterPos, Blocks.AIR.defaultBlockState());
+			int minHeat = Integer.MAX_VALUE;
+			int atFifty = 0;
+			for (int i = 1; i <= 100; i++)
+			{
+				BigFurnaceBlockEntity.serverTick(level, furnacePos, level.getBlockState(furnacePos), furnace);
+				minHeat = Math.min(minHeat, heat.getInt(furnace));
+				if (i == 50)
+					atFifty = progress.getInt(furnace);
+			}
+			if (minHeat < 0)
+				problems.add("heat went negative (" + minHeat + ") without the heater");
+			if (heat.getInt(furnace) != 0)
+				problems.add("heat " + heat.getInt(furnace) + " after 100 ticks without the heater, expected 0");
+			if (progress.getInt(furnace) != base + 4900)
+				problems.add("progress without the heater: +" + (progress.getInt(furnace) - base) + ", the falling heat gives exactly +4900");
+			if (progress.getInt(furnace) != atFifty)
+				problems.add("progress changed after heat reached 0: " + atFifty + " -> " + progress.getInt(furnace));
+			if (!furnace.getInventory().getStackInSlot(4).isEmpty())
+				problems.add("output without enough progress: " + furnace.getInventory().getStackInSlot(4));
+
+			// phase 3: heater back at 1500: applies on the very next tick
+			set(level, placed, heaterPos, MFRBlocks.FURNACE_HEATER.get().defaultBlockState());
+			if (!(level.getBlockEntity(heaterPos) instanceof BigFurnaceBlockEntity restored))
+				throw new NoSuchFieldException("restored heater block entity missing");
+			int before = progress.getInt(furnace);
+			heat.setInt(restored, 1500);
+			BigFurnaceBlockEntity.serverTick(level, furnacePos, level.getBlockState(furnacePos), furnace);
+			if (heat.getInt(furnace) != 1500 || progress.getInt(furnace) != before + 1500)
+				problems.add("first tick with the heater back: heat " + heat.getInt(furnace) + ", progress +" + (progress.getInt(furnace) - before)
+						+ "; expected 1500 and +1500 (no recovery delay)");
+			// smelts once progress reaches 100000 at the start of a tick
+			int p = progress.getInt(furnace);
+			int ticks = 0;
+			while (p < BigFurnaceBlockEntity.MAX_PROGRESS)
+			{
+				p += 1500;
+				ticks++;
+			}
+			for (int i = 0; i < ticks; i++)
+			{
+				heat.setInt(restored, 1500);
+				BigFurnaceBlockEntity.serverTick(level, furnacePos, level.getBlockState(furnacePos), furnace);
+			}
+			if (!furnace.getInventory().getStackInSlot(4).isEmpty())
+				problems.add("smelted before progress reached " + BigFurnaceBlockEntity.MAX_PROGRESS);
+			heat.setInt(restored, 1500);
+			BigFurnaceBlockEntity.serverTick(level, furnacePos, level.getBlockState(furnacePos), furnace);
+			ItemStack out = furnace.getInventory().getStackInSlot(4);
+			if (!out.is(Items.STONE) || out.getCount() != 1 || furnace.getInventory().getStackInSlot(0).getCount() != 1)
+				problems.add("after the restored run: output " + out + ", input " + furnace.getInventory().getStackInSlot(0) + "; expected 1 stone, 1 cobblestone left");
+			if (clearDrops(level, new net.minecraft.world.phys.AABB(furnacePos).inflate(3)) != 0)
+				problems.add("items dropped around the furnace");
+		}
+		catch (ReflectiveOperationException e)
+		{
+			problems.add(e.getMessage() == null ? e.toString() : e.getMessage());
+		}
+		finally
+		{
+			for (BlockPos p : placed)
+				level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+		}
+		Gt.check(helper, "bigFurnaceHeaterRemovedAndRestored", problems, "floor at 0, exact progress, immediate recovery, one item");
+	}
+
 	private static void set(ServerLevel level, List<BlockPos> placed, BlockPos pos, BlockState state)
 	{
 		level.setBlockAndUpdate(pos, state);
 		placed.add(0, pos);
 	}
 
-	private static boolean fill(ItemStackHandler inventory, int width, int height, GridRecipe recipe)
+	static boolean fillGrid(ItemStackHandler inventory, int width, int height, GridRecipe recipe)
 	{
 		if (recipe.isCustomMaterial() || recipe.getWidth() > width || recipe.getHeight() > height
 				|| recipe.getIngredients().size() != recipe.getWidth() * recipe.getHeight())
@@ -624,7 +795,7 @@ public final class StationTests {
 		return true;
 	}
 
-	private static void clear(ItemStackHandler inventory, int upTo)
+	static void clearGrid(ItemStackHandler inventory, int upTo)
 	{
 		for (int slot = 0; slot <= upTo && slot < inventory.getSlots(); slot++)
 			inventory.setStackInSlot(slot, ItemStack.EMPTY);

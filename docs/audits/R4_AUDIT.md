@@ -175,7 +175,16 @@ All build, release, V3 and V4 checks passed. V2: 2 required failures; V10: 1 fai
 | Recommendation | no change; withdraw like R4-05 | keep the port; document as an intended difference (defaults identical) | keep the port; document as an intended difference (defect fix) | restore 1.12.2: exclude hoes from the digging-tool cost | fix in R5 once confirmed: put the item back without the raw packet and let the menu sync it |
 | Effort | none | docs only | docs only | ~15 min plus one case in `StaminaTests.hitCosts` | ~30 min; regression: V10 flood check and the off-hand GameTests |
 
-## 12. Next in R4
+## 12. R4 closed (run 20261227-185948)
+
+V2: all 66 required GameTests passed; 16 expected failures awaiting R5, each with its own message. V3, V4 passed.
+V10: one failure, R4-10, now confirmed by the diagnostics: after the flood the client listed `0=iron_sword
+40=iron_sword`, the server `40=iron_sword`, and after a full inventory resend the client agreed. Bloomery: the
+GameTest world is ordinary terrain; the test position lay under 98 blocks (y −32 to 75, stone, deepslate, water...)
+and still had no sky light 40 ticks after the column was cleared, so ignition under sky is verified in the release
+candidate instead (unobstructed and obstructed). Decisions: D-R4-21.
+
+## 13. Next: R5
 Mechanics suites (heating, anvil, stations, crucible/alloys, furnaces and multiblocks, tanning, combat and damage types,
 stamina), interruption and boundary cases, duplication regressions, config changes, datapack additions/overrides,
 MFR-024, optional-dependency isolation, multiplayer sync (V10), the production-jar dedicated server (V3) and client

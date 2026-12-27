@@ -10,9 +10,8 @@
                (build runs verifyReleaseJar and licenseHeaderCheck)
     R-release  build/release has the jar, the sources jar, SHA256SUMS and SHA512SUMS
     R-repro    `gradlew clean releaseArtifacts` a second time: both SHA256SUMS identical (reproducible archives)
-    V2         GameTests on a dedicated test server (`gradlew runGameTestServer`): required tests must pass; optional
-               tests named r5_* are regression tests for findings fixed in R5 and are expected to fail until then
-               ("R5-PENDING"); any other failure is unexpected
+    V2         GameTests on a dedicated test server (`gradlew runGameTestServer`): every test is required and must
+               pass (since R5 there are no expected failures; an optional or "R5-PENDING" result is a failure)
     S-boundary tools/audit_classes.py on the clone's compiled classes
     V3         the RELEASE jar on two real Forge dedicated servers (Forge installed once from maven.minecraftforge.net
                into verification\cache; -ForgeVersion picks the version), each with the verification harness mod
@@ -76,7 +75,7 @@ function Write-Utf8([string] $path, [string] $text) {
 function Stop-Tree($proc) {
   if ($proc -and -not $proc.HasExited) { & taskkill.exe /T /F /PID $proc.Id 2>&1 | Out-Null }
 }
-# classifies [mfr-net] lines like V2: FAIL = unexpected, R5-PENDING = expected (approved finding), R5-PENDING-PASSES = WARN
+# classifies [mfr-net] lines: PASS, FAIL; since R5 any R5-PENDING line is a failure too (no expected failures remain)
 function Get-NetVerdict([string[]] $lines) {
   [pscustomobject]@{
     Pass = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS ' })
@@ -85,14 +84,11 @@ function Get-NetVerdict([string[]] $lines) {
     PendingPass = @($lines | Where-Object { $_ -match '\[mfr-net\] R5-PENDING-PASSES ' })
   }
 }
-# Exception blocks in a server log. Expected (approved finding R4-03, handlers off the server thread) only when all of
-# these hold: the exception is one a data race produces (ConcurrentModificationException or an index-out-of-bounds
-# exception), the log line that reported it comes from a Netty IO thread, and the stack passes through the handle()
-# method of one of the three client-to-server handlers. Anything else, including other exceptions from the same
-# handlers, is unexpected.
+# Exception blocks in a server log. Since R5 none is expected: the R4-03 thread race was withdrawn (handlers already run
+# on the server thread), so every exception reported in a server log is unexpected.
 function Get-LogExceptions([string] $logPath) {
-  $expected = New-Object System.Collections.Generic.List[string]; $unexpected = New-Object System.Collections.Generic.List[string]
-  if (-not (Test-Path $logPath)) { return [pscustomobject]@{ Expected = @(); Unexpected = @("missing $logPath") } }
+  $unexpected = New-Object System.Collections.Generic.List[string]
+  if (-not (Test-Path $logPath)) { return [pscustomobject]@{ Unexpected = @("missing $logPath") } }
   $lines = @(Get-Content $logPath)
   for ($i = 0; $i -lt $lines.Count; $i++) {
     $line = $lines[$i]
@@ -104,14 +100,10 @@ function Get-LogExceptions([string] $logPath) {
     for ($j = $i; $j -ge [Math]::Max(0, $i - 3); $j--) { if ($lines[$j].StartsWith('[')) { $header = $lines[$j]; break } }
     $end = [Math]::Min($i + 60, $lines.Count - 1); $k = $i + 1
     while ($k -le $end -and ($lines[$k] -match '^\s+at |^\s+\.\.\.|^Caused by|^\s*$')) { $k++ }
-    $block = ($lines[$i..([Math]::Max($i, $k - 1))] -join "`n")
-    $raceType = $line -match '\b(java\.util\.ConcurrentModificationException|java\.lang\.(Array)?IndexOutOfBoundsException)\b'
-    $nettyThread = $header -match '\[Netty (Epoll )?Server IO #\d+/'
-    $handlerFrame = $block -match 'at minefantasy\.mfr\.network\.(DodgePacket|RemoveOffhandPacket|ResearchPurchasePacket)\.handle\('
-    if ($raceType -and $nettyThread -and $handlerFrame) { $expected.Add($line.Trim()) } else { $unexpected.Add($line.Trim()) }
+    if ($header -and $header -ne $line) { $unexpected.Add($header.Trim() + ' | ' + $line.Trim()) } else { $unexpected.Add($line.Trim()) }
     $i = [Math]::Max($i, $k - 1)
   }
-  [pscustomobject]@{ Expected = @($expected); Unexpected = @($unexpected) }
+  [pscustomobject]@{ Unexpected = @($unexpected) }
 }
 # every process this run started, stopped in the main finally block whatever happened
 $script:spawned = New-Object System.Collections.Generic.List[object]
@@ -227,18 +219,16 @@ function Invoke-Multiplayer($relJar) {
     $unexpected = @($exA.Unexpected) + @($exB.Unexpected)
     $done = @($lines | Where-Object { $_ -match '\[mfr-net\] DONE' }).Count -gt 0
     $facts['V10 checks passed'] = $v.Pass.Count
-    $facts['V10 expected failures awaiting R5'] = $v.Pending.Count
-    $facts['V10 R5 checks that now pass'] = $v.PendingPass.Count
-    $facts['V10 server exceptions matching R4-03 (race type, Netty thread, handler frame; expected until R5)'] = @($exA.Expected).Count + @($exB.Expected).Count
-    if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0) {
+    $stale = $v.Pending.Count + $v.PendingPass.Count
+    if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0 -or $stale -gt 0) {
       $why = @()
       if (-not $done) { $why += 'scenario did not finish' }
       if ($v.Fail.Count -gt 0) { $why += "$($v.Fail.Count) failed check(s)" }
+      if ($stale -gt 0) { $why += "$stale check(s) still reported as R5-PENDING" }
       if ($unexpected.Count -gt 0) { $why += "$($unexpected.Count) unexpected server exception(s), first: $($unexpected[0])" }
       Add-Result 'V10' 'FAIL' (($why -join '; ') + ' (V10-results.txt, server-a/b\logs)')
     } else {
-      $note = if ($v.PendingPass.Count -gt 0) { "; $($v.PendingPass.Count) R5 check(s) now pass: make them required" } else { '' }
-      Add-Result 'V10' $(if ($v.PendingPass.Count -gt 0) { 'WARN' } else { 'PASS' }) "$($v.Pass.Count) passed, $($v.Pending.Count) expected failures awaiting R5$note"
+      Add-Result 'V10' 'PASS' "$($v.Pass.Count) checks passed, no server exceptions"
     }
   } finally {
     $env:JAVA_HOME = $oldJavaHome
@@ -327,21 +317,16 @@ try {
   $gtLog = @(Get-Content (Join-Path $out 'V2-gametest.log')) + @(Get-Content (Join-Path $out 'V2-gametest.log.err') -ErrorAction SilentlyContinue)
   $passes = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] PASS ' })
   $fails = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] FAIL ' })
-  $pendingFail = @($gtLog | Where-Object { $_ -match '\(optional\) .* failed\. .*R5-PENDING' })
-  $pendingPass = @($gtLog | Where-Object { $_ -match '\[mfr-gt\] R5-PENDING-PASSES ' })
   $requiredFailed = @($gtLog | Where-Object { $_ -match ' failed! ' -and $_ -notmatch '\(optional\)' })
-  $optionalOther = @($gtLog | Where-Object { $_ -match '\(optional\) .* failed\. ' -and $_ -notmatch 'R5-PENDING' })
+  $optionalFailed = @($gtLog | Where-Object { $_ -match '\(optional\) .* failed\. ' -or $_ -match 'R5-PENDING' })
   $summary = @($gtLog | Where-Object { $_ -match 'required tests (passed|failed)' }) | Select-Object -Last 1
   $gtLog | Where-Object { $_ -match '\[mfr-gt\]|failed!|\(optional\)|GAME TESTS COMPLETE|required tests|optional tests' } | Set-Content -Path (Join-Path $out 'V2-gametest-results.txt') -Encoding UTF8
   $facts['GameTests passed (marked)'] = $passes.Count
-  $facts['GameTests awaiting R5 (expected failures)'] = $pendingFail.Count
-  $facts['GameTests awaiting R5 that now pass'] = $pendingPass.Count
   if (-not $summary) { Add-Result 'V2' 'FAIL' "no GameTest summary in the log (gradle exit $rc; V2-gametest.log)" }
-  elseif ($requiredFailed.Count -gt 0 -or $optionalOther.Count -gt 0) {
-    Add-Result 'V2' 'FAIL' "$($summary.Trim()); unexpected: $($requiredFailed.Count) required, $($optionalOther.Count) optional (V2-gametest-results.txt)"
+  elseif ($requiredFailed.Count -gt 0 -or $optionalFailed.Count -gt 0 -or $fails.Count -gt 0) {
+    Add-Result 'V2' 'FAIL' "$($summary.Trim()); $($requiredFailed.Count) required failed, $($optionalFailed.Count) optional/pending lines (V2-gametest-results.txt)"
   } else {
-    $note = if ($pendingPass.Count -gt 0) { "; $($pendingPass.Count) R5 test(s) now pass: make them required" } else { '' }
-    Add-Result 'V2' $(if ($pendingPass.Count -gt 0) { 'WARN' } else { 'PASS' }) "$($summary.Trim()); $($passes.Count) passed, $($pendingFail.Count) expected failures awaiting R5$note"
+    Add-Result 'V2' 'PASS' "$($summary.Trim()); $($passes.Count) passed, no expected failures"
   }
 
   # ------------------------------------------------------------ V3 / V4 / V10 release-jar servers and the scripted client

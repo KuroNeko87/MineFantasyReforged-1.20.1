@@ -36,21 +36,24 @@ public final class ToolHelper {
 			return Tool.HANDS;
 		if (stack.getItem() instanceof IToolMFR tool)
 			return tool.getToolType(stack);
-		return Tool.OTHER;
+		ExternalTools.ToolEntry external = ExternalTools.tool(stack);   // other mods' items mapped by datapacks (R3-01)
+		return external != null ? external.tool() : Tool.OTHER;
 	}
 
 	public static int getCrafterTier(ItemStack stack)
 	{
 		if (stack.getItem() instanceof IToolMFR tool)
 			return tool.getCrafterTier(stack);
-		return 0;
+		ExternalTools.ToolEntry external = ExternalTools.tool(stack);
+		return external != null ? external.tier() : 0;
 	}
 
 	public static float getCrafterEfficiency(ItemStack stack)
 	{
 		if (stack.getItem() instanceof IToolMFR tool)
 			return tool.getCrafterEfficiency(stack);
-		return 1F;
+		ExternalTools.ToolEntry external = ExternalTools.tool(stack);
+		return external != null ? external.efficiency() : 1F;
 	}
 
 	public static boolean isToolSufficient(ItemStack held, Tool needed, int tier)
