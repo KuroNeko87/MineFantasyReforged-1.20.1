@@ -11,7 +11,7 @@ against the current source.
 
 | ID | Class | Severity | Finding | Status |
 |---|---|---|---|---|
-| R0-01 | hygiene | High | Public history: all 18 commits name the maintainer's personal name, 17 a personal e-mail. | fixed (R1, 2026-12-27): history consolidated into one commit by KuroNeko87 (noreply) and pushed after approval; backup kept privately. GitHub still serves the old commits by hash until its support purges them (R1-08) |
+| R0-01 | hygiene | High | Public history: all 18 commits name the maintainer's personal name, 17 a personal e-mail. | fixed (R1, 2026-12-27): history consolidated into one commit by KuroNeko87 (noreply) and pushed after approval; backup kept privately. The old commits were then removed from GitHub as well (R1-08) |
 | R0-02 | hygiene | High | `gradle.properties` hard-coded a JDK path of the old workspace (= MFR-027). | fixed (R1, D-R1-09) |
 | R0-03 | test | Medium | No automated tests (no GameTests, no harness). | planned (R4) |
 | R0-04 | hygiene | Medium | Machine paths in public documents (roadmap, post-port audit, integration overview). | fixed (R1) |
@@ -32,5 +32,5 @@ against the current source.
 | R1-04 | claim | Low | `mods.toml` accepts Forge `[47,)` while the mod is built and tested only on 47.3.0; earlier 47.x builds are unverified. README now says 47.3.0 or newer. | open → R3 (narrow the range or verify the lowest version) |
 | R1-05 | hygiene | Low | With the D-R1-04 version scheme the jar name would repeat the Minecraft version (`archivesName` contains it). | planned (R7) |
 | R1-06 | claim | Medium | Dedicated server never started with the port (POST_PORT_AUDIT §11, integration/17). | planned (R4: V3, V5) |
-| R1-08 | hygiene | Medium | After the force push GitHub still answers requests for the old commit hashes (unreferenced commits stay cached until GitHub support removes them). | open: maintainer asks GitHub Support to purge the cached old commits |
+| R1-08 | hygiene | Medium | After the force push GitHub still answers requests for the old commit hashes (unreferenced commits stay cached until GitHub support removes them). | fixed (2026-12-27): the empty repository (no forks, stars, issues or releases) was deleted and recreated, then the consolidated history pushed; GitHub no longer serves the old commit hashes |
 | R1-07 | limitation | Info | Recipe data and data maps (`armour_weights`, `blast_fuels`, `carbon`, `forge_fuels`, `heatables`, `random_drops`) are datapack-driven; materials are not (MFR-025). The datapack documentation must state which is which. | planned (R6) |

@@ -53,6 +53,10 @@ The force push happens only after the maintainer has reviewed the audit (`releas
 - The maintainer approved and pushed (`--force-with-lease` against `0500b96`). A fresh clone from GitHub has exactly
   that commit, no tags, 0 audit findings, and compiles.
 
+- GitHub still served the old commits by hash after the push. The repository had no forks, stars, issues or releases,
+  so the maintainer deleted and recreated it and pushed the consolidated history again: a fresh clone has only
+  `9134903` and `afaccba` (both KuroNeko87 noreply, 0 audit findings), and fetching the old head `0500b96` is refused
+  (R1-08 fixed).
+
 ## 7. Open after R1
-GitHub still serves the old commits by hash until GitHub Support purges them (R1-08). Ponder architecture decision
-(D-R1-08). Next milestone: R2 static tooling.
+Ponder architecture decision (D-R1-08). Next milestone: R2 static tooling.
