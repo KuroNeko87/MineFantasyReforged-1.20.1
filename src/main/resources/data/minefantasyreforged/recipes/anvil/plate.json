@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "FF",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    },
+    "F": {
+      "item": "minefantasyreforged:flux"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:plate"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 4,
+  "hot_output": true,
+  "custom_material": true,
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

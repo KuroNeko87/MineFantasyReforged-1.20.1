@@ -1,0 +1,37 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NPN",
+    "PCP",
+    "NPN"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "C": {
+      "item": "minecraft:clay"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:clay_wall",
+    "count": 4
+  },
+  "tool": "hammer",
+  "tool_tier": 1,
+  "carpenter_tier": -1,
+  "time": 2,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "clay_wall",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

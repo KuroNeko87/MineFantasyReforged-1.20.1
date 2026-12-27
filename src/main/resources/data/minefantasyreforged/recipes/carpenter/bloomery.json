@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " S ",
+    "S S",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:stone"
+    },
+    "C": {
+      "item": "minecraft:coal_block"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bloomery"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "bloomery",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.4
+}

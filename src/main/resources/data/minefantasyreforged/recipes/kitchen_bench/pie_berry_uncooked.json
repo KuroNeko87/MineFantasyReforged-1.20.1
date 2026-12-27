@@ -1,0 +1,36 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "SPS",
+    "BBB",
+    "SPS",
+    " I "
+  ],
+  "key": {
+    "P": {
+      "item": "minefantasyreforged:pastry"
+    },
+    "B": {
+      "item": "minefantasyreforged:berries"
+    },
+    "S": {
+      "item": "minefantasyreforged:sugar_pot"
+    },
+    "I": {
+      "item": "minefantasyreforged:pie_tray"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_berry_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": 2,
+  "kitchen_tier": -1,
+  "time": 100,
+  "dirt": 4,
+  "sound": "minecraft:block.wood.hit",
+  "research": "berry_pie",
+  "skill": "provisioning",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

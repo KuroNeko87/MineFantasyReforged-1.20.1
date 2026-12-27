@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:silver_ore"
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"silver\"}}"
+  },
+  "experience": 0.7,
+  "cookingtime": 200,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "hardcore_ingots"
+      }
+    }
+  ]
+}

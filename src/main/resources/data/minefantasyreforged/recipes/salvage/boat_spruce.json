@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:spruce_boat"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:spruce_planks",
+      "count": 5
+    }
+  ]
+}

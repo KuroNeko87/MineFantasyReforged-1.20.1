@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "H",
+    "W"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "H": {
+      "item": "minefantasyreforged:hide_medium"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:hide_leggings"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wool.step",
+  "vanilla_xp": 0.2
+}

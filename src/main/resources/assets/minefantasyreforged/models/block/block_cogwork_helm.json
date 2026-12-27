@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "minefantasyreforged:block/cogwork_helm_face",
+    "side": "minefantasyreforged:block/cogwork_helm_side",
+    "top": "minefantasyreforged:block/cogwork_helm_top"
+  }
+}

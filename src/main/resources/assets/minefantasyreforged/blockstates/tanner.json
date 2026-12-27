@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/tanner"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/tanner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/tanner",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/tanner",
+      "y": 270
+    }
+  }
+}

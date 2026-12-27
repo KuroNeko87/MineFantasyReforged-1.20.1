@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:framed_glass"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

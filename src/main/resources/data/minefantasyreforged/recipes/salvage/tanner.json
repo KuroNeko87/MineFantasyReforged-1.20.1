@@ -1,0 +1,13 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:tanner"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"scrap_wood\"}}",
+      "count": 8
+    }
+  ]
+}

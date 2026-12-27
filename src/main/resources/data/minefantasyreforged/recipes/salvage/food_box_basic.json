@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:food_box_basic"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber_cut",
+      "count": 4,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:hinge"
+    }
+  ]
+}

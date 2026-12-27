@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:rough_leather_boots"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 2
+    }
+  ]
+}

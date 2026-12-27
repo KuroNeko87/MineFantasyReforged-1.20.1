@@ -1,0 +1,39 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "HPH",
+    "L L",
+    "NPN"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber_pane",
+      "material_type": "wood_material"
+    },
+    "H": {
+      "item": "minefantasyreforged:hinge"
+    },
+    "L": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber_cut",
+      "material_type": "wood_material"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:ammo_box_basic"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 15,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "custom_material": true,
+  "research": "ammo_box",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

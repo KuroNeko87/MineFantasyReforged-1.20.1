@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:bronze_gears",
+      "required": false
+    }
+  ]
+}

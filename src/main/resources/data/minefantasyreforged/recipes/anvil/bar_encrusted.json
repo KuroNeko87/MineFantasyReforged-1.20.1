@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "D",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    "D": {
+      "item": "minefantasyreforged:diamond_shards"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"encrusted\"}}"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 36,
+  "hot_output": true,
+  "research": "smelt_encrusted",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

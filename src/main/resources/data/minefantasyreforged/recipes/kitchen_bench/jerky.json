@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "S",
+    "G"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:salt"
+    },
+    "G": {
+      "item": "minefantasyreforged:generic_meat_strip_cooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:jerky"
+  },
+  "tool": "knife",
+  "tool_tier": 2,
+  "kitchen_tier": -1,
+  "time": 20,
+  "dirt": 6,
+  "sound": "minecraft:block.wood.hit",
+  "research": "jerky",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

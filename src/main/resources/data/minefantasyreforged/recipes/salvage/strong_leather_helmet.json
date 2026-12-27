@@ -1,0 +1,19 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:strong_leather_helmet"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rough_leather_helmet"
+    },
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 3
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    }
+  ]
+}

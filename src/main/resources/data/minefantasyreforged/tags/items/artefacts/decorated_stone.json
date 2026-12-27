@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:iron_ingot",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:reinforced_stone",
+      "required": false
+    }
+  ]
+}

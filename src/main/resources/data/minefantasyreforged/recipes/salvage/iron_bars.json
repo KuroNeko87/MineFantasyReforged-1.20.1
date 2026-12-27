@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:iron_bars"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ]
+}

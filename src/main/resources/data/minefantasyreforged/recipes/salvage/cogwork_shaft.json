@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cogwork_shaft"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:iron_strut",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:iron_frame"
+    },
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 4
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "minefantasyreforged:tungsten_gears"
+    }
+  ]
+}

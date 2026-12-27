@@ -1,0 +1,19 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:prepared_coal"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:flux_strong"
+    }
+  ]
+}

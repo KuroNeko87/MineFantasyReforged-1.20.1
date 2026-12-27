@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "minecraft:deepslate_copper_ore"
+  },
+  "result": {
+    "item": "minecraft:copper_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100,
+  "conditions": [
+    {
+      "type": "forge:false"
+    }
+  ]
+}

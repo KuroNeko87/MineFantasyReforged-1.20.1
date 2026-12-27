@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:ancient_jewel_adamant",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:ancient_jewel_mithril",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:ancient_jewel_master",
+      "required": false
+    }
+  ]
+}

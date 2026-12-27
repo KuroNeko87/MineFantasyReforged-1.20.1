@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_heavy_hammer"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_heavy_hammer"
+    },
+    {
+      "item": "minefantasyreforged:ornate_heavy_hammer"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 3,
+      "material_type": "metal_material"
+    }
+  ]
+}

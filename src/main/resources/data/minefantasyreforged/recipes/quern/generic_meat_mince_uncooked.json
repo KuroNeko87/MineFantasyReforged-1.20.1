@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:quern",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:generic_meat_uncooked"
+    },
+    {
+      "item": "minefantasyreforged:generic_meat_strip_uncooked"
+    },
+    {
+      "item": "minefantasyreforged:generic_meat_chunk_uncooked"
+    }
+  ],
+  "pot": [
+    {
+      "item": "minefantasyreforged:clay_pot"
+    }
+  ],
+  "consume_pot": true,
+  "result": {
+    "item": "minefantasyreforged:generic_meat_mince_uncooked"
+  },
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

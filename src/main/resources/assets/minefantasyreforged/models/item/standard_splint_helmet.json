@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/standard_splint_helmet",
+    "layer2": "minefantasyreforged:item/standard_splint_helmet_detail"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:mud_brick"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:dirt"
+    }
+  ]
+}

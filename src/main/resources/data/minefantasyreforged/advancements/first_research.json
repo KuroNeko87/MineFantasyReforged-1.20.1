@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:research_book"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.first_research.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.first_research.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minefantasyreforged:research"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:research_bench"
+}

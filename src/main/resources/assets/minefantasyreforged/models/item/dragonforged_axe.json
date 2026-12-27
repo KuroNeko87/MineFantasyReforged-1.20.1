@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minefantasyreforged:item/dragonforged_axe",
+    "layer1": "minefantasyreforged:item/dragonforged_axe_haft",
+    "layer2": "minefantasyreforged:item/dragonforged_axe_detail"
+  }
+}

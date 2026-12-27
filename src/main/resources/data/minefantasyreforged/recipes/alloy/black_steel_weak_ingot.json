@@ -1,0 +1,36 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "type": "forge:partial_nbt",
+        "item": "minefantasyreforged:bar",
+        "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minefantasyreforged:obsidian_rock"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 1,
+  "crucible_tier": 1,
+  "result": {
+    "item": "minefantasyreforged:black_steel_weak_ingot"
+  },
+  "research": "smelt_black_steel",
+  "skill": "artisanry",
+  "skill_xp": 3,
+  "vanilla_xp": 0.6
+}

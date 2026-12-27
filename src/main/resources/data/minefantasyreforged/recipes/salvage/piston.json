@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:piston"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 4
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 3
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ]
+}

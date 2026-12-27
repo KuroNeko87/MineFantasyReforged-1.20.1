@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:borax_ore",
+    "minefantasyreforged:coal_rich_ore",
+    "minefantasyreforged:kaolinite_ore",
+    "minefantasyreforged:mythic_ore",
+    "minefantasyreforged:nitre_ore",
+    "minefantasyreforged:silver_ore",
+    "minefantasyreforged:sulfur_ore",
+    "minefantasyreforged:tin_ore",
+    "minefantasyreforged:tungsten_ore"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NNNN",
+    "HPPH",
+    "P  P",
+    " PP "
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber_pane",
+      "material_type": "wood_material"
+    },
+    "H": {
+      "item": "minefantasyreforged:hinge"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crate_basic"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 25,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "custom_material": true,
+  "research": "big_box",
+  "skill": "construction",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

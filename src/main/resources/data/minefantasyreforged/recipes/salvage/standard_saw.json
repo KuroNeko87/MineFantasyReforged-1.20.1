@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_saw"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_saw"
+    },
+    {
+      "item": "minefantasyreforged:ornate_saw"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

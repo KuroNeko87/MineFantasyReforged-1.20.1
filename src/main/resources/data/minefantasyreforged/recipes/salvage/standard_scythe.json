@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_scythe"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_scythe"
+    },
+    {
+      "item": "minefantasyreforged:ornate_scythe"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 4,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 3,
+      "material_type": "metal_material"
+    }
+  ]
+}

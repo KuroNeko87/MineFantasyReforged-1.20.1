@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:cauldron"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 4
+    }
+  ]
+}

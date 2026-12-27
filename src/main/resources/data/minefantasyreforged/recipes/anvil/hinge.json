@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "LR"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:hinge"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 24,
+  "hot_output": true,
+  "skill": "construction",
+  "vanilla_xp": 0.3
+}

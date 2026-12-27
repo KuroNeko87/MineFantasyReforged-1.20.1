@@ -1,0 +1,6 @@
+{
+  "parent": "minefantasyreforged:item/bomb_custom",
+  "textures": {
+    "layer0": "minefantasyreforged:item/bomb_ceramic"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "particle": "minefantasyreforged:block/framed_glass",
+    "center": "minefantasyreforged:block/ctm/framed_glass_center",
+    "vertical": "minefantasyreforged:block/ctm/framed_glass_vertical",
+    "horizontal": "minefantasyreforged:block/ctm/framed_glass_horizontal",
+    "empty": "minefantasyreforged:block/ctm/framed_glass_empty"
+  },
+  "variants": {
+    "": {
+      "model": "minefantasyreforged:block/framed_glass"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:blast_heater"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 8
+    },
+    {
+      "item": "minefantasyreforged:plate",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}",
+      "count": 8
+    },
+    {
+      "item": "minecraft:furnace"
+    }
+  ]
+}

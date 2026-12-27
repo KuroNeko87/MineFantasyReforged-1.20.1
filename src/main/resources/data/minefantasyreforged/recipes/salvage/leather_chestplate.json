@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:leather_chestplate"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:leather",
+      "count": 8
+    }
+  ]
+}

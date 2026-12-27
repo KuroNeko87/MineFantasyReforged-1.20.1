@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:crucible_stone"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stone",
+      "count": 8
+    }
+  ]
+}

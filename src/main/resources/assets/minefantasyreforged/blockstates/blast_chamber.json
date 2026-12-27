@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "burning=false": {
+      "model": "minefantasyreforged:block/blast_chamber"
+    },
+    "burning=true": {
+      "model": "minefantasyreforged:block/blast_chamber"
+    }
+  }
+}

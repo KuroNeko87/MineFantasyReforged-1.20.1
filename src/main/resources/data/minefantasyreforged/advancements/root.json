@@ -1,0 +1,63 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:sharp_rock"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.root.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minefantasyreforged:textures/block/reinforced_stone_bricks_base.png"
+  },
+  "criteria": {
+    "rock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:sharp_rock"
+            ]
+          }
+        ]
+      }
+    },
+    "book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:research_book"
+            ]
+          }
+        ]
+      }
+    },
+    "dryrocks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:dryrocks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "rock",
+      "book",
+      "dryrocks"
+    ]
+  ]
+}

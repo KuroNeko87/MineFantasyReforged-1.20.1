@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minefantasyreforged:item/dragonforged_needle",
+    "layer1": "minefantasyreforged:item/dragonforged_needle_haft",
+    "layer2": "minefantasyreforged:item/dragonforged_needle_detail"
+  }
+}

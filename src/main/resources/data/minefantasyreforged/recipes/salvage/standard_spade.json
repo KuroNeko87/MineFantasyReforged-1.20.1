@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_spade"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_spade"
+    },
+    {
+      "item": "minefantasyreforged:ornate_spade"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    }
+  ]
+}

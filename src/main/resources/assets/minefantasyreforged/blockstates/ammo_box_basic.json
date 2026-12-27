@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/ammo_box_basic"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/ammo_box_basic"
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/ammo_box_basic"
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/ammo_box_basic"
+    }
+  }
+}

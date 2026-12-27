@@ -1,0 +1,11 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minefantasyreforged:flux_strong"
+  },
+  "chance": 1.0,
+  "harvest_level": 2,
+  "min_y": -64,
+  "max_y": 64
+}

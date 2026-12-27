@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:repair_kit_basic"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 3
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minefantasyreforged:nail"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

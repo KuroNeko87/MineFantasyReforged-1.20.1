@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:grass"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:thatch"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.grass.hit",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

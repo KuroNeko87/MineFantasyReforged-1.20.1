@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "SSS",
+    "S S",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:stone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crucible_stone"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 20,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "crucible",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

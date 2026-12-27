@@ -1,0 +1,36 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "L BR",
+    "BBBR",
+    "L E "
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"composite_alloy\"}}"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:climbing_pick_basic"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 245,
+  "hot_output": true,
+  "research": "climber",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

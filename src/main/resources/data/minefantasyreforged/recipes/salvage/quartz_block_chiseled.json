@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:chiseled_quartz_block"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:quartz_slab",
+      "count": 2
+    }
+  ]
+}

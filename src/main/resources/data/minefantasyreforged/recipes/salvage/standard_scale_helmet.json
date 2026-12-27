@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_scale_helmet"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_scale_helmet"
+    },
+    {
+      "item": "minefantasyreforged:ornate_scale_helmet"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:strong_leather_helmet"
+    },
+    {
+      "item": "minefantasyreforged:scale_mesh",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

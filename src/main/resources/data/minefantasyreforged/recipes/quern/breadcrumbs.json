@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:quern",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:breadroll"
+    }
+  ],
+  "pot": [
+    {
+      "item": "minefantasyreforged:clay_pot"
+    }
+  ],
+  "consume_pot": true,
+  "result": {
+    "item": "minefantasyreforged:breadcrumbs"
+  },
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

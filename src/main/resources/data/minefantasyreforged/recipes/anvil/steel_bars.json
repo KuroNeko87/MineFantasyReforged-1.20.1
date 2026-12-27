@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "M M",
+    "M M"
+  ],
+  "key": {
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:steel_bars"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 14,
+  "hot_output": false,
+  "research": "smelt_steel",
+  "skill": "construction",
+  "vanilla_xp": 0.4
+}

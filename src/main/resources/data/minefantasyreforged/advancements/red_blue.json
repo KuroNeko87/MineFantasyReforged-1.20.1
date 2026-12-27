@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:anvil_red_steel"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.red_blue.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.red_blue.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "red": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_red_steel"
+      }
+    },
+    "blue": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_blue_steel"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "red"
+    ],
+    [
+      "blue"
+    ]
+  ],
+  "parent": "minefantasyreforged:black_steel"
+}

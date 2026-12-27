@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:painting"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick",
+      "count": 8
+    },
+    {
+      "item": "minecraft:white_wool"
+    }
+  ]
+}

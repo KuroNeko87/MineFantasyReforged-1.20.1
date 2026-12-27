@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_splint_helmet"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_splint_helmet"
+    },
+    {
+      "item": "minefantasyreforged:ornate_splint_helmet"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:splint_mesh",
+      "count": 4,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:padded_helmet"
+    }
+  ]
+}

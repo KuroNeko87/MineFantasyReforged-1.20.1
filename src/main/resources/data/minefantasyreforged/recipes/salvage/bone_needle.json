@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bone_needle"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:bone"
+    }
+  ]
+}

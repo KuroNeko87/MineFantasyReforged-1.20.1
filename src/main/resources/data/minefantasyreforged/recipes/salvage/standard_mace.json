@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_mace"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_mace"
+    },
+    {
+      "item": "minefantasyreforged:ornate_mace"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

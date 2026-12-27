@@ -1,0 +1,25 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "S S",
+    "S S",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:chimney_stone_thin",
+    "count": 8
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 30,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

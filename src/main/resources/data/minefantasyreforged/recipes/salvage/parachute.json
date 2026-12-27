@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:parachute"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:white_wool",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 4
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

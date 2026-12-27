@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:sandstone_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:sandstone_slab"
+    }
+  ]
+}

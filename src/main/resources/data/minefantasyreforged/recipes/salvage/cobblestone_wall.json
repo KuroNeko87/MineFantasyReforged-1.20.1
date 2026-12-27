@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:cobblestone_wall"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}

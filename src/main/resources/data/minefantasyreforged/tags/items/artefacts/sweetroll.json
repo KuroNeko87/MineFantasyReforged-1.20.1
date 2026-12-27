@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:sugar",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:berries",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:sugar_pot",
+      "required": false
+    }
+  ]
+}

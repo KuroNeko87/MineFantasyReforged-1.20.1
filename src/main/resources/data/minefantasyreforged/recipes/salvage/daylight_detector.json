@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:daylight_detector"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:glass",
+      "count": 3
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 3
+    },
+    {
+      "item": "minecraft:oak_slab",
+      "count": 3
+    }
+  ]
+}

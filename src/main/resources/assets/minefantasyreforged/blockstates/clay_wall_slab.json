@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minefantasyreforged:block/clay_wall_slab"
+    },
+    "type=top": {
+      "model": "minefantasyreforged:block/clay_wall_slab_top"
+    },
+    "type=double": {
+      "model": "minefantasyreforged:block/clay_wall_slab_double"
+    }
+  }
+}

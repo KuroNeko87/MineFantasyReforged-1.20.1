@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_katana"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_katana"
+    },
+    {
+      "item": "minefantasyreforged:ornate_katana"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:rivet"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 6,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    }
+  ]
+}

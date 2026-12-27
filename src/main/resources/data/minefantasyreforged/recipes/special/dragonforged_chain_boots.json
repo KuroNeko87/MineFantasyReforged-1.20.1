@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "dragonforged",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_chain_boots"
+  },
+  "catalyst": {
+    "tag": "minefantasyreforged:dragon_hearts"
+  },
+  "result": {
+    "item": "minefantasyreforged:dragonforged_chain_boots"
+  },
+  "research": "smelt_dragonforged"
+}

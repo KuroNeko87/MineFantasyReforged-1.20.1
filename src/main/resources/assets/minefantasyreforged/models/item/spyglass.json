@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/spyglass_small"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minefantasyreforged:mode": 1
+      },
+      "model": "minefantasyreforged:item/spyglass_medium"
+    },
+    {
+      "predicate": {
+        "minefantasyreforged:mode": 2
+      },
+      "model": "minefantasyreforged:item/spyglass_long"
+    }
+  ]
+}

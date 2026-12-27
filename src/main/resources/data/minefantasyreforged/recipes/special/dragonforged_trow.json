@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "dragonforged",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_trow"
+  },
+  "catalyst": {
+    "tag": "minefantasyreforged:dragon_hearts"
+  },
+  "result": {
+    "item": "minefantasyreforged:dragonforged_trow"
+  },
+  "research": "smelt_dragonforged"
+}

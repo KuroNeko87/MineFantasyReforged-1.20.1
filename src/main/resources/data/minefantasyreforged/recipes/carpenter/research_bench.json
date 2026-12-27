@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "R",
+    "C"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:research_book"
+    },
+    "C": {
+      "item": "minefantasyreforged:carpenter_bench"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:research_bench"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

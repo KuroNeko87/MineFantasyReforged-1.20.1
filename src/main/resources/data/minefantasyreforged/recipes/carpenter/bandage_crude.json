@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rawhide_small"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bandage_crude",
+    "count": 2
+  },
+  "tool": "needle",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wool.step",
+  "research": "bandage",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

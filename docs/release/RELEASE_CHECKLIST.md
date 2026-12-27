@@ -1,0 +1,37 @@
+# Release checklist: MineFantasy Reforged 1.20.1
+
+Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tagged or published automatically.
+
+## Before any public push
+- [ ] Complete private backup of the repository (all refs as a git bundle plus a copy of `.git`), verified and
+      cloned back; public HEAD recorded (R1 preparation script).
+- [ ] Consolidated history on the local branch `public-main` under the KuroNeko87 noreply identity; privacy audit of
+      its tree and commit: 0 findings.
+- [ ] Clean-checkout build of `public-main` passes.
+- [ ] **KuroNeko87**: GitHub → Settings → Emails: "Keep my email addresses private" and **"Block command line pushes
+      that expose my email"** enabled.
+- [ ] **KuroNeko87**: approval of the privacy audit, then (from the repository folder):
+      ```
+      git branch -M public-main main
+      git push --force-with-lease=main:<recorded public HEAD> origin main
+      git branch -u origin/main main
+      ```
+- [ ] Afterwards: the read-only audit of the published repository reports 0 findings.
+
+## Candidate 1.20.1-1.0.0-rc.1 (R7)
+- [ ] Every mandatory acceptance criterion of R0 met (or the candidate is not built).
+- [ ] `mod_version=1.20.1-1.0.0-rc.1`; `archivesName` = mod id (R1-05); CHANGELOG section.
+- [ ] Full verification run (`tools/verify/verify-mfr.ps1`): offline checks, clean build, GameTests, server,
+      client, integrations, datapacks, release artifacts built twice and byte-identical.
+- [ ] Production jar on a clean server from the official Forge installer and in a clean client instance
+      (CS-install); example datapack against the production jar (D-example).
+- [ ] Release notes, known limitations, installation, integration and datapack documentation current.
+- [ ] Further candidates: increment N (`rc.2`, …) for any change after a candidate.
+
+## Final 1.20.1-1.0.0 (R9, needs approval)
+- [ ] `mod_version=1.20.1-1.0.0`; F-version: only version strings differ from the last candidate.
+- [ ] `build/release`: jar, sources jar, SHA256SUMS, SHA512SUMS; archived with the run.
+- [ ] Privacy audit of the repository: 0 findings.
+- [ ] **KuroNeko87**: push `main`; tag `v1.20.1-1.0.0`; GitHub release with the jar, sources jar, both checksum files
+      and the release notes.
+- [ ] Published jar downloaded again; SHA-256 equals the validated artifact (F-publish).

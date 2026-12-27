@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:limestone_cobble_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:limestone_cobble_slab"
+    }
+  ]
+}

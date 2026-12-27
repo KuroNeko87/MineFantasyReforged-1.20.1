@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/ornate_chain_boots",
+    "layer1": "minefantasyreforged:item/ornate_chain_boots_detail"
+  }
+}

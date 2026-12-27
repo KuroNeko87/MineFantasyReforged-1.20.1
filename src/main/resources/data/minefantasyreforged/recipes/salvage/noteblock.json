@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:note_block"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 8
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "ornate",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_spanner"
+  },
+  "catalyst": {
+    "item": "minefantasyreforged:ornate_items"
+  },
+  "result": {
+    "item": "minefantasyreforged:ornate_spanner"
+  },
+  "research": "craft_ornate"
+}

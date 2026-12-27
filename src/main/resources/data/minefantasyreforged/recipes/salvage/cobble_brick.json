@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cobble_brick"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}

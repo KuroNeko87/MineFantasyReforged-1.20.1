@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:special",
+  "design": "ornate",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_chain_leggings"
+  },
+  "catalyst": {
+    "item": "minefantasyreforged:ornate_items"
+  },
+  "result": {
+    "item": "minefantasyreforged:ornate_chain_leggings"
+  },
+  "research": "craft_ornate"
+}

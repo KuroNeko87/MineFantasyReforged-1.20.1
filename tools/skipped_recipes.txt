@@ -1,0 +1,7 @@
+copper_block (vanilla has it)
+mfr_armor_dye (minefantasyreforged:mfr_armor_dye)
+
+
+
+salvage/flint_and_steel (condition)
+salvage/flint_and_steel_mfr (condition)

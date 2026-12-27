@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:tungsten_gears",
+      "required": false
+    }
+  ]
+}

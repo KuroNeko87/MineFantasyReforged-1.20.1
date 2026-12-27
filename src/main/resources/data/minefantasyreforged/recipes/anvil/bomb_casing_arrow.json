@@ -1,0 +1,41 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "   MR",
+    "FTMEM",
+    "   MR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"refined_wood\"}}"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "F": {
+      "item": "minefantasyreforged:fletching"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_casing_arrow"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 30,
+  "hot_output": true,
+  "research": "bomb_arrow",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

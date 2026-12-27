@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "C  C",
+    " CC "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:clay_pot_uncooked",
+    "count": 8
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 5,
+  "sound": "minecraft:block.wood.step",
+  "vanilla_xp": 0.2
+}

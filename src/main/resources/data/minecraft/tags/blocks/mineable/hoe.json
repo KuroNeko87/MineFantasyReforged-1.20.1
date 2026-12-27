@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:ebony_leaves",
+    "minefantasyreforged:ironbark_leaves",
+    "minefantasyreforged:thatch",
+    "minefantasyreforged:thatch_slab",
+    "minefantasyreforged:thatch_stairs",
+    "minefantasyreforged:yew_leaves"
+  ]
+}

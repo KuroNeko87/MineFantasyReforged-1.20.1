@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_chain_boots"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_chain_boots"
+    },
+    {
+      "item": "minefantasyreforged:ornate_chain_boots"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:chain_mesh",
+      "count": 2,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:strong_leather_boots"
+    }
+  ]
+}

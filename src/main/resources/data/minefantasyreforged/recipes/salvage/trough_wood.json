@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:trough_wood"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 5,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 3
+    }
+  ]
+}

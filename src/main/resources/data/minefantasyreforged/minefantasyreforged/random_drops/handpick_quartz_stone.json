@@ -1,0 +1,11 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minecraft:quartz"
+  },
+  "chance": 0.5,
+  "harvest_level": 3,
+  "min_y": -64,
+  "max_y": -48
+}

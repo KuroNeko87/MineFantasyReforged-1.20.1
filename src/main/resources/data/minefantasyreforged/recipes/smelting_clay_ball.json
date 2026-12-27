@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:clay_ore"
+  },
+  "result": {
+    "item": "minecraft:clay_ball",
+    "count": 4
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

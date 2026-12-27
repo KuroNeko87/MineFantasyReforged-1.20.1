@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "T",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:skillbook_construction"
+    },
+    "T": {
+      "item": "minefantasyreforged:talisman_greater"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:skillbook_construction_max"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "vanilla_xp": 0.8,
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "minefantasyreforged:config",
+        "option": "remove_books_craft"
+      }
+    }
+  ]
+}

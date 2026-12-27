@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:training_sword"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"oak_wood\"}}"
+    },
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 2
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 5
+    }
+  ]
+}

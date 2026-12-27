@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/ornate_bow_pulling_2",
+    "layer1": "minefantasyreforged:item/ornate_bow_pulling_2_haft",
+    "layer2": "minefantasyreforged:item/ornate_bow_pulling_2_detail"
+  }
+}

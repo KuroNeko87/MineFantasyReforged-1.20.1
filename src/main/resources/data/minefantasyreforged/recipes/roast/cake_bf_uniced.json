@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:cake_bf_raw"
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_bf_uniced"
+  },
+  "oven": true,
+  "min_temperature": 150,
+  "max_temperature": 250,
+  "cook_time": 50,
+  "can_burn": true,
+  "burn_time": 50,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_cake"
+  },
+  "research": "black_forest_cake",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:chimney_pipe_thin"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:chimney_stone_thin"
+    },
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}"
+    }
+  ]
+}

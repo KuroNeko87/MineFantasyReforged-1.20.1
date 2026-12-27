@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:big_furnace",
+  "ingredient": [
+    {
+      "tag": "forge:ores/silver"
+    },
+    {
+      "tag": "forge:raw_materials/silver"
+    },
+    {
+      "item": "minefantasyreforged:raw_silver"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"silver\"}}"
+  },
+  "research": "smelt_iron",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

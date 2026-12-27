@@ -1,0 +1,13 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:bucket"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}",
+      "count": 3
+    }
+  ]
+}

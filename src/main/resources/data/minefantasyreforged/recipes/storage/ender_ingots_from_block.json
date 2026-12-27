@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:enderforge_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:ender_ingot",
+    "count": 9
+  }
+}

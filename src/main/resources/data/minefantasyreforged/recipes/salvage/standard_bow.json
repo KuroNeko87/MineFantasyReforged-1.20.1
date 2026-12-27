@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_bow"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_bow"
+    },
+    {
+      "item": "minefantasyreforged:ornate_bow"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "count": 2,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 4,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minecraft:string",
+      "count": 3
+    }
+  ]
+}

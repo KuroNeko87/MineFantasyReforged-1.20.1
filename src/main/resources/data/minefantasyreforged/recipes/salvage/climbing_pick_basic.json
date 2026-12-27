@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:climbing_pick_basic"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"composite_alloy\"}}",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:diamond_leggings"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:diamond",
+      "count": 7
+    }
+  ]
+}

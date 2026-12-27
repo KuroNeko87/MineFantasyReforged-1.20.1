@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:mine_casing_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:mine_casing_ceramic"
+  },
+  "oven": true,
+  "min_temperature": 1000,
+  "max_temperature": 1000,
+  "cook_time": 10,
+  "research": "mine_ceramic",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

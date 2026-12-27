@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:steel_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:steel_ingot",
+    "count": 9
+  }
+}

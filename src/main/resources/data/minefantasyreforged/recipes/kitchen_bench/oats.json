@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "J",
+    "W",
+    "H",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bowl"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "H": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "J": {
+      "item": "minefantasyreforged:jug_milk"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:oats"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 20,
+  "dirt": 7,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

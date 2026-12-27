@@ -1,0 +1,19 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:observer"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:redstone",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cobblestone",
+      "count": 6
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ]
+}

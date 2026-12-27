@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "PRP",
+    "RFR",
+    "PUP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:plate",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "U": {
+      "item": "minecraft:furnace"
+    },
+    "F": {
+      "item": "minefantasyreforged:firebricks"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:furnace_stone"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 60,
+  "hot_output": false,
+  "research": "big_furnace",
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

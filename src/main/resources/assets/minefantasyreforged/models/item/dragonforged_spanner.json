@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minefantasyreforged:item/dragonforged_spanner",
+    "layer1": "minefantasyreforged:item/dragonforged_spanner_haft",
+    "layer2": "minefantasyreforged:item/dragonforged_spanner_detail"
+  }
+}

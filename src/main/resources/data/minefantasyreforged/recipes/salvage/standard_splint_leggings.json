@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_splint_leggings"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_splint_leggings"
+    },
+    {
+      "item": "minefantasyreforged:ornate_splint_leggings"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:padded_leggings"
+    },
+    {
+      "item": "minefantasyreforged:splint_mesh",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

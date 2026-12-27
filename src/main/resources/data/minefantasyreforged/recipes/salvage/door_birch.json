@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:birch_door"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:birch_planks",
+      "count": 3
+    }
+  ]
+}

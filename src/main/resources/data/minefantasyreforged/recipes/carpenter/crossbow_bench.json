@@ -1,0 +1,42 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " I ",
+    "PSP",
+    "BCB"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "B": {
+      "item": "minefantasyreforged:bolt"
+    },
+    "S": {
+      "tag": "forge:string"
+    },
+    "C": {
+      "item": "minefantasyreforged:carpenter_bench"
+    },
+    "I": {
+      "item": "minefantasyreforged:iron_frame"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crossbow_bench"
+  },
+  "tool": "spanner",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 200,
+  "sound": "minefantasyreforged:block.twistbolt",
+  "research": "crossbows",
+  "skill": "engineering",
+  "skill_xp": 2,
+  "vanilla_xp": 0.7
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:magenta_bed"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:magenta_wool",
+      "count": 3
+    },
+    {
+      "item": "minecraft:oak_planks",
+      "count": 3
+    }
+  ]
+}

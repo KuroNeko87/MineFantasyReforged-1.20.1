@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minefantasyreforged:ebony_stairs",
+    "minefantasyreforged:ironbark_stairs",
+    "minefantasyreforged:nailed_planks_stairs",
+    "minefantasyreforged:refined_planks_stairs",
+    "minefantasyreforged:yew_stairs"
+  ]
+}

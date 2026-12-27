@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "GDG",
+    "YRY",
+    "GYG"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:repair_kit_advanced"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "Y": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:repair_kit_ornate"
+  },
+  "tool": "needle",
+  "tool_tier": 3,
+  "carpenter_tier": -1,
+  "time": 100,
+  "sound": "minecraft:block.wool.step",
+  "research": "repair_ornate",
+  "skill": "artisanry",
+  "skill_xp": 3,
+  "vanilla_xp": 0.7
+}

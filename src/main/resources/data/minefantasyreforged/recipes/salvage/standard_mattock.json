@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_mattock"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_mattock"
+    },
+    {
+      "item": "minefantasyreforged:ornate_mattock"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 3,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet"
+    }
+  ]
+}

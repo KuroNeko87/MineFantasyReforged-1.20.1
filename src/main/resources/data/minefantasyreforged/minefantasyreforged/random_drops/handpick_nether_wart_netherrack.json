@@ -1,0 +1,9 @@
+{
+  "tool": "handpick",
+  "block": "minecraft:netherrack",
+  "drop": {
+    "item": "minecraft:nether_wart"
+  },
+  "chance": 1.0,
+  "harvest_level": -1
+}

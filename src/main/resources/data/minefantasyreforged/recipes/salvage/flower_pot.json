@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:flower_pot"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:brick",
+      "count": 3
+    }
+  ]
+}

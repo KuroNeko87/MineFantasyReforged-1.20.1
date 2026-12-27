@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bodkin_head"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    }
+  ]
+}

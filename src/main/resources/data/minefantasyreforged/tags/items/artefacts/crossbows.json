@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:string",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:timber",
+      "required": false
+    },
+    {
+      "id": "minecraft:lever",
+      "required": false
+    }
+  ]
+}

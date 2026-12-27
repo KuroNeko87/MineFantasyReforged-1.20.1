@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "minefantasyreforged:trough_wood",
+    "nbt": "{mf_custom_materials:{main_material:\"scrap_wood\"}}"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"scrap_wood\"}}",
+      "count": 5
+    }
+  ]
+}

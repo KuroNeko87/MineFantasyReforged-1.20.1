@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:standard_arrow"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:arrowhead",
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:fletching"
+    }
+  ]
+}

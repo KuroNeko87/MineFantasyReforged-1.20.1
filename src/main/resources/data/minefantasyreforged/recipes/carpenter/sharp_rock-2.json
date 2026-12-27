@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "C"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:cobblestone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:sharp_rock",
+    "count": 8
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "vanilla_xp": 0.1
+}

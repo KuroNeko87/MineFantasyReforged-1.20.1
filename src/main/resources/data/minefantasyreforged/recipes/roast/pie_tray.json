@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:pie_tray_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_tray"
+  },
+  "oven": true,
+  "min_temperature": 1000,
+  "max_temperature": 1000,
+  "cook_time": 10,
+  "research": "cooking_utensils",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

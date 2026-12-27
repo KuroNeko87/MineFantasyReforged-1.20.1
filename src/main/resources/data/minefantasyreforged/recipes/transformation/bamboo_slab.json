@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "saw",
+  "drop": {
+    "item": "minecraft:bamboo_slab"
+  },
+  "max_progress": 4,
+  "sound": "minefantasyreforged:block.sawcarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2,
+  "input": {
+    "item": "minecraft:bamboo_planks"
+  },
+  "result": "minecraft:bamboo_slab"
+}

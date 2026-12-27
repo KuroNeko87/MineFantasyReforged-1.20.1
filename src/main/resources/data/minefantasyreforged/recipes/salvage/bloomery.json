@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:bloomery"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stone",
+      "count": 5
+    },
+    {
+      "item": "minecraft:coal_block"
+    }
+  ]
+}

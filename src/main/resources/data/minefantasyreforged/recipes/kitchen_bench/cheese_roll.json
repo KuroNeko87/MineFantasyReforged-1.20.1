@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "C",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:breadroll"
+    },
+    "C": {
+      "item": "minefantasyreforged:cheese_slice"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cheese_roll"
+  },
+  "tool": "knife",
+  "tool_tier": 1,
+  "kitchen_tier": -1,
+  "time": 30,
+  "dirt": 5,
+  "sound": "minecraft:block.wood.hit",
+  "research": "cheese_roll",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

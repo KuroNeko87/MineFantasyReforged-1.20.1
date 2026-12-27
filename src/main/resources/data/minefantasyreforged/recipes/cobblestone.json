@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:cobble_brick"
+    }
+  ],
+  "result": {
+    "item": "minecraft:cobblestone"
+  }
+}

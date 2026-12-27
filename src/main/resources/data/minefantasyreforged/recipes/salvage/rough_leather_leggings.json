@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:rough_leather_leggings"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:thread",
+      "count": 2
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    }
+  ]
+}

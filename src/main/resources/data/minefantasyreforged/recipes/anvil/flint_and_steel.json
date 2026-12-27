@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "  F",
+    "SC ",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    "C": {
+      "item": "minecraft:coal"
+    },
+    "F": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "item": "minecraft:flint_and_steel"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "anvil_tier": 0,
+  "time": 10,
+  "hot_output": true,
+  "vanilla_xp": 0.3
+}

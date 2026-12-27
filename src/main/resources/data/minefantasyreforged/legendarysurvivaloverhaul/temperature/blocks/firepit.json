@@ -1,0 +1,14 @@
+[
+  {
+    "properties": {
+      "burning": "true"
+    },
+    "temperature": 7.5
+  },
+  {
+    "properties": {
+      "burning": "false"
+    },
+    "temperature": 0.0
+  }
+]

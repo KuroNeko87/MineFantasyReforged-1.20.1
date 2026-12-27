@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:acacia_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:acacia_slab"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " B ",
+    "RGR",
+    " C "
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:blackpowder"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minefantasyreforged:clay_pot"
+    },
+    "G": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:blackpowder_advanced"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wood.step",
+  "research": "advanced_blackpowder",
+  "skill": "engineering",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

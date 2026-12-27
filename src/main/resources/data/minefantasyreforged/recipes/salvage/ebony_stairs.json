@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:ebony_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:ebony_planks_slab"
+    }
+  ]
+}

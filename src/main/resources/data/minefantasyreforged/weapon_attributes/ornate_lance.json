@@ -1,0 +1,7 @@
+{
+  "parent": "bettercombat:lance",
+  "attributes": {
+    "attack_range": 4.5,
+    "two_handed": false
+  }
+}

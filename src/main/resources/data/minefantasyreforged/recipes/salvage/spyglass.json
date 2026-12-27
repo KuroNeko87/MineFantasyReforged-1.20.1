@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:spyglass"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bronze_gears"
+    },
+    {
+      "item": "minefantasyreforged:steel_tube"
+    },
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 2
+    },
+    {
+      "item": "minecraft:glass",
+      "count": 2
+    }
+  ]
+}

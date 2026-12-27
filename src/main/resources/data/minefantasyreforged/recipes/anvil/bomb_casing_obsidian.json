@@ -1,0 +1,38 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " E ",
+    "RMR",
+    "MOM",
+    "RMR"
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"obsidian\"}}"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_casing_obsidian",
+    "count": 2
+  },
+  "tool": "hammer",
+  "tool_tier": 4,
+  "anvil_tier": 4,
+  "time": 50,
+  "hot_output": true,
+  "research": "bomb_obsidian",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

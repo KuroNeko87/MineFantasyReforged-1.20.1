@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:crossbow_scope"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:tungsten_gears"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"oak_wood\"}}"
+    },
+    {
+      "item": "minefantasyreforged:spyglass"
+    }
+  ]
+}

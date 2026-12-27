@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "P P",
+    "PPP",
+    "NNN"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:trough_wood"
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 7,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "custom_material": true,
+  "skill": "construction",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

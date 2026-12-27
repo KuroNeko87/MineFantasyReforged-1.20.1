@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "A",
+    "F"
+  ],
+  "key": {
+    "F": {
+      "item": "minefantasyreforged:fletching"
+    },
+    "A": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:arrowhead",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_arrow"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "custom_material": true,
+  "research": "arrows",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

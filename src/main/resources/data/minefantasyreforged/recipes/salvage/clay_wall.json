@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:clay_wall"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:clay"
+    },
+    {
+      "item": "minefantasyreforged:nail"
+    }
+  ]
+}

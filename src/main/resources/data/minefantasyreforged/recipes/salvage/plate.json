@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:plate"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:flux",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 2,
+      "material_type": "metal_material"
+    }
+  ]
+}

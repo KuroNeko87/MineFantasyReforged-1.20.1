@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:mine_casing_uncooked"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 3
+    },
+    {
+      "item": "minecraft:stone_pressure_plate"
+    }
+  ]
+}

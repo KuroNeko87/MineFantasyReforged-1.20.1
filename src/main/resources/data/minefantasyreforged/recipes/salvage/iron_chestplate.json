@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:iron_chestplate"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 8
+    }
+  ]
+}

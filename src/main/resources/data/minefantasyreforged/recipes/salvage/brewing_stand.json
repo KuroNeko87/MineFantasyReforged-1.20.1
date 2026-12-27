@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:brewing_stand"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 3
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ]
+}

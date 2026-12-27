@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NNN",
+    "PPP",
+    "LL ",
+    "PP "
+  ],
+  "key": {
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"refined_wood\"}}"
+    },
+    "L": {
+      "tag": "forge:leather"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bellows"
+  },
+  "tool": "hammer",
+  "tool_tier": 1,
+  "carpenter_tier": -1,
+  "time": 50,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 2,
+  "vanilla_xp": 0.4
+}

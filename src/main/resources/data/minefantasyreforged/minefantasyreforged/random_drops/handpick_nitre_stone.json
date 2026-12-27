@@ -1,0 +1,11 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minefantasyreforged:nitre"
+  },
+  "chance": 3.0,
+  "harvest_level": -1,
+  "min_y": -64,
+  "max_y": 0
+}

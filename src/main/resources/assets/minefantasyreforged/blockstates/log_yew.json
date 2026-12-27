@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "minefantasyreforged:block/log_yew"
+    },
+    "axis=z": {
+      "model": "minefantasyreforged:block/log_yew_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "minefantasyreforged:block/log_yew_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "B",
+    "R",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:bomb_fuse"
+    },
+    "R": {
+      "tag": "forge:dusts/redstone"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_fuse_long"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.step",
+  "research": "bombs",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

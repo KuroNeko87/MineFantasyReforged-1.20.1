@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:ammo_box_basic"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:hinge",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber_cut",
+      "count": 2,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber_pane",
+      "count": 2,
+      "material_type": "wood_material"
+    }
+  ]
+}

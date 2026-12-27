@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:generic_meat_uncooked",
+      "required": false
+    }
+  ]
+}

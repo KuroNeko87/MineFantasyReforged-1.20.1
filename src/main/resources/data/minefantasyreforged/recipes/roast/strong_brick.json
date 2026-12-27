@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:fireclay_brick"
+  },
+  "result": {
+    "item": "minefantasyreforged:strong_brick"
+  },
+  "oven": true,
+  "min_temperature": 1500,
+  "max_temperature": 1500,
+  "cook_time": 5,
+  "research": "firebrick_crucible",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

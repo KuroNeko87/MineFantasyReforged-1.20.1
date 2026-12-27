@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "M  M",
+    "CCCC",
+    "M  M"
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:chimney_stone_thin"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"bronze\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:chimney_pipe_thin",
+    "count": 4
+  },
+  "tool": "hammer",
+  "tool_tier": 0,
+  "anvil_tier": 0,
+  "time": 14,
+  "hot_output": false,
+  "skill": "construction",
+  "vanilla_xp": 0.2
+}

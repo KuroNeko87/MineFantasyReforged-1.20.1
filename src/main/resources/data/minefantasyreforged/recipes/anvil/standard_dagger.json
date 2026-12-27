@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "L  ",
+    "TBB",
+    "L  "
+  ],
+  "key": {
+    "B": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    },
+    "T": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    "L": {
+      "item": "minefantasyreforged:leather_strip"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_dagger"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 15,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "tier",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

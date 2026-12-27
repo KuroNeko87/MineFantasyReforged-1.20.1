@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:dark_oak_door"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:dark_oak_planks",
+      "count": 3
+    }
+  ]
+}

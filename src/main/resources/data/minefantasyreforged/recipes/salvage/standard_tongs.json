@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_tongs"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_tongs"
+    },
+    {
+      "item": "minefantasyreforged:ornate_tongs"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 2,
+      "material_type": "metal_material"
+    }
+  ]
+}

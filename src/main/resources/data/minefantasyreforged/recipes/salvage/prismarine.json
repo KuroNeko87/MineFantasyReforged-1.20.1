@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:prismarine"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 4
+    }
+  ]
+}

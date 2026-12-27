@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " RIR ",
+    "RCICR",
+    "RIFIR",
+    " CIC "
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "C": {
+      "item": "minefantasyreforged:cogwork_shaft"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "I": {
+      "item": "minefantasyreforged:iron_frame"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:block_cogwork_chestplate"
+  },
+  "tool": "hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 105,
+  "hot_output": false,
+  "research": "cogwork_armour",
+  "skill": "engineering",
+  "skill_xp": 5,
+  "vanilla_xp": 0.9
+}

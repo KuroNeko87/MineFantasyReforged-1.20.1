@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "minefantasyreforged:block/bomb_bench"
+    },
+    "facing=east": {
+      "model": "minefantasyreforged:block/bomb_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "minefantasyreforged:block/bomb_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "minefantasyreforged:block/bomb_bench",
+      "y": 270
+    }
+  }
+}

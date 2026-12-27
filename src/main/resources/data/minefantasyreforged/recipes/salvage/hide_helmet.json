@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:hide_helmet"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:hide_small",
+      "count": 2
+    },
+    {
+      "item": "minecraft:white_wool"
+    }
+  ]
+}

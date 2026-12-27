@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:quern",
+  "ingredient": [
+    {
+      "item": "minecraft:flint"
+    }
+  ],
+  "pot": [
+    {
+      "item": "minefantasyreforged:clay_pot"
+    }
+  ],
+  "consume_pot": true,
+  "result": {
+    "item": "minefantasyreforged:shrapnel"
+  },
+  "research": "shrapnel",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

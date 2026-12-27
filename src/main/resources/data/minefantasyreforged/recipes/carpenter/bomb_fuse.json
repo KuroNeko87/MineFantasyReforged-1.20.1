@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "R",
+    "C",
+    "T"
+  ],
+  "key": {
+    "R": {
+      "tag": "forge:dusts/redstone"
+    },
+    "C": {
+      "item": "minefantasyreforged:coal_dust"
+    },
+    "T": {
+      "item": "minefantasyreforged:thread"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bomb_fuse",
+    "count": 8
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 4,
+  "sound": "minecraft:block.wood.step",
+  "research": "bombs",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "B",
+    "D",
+    "M",
+    "C"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "C": {
+      "item": "minefantasyreforged:clay_pot"
+    },
+    "D": {
+      "item": "minefantasyreforged:dragon_heart"
+    },
+    "M": {
+      "item": "minecraft:magma_cream"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:magma_cream_refined"
+  },
+  "tool": "spoon",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.gravel.step",
+  "research": "firebomb",
+  "vanilla_xp": 0.4
+}

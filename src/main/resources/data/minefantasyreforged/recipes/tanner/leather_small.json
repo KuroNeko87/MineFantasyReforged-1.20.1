@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:tanner",
+  "ingredient": {
+    "item": "minefantasyreforged:hide_small"
+  },
+  "result": {
+    "item": "minecraft:leather"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "time": 12,
+  "research": "tanning",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

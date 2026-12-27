@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "minecraft:fire_charge"
+  },
+  "duration": 1200,
+  "temperature": 3500,
+  "lights": true
+}

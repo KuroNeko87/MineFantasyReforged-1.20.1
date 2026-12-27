@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:red_nether_bricks"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:nether_wart",
+      "count": 2
+    },
+    {
+      "item": "minecraft:nether_brick",
+      "count": 2
+    }
+  ]
+}

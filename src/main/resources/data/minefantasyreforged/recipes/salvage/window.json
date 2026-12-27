@@ -1,0 +1,16 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:window"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"scrap_wood\"}}",
+      "count": 4
+    }
+  ]
+}

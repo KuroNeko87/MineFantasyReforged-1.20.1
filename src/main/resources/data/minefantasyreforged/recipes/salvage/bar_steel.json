@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:coal_dust"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"pig_iron\"}}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:leather",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:plate",
+      "required": false
+    },
+    {
+      "id": "minecraft:white_wool",
+      "required": false
+    }
+  ]
+}

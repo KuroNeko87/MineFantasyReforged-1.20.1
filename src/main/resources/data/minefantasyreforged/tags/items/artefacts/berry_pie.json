@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minefantasyreforged:berries",
+      "required": false
+    },
+    {
+      "id": "minefantasyreforged:pastry",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:thatch_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:grass",
+      "count": 3
+    }
+  ]
+}

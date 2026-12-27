@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "NSN",
+    "STS",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:steel_tube"
+    },
+    "C": {
+      "item": "minefantasyreforged:crossbow_arms_basic"
+    },
+    "T": {
+      "item": "minefantasyreforged:tungsten_gears"
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:crossbow_arms_advanced"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "carpenter_tier": -1,
+  "time": 350,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "research": "crossbow_head_advanced",
+  "skill": "engineering",
+  "skill_xp": 3,
+  "vanilla_xp": 0.6
+}

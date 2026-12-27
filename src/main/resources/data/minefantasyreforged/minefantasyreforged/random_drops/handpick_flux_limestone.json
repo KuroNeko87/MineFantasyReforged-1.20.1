@@ -1,0 +1,12 @@
+{
+  "tool": "handpick",
+  "block": "#minefantasyreforged:limestone",
+  "drop": {
+    "item": "minefantasyreforged:flux"
+  },
+  "chance": 20.0,
+  "harvest_level": -1,
+  "min_y": -64,
+  "max_y": 320,
+  "silk_disable": true
+}

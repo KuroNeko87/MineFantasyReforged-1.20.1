@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minefantasyreforged:block/blast_chamber_top",
+    "top": "minefantasyreforged:block/blast_chamber_top",
+    "side": "minefantasyreforged:block/blast_heater"
+  }
+}

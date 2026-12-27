@@ -1,0 +1,48 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "planks": "false",
+        "burning": "false"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/firepit_empty"
+      }
+    },
+    {
+      "when": {
+        "planks": "false",
+        "burning": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/firepit_empty_lit"
+      }
+    },
+    {
+      "when": {
+        "planks": "true",
+        "burning": "false"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/firepit_planks"
+      }
+    },
+    {
+      "when": {
+        "planks": "true",
+        "burning": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/firepit_planks_lit"
+      }
+    },
+    {
+      "when": {
+        "under": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/firepit/firepit_stand"
+      }
+    }
+  ]
+}

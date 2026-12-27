@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_scale_leggings"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_scale_leggings"
+    },
+    {
+      "item": "minefantasyreforged:ornate_scale_leggings"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:strong_leather_leggings"
+    },
+    {
+      "item": "minefantasyreforged:scale_mesh",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

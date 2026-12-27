@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_dagger"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_dagger"
+    },
+    {
+      "item": "minefantasyreforged:ornate_dagger"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 2,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    }
+  ]
+}

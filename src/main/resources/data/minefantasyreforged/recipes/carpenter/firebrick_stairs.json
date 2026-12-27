@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "S ",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:strong_brick"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:firebrick_stairs"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "vanilla_xp": 0.2
+}

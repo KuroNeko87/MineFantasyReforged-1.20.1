@@ -1,0 +1,7 @@
+{
+  "parent": "minefantasyreforged:block/forge_full",
+  "textures": {
+    "texture": "minefantasyreforged:block/forge_metal",
+    "particle": "minefantasyreforged:block/forge_metal"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:mithril_ingot"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.mythic.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.mythic.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mithril": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_mithril"
+      }
+    },
+    "adamantium": {
+      "trigger": "minefantasyreforged:research",
+      "conditions": {
+        "research": "smelt_adamantium"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mithril",
+      "adamantium"
+    ]
+  ],
+  "parent": "minefantasyreforged:red_blue"
+}

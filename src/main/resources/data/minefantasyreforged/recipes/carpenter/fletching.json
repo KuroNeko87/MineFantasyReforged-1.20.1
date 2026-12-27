@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "P",
+    "F"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "F": {
+      "item": "minecraft:feather"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:fletching",
+    "count": 16
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 4,
+  "sound": "minecraft:block.wood.hit",
+  "research": "arrows",
+  "skill": "artisanry",
+  "vanilla_xp": 0.1
+}

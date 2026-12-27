@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:mithium_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:mithium_ingot",
+    "count": 9
+  }
+}

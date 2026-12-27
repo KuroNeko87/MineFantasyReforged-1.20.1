@@ -1,0 +1,18 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:salvage_basic"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "minecraft:stone",
+      "count": 2
+    }
+  ]
+}

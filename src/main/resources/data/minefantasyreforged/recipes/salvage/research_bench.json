@@ -1,0 +1,14 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:research_bench"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:research_book"
+    },
+    {
+      "item": "minefantasyreforged:carpenter_bench"
+    }
+  ]
+}

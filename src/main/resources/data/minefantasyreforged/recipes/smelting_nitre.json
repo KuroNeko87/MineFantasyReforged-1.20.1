@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "minefantasyreforged:nitre_ore"
+  },
+  "result": {
+    "item": "minefantasyreforged:nitre",
+    "count": 4
+  },
+  "experience": 0.25,
+  "cookingtime": 200
+}

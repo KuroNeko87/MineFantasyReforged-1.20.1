@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "  PP",
+    "LLPP",
+    "  N "
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "L": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "N": {
+      "item": "minefantasyreforged:nail"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:training_mace"
+  },
+  "tool": "knife",
+  "tool_tier": 1,
+  "carpenter_tier": -1,
+  "time": 35,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

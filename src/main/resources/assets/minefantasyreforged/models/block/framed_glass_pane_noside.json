@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "minefantasyreforged:block/framed_glass",
+    "edge": "minefantasyreforged:block/framed_glass_pane"
+  },
+  "render_type": "minecraft:cutout"
+}

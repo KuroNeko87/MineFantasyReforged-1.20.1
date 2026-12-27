@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_knife"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_knife"
+    },
+    {
+      "item": "minefantasyreforged:ornate_knife"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:leather_strip"
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,burning=false": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=north,burning=true": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=east,burning=false": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=east,burning=true": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=south,burning=false": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=south,burning=true": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=west,burning=false": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    },
+    "facing=west,burning=true": {
+      "model": "minefantasyreforged:block/furnace_heater"
+    }
+  }
+}

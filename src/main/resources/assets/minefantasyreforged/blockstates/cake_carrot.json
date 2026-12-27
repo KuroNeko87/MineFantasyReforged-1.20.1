@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "minefantasyreforged:block/cake_carrot_0"
+    },
+    "bites=1": {
+      "model": "minefantasyreforged:block/cake_carrot_1"
+    },
+    "bites=2": {
+      "model": "minefantasyreforged:block/cake_carrot_2"
+    },
+    "bites=3": {
+      "model": "minefantasyreforged:block/cake_carrot_3"
+    },
+    "bites=4": {
+      "model": "minefantasyreforged:block/cake_carrot_4"
+    },
+    "bites=5": {
+      "model": "minefantasyreforged:block/cake_carrot_5"
+    },
+    "bites=6": {
+      "model": "minefantasyreforged:block/cake_carrot_6"
+    },
+    "bites=7": {
+      "model": "minefantasyreforged:block/cake_carrot_7"
+    },
+    "bites=8": {
+      "model": "minefantasyreforged:block/cake_carrot_8"
+    }
+  }
+}

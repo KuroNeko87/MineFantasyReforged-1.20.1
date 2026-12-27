@@ -1,0 +1,19 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:repeater"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stone",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone_torch",
+      "count": 2
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ]
+}

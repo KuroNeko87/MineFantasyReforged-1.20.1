@@ -1,0 +1,7 @@
+{
+  "parent": "minefantasyreforged:item/mine_custom",
+  "textures": {
+    "layer0": "minefantasyreforged:item/mine_iron",
+    "layer1": "minefantasyreforged:item/bomb_icon_fire"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " BB",
+    "BBB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"black_steel\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:anvil_black_steel"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 100,
+  "hot_output": false,
+  "research": "smelt_black_steel",
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

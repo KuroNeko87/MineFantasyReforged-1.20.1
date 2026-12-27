@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "brush",
+  "input": [
+    {
+      "item": "minefantasyreforged:nailed_planks_slab"
+    }
+  ],
+  "result": "minefantasyreforged:refined_planks_slab",
+  "consumables": [
+    {
+      "item": "minefantasyreforged:jug_plant_oil"
+    }
+  ],
+  "sound": "minecraft:block.wool.hit",
+  "research": "paint_brush",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

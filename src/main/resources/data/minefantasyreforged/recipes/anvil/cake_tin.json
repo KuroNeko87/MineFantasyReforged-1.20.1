@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " R ",
+    "I I",
+    " I "
+  ],
+  "key": {
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "I": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cake_tin"
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 60,
+  "hot_output": true,
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

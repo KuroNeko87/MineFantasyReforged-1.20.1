@@ -1,0 +1,34 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "  P  ",
+    "LPPPL",
+    "L P L",
+    " LPL "
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate_huge",
+      "material_type": "metal_material"
+    },
+    "L": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:cogwork_armour"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 25,
+  "hot_output": false,
+  "custom_material": true,
+  "research": "cogwork_armour",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.6
+}

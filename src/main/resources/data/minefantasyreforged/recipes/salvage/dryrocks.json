@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:dryrocks"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:sharp_rock",
+      "count": 2
+    }
+  ]
+}

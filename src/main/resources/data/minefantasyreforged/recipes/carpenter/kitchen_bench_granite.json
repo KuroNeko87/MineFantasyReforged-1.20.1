@@ -1,0 +1,45 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "K S",
+    "TRT",
+    "T T"
+  ],
+  "key": {
+    "K": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:standard_knife",
+      "material_type": "metal_material"
+    },
+    "S": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:standard_spoon",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    },
+    "R": {
+      "item": "minecraft:polished_granite"
+    },
+    "T": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material",
+      "excluded_materials": [
+        "scrap_wood"
+      ]
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:kitchen_bench_granite"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 15,
+  "sound": "minefantasyreforged:block.hammercarpenter",
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

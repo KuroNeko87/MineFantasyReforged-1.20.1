@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "IFI"
+  ],
+  "key": {
+    "F": {
+      "item": "minefantasyreforged:flux_strong"
+    },
+    "I": {
+      "item": "minecraft:iron_ore"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:prepared_iron",
+    "count": 2
+  },
+  "tool": "hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 12,
+  "hot_output": false,
+  "research": "blast_furnace",
+  "skill": "artisanry",
+  "vanilla_xp": 0.2
+}

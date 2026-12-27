@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_trow"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_trow"
+    },
+    {
+      "item": "minefantasyreforged:ornate_trow"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minefantasyreforged:rivet"
+    },
+    {
+      "item": "minefantasyreforged:leather_strip",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "material_type": "metal_material"
+    }
+  ]
+}

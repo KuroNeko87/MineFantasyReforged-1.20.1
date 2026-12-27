@@ -1,0 +1,45 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    " E ",
+    " S ",
+    "RMR",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"steel\"}}"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    },
+    "E": {
+      "item": "minefantasyreforged:engin_anvil_tools"
+    },
+    "M": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:metal_hunk",
+      "nbt": "{mf_custom_materials:{main_material:\"tungsten\"}}"
+    },
+    "C": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:bar",
+      "nbt": "{mf_custom_materials:{main_material:\"copper\"}}"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"composite_alloy\"}}"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": 3,
+  "anvil_tier": 3,
+  "time": 35,
+  "hot_output": true,
+  "research": "cogwork_armour",
+  "skill": "engineering",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

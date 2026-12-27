@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:tanner_metal"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:iron_frame"
+    },
+    {
+      "item": "minefantasyreforged:bolt",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:iron_strut",
+      "count": 4
+    },
+    {
+      "item": "minefantasyreforged:bronze_gears",
+      "count": 3
+    },
+    {
+      "item": "minecraft:lever"
+    }
+  ]
+}

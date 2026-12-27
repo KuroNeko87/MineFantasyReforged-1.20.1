@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:crossbow_stock_wood"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:nail",
+      "count": 3
+    },
+    {
+      "item": "minefantasyreforged:timber",
+      "nbt": "{mf_custom_materials:{main_material:\"oak_wood\"}}",
+      "count": 7
+    }
+  ]
+}

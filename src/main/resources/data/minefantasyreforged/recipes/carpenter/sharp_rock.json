@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "D"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:sharp_rock"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.gravel.step",
+  "vanilla_xp": 0.1
+}

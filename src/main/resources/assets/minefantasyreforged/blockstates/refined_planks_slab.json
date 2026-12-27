@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "minefantasyreforged:block/refined_planks_slab"
+    },
+    "type=top": {
+      "model": "minefantasyreforged:block/refined_planks_slab_top"
+    },
+    "type=double": {
+      "model": "minefantasyreforged:block/refined_planks_slab_double"
+    }
+  }
+}

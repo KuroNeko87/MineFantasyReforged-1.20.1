@@ -1,0 +1,30 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_shears"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_shears"
+    },
+    {
+      "item": "minefantasyreforged:ornate_shears"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:timber",
+      "count": 2,
+      "material_type": "wood_material"
+    },
+    {
+      "item": "minecraft:leather",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:bar",
+      "count": 2,
+      "material_type": "metal_material"
+    }
+  ]
+}

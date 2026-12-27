@@ -1,0 +1,32 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "R R",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    },
+    "A": {
+      "item": "minefantasyreforged:padded_boots"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_plate_boots"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 20,
+  "hot_output": false,
+  "custom_material": true,
+  "research": "craft_armour_heavy",
+  "skill": "artisanry",
+  "vanilla_xp": 0.35
+}

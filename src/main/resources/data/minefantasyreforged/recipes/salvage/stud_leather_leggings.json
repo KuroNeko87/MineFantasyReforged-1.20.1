@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:stud_leather_leggings"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:strong_leather_leggings"
+    },
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 4
+    }
+  ]
+}

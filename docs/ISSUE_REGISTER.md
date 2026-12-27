@@ -1,0 +1,35 @@
+# Issue register
+
+Every open finding of the release-preparation phase, with its source. Classes: **defect** (confirmed implementation
+defect) · **test** (test defect) · **env** (environmental) · **defensive** (defensive improvement) · **limitation**
+(known limitation) · **claim** (documented behaviour not yet backed by a test) · **hygiene** (repository, build or
+documentation). Severity: High / Medium / Low / Info. Status: open · fixed (milestone) · accepted (documented
+limitation) · planned (milestone).
+
+Findings MFR-001…023 of the post-port audit were fixed in M8c–M8e (`PORTING.md`); MFR-024…028 were revalidated in R1
+against the current source.
+
+| ID | Class | Severity | Finding | Status |
+|---|---|---|---|---|
+| R0-01 | hygiene | High | Public history: all 18 commits name the maintainer's personal name, 17 a personal e-mail. | planned: consolidation prepared locally in R1 (D-R1-02, D-R1-17); force push after approval |
+| R0-02 | hygiene | High | `gradle.properties` hard-coded a JDK path of the old workspace (= MFR-027). | fixed (R1, D-R1-09) |
+| R0-03 | test | Medium | No automated tests (no GameTests, no harness). | planned (R4) |
+| R0-04 | hygiene | Medium | Machine paths in public documents (roadmap, post-port audit, integration overview). | fixed (R1) |
+| R0-05 | hygiene | Low | Compiled Python caches (`tools/__pycache__`) committed. | fixed (R1; ignored) |
+| R0-06 | hygiene | Low | AI-assistance acknowledgement worded differently and also in NOTICE. | fixed (R1, D-R1-03) |
+| R0-07 | hygiene | Low | No repository-local commit identity. | fixed by the R1 preparation script (repository config only) |
+| R0-08 | hygiene | Info | Post-port audit items left open. | revalidated: rows MFR-024…028 |
+| R0-09 | hygiene | Info | No local maintainer rules, exclude entries or commit-message workflow. | fixed (R1) |
+| R0-10 | — | Info | Epic Fight and Ponder decisions. | decided: D-R1-01, D-R1-08 |
+| MFR-024 | defensive | Low | `PlayerData.get` returns a new, unattached `PlayerData` when the capability is missing, and the provider never invalidates its `LazyOptional`. Revalidated: unchanged (`knowledge/PlayerData.java`). | open → R3 (log once on fallback; invalidate on capability invalidation; GameTest for death and dimension change in R4) |
+| MFR-025 | limitation | Medium | Material definitions are read on each side from the jar and the config folder (`config/minefantasyreforged/custom/materials`, `materials.disabled`), not synced from the server and not datapack-driven. A client with different files shows wrong tints and tooltip stats; server behaviour is correct. Revalidated: no material packet among the 8 packets. | open → R3 decides: login sync (architecture change, approval) or a documented limitation |
+| MFR-026 | hygiene | Info | `PORTING.md` showed stale "written, needs a build" statuses; design text about Mixins. Revalidated: the Mixin text was already corrected; statuses fixed in R1. | fixed (R1) |
+| MFR-027 | hygiene | Info | = R0-02. | fixed (R1) |
+| MFR-028 | hygiene | Info | `SmokeEntity` promised gas masks; `src/test` empty. Revalidated: the comment is gone; tests → R0-03. | fixed (comment); tests planned (R4) |
+| R1-01 | claim | Medium | Integration behaviour documented but never run: connected framed glass with Athena or CTM (`PORTING.md`, `CHANGELOG.md`), Legendary Survival Overhaul values in play, KubeJS/CraftTweaker recipe JSON ("should work"), a dedicated server with every optional mod. | planned: R4 (boot and data checks), R6 (scripting via datapack JSON), otherwise documented as untested |
+| R1-02 | claim | Medium | Ponder looked supported while deferred: client `[compat] ponder` switch, optional `mods.toml` entry, docs saying Ponder exists only inside Create. | fixed (R1, D-R1-08) |
+| R1-03 | hygiene | Low | Integration overview listed a common `epicFight` switch that does not exist; integration docs showed stale "needs a build" statuses. | fixed (R1) |
+| R1-04 | claim | Low | `mods.toml` accepts Forge `[47,)` while the mod is built and tested only on 47.3.0; earlier 47.x builds are unverified. README now says 47.3.0 or newer. | open → R3 (narrow the range or verify the lowest version) |
+| R1-05 | hygiene | Low | With the D-R1-04 version scheme the jar name would repeat the Minecraft version (`archivesName` contains it). | planned (R7) |
+| R1-06 | claim | Medium | Dedicated server never started with the port (POST_PORT_AUDIT §11, integration/17). | planned (R4: V3, V5) |
+| R1-07 | limitation | Info | Recipe data and data maps (`armour_weights`, `blast_fuels`, `carbon`, `forge_fuels`, `heatables`, `random_drops`) are datapack-driven; materials are not (MFR-025). The datapack documentation must state which is which. | planned (R6) |

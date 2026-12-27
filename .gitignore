@@ -1,0 +1,19 @@
+.gradle/
+build/
+run/
+out/
+*.iml
+.idea/
+jdk-*/
+*.zip
+javac.*.args
+__pycache__/
+*.pyc
+# pending commit message, consumed by tools/git/commit-pending.ps1
+.commitmsg
+# local-only verification runs and reports
+/verification/
+# Forge installer logs and JVM crash files
+*-installer.jar.log
+hs_err_pid*.log
+replay_pid*.log

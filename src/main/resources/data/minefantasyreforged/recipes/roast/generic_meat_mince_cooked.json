@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minefantasyreforged:generic_meat_mince_uncooked"
+  },
+  "result": {
+    "item": "minefantasyreforged:generic_meat_mince_cooked"
+  },
+  "oven": false,
+  "min_temperature": 100,
+  "max_temperature": 200,
+  "cook_time": 10,
+  "can_burn": true,
+  "burn_time": 40,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_pot"
+  },
+  "research": "generic_meat",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

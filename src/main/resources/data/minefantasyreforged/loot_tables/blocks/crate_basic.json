@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minefantasyreforged:crate_basic",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "material",
+                  "target": "mf_custom_materials.main_material",
+                  "op": "replace"
+                },
+                {
+                  "source": "storage",
+                  "target": "BlockEntityTag.storage",
+                  "op": "replace"
+                },
+                {
+                  "source": "stock",
+                  "target": "BlockEntityTag.stock",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minefantasyreforged:blocks/crate_basic"
+}

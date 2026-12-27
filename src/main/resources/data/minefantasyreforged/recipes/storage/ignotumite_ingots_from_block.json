@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minefantasyreforged:ignotumite_block"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:ignotumite_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "tool": "handpick",
+  "block": "#forge:stone",
+  "drop": {
+    "item": "minefantasyreforged:raw_tungsten"
+  },
+  "chance": 2.0,
+  "harvest_level": 3,
+  "min_y": -64,
+  "max_y": -48,
+  "research": "tungsten"
+}

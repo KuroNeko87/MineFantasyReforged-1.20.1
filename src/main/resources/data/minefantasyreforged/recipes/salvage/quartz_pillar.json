@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:quartz_pillar"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:quartz_block"
+    }
+  ]
+}

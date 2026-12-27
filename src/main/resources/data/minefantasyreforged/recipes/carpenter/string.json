@@ -1,0 +1,24 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "T",
+    "T",
+    "T",
+    "T"
+  ],
+  "key": {
+    "T": {
+      "item": "minefantasyreforged:thread"
+    }
+  },
+  "result": {
+    "item": "minecraft:string"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wool.step",
+  "research": "commodities",
+  "vanilla_xp": 0.1
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    " C ",
+    "CKC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    },
+    "K": {
+      "item": "minefantasyreforged:kaolinite_dust"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:fireclay",
+    "count": 4
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 1,
+  "sound": "minecraft:block.wood.hit",
+  "vanilla_xp": 0.4
+}

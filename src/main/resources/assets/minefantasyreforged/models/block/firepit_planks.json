@@ -1,0 +1,6 @@
+{
+  "parent": "minefantasyreforged:block/firepit/firepit_with_planks",
+  "textures": {
+    "texture": "minefantasyreforged:block/firepit"
+  }
+}

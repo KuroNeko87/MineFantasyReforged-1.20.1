@@ -1,0 +1,52 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "0": "minefantasyreforged:block/schematic_crossbow",
+    "1": "minefantasyreforged:block/schematic_blank",
+    "particle": "minefantasyreforged:block/schematic_blank"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.01,
+        2
+      ],
+      "to": [
+        16,
+        0.01,
+        13
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          10
+        ]
+      },
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            2,
+            16,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            13,
+            16,
+            2
+          ],
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
+}

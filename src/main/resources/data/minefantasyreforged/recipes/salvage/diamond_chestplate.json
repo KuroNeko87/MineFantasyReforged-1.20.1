@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:diamond_chestplate"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:diamond",
+      "count": 8
+    }
+  ]
+}

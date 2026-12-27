@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minefantasyreforged:cobblestone_road_block"
+  },
+  "outputs": [
+    {
+      "item": "minefantasyreforged:cobblestone_road"
+    }
+  ]
+}

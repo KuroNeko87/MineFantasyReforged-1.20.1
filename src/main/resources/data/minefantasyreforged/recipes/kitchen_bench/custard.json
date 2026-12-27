@@ -1,0 +1,35 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    " J ",
+    "SES",
+    " C "
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:sugar_pot"
+    },
+    "C": {
+      "item": "minefantasyreforged:clay_pot"
+    },
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "J": {
+      "item": "minefantasyreforged:jug_milk"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:custard"
+  },
+  "tool": "spoon",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 10,
+  "dirt": 3,
+  "sound": "minecraft:block.wood.step",
+  "research": "icing",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

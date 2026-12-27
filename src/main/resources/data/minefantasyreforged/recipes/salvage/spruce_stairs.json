@@ -1,0 +1,11 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:spruce_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:spruce_planks"
+    }
+  ]
+}

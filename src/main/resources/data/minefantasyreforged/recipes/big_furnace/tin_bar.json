@@ -1,0 +1,22 @@
+{
+  "type": "minefantasyreforged:big_furnace",
+  "ingredient": [
+    {
+      "tag": "forge:ores/tin"
+    },
+    {
+      "tag": "forge:raw_materials/tin"
+    },
+    {
+      "item": "minefantasyreforged:raw_tin"
+    }
+  ],
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"tin\"}}"
+  },
+  "research": "smelt_copper",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "item": "minefantasyreforged:repair_kit_basic"
+    },
+    "title": {
+      "translate": "advancements.minefantasyreforged.repair.title"
+    },
+    "description": {
+      "translate": "advancements.minefantasyreforged.repair.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minefantasyreforged:repair_kit_basic",
+              "minefantasyreforged:repair_kit_advanced",
+              "minefantasyreforged:repair_kit_ornate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "minefantasyreforged:iron"
+}

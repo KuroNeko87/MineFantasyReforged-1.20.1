@@ -1,0 +1,43 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "BLB",
+    "ISI",
+    "RRR",
+    "IOI"
+  ],
+  "key": {
+    "B": {
+      "item": "minefantasyreforged:bolt"
+    },
+    "R": {
+      "item": "minefantasyreforged:bronze_gears"
+    },
+    "S": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:standard_knife",
+      "material_type": "metal_material"
+    },
+    "I": {
+      "item": "minefantasyreforged:iron_strut"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "O": {
+      "item": "minefantasyreforged:iron_frame"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:tanner_metal"
+  },
+  "tool": "spanner",
+  "tool_tier": 3,
+  "carpenter_tier": -1,
+  "time": 300,
+  "sound": "minefantasyreforged:block.twistbolt",
+  "research": "engineering_tanner",
+  "skill": "engineering",
+  "skill_xp": 3,
+  "vanilla_xp": 0.7
+}

@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "minefantasyreforged:block/chimney_pipe_thin_down"
+      }
+    }
+  ]
+}

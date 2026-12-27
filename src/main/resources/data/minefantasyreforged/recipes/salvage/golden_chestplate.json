@@ -1,0 +1,12 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:golden_chestplate"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 8
+    }
+  ]
+}

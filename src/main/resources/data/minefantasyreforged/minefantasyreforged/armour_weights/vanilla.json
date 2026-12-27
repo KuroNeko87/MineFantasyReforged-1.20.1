@@ -1,0 +1,182 @@
+{
+  "entries": [
+    {
+      "item": "minecraft:leather_helmet",
+      "weight": 2.0,
+      "class": "light"
+    },
+    {
+      "item": "minecraft:leather_chestplate",
+      "weight": 3.0,
+      "class": "light"
+    },
+    {
+      "item": "minecraft:leather_leggings",
+      "weight": 3.0,
+      "class": "light"
+    },
+    {
+      "item": "minecraft:leather_boots",
+      "weight": 2.0,
+      "class": "light"
+    },
+    {
+      "item": "minecraft:chainmail_helmet",
+      "weight": 7.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:chainmail_chestplate",
+      "weight": 10.5,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:chainmail_leggings",
+      "weight": 10.5,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:chainmail_boots",
+      "weight": 7.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:iron_helmet",
+      "weight": 18.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:iron_chestplate",
+      "weight": 27.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:iron_leggings",
+      "weight": 27.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:iron_boots",
+      "weight": 18.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:golden_helmet",
+      "weight": 24.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:golden_chestplate",
+      "weight": 36.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:golden_leggings",
+      "weight": 36.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:golden_boots",
+      "weight": 24.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:diamond_helmet",
+      "weight": 30.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:diamond_chestplate",
+      "weight": 45.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:diamond_leggings",
+      "weight": 45.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:diamond_boots",
+      "weight": 30.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:netherite_helmet",
+      "weight": 30.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:netherite_chestplate",
+      "weight": 45.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:netherite_leggings",
+      "weight": 45.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:netherite_boots",
+      "weight": 30.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:turtle_helmet",
+      "weight": 12.0,
+      "class": "medium"
+    },
+    {
+      "item": "minecraft:elytra",
+      "weight": 0.0,
+      "class": "light"
+    },
+    {
+      "item": "minecraft:skeleton_skull",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:zombie_head",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:player_head",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:creeper_head",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:dragon_head",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:piglin_head",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    },
+    {
+      "item": "minecraft:carved_pumpkin",
+      "weight": 0.0,
+      "class": "light",
+      "slows": false
+    }
+  ]
+}

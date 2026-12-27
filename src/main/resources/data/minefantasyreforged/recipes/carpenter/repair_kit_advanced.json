@@ -1,0 +1,41 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "SLS",
+    "PRT",
+    "LSL"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:plate",
+      "material_type": "metal_material"
+    },
+    "R": {
+      "item": "minefantasyreforged:repair_kit_basic"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:standard_hammer",
+      "material_type": "metal_material"
+    },
+    "L": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:repair_kit_advanced"
+  },
+  "tool": "needle",
+  "tool_tier": 2,
+  "carpenter_tier": -1,
+  "time": 50,
+  "sound": "minecraft:block.wool.step",
+  "research": "repair_advanced",
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

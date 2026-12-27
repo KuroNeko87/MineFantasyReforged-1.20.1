@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "RP PR",
+    "RP PR",
+    "RP PR",
+    "RP PR"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "minefantasyreforged:plate",
+      "nbt": "{mf_custom_materials:{main_material:\"iron\"}}"
+    },
+    "R": {
+      "item": "minefantasyreforged:rivet"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:blast_chamber"
+  },
+  "tool": "heavy_hammer",
+  "tool_tier": 2,
+  "anvil_tier": 2,
+  "time": 60,
+  "hot_output": false,
+  "research": "blast_furnace",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.55
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "G"
+  ],
+  "key": {
+    "G": {
+      "item": "minefantasyreforged:generic_meat_uncooked"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:generic_meat_strip_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 5,
+  "dirt": 1,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

@@ -1,0 +1,11 @@
+{
+  "tool": "trow",
+  "block": "minecraft:grass_block",
+  "drop": {
+    "item": "minecraft:melon_seeds"
+  },
+  "chance": 5.0,
+  "harvest_level": -1,
+  "min_y": -64,
+  "max_y": 320
+}

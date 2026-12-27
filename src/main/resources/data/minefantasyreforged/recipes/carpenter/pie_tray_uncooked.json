@@ -1,0 +1,20 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:pie_tray_uncooked"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 10,
+  "sound": "minecraft:block.wood.step",
+  "vanilla_xp": 0.3
+}

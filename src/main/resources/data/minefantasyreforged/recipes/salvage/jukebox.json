@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:jukebox"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:oak_planks",
+      "count": 8
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_plate_boots"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_plate_boots"
+    },
+    {
+      "item": "minefantasyreforged:ornate_plate_boots"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:rivet",
+      "count": 2
+    },
+    {
+      "item": "minefantasyreforged:plate",
+      "count": 2,
+      "material_type": "metal_material"
+    },
+    {
+      "item": "minefantasyreforged:padded_boots"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "H",
+    "F"
+  ],
+  "key": {
+    "H": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:metal_hunk",
+      "material_type": "metal_material"
+    },
+    "F": {
+      "item": "minefantasyreforged:fletching"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_bolt"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": -1,
+  "time": 3,
+  "hot_output": true,
+  "custom_material": true,
+  "research": "tier",
+  "skill": "artisanry",
+  "vanilla_xp": 0.3
+}

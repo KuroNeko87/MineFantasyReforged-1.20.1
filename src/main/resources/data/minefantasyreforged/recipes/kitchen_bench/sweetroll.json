@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "I",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "minefantasyreforged:sweetroll_uniced"
+    },
+    "I": {
+      "item": "minefantasyreforged:icing"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:sweetroll"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 15,
+  "dirt": 5,
+  "sound": "minecraft:block.wood.step",
+  "research": "sweetroll",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

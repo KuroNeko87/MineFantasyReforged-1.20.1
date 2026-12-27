@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": [
+    {
+      "item": "minefantasyreforged:standard_needle"
+    },
+    {
+      "item": "minefantasyreforged:dragonforged_needle"
+    },
+    {
+      "item": "minefantasyreforged:ornate_needle"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minefantasyreforged:metal_hunk",
+      "count": 4,
+      "material_type": "metal_material"
+    }
+  ]
+}

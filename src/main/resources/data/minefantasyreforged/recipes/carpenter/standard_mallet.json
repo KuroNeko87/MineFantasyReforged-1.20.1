@@ -1,0 +1,29 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "PP",
+    " S"
+  ],
+  "key": {
+    "P": {
+      "type": "minefantasyreforged:material",
+      "item": "minefantasyreforged:timber",
+      "material_type": "wood_material"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:standard_mallet"
+  },
+  "tool": "hands",
+  "tool_tier": -1,
+  "carpenter_tier": -1,
+  "time": 9,
+  "sound": "minecraft:block.wood.step",
+  "custom_material": true,
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.3
+}

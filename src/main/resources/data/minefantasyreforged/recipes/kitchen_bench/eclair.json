@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "C",
+    "E"
+  ],
+  "key": {
+    "C": {
+      "item": "minefantasyreforged:custard"
+    },
+    "E": {
+      "item": "minefantasyreforged:eclair_empty"
+    }
+  },
+  "result": {
+    "item": "minefantasyreforged:eclair"
+  },
+  "tool": "knife",
+  "tool_tier": 2,
+  "kitchen_tier": -1,
+  "time": 20,
+  "dirt": 2,
+  "sound": "minecraft:block.wood.step",
+  "research": "eclair",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.2
+}

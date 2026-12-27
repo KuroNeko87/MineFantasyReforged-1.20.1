@@ -1,0 +1,31 @@
+{
+  "type": "minefantasyreforged:kitchen_bench",
+  "pattern": [
+    "M"
+  ],
+  "key": {
+    "M": [
+      {
+        "tag": "minefantasyreforged:raw_meat"
+      },
+      {
+        "tag": "minefantasyreforged:raw_meat"
+      },
+      {
+        "tag": "minefantasyreforged:raw_meat"
+      }
+    ]
+  },
+  "result": {
+    "item": "minefantasyreforged:generic_meat_uncooked"
+  },
+  "tool": "knife",
+  "tool_tier": -1,
+  "kitchen_tier": -1,
+  "time": 15,
+  "dirt": 3,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}
