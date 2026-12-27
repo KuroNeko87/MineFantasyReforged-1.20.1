@@ -1,6 +1,6 @@
 # R1 audit: baseline and hygiene
 
-Date: 2026-12-27. Status: **prepared; checkpoint run and privacy-audit approval pending.** No gameplay change.
+Date: 2026-12-27. Status: **complete.** No gameplay change.
 
 ## 1. Scope
 The R1 items of `R0_ASSESSMENT.md` §5 and the decisions D-R1-01…17: project records, JDK fix, document cleanup,
@@ -45,7 +45,14 @@ message, tags) and a clean-checkout `gradlew clean build` with JDK 17 and a jar 
 
 The force push happens only after the maintainer has reviewed the audit (`release/RELEASE_CHECKLIST.md`).
 
-## 6. Open after R1
-Checkpoint run of the preparation script; maintainer's approval of the privacy audit, then the push; GitHub setting
-"Block command line pushes that expose my email". Ponder architecture decision (D-R1-08). Next milestone: R2 static
-tooling.
+## 6. Checkpoint results (2026-12-27)
+- Preparation script, full run on the maintainer's machine: every step passed. Backup verified (bundle mirror-cloned
+  back with all 3 refs and 18 commits; `.git` zip 5,333 files). Privacy audit of 4,975 files with the private-term list:
+  0 findings. `public-main` = `9134903` (one parentless commit, KuroNeko87 noreply). Clean-checkout build with
+  Temurin 17.0.21.1: pass; jar SHA-256 `8effa389bc17a2f036ea6318f2b43293c766bf2d3456f2e0de8d4ec0daf79acc`.
+- The maintainer approved and pushed (`--force-with-lease` against `0500b96`). A fresh clone from GitHub has exactly
+  that commit, no tags, 0 audit findings, and compiles.
+
+## 7. Open after R1
+GitHub still serves the old commits by hash until GitHub Support purges them (R1-08). Ponder architecture decision
+(D-R1-08). Next milestone: R2 static tooling.

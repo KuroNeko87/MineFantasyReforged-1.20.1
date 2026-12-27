@@ -19,7 +19,7 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | S-compile | `javac --release 17` of `src/main` (later `src/gametest`) against the cached Forge 47.3.0 / JEI jars | Pyrotech `check.sh` | ✅ |
 | S-assets | `tools/check_assets.py`: every model, texture, blockstate, lang, research icon and advancement reference resolves | Pyrotech preflight (part) | ✅ |
 | S-integration | `tools/audit_integration.py`: compat isolation, optional dependencies, no bundled mods, coverage of weapon/armour data, conditioned compat recipes | Athenaeum V13 (source level) | ✅ |
-| S-privacy | public-tree audit: personal names, e-mail addresses, user paths, credentials, session links, AI-tool references other than the README line, local-only files | maintainer's `audit-public.ps1` | ⏳ R1 script (device), then every delivery |
+| S-privacy | public-tree audit: personal names, e-mail addresses, user paths, credentials, session links, AI-tool references other than the README line, local-only files | maintainer's `audit-public.ps1` | ✅ |
 | S-preflight | `tools/preflight.py`: registry names vs lang, loot tables, tags, recipe schemas per serializer, research keys, vanilla ids | Pyrotech `preflight.py` | ⏳ R2 |
 | S-inventory | machine-readable 1.12.2 inventories (registry, config, recipes, packets, events) and the parity overlay | Pyrotech/Athenaeum `audit/*.csv` | ⏳ R2/R3 |
 | S-boundary | bytecode check: other mods' classes only in `compat.<mod>`; no client classes reachable from common code | Athenaeum V13, `IntegrationBoundaryHarness` | ⏳ R2 |
@@ -27,8 +27,8 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 ### Build and release (device, verification script)
 | ID | Check | Reference | Status |
 |---|---|---|---|
-| V0-jdk | the script's JDK is a JDK 17; no `org.gradle.java.home` in committed files | Athenaeum V0-jdk | ⏳ R1 script (static part), R4 |
-| V1 | `gradlew clean build` from a **clean checkout** (fresh clone outside the working folder) | Athenaeum V1 | ⏳ R1 script |
+| V0-jdk | the script's JDK is a JDK 17; no `org.gradle.java.home` in committed files | Athenaeum V0-jdk | ✅ (R1 script); repeated in R4 |
+| V1 | `gradlew clean build` from a **clean checkout** (fresh clone outside the working folder) | Athenaeum V1 | ✅ |
 | R-jar | `verifyReleaseJar`: no dev or test classes, expanded `mods.toml`, LICENSE and NOTICE in `META-INF`, SRG names, no embedded third-party jars | Athenaeum/Pyrotech `verifyReleaseJar` | ⏳ R2 |
 | R-release | `releaseArtifacts`: jar, sources jar, SHA256SUMS and SHA512SUMS; reproducible archives (built twice, byte-identical) | Athenaeum R-release | ⏳ R2 (task), R7 (run) |
 | F-version | final jar differs from the last candidate only in version strings | Athenaeum F-version/F-diff | ⏳ R9 |
@@ -90,3 +90,5 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 |---|---|---|---|---|---|
 | 2026-12-02 | I1–I5 | maintainer's dev client | manual integration starts (history; see integration/17) | passed as recorded there | integration/17 |
 | 2026-12-27 | R1 | offline workspace, OpenJDK `--release 17`, Forge 47.3.0 and JEI 15.20.0.130 jars from the maintainer's Gradle cache | S-compile (355 files), S-assets, S-integration | **pass** (`FINAL: OK`) | R1_AUDIT §3 |
+| 2026-12-27 | R1 | maintainer's machine, Windows PowerShell, Temurin 17.0.21.1 | backup verified; S-privacy (4,975 files, private terms applied); V0-jdk; V1 clean-checkout `gradlew clean build` (1 m 29 s); jar inspection | **pass**; jar `minefantasyreforged-1.20.1-1.0.0-beta.1.jar` sha256 `8effa389bc17a2f036ea6318f2b43293c766bf2d3456f2e0de8d4ec0daf79acc` | local run report |
+| 2026-12-27 | R1 | offline workspace, fresh clone from GitHub after the push | published repository: 1 commit, KuroNeko87 noreply author and committer, no tags; S-privacy 0 findings; S-compile pass | **pass** | R1_AUDIT §6 |
