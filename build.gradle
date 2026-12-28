@@ -91,6 +91,14 @@ repositories {
         url = "https://api.modrinth.com/maven"
         content { includeGroup "maven.modrinth" }
     }
+    // Ponder and Flywheel (milestone RP), restricted to their groups
+    maven {
+        url = "https://maven.createmod.net"
+        content {
+            includeGroup "net.createmod.ponder"
+            includeGroup "dev.engine-room.flywheel"
+        }
+    }
 }
 
 dependencies {
@@ -305,5 +313,31 @@ tasks.register('releaseArtifacts') {
             new File(dir, name).text = lines.join('\n') + '\n'
         }
         logger.lifecycle("[mfr] releaseArtifacts: ${copies.size()} files with SHA256SUMS and SHA512SUMS in ${dir}")
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// RP.1 development helper (not part of build, releaseArtifacts or the checksums): downloads the current Ponder and
+// Flywheel builds and two Ponder-embedding mods into build/ponder-libs, so their metadata (mods.toml, jar-in-jar
+// ranges, licences) can be inspected and the integration compiled against the exact versions.
+configurations {
+    ponderInspect { transitive = false }
+}
+dependencies {
+    ponderInspect 'net.createmod.ponder:Ponder-Forge-1.20.1:1.0.+'
+    ponderInspect 'dev.engine-room.flywheel:flywheel-forge-1.20.1:1.0.+'
+    ponderInspect 'dev.engine-room.flywheel:flywheel-forge-api-1.20.1:1.0.+'
+    ponderInspect 'maven.modrinth:create:8amzvn9x'              // Create 6.0.8 for 1.20.1
+    ponderInspect 'maven.modrinth:mekanism-ponders:y80nODh8'    // Mekanism: Ponders 1.0.4
+}
+tasks.register('fetchPonderLibs', Copy) {
+    description = 'RP.1 helper: copies Ponder, Flywheel, Create and Mekanism: Ponders jars to build/ponder-libs.'
+    def inspect = configurations.ponderInspect
+    from inspect
+    into layout.buildDirectory.dir('ponder-libs')
+    doLast {
+        def lines = inspect.resolvedConfiguration.resolvedArtifacts.collect { "${it.moduleVersion.id} ${it.file.name}" }
+        layout.buildDirectory.file('ponder-libs/versions.txt').get().asFile.text = lines.sort().join('\n') + '\n'
+        logger.lifecycle("[mfr] fetchPonderLibs: ${lines.size()} jars in build/ponder-libs")
     }
 }

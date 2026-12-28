@@ -1,6 +1,6 @@
 # R6 audit: datapack support
 
-Date: 2026-12-27. Status: **implemented, offline checks pass; R6 checkpoint run pending** (D-R6-01). Plan:
+Date: 2026-12-27. Status: **closed** (D-R6-02): checkpoint run 20261227-210916 passed every check. Plan:
 `R6_PLAN.md`.
 
 ## 1. What a datapack can do (per recipe type and data map)
@@ -37,3 +37,9 @@ with nothing to configure (disable only). Nothing was added to make the types un
 - GameTests `ExamplePackTests` (loaders, round trips, override targets) over the packaged copy.
 - V10 on server B with the release zip: server and client after joining and after `/reload`; R-release requires
   the zip and its checksum.
+
+## 5. Checkpoint run 20261227-210916 (HEAD b8ec7e3b8c)
+All checks pass. R-release lists the example datapack zip and its checksum; R-repro covers it. V2: 84 of 84,
+including `exampleRecipesLoad` (16 recipes parsed and round-tripped, 1 left out by its condition) and
+`exampleDataMapsLoad` (18 files, every map). V10: 46 checks, among them the example pack on server B checked on the
+server and the client after joining and after `/reload`, with identical example recipe sets on both sides.
