@@ -331,6 +331,11 @@ EXTRA_LANG = {
     },
 }
 
+# Ponder scene texts (RP): written in the scene code, read back by tools/ponder_lang.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ponder_lang  # noqa: E402
+EXTRA_LANG["en_us"].update(ponder_lang.lang_entries()[0])
+
 # JEI integration text (I2)
 J = "jei.minefantasyreforged."
 EXTRA_LANG["en_us"].update({

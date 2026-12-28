@@ -11,6 +11,14 @@ base {
     archivesName = "minefantasyreforged-${minecraft_version}"
 }
 
+// Ponder and Flywheel travel inside the release jar through Forge's Jar-in-Jar (RP; integration/08_PONDER_INTEGRATION.md).
+// -Pbundle_ponder=false builds the jar without them: Ponder then becomes optional and the scenes appear only when
+// another mod brings Ponder. That build is tested (RP.4) but never published.
+def bundlePonder = project.findProperty('bundle_ponder') != 'false'
+if (bundlePonder) {
+    jarJar.enable()
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 java {
     withSourcesJar()
@@ -120,6 +128,22 @@ dependencies {
             runtimeOnly fg.deobf("maven.modrinth:${slug}:${ver}")
         }
     }
+    // Ponder: compiled against by compat.ponder only (tools/audit_classes.py B1). Flywheel is Ponder's client
+    // library; MineFantasy never calls it, so it is only on the runtime classpath (dev_ponder=false: neither).
+    compileOnly fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+    if (project.findProperty('dev_ponder') != 'false') {
+        runtimeOnly fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+        runtimeOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
+    }
+    if (bundlePonder) {
+        // nested jars: the range is what MineFantasy accepts from other mods' copies, the pin is the copy it ships
+        jarJar(group: 'net.createmod.ponder', name: "Ponder-Forge-${minecraft_version}", version: ponder_version_range) {
+            project.extensions.getByName('jarJar').pin(it, ponder_version)
+        }
+        jarJar(group: 'dev.engine-room.flywheel', name: "flywheel-forge-${minecraft_version}", version: flywheel_version_range) {
+            project.extensions.getByName('jarJar').pin(it, flywheel_version)
+        }
+    }
     if (project.findProperty('dev_bettercombat')) {
         runtimeOnly fg.deobf("maven.modrinth:playeranimator:${project.findProperty('dev_playeranimator')}")
         runtimeOnly fg.deobf("maven.modrinth:cloth-config:${project.findProperty('dev_clothconfig')}")
@@ -134,6 +158,8 @@ tasks.named('processResources', ProcessResources).configure {
             mod_id                 : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors            : mod_authors, mod_description: mod_description,
             mod_issue_tracker      : mod_issue_tracker, mod_display_url: mod_display_url,
+            ponder_version_range   : ponder_version_range, flywheel_version_range: flywheel_version_range,
+            ponder_mandatory       : bundlePonder.toString(),
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
@@ -141,7 +167,19 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
+// What every MineFantasy jar carries besides the classes: the GPL licence, the attribution notice and, for the
+// bundled libraries, their MIT licence texts (licenses/; named in NOTICE.txt).
+def releaseJarExtras = { Jar t ->
+    t.from('LICENSE') { into 'META-INF' }
+    t.from('NOTICE.txt') { into 'META-INF' }
+    if (bundlePonder) {
+        t.from('licenses') { into 'META-INF/licenses' }
+    }
+}
 tasks.named('jar', Jar).configure {
+    // with the libraries bundled, the release jar is jarJar's output; this one (without the nested jars) is an
+    // intermediate and is never published
+    if (bundlePonder) archiveClassifier = 'slim'
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,
@@ -153,9 +191,22 @@ tasks.named('jar', Jar).configure {
         ])
     }
     // GPL-3.0: the licence and the attribution notice travel inside the jar
-    from('LICENSE') { into 'META-INF' }
-    from('NOTICE.txt') { into 'META-INF' }
+    releaseJarExtras(it)
     finalizedBy 'reobfJar'
+}
+if (bundlePonder) {
+    tasks.named('jarJar', Jar).configure {
+        archiveClassifier = ''
+        releaseJarExtras(it)
+        finalizedBy 'reobfJarJar'
+    }
+}
+// The jar that is published: jarJar's when the libraries are bundled, the plain jar otherwise
+def releaseJarTask = bundlePonder ? 'jarJar' : 'jar'
+def releaseJarReobf = bundlePonder ? 'reobfJarJar' : 'reobfJar'
+tasks.named('assemble') { dependsOn releaseJarReobf }
+if (bundlePonder) {
+    reobf { jarJar {} }
 }
 
 // The harness as a mod jar for the release-jar servers of the verification script (reobfuscated like a release).
@@ -194,29 +245,70 @@ tasks.named('sourcesJar', Jar).configure {
     from('NOTICE.txt') { into 'META-INF' }
 }
 
-// Release jar check: runs after reobfJar as part of `build`.
+// Release jar check: runs after the release jar's reobfuscation as part of `build`.
 def verifyReleaseJar = tasks.register('verifyReleaseJar') {
     group = 'verification'
-    description = 'Checks the reobfuscated release jar: own classes only, expanded metadata, licence files, SRG names, no bundled mods.'
-    dependsOn 'reobfJar'
-    def jarFile = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    description = 'Checks the reobfuscated release jar: own classes only, expanded metadata, licence files, SRG names, exactly the bundled libraries.'
+    dependsOn releaseJarReobf
+    def jarFile = tasks.named(releaseJarTask, Jar).flatMap { it.archiveFile }
     def modId = mod_id
+    def bundled = bundlePonder
+    // the nested jars allowed (and required) when bundling: group, artifact, pinned version, accepted range
+    def nested = [
+            [group: 'net.createmod.ponder', artifact: "Ponder-Forge-${minecraft_version}".toString(), version: ponder_version, range: ponder_version_range, modId: 'ponder'],
+            [group: 'dev.engine-room.flywheel', artifact: "flywheel-forge-${minecraft_version}".toString(), version: flywheel_version, range: flywheel_version_range, modId: 'flywheel'],
+    ]
     inputs.file(jarFile)
+    inputs.property('bundled', bundled)
     doLast {
         def problems = []
         def zip = new java.util.zip.ZipFile(jarFile.get().asFile)
         try {
             def names = zip.entries().toList()*.name
-            // classes: only MineFantasy's own package (nothing of another mod, no test or GameTest code)
+            def text = { String n -> zip.getEntry(n) ? zip.getInputStream(zip.getEntry(n)).getText('UTF-8') : '' }
+            // classes: only MineFantasy's own package (nothing of another mod, no test or GameTest code). Bundled
+            // libraries are nested jars, never merged (no shading).
             names.findAll { it.endsWith('.class') && !it.startsWith('minefantasy/mfr/') }.each {
                 problems << "class outside minefantasy/mfr: ${it}"
             }
-            names.findAll { it.startsWith('minefantasy/mfr/gametest/') || it.contains('/test/') }.each {
-                problems << "test code in release jar: ${it}"
+            names.findAll { it.startsWith('minefantasy/mfr/gametest/') || it.contains('/test/') || it.contains('testharness') }.each {
+                problems << "test or development code in release jar: ${it}"
             }
-            // optional integrations are compile-only; no nested jars (Jar-in-Jar) and no shaded libraries
-            names.findAll { it.startsWith('META-INF/jarjar/') || it.endsWith('.jar') }.each {
-                problems << "bundled jar in release jar: ${it}"
+            // nested jars: exactly Ponder and Flywheel at their pinned versions, described by a matching metadata.json;
+            // nothing else (no dev or other mods' jars)
+            def expectedJars = bundled ? nested.collect { "META-INF/jarjar/${it.artifact}-${it.version}.jar".toString() } : []
+            def jars = names.findAll { it.endsWith('.jar') }
+            (jars - expectedJars).each { problems << "unexpected nested jar: ${it}" }
+            (expectedJars - jars).each { problems << "missing nested jar: ${it}" }
+            def jarjarFiles = names.findAll { it.startsWith('META-INF/jarjar/') && !it.endsWith('/') && !it.endsWith('.jar') }
+            if (!bundled) {
+                jarjarFiles.each { problems << "Jar-in-Jar file in an unbundled jar: ${it}" }
+            } else {
+                (jarjarFiles - ['META-INF/jarjar/metadata.json']).each { problems << "unexpected file in META-INF/jarjar: ${it}" }
+                def meta = null
+                try { meta = new groovy.json.JsonSlurper().parseText(text('META-INF/jarjar/metadata.json')) } catch (Exception e) { problems << "META-INF/jarjar/metadata.json unreadable: ${e.message}" }
+                def entries = meta?.jars ?: []
+                if (entries.size() != nested.size()) problems << "metadata.json lists ${entries.size()} jars, expected ${nested.size()}"
+                nested.each { n ->
+                    def e = entries.find { it.identifier?.group == n.group && it.identifier?.artifact == n.artifact }
+                    if (!e) { problems << "metadata.json has no entry for ${n.group}:${n.artifact}"; return }
+                    if (e.version?.artifactVersion != n.version) problems << "metadata.json ${n.artifact}: version ${e.version?.artifactVersion}, expected ${n.version}"
+                    if (e.version?.range?.replace(' ', '') != n.range.replace(' ', '')) problems << "metadata.json ${n.artifact}: range ${e.version?.range}, expected ${n.range}"
+                    if (e.path != "META-INF/jarjar/${n.artifact}-${n.version}.jar") problems << "metadata.json ${n.artifact}: path ${e.path}"
+                    if (e.isObfuscated) problems << "metadata.json ${n.artifact}: marked obfuscated"
+                }
+                // each nested jar is the library itself (its own mods.toml declares the expected mod id)
+                nested.each { n ->
+                    def entry = zip.getEntry("META-INF/jarjar/${n.artifact}-${n.version}.jar")
+                    if (!entry) return
+                    def inner = new java.util.zip.ZipInputStream(zip.getInputStream(entry))
+                    def innerToml = null
+                    for (def ze = inner.nextEntry; ze != null; ze = inner.nextEntry) {
+                        if (ze.name == 'META-INF/mods.toml') { innerToml = inner.getText('UTF-8'); break }
+                    }
+                    inner.close()
+                    if (!(innerToml =~ /modId\s*=\s*"${n.modId}"/).find()) problems << "nested ${n.artifact} does not declare modId \"${n.modId}\""
+                }
             }
             // resource namespaces: MineFantasy's own plus the shared tag/loot namespaces it contributes to
             def allowedNs = [modId, 'minecraft', 'forge', 'farmersdelight']
@@ -224,20 +316,36 @@ def verifyReleaseJar = tasks.register('verifyReleaseJar') {
                 def ns = it.split('/')[1]
                 if (!(ns in allowedNs)) problems << "resource in unexpected namespace: ${it}"
             }
-            ['META-INF/mods.toml', 'META-INF/LICENSE', 'META-INF/NOTICE.txt', 'pack.mcmeta'].each {
-                if (!(it in names)) problems << "missing ${it}"
-            }
-            def toml = zip.getEntry('META-INF/mods.toml') ? zip.getInputStream(zip.getEntry('META-INF/mods.toml')).getText('UTF-8') : ''
+            def required = ['META-INF/mods.toml', 'META-INF/LICENSE', 'META-INF/NOTICE.txt', 'pack.mcmeta']
+            if (bundled) required += ['META-INF/licenses/Ponder-LICENSE.txt', 'META-INF/licenses/Flywheel-LICENSE.md']
+            required.each { if (!(it in names)) problems << "missing ${it}" }
+            if (!bundled) names.findAll { it.startsWith('META-INF/licenses/') && !it.endsWith('/') }.each { problems << "bundled-library licence in an unbundled jar: ${it}" }
+            def notice = text('META-INF/NOTICE.txt')
+            if (bundled && !(notice.contains('Ponder') && notice.contains('Flywheel'))) problems << 'NOTICE.txt does not name Ponder and Flywheel'
+            def toml = text('META-INF/mods.toml')
             if (toml.contains('${')) problems << 'mods.toml contains unexpanded ${...} placeholders'
             if (!toml.contains("modId=\"${modId}\"")) problems << "mods.toml does not declare modId=\"${modId}\""
+            // mandatory dependencies: forge and minecraft; with the libraries bundled also ponder (both sides) and
+            // flywheel (client), each with the range the nested jar was declared with
+            def deps = [:]
             toml.split(/\[\[dependencies\./).drop(1).each { block ->
                 def dep = (block =~ /modId\s*=\s*"([^"]+)"/)
-                def mandatory = (block =~ /mandatory\s*=\s*true/).find()
-                if (dep.find() && mandatory && !(dep.group(1) in ['forge', 'minecraft'])) {
-                    problems << "mandatory dependency other than forge/minecraft: ${dep.group(1)}"
-                }
+                if (dep.find()) deps[dep.group(1)] = [
+                        mandatory: (block =~ /mandatory\s*=\s*true/).find(),
+                        range    : (block =~ /versionRange\s*=\s*"([^"]*)"/).with { it.find() ? it.group(1) : null },
+                        side     : (block =~ /side\s*=\s*"([^"]*)"/).with { it.find() ? it.group(1) : null }]
             }
-            def mcmeta = zip.getEntry('pack.mcmeta') ? zip.getInputStream(zip.getEntry('pack.mcmeta')).getText('UTF-8') : ''
+            def allowedMandatory = ['forge', 'minecraft'] + (bundled ? ['ponder', 'flywheel'] : [])
+            deps.findAll { k, v -> v.mandatory && !(k in allowedMandatory) }.each { k, v -> problems << "mandatory dependency other than ${allowedMandatory.join('/')}: ${k}" }
+            [ponder: 'BOTH', flywheel: 'CLIENT'].each { id, side ->
+                def d = deps[id]
+                def n = nested.find { it.modId == id }
+                if (!d) { problems << "mods.toml has no ${id} dependency"; return }
+                if (d.mandatory != bundled) problems << "mods.toml ${id}: mandatory=${d.mandatory}, expected ${bundled}"
+                if (d.side != side) problems << "mods.toml ${id}: side ${d.side}, expected ${side}"
+                if (d.range?.replace(' ', '') != n.range.replace(' ', '')) problems << "mods.toml ${id}: range ${d.range}, expected ${n.range}"
+            }
+            def mcmeta = text('pack.mcmeta')
             if (mcmeta.contains('${')) problems << 'pack.mcmeta contains unexpanded ${...} placeholders'
             // reobfuscation: Minecraft member names used by MineFantasy must be SRG names in the release jar
             def classText = names.findAll { it.endsWith('.class') }.collect {
@@ -255,7 +363,7 @@ def verifyReleaseJar = tasks.register('verifyReleaseJar') {
         if (problems) {
             throw new GradleException("Release jar check failed:\n - " + problems.join('\n - '))
         }
-        logger.lifecycle("[mfr] verifyReleaseJar: OK (${jarFile.get().asFile.name})")
+        logger.lifecycle("[mfr] verifyReleaseJar: OK (${jarFile.get().asFile.name}${bundled ? ', bundles Ponder ' + nested[0].version + ' and Flywheel ' + nested[1].version : ', without bundled libraries'})")
     }
 }
 tasks.named('build') { dependsOn verifyReleaseJar }
@@ -297,10 +405,13 @@ tasks.register('releaseArtifacts') {
     description = 'Builds build/release: release jar, sources jar, example datapack, SHA256SUMS, SHA512SUMS.'
     dependsOn 'build', 'sourcesJar', 'exampleDatapackZip'
     def outDir = layout.buildDirectory.dir('release')
-    def files = [tasks.named('jar', Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile },
+    def files = [tasks.named(releaseJarTask, Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile },
                  tasks.named('exampleDatapackZip', Zip).flatMap { it.archiveFile }]
     outputs.dir(outDir)
+    def bundled = bundlePonder
     doLast {
+        // the jar without the bundled libraries is a test build (RP.4), never a release
+        if (!bundled) throw new GradleException('releaseArtifacts needs the bundled build: remove -Pbundle_ponder=false')
         def dir = outDir.get().asFile
         project.delete(dir)
         dir.mkdirs()
@@ -315,6 +426,33 @@ tasks.register('releaseArtifacts') {
         logger.lifecycle("[mfr] releaseArtifacts: ${copies.size()} files with SHA256SUMS and SHA512SUMS in ${dir}")
     }
 }
+
+// Ponder range floor: compat.ponder is compiled a second time against the lowest Ponder version mods.toml and the
+// Jar-in-Jar metadata accept (ponder_floor_version, the lower bound of ponder_version_range), so the range never
+// claims a version the code doesn't link against. Part of `check`.
+configurations { ponderFloor { transitive = false } }
+dependencies {
+    ponderFloor fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_floor_version}")
+}
+def checkPonderApiFloor = tasks.register('checkPonderApiFloor', JavaCompile) {
+    group = 'verification'
+    description = 'Compiles compat.ponder against the lowest Ponder version the declared range accepts.'
+    def floorRange = ponder_version_range
+    def floor = ponder_floor_version
+    if (!floorRange.startsWith("[${floor},")) {
+        throw new GradleException("ponder_floor_version ${floor} is not the lower bound of ponder_version_range ${floorRange}")
+    }
+    source = fileTree('src/main/java') { include 'minefantasy/mfr/compat/ponder/**/*.java' }
+    // everything main compiles against except the pinned Ponder, plus main's own classes, plus the floor Ponder
+    def pinned = "Ponder-Forge-${minecraft_version}-${ponder_version}".toString()
+    classpath = configurations.ponderFloor + sourceSets.main.output +
+            sourceSets.main.compileClasspath.filter { !it.name.startsWith(pinned) }
+    destinationDirectory = layout.buildDirectory.dir('ponder-floor')
+    options.encoding = 'UTF-8'
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(17) }
+    doLast { logger.lifecycle("[mfr] checkPonderApiFloor: compat.ponder compiles against Ponder ${floor}") }
+}
+tasks.named('check') { dependsOn checkPonderApiFloor }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // RP.1 development helper (not part of build, releaseArtifacts or the checksums): downloads the current Ponder and

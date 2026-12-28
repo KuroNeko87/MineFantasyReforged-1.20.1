@@ -47,6 +47,11 @@ Development of this unofficial port was assisted by Claude AI.
 GNU General Public License v3.0 only, like the original ([LICENSE](LICENSE)). If you share a built jar, share this
 source with it (or a link to it).
 
+The release jar includes two libraries as separate nested jars (Forge Jar-in-Jar), each under its own MIT License:
+[Ponder](https://github.com/Creators-of-Create/Ponder) (Copyright (c) 2022 The Create Team) and
+[Flywheel](https://github.com/Engine-Room/Flywheel) (Copyright (c) 2021-2024 Jozufozu). Their licence texts are in
+[licenses/](licenses/) and in the jar's `META-INF/licenses/`; see [NOTICE.txt](NOTICE.txt).
+
 ## Building
 JDK 17. Gradle uses the JDK in `JAVA_HOME` (no other JDK is detected or downloaded), so point `JAVA_HOME` at a JDK 17
 first. `gradlew build` puts the jar in `build/libs/`; `gradlew runClient` starts a development client.

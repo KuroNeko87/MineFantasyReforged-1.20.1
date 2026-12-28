@@ -20,3 +20,11 @@ the original attribution in their headers.
 
 Port changes: see PORTING.md and CHANGELOG.md in the source.
 This port is not made, endorsed or supported by TeamMFR. Report problems to the port, not to TeamMFR.
+
+Bundled libraries (Forge Jar-in-Jar: separate nested jars in META-INF/jarjar/, not modified and not merged into
+MineFantasy's code; Forge loads one copy when another mod brings its own):
+- Ponder (https://github.com/Creators-of-Create/Ponder), MIT License, Copyright (c) 2022 The Create Team.
+  Licence text: META-INF/licenses/Ponder-LICENSE.txt (licenses/ in the source).
+- Flywheel (https://github.com/Engine-Room/Flywheel), MIT License, Copyright (c) 2021-2024 Jozufozu.
+  Licence text: META-INF/licenses/Flywheel-LICENSE.md (licenses/ in the source).
+The bundled versions and the version ranges MineFantasy accepts are listed in gradle.properties.

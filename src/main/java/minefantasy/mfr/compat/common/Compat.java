@@ -14,7 +14,8 @@ import java.util.function.BooleanSupplier;
 
 /**
  * The optional mods MineFantasy talks to (docs/INTEGRATION_ROADMAP.md). Each is used only when it is installed and its
- * [compat] switch is on; none of them is required, JEI included.
+ * [compat] switch is on; none of them is required, JEI included. Ponder is bundled (Jar-in-Jar) but follows the same rule:
+ * gameplay never depends on it.
  * <p>
  * Rule for every compat package: classes from another mod are referenced only from classes in
  * {@code minefantasy.mfr.compat.<mod>}, and those classes are reached only after {@link Mod#isActive()} says so (or
@@ -29,7 +30,9 @@ public final class Compat {
 		LEGENDARY_SURVIVAL("legendarysurvivaloverhaul", () -> true),
 		/** Not supported (I6 dropped): only detected, so one swing through several targets costs once (SwingGuard) */
 		EPIC_FIGHT("epicfight", () -> true),
-		BETTER_COMBAT("bettercombat", () -> CompatConfig.BETTER_COMBAT.get());
+		BETTER_COMBAT("bettercombat", () -> CompatConfig.BETTER_COMBAT.get()),
+		/** Bundled with MineFantasy (Jar-in-Jar), so normally always installed; client switch [compat] ponder */
+		PONDER("ponder", () -> CompatConfig.PONDER.get());
 
 		private final String modId;
 		private final BooleanSupplier enabled;

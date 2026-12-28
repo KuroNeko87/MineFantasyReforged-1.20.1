@@ -23,6 +23,7 @@ public final class CompatConfig {
 	public static ForgeConfigSpec.BooleanValue JEI;
 	public static ForgeConfigSpec.BooleanValue JEI_HIDE_LOCKED;
 	public static ForgeConfigSpec.BooleanValue JEI_TRANSFER;
+	public static ForgeConfigSpec.BooleanValue PONDER;
 	public static ForgeConfigSpec.BooleanValue FARMERS_DELIGHT;
 	public static ForgeConfigSpec.BooleanValue FD_PROGRESSION;
 	public static ForgeConfigSpec.BooleanValue BETTER_COMBAT;
@@ -53,6 +54,8 @@ public final class CompatConfig {
 				.define("jeiHideLockedRecipes", false);
 		JEI_TRANSFER = client.comment("JEI's move-items button fills the carpenter and kitchen bench grids. It only moves items: the",
 				"tools, tiers and research are still checked when you craft").define("jeiRecipeTransfer", true);
+		PONDER = client.comment("Ponder: animated scenes showing how MineFantasy's stations and processes work (hold the Ponder key over",
+				"an item). Ponder comes with MineFantasy; off hides MineFantasy's scenes, nothing else changes").define("ponder", true);
 		client.pop();
 	}
 }

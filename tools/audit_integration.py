@@ -50,17 +50,26 @@ check("foreign classes only inside compat/<mod>", problems)
 check("compat/jei is reached only through JEI", [rel for rel, src in java_files()
                                                 if "compat.jei" in src and not rel.startswith("minefantasy/mfr/compat/jei/")])
 
-# 3. Every dependency except forge and minecraft is optional
+# 3. Every dependency except forge and minecraft is optional; Ponder and Flywheel are mandatory exactly when they are
+#    bundled (the ${ponder_mandatory} switch of build.gradle), never hard-coded
 toml = open(os.path.join(RES, "META-INF", "mods.toml"), encoding="utf-8").read()
-deps = re.findall(r'modId="([^"]+)"\s*\n\s*mandatory=(true|false)', toml)
-check("optional mods.toml dependencies", [f"{mod} mandatory" for mod, mand in deps
-                                          if mand == "true" and mod not in ("forge", "minecraft")])
+deps = re.findall(r'modId="([^"]+)"\s*\n\s*mandatory=([^\s]+)', toml)
+problems = [f"{mod} mandatory={mand}" for mod, mand in deps
+            if mod not in ("forge", "minecraft", "ponder", "flywheel") and mand != "false"]
+problems += [f"{mod} mandatory={mand} (expected ${{ponder_mandatory}})" for mod, mand in deps
+             if mod in ("ponder", "flywheel") and mand != "${ponder_mandatory}"]
+problems += [f"no {mod} dependency" for mod in ("ponder", "flywheel") if mod not in dict(deps)]
+check("mods.toml dependencies (optional, Ponder/Flywheel follow the bundle switch)", problems)
 
-# 4. No other mod is bundled into the jar
+# 4. Nothing is bundled into the jar except Ponder and Flywheel through Jar-in-Jar (D-R2-07): no shading, no other mod
 gradle = open(os.path.join(ROOT, "build.gradle"), encoding="utf-8").read()
-check("no bundled mods (jarJar/shadow/implementation of other mods)",
-      [line.strip() for line in gradle.splitlines()
-       if re.search(r"^\s*(jarJar|shadow|implementation|api)\b", line) and "minecraft" not in line])
+bundle_lines = [line.strip() for line in gradle.splitlines() if re.search(r"^\s*(jarJar|shadow|implementation|api)\b", line)
+                and "net.minecraftforge:forge" not in line]
+allowed = ("jarJar.enable()", "jarJar(group: 'net.createmod.ponder'", "jarJar(group: 'dev.engine-room.flywheel'")
+check("no bundled mods besides Ponder and Flywheel (Jar-in-Jar only)",
+      [line for line in bundle_lines if not line.startswith(allowed)]
+      + [f"missing: {a}" for a in allowed if not any(line.startswith(a) for line in bundle_lines)]
+      + (["shadow plugin in build.gradle"] if re.search(r"shadow", gradle, re.I) else []))
 
 # 5. Better Combat file for every MineFantasy weapon
 items = open(os.path.join(JAVA, "minefantasy", "mfr", "init", "MFRItems.java"), encoding="utf-8").read()

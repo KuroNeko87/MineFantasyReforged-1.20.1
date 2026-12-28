@@ -12,7 +12,8 @@ Checks
   S  sounds: every file in sounds.json exists; every registered sound event has a sounds.json entry
   W  worldgen: placed features -> configured features, biome modifiers -> placed features
   G  global loot modifiers: every listed modifier has its file
-  P  Ponder (once compat/ponder exists): every scene's schematic exists, scene texts exist
+  P  Ponder (once compat/ponder exists): storyboards match their scene ids and SCENE_COUNT; schematics exist, match
+     tools/ponder_schematics.py and use real blocks and properties; scene texts are in en_us.json word for word
   N  network: every packet handler hands its work to the game thread (NetworkEvent.Context#enqueueWork)
   D  example datapack (examples/datapack/minefantasy_example): pack.mcmeta; every recipe and data-map file against
      the loaders' required fields and valid values; MineFantasy item ids exist; files reusing a built-in id override
@@ -234,17 +235,86 @@ if os.path.exists(glm):
 # ------------------------------------------------------------------------------------------------ P Ponder
 ponder_java = os.path.join(JAVA, "compat", "ponder")
 if os.path.isdir(ponder_java):
-    scenes = 0
-    for path, src in java_sources():
-        if not path.startswith(ponder_java):
-            continue
-        for m in re.finditer(r'scene\s*\(\s*"([a-z0-9_/]+)"|showStructure|\.addStoryBoard\(\s*"([a-z0-9_/]+)"', src):
-            schematic = m.group(1) or m.group(2)
-            if schematic:
-                scenes += 1
-                if not os.path.exists(os.path.join(ASSETS, "ponder", schematic + ".nbt")):
-                    err("P", f"{rel(path)}: schematic ponder/{schematic}.nbt does not exist")
-    notes.append(f"Ponder: {scenes} scene schematics checked")
+    import ponder_lang  # noqa: E402
+    import ponder_schematics  # noqa: E402
+    registrations = read(os.path.join(ponder_java, "MFRPonderScenes.java"))
+    boards = re.findall(r'\.addStoryBoard\(\s*"([a-z0-9_/]+)"\s*,\s*(\w+)::(\w+)', registrations)
+    if len(boards) != len(re.findall(r"\.addStoryBoard\(", registrations)):
+        err("P", "MFRPonderScenes: an addStoryBoard(...) not of the form (\"name\", Class::method)")
+    count = re.search(r"SCENE_COUNT\s*=\s*(\d+)", registrations)
+    if not count or int(count.group(1)) != len(boards):
+        err("P", f"MFRPonderScenes.SCENE_COUNT is {count.group(1) if count else '?'}, {len(boards)} storyboards are registered")
+    # every storyboard: its method exists, its scene id is the storyboard name, its schematic exists and is current
+    methods = {(os.path.basename(f)[:-5], m): (scene_id, f) for f, m, scene_id, _, _, _ in ponder_lang.scenes()}
+    for name, cls, method in boards:
+        if (cls, method) not in methods:
+            err("P", f"storyboard {name}: {cls}.{method}(SceneBuilder, SceneBuildingUtil) not found in compat/ponder")
+        elif methods[(cls, method)][0] != name:
+            err("P", f"storyboard {name}: {cls}.{method} titles its scene '{methods[(cls, method)][0]}' (use the storyboard name)")
+        if not os.path.exists(os.path.join(ASSETS, "ponder", name + ".nbt")):
+            err("P", f"storyboard {name}: schematic ponder/{name}.nbt does not exist (tools/ponder_schematics.py)")
+        if name not in ponder_schematics.SCENES:
+            err("P", f"storyboard {name}: no layout in tools/ponder_schematics.py")
+    for name, data in ponder_schematics.expected_files().items():
+        path = os.path.join(ASSETS, "ponder", name)
+        if os.path.exists(path) and open(path, "rb").read() != data:
+            err("P", f"ponder/{name} differs from tools/ponder_schematics.py (run it)")
+    for f in sorted(glob.glob(os.path.join(ASSETS, "ponder", "*.nbt"))):
+        if os.path.basename(f)[:-4] not in {b[0] for b in boards}:
+            err("P", f"ponder/{os.path.basename(f)}: no storyboard uses it")
+    # schematic blocks: the block exists; each property is one the block's class declares, with a valid value
+    blocks_src = read(os.path.join(JAVA, "init", "MFRBlocks.java"))
+
+    def declared_properties(block_id):
+        m = re.search(rf'register\("{block_id}",\s*\(\)\s*->\s*new\s+(\w+)\(', blocks_src)
+        props, cls = {}, m.group(1) if m else None
+        while cls:
+            path = os.path.join(JAVA, "block", cls + ".java")
+            if not os.path.exists(path):
+                break
+            src = read(path)
+            for kind, pname, rest in re.findall(r'(Boolean|Integer|Enum|Direction)Property\.create\("([a-z_]+)"([^;]*)', src):
+                rng = re.match(r"\s*,\s*(\d+)\s*,\s*(\d+)", rest) if kind == "Integer" else None
+                props[pname] = ({"true", "false"} if kind == "Boolean"
+                                else {str(i) for i in range(int(rng.group(1)), int(rng.group(2)) + 1)} if rng else None)
+            for const in re.findall(r"BlockStateProperties\.([A-Z_]+)", src):
+                if const in ("LIT", "NORTH", "EAST", "SOUTH", "WEST", "UP", "DOWN", "WATERLOGGED", "POWERED", "OPEN"):
+                    props[const.lower()] = {"true", "false"}
+                elif const.endswith("FACING"):
+                    props["facing"] = None
+            sup = re.search(rf"class {cls}\b[^{{]*\bextends\s+(\w+)", src)
+            cls = sup.group(1) if sup else None
+        return props if m else None
+
+    for scene_name, layout in ponder_schematics.SCENES.items():
+        for pos, (bid, props) in layout["blocks"].items():
+            ns, path = bid.split(":", 1)
+            if ns == MODID:
+                if not os.path.exists(os.path.join(ASSETS, "blockstates", path + ".json")):
+                    err("P", f"schematic {scene_name} {pos}: block {bid} does not exist")
+                    continue
+                declared = declared_properties(path)
+                if declared is None:
+                    err("P", f"schematic {scene_name} {pos}: block {bid} not found in MFRBlocks")
+                    continue
+                for k, v in props.items():
+                    if k not in declared:
+                        err("P", f"schematic {scene_name} {pos}: {bid} has no property '{k}'")
+                    elif declared[k] is not None and v not in declared[k]:
+                        err("P", f"schematic {scene_name} {pos}: {bid} {k}={v} is not a valid value {sorted(declared[k])}")
+            elif ns != "minecraft":
+                err("P", f"schematic {scene_name} {pos}: block {bid} of another mod (schematics use MineFantasy and vanilla blocks only)")
+    # texts: the scene code's texts are in en_us.json word for word; no leftover scene keys
+    entries, problems = ponder_lang.lang_entries()
+    for p in problems:
+        err("P", p)
+    for k, v in entries.items():
+        if LANG.get(k) != v:
+            err("P", f"en_us '{k}' {'missing' if k not in LANG else 'differs from the scene code'} (tools/convert_assets.py writes it)")
+    for k in LANG:
+        if k.startswith(f"{MODID}.ponder.") and k not in entries:
+            err("P", f"en_us '{k}': no scene has this text")
+    notes.append(f"Ponder: {len(boards)} storyboards, {len(entries)} scene texts, {len(ponder_schematics.SCENES)} schematics checked")
 else:
     notes.append("Ponder: no compat/ponder package yet (check P inactive)")
 

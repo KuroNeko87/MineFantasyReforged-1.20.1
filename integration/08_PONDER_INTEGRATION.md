@@ -2,7 +2,8 @@
 
 Status: **not supported yet.** Approved on 2026-12-27 as a native integration inside MineFantasy, with Ponder and its
 runtime dependency Flywheel bundled through Forge's Jar-in-Jar (decisions D-R2-01, D-R2-07), implemented in milestone
-RP before the first release candidate. Nothing ships yet and MineFantasy declares no Ponder dependency.
+RP before the first release candidate. In progress: the build bundles Ponder and Flywheel and the first scene exists
+(RP.1, `docs/audits/RP_AUDIT.md`). Ponder is listed as supported once the RP checkpoint has passed.
 
 Architecture (decided):
 - Every player gets the scenes, without Create or any other mod. Create itself is never bundled or required.

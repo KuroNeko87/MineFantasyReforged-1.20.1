@@ -82,6 +82,9 @@ public final class ClientSetup {
 	@SubscribeEvent
 	public static void clientSetup(FMLClientSetupEvent event)
 	{
+		// Ponder scenes: registered from client setup, as Ponder expects; only when installed and switched on
+		if (minefantasy.mfr.compat.common.Compat.Mod.PONDER.isActive())
+			minefantasy.mfr.compat.ponder.MFRPonder.register();
 		event.enqueueWork(() -> {
 			MenuScreens.register(MFRMenus.RESEARCH_BENCH.get(), ResearchBenchScreen::new);
 			MenuScreens.register(MFRMenus.FORGE.get(), ForgeScreen::new);
