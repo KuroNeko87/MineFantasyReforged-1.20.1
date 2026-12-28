@@ -11,8 +11,9 @@ same block lists always give the same bytes. Standard library only.
 
 Scene layout rules (Ponder's conventions): layer y=0 is the base plate (scene.showBasePlate() shows it), the scene's
 blocks stand on it from y=1. A block is ("namespace:id", {property: value}); properties not given keep the block's
-defaults, as when the structure is placed. tools/preflight.py check P compares the files with these lists and the
-block ids and properties with the blockstate files.
+defaults, as when the structure is placed. A third element, a dict of int or string values, is the block entity data
+(e.g. a trough's water: {"fill": 32}). tools/preflight.py check P compares the files with these lists and checks the
+block ids and properties against the blocks.
 """
 import gzip
 import io
@@ -38,16 +39,80 @@ def scene(size, blocks):
     for pos, block in blocks.items():
         if not all(0 <= c < s for c, s in zip(pos, size)):
             raise ValueError(f"block {block[0]} at {pos} outside the size {size}")
+        if pos[1] == 0:
+            raise ValueError(f"block {block[0]} at {pos} is in the base plate layer (y=0)")
         allblocks[pos] = block
     return {"size": size, "blocks": allblocks}
+
+
+def forge(block="forge_stone", **props):
+    state = {"lit": "false", "heat": "0", "under": "false", "north": "true", "east": "true", "south": "true", "west": "true"}
+    state.update(props)
+    return (MF + block, state)
+
+
+FIREBRICK = (MF + "firebricks", {})
 
 
 # Scene name -> layout. The name is the storyboard name in MFRPonderScenes (and the schematic file name).
 SCENES = {
     # a stone forge alone in the middle of a 5x5 plate; HeatingScenes.forgeHeating lights it and steps its heat
     "forge_heating": scene((5, 2, 5), {
-        (2, 1, 2): (MF + "forge_stone", {"lit": "false", "heat": "0", "under": "false",
-                                       "north": "true", "east": "true", "south": "true", "west": "true"}),
+        (2, 1, 2): forge(),
+    }),
+    # the advanced forge with a floor lever beside it (a lever powers the blocks next to it)
+    "forge_metal": scene((5, 2, 5), {
+        (2, 1, 2): forge("forge_metal"),
+        (3, 1, 2): ("minecraft:lever", {"face": "floor", "facing": "east", "powered": "false"}),
+    }),
+    # bellows pointing east at a lit stone forge
+    "bellows": scene((5, 2, 5), {
+        (2, 1, 2): forge(lit="true", heat="1"),
+        (1, 1, 2): (MF + "bellows", {"facing": "east"}),
+    }),
+    # stone to punch, leaves to cut, a firepit to light
+    "stone_age": scene((5, 2, 5), {
+        (1, 1, 1): ("minecraft:stone", {}),
+        (3, 1, 1): ("minecraft:oak_leaves", {"persistent": "true"}),
+        (2, 1, 3): (MF + "firepit", {"burning": "false", "planks": "false", "under": "false"}),
+    }),
+    # a research bench with two bookshelves in reach
+    "research_bench": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "research_bench", {"facing": "north"}),
+        (0, 1, 0): ("minecraft:bookshelf", {}),
+        (4, 1, 0): ("minecraft:bookshelf", {}),
+    }),
+    # a lit forge and a stone anvil
+    "anvil": scene((5, 2, 5), {
+        (1, 1, 2): forge(lit="true", heat="2"),
+        (3, 1, 2): (MF + "anvil_stone", {"facing": "north", "lit": "false"}),
+    }),
+    # an empty oak trough
+    "quenching": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "trough_wood", {"facing": "north"}, {"fill": 0, "material": "oak_wood"}),
+    }),
+    # a bloomery under open sky
+    "bloomery": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "bloomery", {"bloom": "false"}),
+    }),
+    # left: a stone crucible on a lit stone forge; right: a fireclay crucible walled in firebrick on a lit stone forge
+    "crucible": scene((7, 3, 5), {
+        (1, 1, 2): forge(lit="true", heat="2"),
+        (1, 2, 2): (MF + "crucible_stone", {"active": "false"}),
+        (5, 1, 2): forge(lit="true", heat="2"),
+        (5, 2, 2): (MF + "crucible_fireclay", {"active": "false"}),
+        (4, 2, 2): FIREBRICK, (6, 2, 2): FIREBRICK, (5, 2, 1): FIREBRICK, (5, 2, 3): FIREBRICK,
+    }),
+    # a crucible under a heater (firebrick corners, open sides), two chambers (firebrick sides), a chimney on top
+    "blast_furnace": scene((5, 6, 5), {
+        (2, 1, 2): (MF + "crucible_stone", {"active": "false"}),
+        (2, 2, 2): (MF + "blast_heater", {"burning": "false"}),
+        (1, 2, 1): FIREBRICK, (3, 2, 1): FIREBRICK, (1, 2, 3): FIREBRICK, (3, 2, 3): FIREBRICK,
+        (2, 3, 2): (MF + "blast_chamber", {"burning": "false"}),
+        (1, 3, 2): FIREBRICK, (3, 3, 2): FIREBRICK, (2, 3, 1): FIREBRICK, (2, 3, 3): FIREBRICK,
+        (2, 4, 2): (MF + "blast_chamber", {"burning": "false"}),
+        (1, 4, 2): FIREBRICK, (3, 4, 2): FIREBRICK, (2, 4, 1): FIREBRICK, (2, 4, 3): FIREBRICK,
+        (2, 5, 2): (MF + "chimney_stone_wide", {}),
     }),
 }
 
@@ -86,7 +151,8 @@ def structure_nbt(layout):
     palette, blocks = [], []
     keyed = {}
     for pos in sorted(layout["blocks"], key=lambda p: (p[1], p[2], p[0])):
-        name, props = layout["blocks"][pos]
+        name, props, *extra = layout["blocks"][pos]
+        nbt = extra[0] if extra else None
         key = (name, tuple(sorted(props.items())))
         if key not in keyed:
             keyed[key] = len(palette)
@@ -94,7 +160,11 @@ def structure_nbt(layout):
             if props:
                 entry["Properties"] = (TAG_COMPOUND, {k: (TAG_STRING, v) for k, v in sorted(props.items())})
             palette.append(entry)
-        blocks.append({"pos": ints(*pos), "state": (TAG_INT, keyed[key])})
+        entry = {"pos": ints(*pos), "state": (TAG_INT, keyed[key])}
+        if nbt:
+            entry["nbt"] = (TAG_COMPOUND, {k: (TAG_INT, v) if isinstance(v, int) else (TAG_STRING, v)
+                                           for k, v in sorted(nbt.items())})
+        blocks.append(entry)
     root = {
         "DataVersion": (TAG_INT, DATA_VERSION),
         "size": ints(*layout["size"]),

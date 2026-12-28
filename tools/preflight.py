@@ -265,9 +265,22 @@ if os.path.isdir(ponder_java):
     # schematic blocks: the block exists; each property is one the block's class declares, with a valid value
     blocks_src = read(os.path.join(JAVA, "init", "MFRBlocks.java"))
 
+    HORIZONTAL = {"north", "south", "east", "west"}
+
+    def block_class(block_id):
+        m = re.search(rf'register(?:WithItem)?\("{block_id}",\s*\(\)\s*->\s*new\s+(\w+)\(', blocks_src)
+        if m:
+            return m.group(1)
+        helper = re.search(rf'=\s*(\w+)\("{block_id}"', blocks_src)  # registered through a helper: anvil("...", ...)
+        if helper:
+            body = re.search(rf"private static RegistryObject<\w+> {helper.group(1)}\([^)]*\)\s*\{{(.*?)\n\t\}}", blocks_src, re.S)
+            m = re.search(r"new\s+(\w+)\(", body.group(1)) if body else None
+            return m.group(1) if m else None
+        return None
+
     def declared_properties(block_id):
-        m = re.search(rf'register\("{block_id}",\s*\(\)\s*->\s*new\s+(\w+)\(', blocks_src)
-        props, cls = {}, m.group(1) if m else None
+        cls = block_class(block_id)
+        props, found = {}, cls is not None
         while cls:
             path = os.path.join(JAVA, "block", cls + ".java")
             if not os.path.exists(path):
@@ -280,14 +293,20 @@ if os.path.isdir(ponder_java):
             for const in re.findall(r"BlockStateProperties\.([A-Z_]+)", src):
                 if const in ("LIT", "NORTH", "EAST", "SOUTH", "WEST", "UP", "DOWN", "WATERLOGGED", "POWERED", "OPEN"):
                     props[const.lower()] = {"true", "false"}
+                elif const == "HORIZONTAL_FACING":
+                    props["facing"] = HORIZONTAL
                 elif const.endswith("FACING"):
                     props["facing"] = None
+            if "HorizontalDirectionalBlock.FACING" in src:
+                props["facing"] = HORIZONTAL
             sup = re.search(rf"class {cls}\b[^{{]*\bextends\s+(\w+)", src)
             cls = sup.group(1) if sup else None
-        return props if m else None
+            if cls == "HorizontalDirectionalBlock":
+                props["facing"] = HORIZONTAL
+        return props if found else None
 
     for scene_name, layout in ponder_schematics.SCENES.items():
-        for pos, (bid, props) in layout["blocks"].items():
+        for pos, (bid, props, *_) in layout["blocks"].items():
             ns, path = bid.split(":", 1)
             if ns == MODID:
                 if not os.path.exists(os.path.join(ASSETS, "blockstates", path + ".json")):

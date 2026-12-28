@@ -8,7 +8,12 @@
 package minefantasy.mfr.compat.ponder;
 
 import minefantasy.mfr.compat.ponder.scenes.HeatingScenes;
+import minefantasy.mfr.compat.ponder.scenes.PrimitiveScenes;
+import minefantasy.mfr.compat.ponder.scenes.ResearchScenes;
+import minefantasy.mfr.compat.ponder.scenes.SmeltingScenes;
+import minefantasy.mfr.compat.ponder.scenes.SmithingScenes;
 import minefantasy.mfr.init.MFRBlocks;
+import minefantasy.mfr.init.MFRItems;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -23,7 +28,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class MFRPonderScenes {
 
 	/** Number of storyboards registered below (logged at startup, checked by tools/preflight.py) */
-	public static final int SCENE_COUNT = 1;
+	public static final int SCENE_COUNT = 10;
 
 	private MFRPonderScenes() {}
 
@@ -31,7 +36,31 @@ public final class MFRPonderScenes {
 	{
 		PonderSceneRegistrationHelper<Item> helper = registration.withKeyFunction(ForgeRegistries.ITEMS::getKey);
 
+		// P1: heating
 		helper.forComponents(MFRBlocks.FORGE_STONE.get().asItem())
 				.addStoryBoard("forge_heating", HeatingScenes::forgeHeating);
+		helper.forComponents(MFRBlocks.FORGE_METAL.get().asItem())
+				.addStoryBoard("forge_metal", HeatingScenes::forgeMetal);
+		helper.forComponents(MFRBlocks.BELLOWS.get().asItem(), MFRBlocks.FORGE_STONE.get().asItem(), MFRBlocks.FORGE_METAL.get().asItem())
+				.addStoryBoard("bellows", HeatingScenes::bellows);
+		// P1: stone age, research
+		helper.forComponents(MFRItems.SHARP_ROCK.get(), MFRItems.DRY_ROCKS.get(), MFRBlocks.FIREPIT.get().asItem())
+				.addStoryBoard("stone_age", PrimitiveScenes::stoneAge);
+		helper.forComponents(MFRBlocks.RESEARCH_BENCH.get().asItem())
+				.addStoryBoard("research_bench", ResearchScenes::researchBench);
+		// P1: smithing
+		helper.forComponents(MFRBlocks.ANVIL_STONE.get().asItem(), MFRBlocks.ANVIL_BRONZE.get().asItem(), MFRBlocks.ANVIL_IRON.get().asItem(),
+						MFRBlocks.ANVIL_STEEL.get().asItem(), MFRBlocks.ANVIL_BLACK_STEEL.get().asItem(), MFRBlocks.ANVIL_BLUE_STEEL.get().asItem(),
+						MFRBlocks.ANVIL_RED_STEEL.get().asItem(), MFRItems.STONE_HAMMER.get())
+				.addStoryBoard("anvil", SmithingScenes::anvil);
+		helper.forComponents(MFRBlocks.TROUGH_WOOD.get().asItem(), MFRItems.STONE_TONGS.get())
+				.addStoryBoard("quenching", SmithingScenes::quenching);
+		// P1: smelting
+		helper.forComponents(MFRBlocks.BLOOMERY.get().asItem())
+				.addStoryBoard("bloomery", SmeltingScenes::bloomery);
+		helper.forComponents(MFRBlocks.CRUCIBLE_STONE.get().asItem(), MFRBlocks.CRUCIBLE_FIRECLAY.get().asItem(), MFRItems.INGOT_MOULD.get())
+				.addStoryBoard("crucible", SmeltingScenes::crucible);
+		helper.forComponents(MFRBlocks.BLAST_HEATER.get().asItem(), MFRBlocks.BLAST_CHAMBER.get().asItem())
+				.addStoryBoard("blast_furnace", SmeltingScenes::blastFurnace);
 	}
 }

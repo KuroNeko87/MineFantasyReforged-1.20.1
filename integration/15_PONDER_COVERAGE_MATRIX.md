@@ -1,6 +1,6 @@
 # Ponder coverage matrix
 
-Status: **in progress (milestone RP).** One scene exists (RP.1 pilot). Ponder is listed as supported once the RP
+Status: **in progress (milestone RP).** RP.2 written: all P1 scenes exist (10 storyboards); P2/P3 follow in RP.3. Ponder is listed as supported once the RP
 checkpoint has passed.
 
 Every functional system has a scene, or a written reason why it doesn't need one. Scenes show the physical process;
@@ -15,16 +15,16 @@ copies them into `en_us.json`. `tools/preflight.py` check P verifies all of it.
 
 | Area | Scene(s) | Opened from | Priority | Status |
 |---|---|---|---|---|
-| Heating | `forge_heating`: fuel, lighting, heat steps 1–3, metal in, tongs, burns without Blacksmith Attire | stone forge | P1 | ✅ implemented (RP.1 pilot), runtime check in RP.4 |
-| Heating | advanced forge: lit and kept burning by redstone | metal forge | P1 | RP.2 |
-| Primitive crafting | stone-age start: sharp rocks, stone anvil, first tools, dry rocks lighting a firepit | stone anvil, firepit, sharp rock, dry rocks | P1 | RP.2 |
-| Research | research bench: book, researching, unlocking | research bench | P1 | RP.2 |
-| Bellows | bellows facing the forge, raising heat | bellows | P1 | RP.2 |
-| Anvil, hammering, forging | anvil tiers, plan, hot metal, hammer strikes, quality | anvils, hammers | P1 | RP.2 |
-| Quenching | trough, quenching hot items | troughs | P1 | RP.2 |
-| Blacksmithing loop | ore → bloomery → bar → heat → anvil → quench | bloomery | P1 | RP.2 |
-| Crucible and alloys | crucible on a heat source, ratios, pouring | crucibles | P1 | RP.2 |
-| Blast furnace | chamber stack, heater, chimney, carbon and fuel | blast chamber, blast heater | P1 | RP.2 |
+| Heating | `forge_heating`: fuel, lighting, heat steps 1–3, metal in, tongs, burns without Blacksmith Attire | stone forge | P1 | ✅ written (RP.1 pilot) |
+| Heating | `forge_metal`: twice the fuel, lit while powered, out when the signal stops, bellows to 2x | metal forge | P1 | ✅ written (RP.2) |
+| Primitive crafting | `stone_age`: sharp rocks from stone, sticks and vines from leaves, first tools and dry rocks, a firepit fuelled and lit with dry rocks | sharp rock, dry rocks, firepit | P1 | ✅ written (RP.2) |
+| Research | `research_bench`: artefact in, study clicks, bookshelves, artefact counts and prerequisites, talismans, free space above | research bench | P1 | ✅ written (RP.2) |
+| Bellows | `bellows`: placement, pumping by click or jump, 1.5x / 2x, neighbours, through one solid block | bellows, both forges | P1 | ✅ written (RP.2) |
+| Anvil, hammering, forging | `anvil`: tiers, workable heat, tongs and grid, hammer clicks and the quality marker, hammer tier, upsetting, hot results | all anvils, stone hammer | P1 | ✅ written (RP.2) |
+| Quenching | `quenching`: filling, quenching with tongs without damage, the hardcore quench costs | trough, stone tongs | P1 | ✅ written (RP.2) |
+| Blacksmithing loop | `bloomery`: ore and carbon, lit under open sky, the bloom hammered into hot bars, then forge → anvil → trough (each step has its own scene) | bloomery | P1 | ✅ written (RP.2) |
+| Crucible and alloys | `crucible`: heat from below, ratios, pouring into an ingot mould, the fireclay crucible's firebrick walls | stone and fireclay crucibles, ingot mould | P1 | ✅ written (RP.2) |
+| Blast furnace | `blast_furnace`: heater and chamber layout, carbon and input, blast fuel, a result per chamber each minute, the fire burst, smoke and chimney | blast heater, blast chamber | P1 | ✅ written (RP.2) |
 | Furnaces | big furnace: heater under the furnace, fuel, smelting | furnace heater, big furnace | P2 | RP.3 |
 | Multiblocks and smoke | chimney shapes and smoke extraction | chimneys | P2 | RP.3 |
 | Carpentry | carpenter bench, tool and tier needs | carpenter bench | P2 | RP.3 |
@@ -37,6 +37,7 @@ copies them into `en_us.json`. `tools/preflight.py` check P verifies all of it.
 | Tools | no scene: tool use is shown inside the anvil, carpentry and tanning scenes | — | — | reason recorded |
 | Modular equipment | no scene: material composition is an item property, shown by JEI's material subtypes and the tooltips | — | — | reason recorded |
 
+"Written" means the storyboard, layout and texts exist and pass preflight check P; playback is checked in RP.4.
 Each scene gets the functional checks PF-1 to PF-7 (`docs/TEST_MATRIX.md`). PF-2 (layout), PF-3 (states the block
 really has) and PF-4 (texts) are also checked offline by preflight check P. The visual review happens once, after
 all scenes exist (RP.4).

@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 complete** (§4); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 written** (§6); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
@@ -108,3 +108,25 @@ Mekanism: Ponders is installed (the highest copy every range allows). Create's o
 - RP.2: the P1 scenes (`integration/15_PONDER_COVERAGE_MATRIX.md`).
 - Runtime checks (the scene plays, the `-Pbundle_ponder=false` build, a server without client classes, coexistence
   PC-1…12) belong to the RP.4 checkpoint run, as planned.
+
+## 6. RP.2: the P1 scenes
+Nine new storyboards, ten with the pilot (`integration/15_PONDER_COVERAGE_MATRIX.md`): `forge_metal`, `bellows`
+(HeatingScenes), `stone_age` (PrimitiveScenes), `research_bench` (ResearchScenes), `anvil`, `quenching`
+(SmithingScenes), `bloomery`, `crucible`, `blast_furnace` (SmeltingScenes). There are 68 scene texts, none longer
+than about 160 characters.
+
+**What the scenes claim (PF-7).** Every statement was taken from the gameplay code, not from 1.12.2 memory:
+- **Forges:** `ForgeBlock`/`ForgeBlockEntity`: fuel capacity 6000/12000; the advanced forge lights only by redstone and goes out when unpowered; bellows cap at 1.5x/2x the fuel temperature with 0.9 to neighbours.
+- **Bellows:** `BellowsBlock`/`BellowsBlockEntity`: placed facing away from the player; pumped by click or by landing on them; work through one solid block.
+- **Stone age:** `StoneAgeEvents` (1–3 sharp rocks; sticks 1 in 5, vines 1 in 3); `TinderboxItem` (dry rocks catch 1 in 10, flint and steel always); `FirepitBlock`/`FirepitBlockEntity` (sticks or timber).
+- **Research:** `ResearchBenchBlock`/`ResearchBenchBlockEntity`: a click counts less while the arm is still swinging; +10 percent per bookshelf within 8 blocks; artefact counts, skills and parent research; the lesser talisman is used up and the greater kept; free space above. The copper ingot is in `artefacts/smelt_bronze`.
+- **Anvil:** `AnvilBlock`/`AnvilBlockEntity`.
+- **Quenching:** `TroughBlock`/`TroughBlockEntity`, `TongsItem`, `HotItem`, `Quenching`, the `hardcoreQuench` default (true). A trough with tongs costs 1 water unit and no durability; a source block costs 25 and is used up; a cauldron costs 10; bare hands cost 50 or more.
+- **Bloomery:** `BloomeryBlock`/`BloomeryBlockEntity`: exact carbon; `canSeeSky`; 15 s per ore; a hammer chance of efficiency in 10; nothing solid above.
+- **Crucible:** `CrucibleBlock`/`CrucibleBlockEntity`: forge temperature, lava 50, fire 10; the bronze ratio 2:1; the mould with `hardcoreIngots` (default true); fireclay walled in firebrick.
+- **Blast furnace:** `BlastFurnaceBlock`/`BlastFurnaceBlockEntity`: the heater and chamber checks; `MAX_PROGRESS` 1200 ticks; fuels and carbon from the data maps; fire bursts into empty sides; smoke over the maximum may explode.
+
+**Tooling added.**
+- Schematic blocks can carry block entity data (the trough's water and wood).
+- Preflight check P resolves blocks registered through helper methods and knows horizontal `facing`.
+- A wrong property value is reported; tested with `facing=up` on the bellows.
