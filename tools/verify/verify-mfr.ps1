@@ -38,7 +38,15 @@
                refuses to light, one covered while burning goes out.
     R-forge-*  (R7, -ExtraForgeVersions 47.1.32,47.4.32,...) the release jar on further Forge 47 dedicated servers
                (port 25615); a version below the floor of forge_version_range must be refused.
-  Later milestones add integrations (V5).
+    V5-*       (R8, with -AcceptMinecraftEula) the release jar with the supported optional mods as players install them
+               (Farmer's Delight, Legendary Survival Overhaul, Better Combat with its libraries, JEI; versions from the
+               dev_* entries of gradle.properties), each alone and all together, one server at a time on port 25616:
+               starts without errors, lists exactly those mods, and the harness finds MineFantasy's data inside each
+               mod (knife tags and actions, LSO's loaded files, Better Combat's weapon attributes).
+    F-version  (R9, -CandidateJar <validated candidate jar>) every entry of the release jar equals the candidate's; the
+               version-carrying text entries differ by the version string only.
+    J-jei      (R8) in the client's singleplayer world JEI shows every MineFantasy category with as many recipes as the
+               game loaded for it (heating and forge fuels: the smithing data), each with its stations.
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 [-JavaHome <JDK 17>] [-KeepClone]
@@ -51,7 +59,9 @@ param(
   [string] $ForgeVersion = '47.3.0',
   # R7 (D-R4-04/D-R4-11): further Forge 47 versions to start the release jar on (server A setup without the client).
   # A version below the floor of forge_version_range must be refused by Forge's dependency check instead.
-  [string[]] $ExtraForgeVersions = @()
+  [string[]] $ExtraForgeVersions = @(),
+  # R9 (F-version): the validated candidate jar; the release jar built here may differ from it only in version strings
+  [string] $CandidateJar = ''
 )
 $ErrorActionPreference = 'Stop'
 # "-ExtraForgeVersions 47.1.32,47.4.32" arrives as one string through powershell -File: split it
@@ -271,6 +281,12 @@ function Invoke-Multiplayer($relJar) {
     if ($bloomPass.Count -gt 0 -and $bloomFail.Count -eq 0) { Add-Result 'R-bloomery' 'PASS' ($bloomPass[0] -replace '^.*PASS bloomery-sky ', '') }
     elseif ($bloomFail.Count -gt 0) { Add-Result 'R-bloomery' 'FAIL' "$($bloomFail.Count) problem(s), first: $($bloomFail[0] -replace '^.*FAIL bloomery-sky: ', '') (server-a\harness-results.txt)" }
     else { Add-Result 'R-bloomery' 'FAIL' 'server A did not report bloomery-sky (server-a\harness-results.txt)' }
+    # R8: JEI in the client's singleplayer world shows every MineFantasy recipe the game loaded (also counted in V10)
+    $jeiPass = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS jei-recipes ' })
+    $jeiFail = @($lines | Where-Object { $_ -match '\[mfr-net\] FAIL jei-recipes' })
+    if ($jeiPass.Count -gt 0 -and $jeiFail.Count -eq 0) { Add-Result 'J-jei' 'PASS' ($jeiPass[0] -replace '^.*PASS jei-recipes ', '') }
+    elseif ($jeiFail.Count -gt 0) { Add-Result 'J-jei' 'FAIL' "$($jeiFail.Count) problem(s), first: $($jeiFail[0] -replace '^.*FAIL jei-recipes: ', '') (V10-results.txt)" }
+    else { Add-Result 'J-jei' 'FAIL' 'the client did not report jei-recipes (V10-results.txt)' }
   } finally {
     $env:JAVA_HOME = $oldJavaHome
   }
@@ -351,6 +367,145 @@ function Invoke-ForgeRange($relJar) {
   } finally {
     $env:JAVA_HOME = $oldJavaHome
   }
+}
+
+# V5 (R8): the release jar with the supported optional mods, as players install them (production jars fetched by
+# `gradlew fetchOptionalMods` from the dev_* versions in gradle.properties), each alone and all together, one dedicated
+# server at a time on port 25616. Each must start without loading errors, exceptions or MineFantasy error lines, list
+# exactly the expected optional mods, and pass the harness's compat-* checks (HarnessCompat).
+function Invoke-OptionalMods($relJar) {
+  $java = Join-Path $JavaHome 'bin\java.exe'
+  $harnessJar = Get-ChildItem (Join-Path $clone 'build\harness') -Filter '*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+  $mcForge = "1.20.1-$ForgeVersion"
+  $cache = Join-Path $repo "verification\cache\forge-$mcForge-server"
+  $argsFile = "libraries\net\minecraftforge\forge\$mcForge\win_args.txt"
+  # versions.txt: "<group>:<name>:<version> <file>" per fetched jar
+  $fetched = @{}
+  $optDir = Join-Path $clone 'build\optional-mods'
+  if (Test-Path (Join-Path $optDir 'versions.txt')) {
+    foreach ($line in @(Get-Content (Join-Path $optDir 'versions.txt'))) {
+      if ($line -match '^[^:]+:([^:]+):(\S+) (.+)$') { $fetched[$Matches[1]] = @{ Version = $Matches[2]; File = (Join-Path $optDir $Matches[3].Trim()) } }
+    }
+  }
+  $jeiName = "jei-1.20.1-forge"
+  $sets = [ordered]@{
+    'farmersdelight' = @{ Jars = @('farmers-delight'); Mods = @('farmersdelight') }
+    'lso'            = @{ Jars = @('legendary-survival-overhaul'); Mods = @('legendarysurvivaloverhaul') }
+    'bettercombat'   = @{ Jars = @('better-combat', 'playeranimator', 'cloth-config'); Mods = @('bettercombat') }
+    'jei'            = @{ Jars = @($jeiName); Mods = @('jei') }
+    'all'            = @{ Jars = @('farmers-delight', 'legendary-survival-overhaul', 'better-combat', 'playeranimator', 'cloth-config', $jeiName); Mods = @('farmersdelight', 'legendarysurvivaloverhaul', 'bettercombat', 'jei') }
+  }
+  $optionalIds = @('jei', 'farmersdelight', 'legendarysurvivaloverhaul', 'bettercombat')
+  foreach ($k in $fetched.Keys) { $facts["optional mod $k"] = $fetched[$k].Version }
+  $env:JAVA_HOME = $JavaHome
+  try {
+    foreach ($name in $sets.Keys) {
+      $id = "V5-$name"
+      $set = $sets[$name]
+      $missing = @($set.Jars | Where-Object { -not $fetched.ContainsKey($_) -or -not (Test-Path $fetched[$_].File) })
+      if ($missing.Count -gt 0) { Add-Result $id 'FAIL' "not fetched: $($missing -join ', ') (P-unbundled-build.log, fetchOptionalMods)"; continue }
+      if (-not $harnessJar -or -not (Test-Path (Join-Path $cache $argsFile))) { Add-Result $id 'FAIL' 'no harness jar or Forge server install (see V3)'; continue }
+      if (-not (Test-PortFree 25616)) { Add-Result $id 'FAIL' 'port 25616 in use'; continue }
+      $dir = Join-Path $out "server-v5-$name"
+      New-Item -ItemType Directory -Force -Path (Join-Path $dir 'mods') | Out-Null
+      New-Item -ItemType Junction -Path (Join-Path $dir 'libraries') -Target (Join-Path $cache 'libraries') | Out-Null
+      Copy-Item $relJar.FullName (Join-Path $dir 'mods')
+      Copy-Item $harnessJar.FullName (Join-Path $dir 'mods')
+      foreach ($j in $set.Jars) { Copy-Item $fetched[$j].File (Join-Path $dir 'mods') }
+      Write-Utf8 (Join-Path $dir 'eula.txt') "eula=true`n"
+      Write-Utf8 (Join-Path $dir 'server.properties') ("server-port=25616`nonline-mode=false`nenforce-secure-profile=false`nlevel-name=world`n" +
+        "spawn-protection=0`nview-distance=4`nsimulation-distance=4`ndifficulty=peaceful`nspawn-monsters=false`nmax-players=2`n" +
+        "motd=MFR verification V5 $name`nsync-chunk-writes=false`n")
+      $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=v5-$name `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
+      Write-Log "starting the release jar with $($set.Jars -join ', ')"
+      $proc = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
+        -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+      $script:spawned.Add($proc)
+      $log = Join-Path $dir 'logs\latest.log'
+      $results5 = Join-Path $dir 'harness-results.txt'
+      $deadline = (Get-Date).AddMinutes(6); $ready = $false
+      while ((Get-Date) -lt $deadline -and -not $proc.HasExited) {
+        Start-Sleep -Seconds 3
+        if ((Test-Path $log) -and (Select-String -Path $log -Pattern 'Done \(' -Quiet)) { $ready = $true; break }
+      }
+      if ($ready) {
+        # the compat checks run 40 ticks after start; give them up to a minute, then let the server tick a little
+        $until = (Get-Date).AddSeconds(60)
+        while ((Get-Date) -lt $until -and -not ((Test-Path $results5) -and (Select-String -Path $results5 -Pattern 'compat-bettercombat' -Quiet))) { Start-Sleep -Seconds 2 }
+        Start-Sleep -Seconds 10
+      }
+      Stop-Tree $proc
+      Start-Sleep -Seconds 3
+      $why = @()
+      if (-not $ready) { $why += "the server did not start (server-v5-$name\logs, stdout.log)" }
+      else {
+        if (Select-String -Path $log -Pattern 'Missing or unsupported mandatory dependencies|ModLoadingException|Failed to load' -Quiet) { $why += 'mod loading errors in latest.log' }
+        $ex = Get-LogExceptions $log
+        if ($ex.Unexpected.Count -gt 0) { $why += "$($ex.Unexpected.Count) server exception(s), first: $($ex.Unexpected[0])" }
+        $errs = @(Select-String -Path $log -Pattern '/ERROR\].*minefantasyreforged|Failed to parse .*minefantasyreforged' -ErrorAction SilentlyContinue)
+        if ($errs.Count -gt 0) { $why += "$($errs.Count) error line(s) about MineFantasy, first: $($errs[0].Line.Trim())" }
+        $res = @(Get-Content $results5 -ErrorAction SilentlyContinue)
+        $mods = Get-ModLines $results5
+        if ("$($mods['minefantasyreforged'])" -in @('', 'absent')) { $why += 'MineFantasy not in the mod list' }
+        foreach ($m in $optionalIds) {
+          $line = @($res | Where-Object { $_ -match "\[mfr-compat\] server \S+ $m installed=(true|false)" }) | Select-Object -First 1
+          $installed = $line -and ($line -match 'installed=true')
+          if (-not $line) { $why += "no [mfr-compat] line for $m" }
+          elseif ($installed -ne ($set.Mods -contains $m)) { $why += "$m installed=$installed, expected $($set.Mods -contains $m)" }
+        }
+        $fails = @($res | Where-Object { $_ -match '\[mfr-net\] FAIL ' })
+        foreach ($f in $fails) { $why += ($f -replace '^.*\[mfr-net\] FAIL ', '') }
+        foreach ($c in 'compat-farmersdelight', 'compat-lso', 'compat-bettercombat') {
+          if (-not @($res | Where-Object { $_ -match "\[mfr-net\] PASS $c " }).Count -and -not @($fails | Where-Object { $_ -match " $c`:" }).Count) { $why += "no $c result" }
+        }
+        foreach ($p in @($res | Where-Object { $_ -match '\[mfr-net\] PASS compat-' })) { $facts["V5 $name $($p -replace '^.*PASS (compat-\S+).*$', '$1')"] = ($p -replace '^.*PASS compat-\S+ ', '') }
+      }
+      $label = ($set.Jars | ForEach-Object { "$_ $($fetched[$_].Version)" }) -join ', '
+      if ($why.Count -gt 0) { Add-Result $id 'FAIL' ((($why | Select-Object -First 4) -join '; ') + " (server-v5-$name)") }
+      else { Add-Result $id 'PASS' "release jar + $label`: started, integration checks passed, no errors" }
+    }
+  } finally {
+    $env:JAVA_HOME = $oldJavaHome
+  }
+}
+
+# R9 F-version: every entry of the release jar equals the candidate's, except that the text entries carrying the
+# version (META-INF/mods.toml, META-INF/MANIFEST.MF, pack.mcmeta) may differ by the version string only
+function Compare-WithCandidate([string] $candidatePath, [string] $finalPath) {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $read = {
+    param($path)
+    $map = @{}
+    $z = [IO.Compression.ZipFile]::OpenRead($path)
+    try {
+      foreach ($e in $z.Entries) {
+        if ($e.FullName.EndsWith('/')) { continue }
+        $ms = New-Object IO.MemoryStream
+        $st = $e.Open(); try { $st.CopyTo($ms) } finally { $st.Dispose() }
+        $map[$e.FullName] = $ms.ToArray()
+      }
+    } finally { $z.Dispose() }
+    return $map
+  }
+  $cand = & $read $candidatePath
+  $fin = & $read $finalPath
+  $utf8 = New-Object System.Text.UTF8Encoding($false)
+  $verOf = { param($bytes) $t = $utf8.GetString($bytes); if ($t -match '(?m)^\s*version\s*=\s*"([^"$]+)"') { $Matches[1] } else { '' } }
+  $vc = & $verOf $cand['META-INF/mods.toml']
+  $vf = & $verOf $fin['META-INF/mods.toml']
+  $diff = New-Object System.Collections.Generic.List[string]
+  if (-not $vc -or -not $vf) { $diff.Add('no version in a mods.toml') }
+  foreach ($name in $cand.Keys) { if (-not $fin.ContainsKey($name)) { $diff.Add("only in the candidate: $name") } }
+  foreach ($name in $fin.Keys) {
+    if (-not $cand.ContainsKey($name)) { $diff.Add("only in the release: $name"); continue }
+    $a = $cand[$name]; $b = $fin[$name]
+    if ($name -in @('META-INF/mods.toml', 'META-INF/MANIFEST.MF', 'pack.mcmeta')) {
+      if ($vc -and $utf8.GetString($a).Replace($vc, $vf) -ne $utf8.GetString($b)) { $diff.Add("$name differs beyond the version") }
+    } elseif ([Convert]::ToBase64String($a) -ne [Convert]::ToBase64String($b)) { $diff.Add("$name differs") }
+  }
+  $facts['F-version candidate'] = "$(Split-Path $candidatePath -Leaf) ($vc) sha256 $((Get-FileHash -Algorithm SHA256 $candidatePath).Hash.ToLowerInvariant())"
+  if ($diff.Count -gt 0) { Add-Result 'F-version' 'FAIL' "$($diff.Count) difference(s), first: $(($diff | Select-Object -First 3) -join '; ')" }
+  else { Add-Result 'F-version' 'PASS' "$($fin.Count) entries; only the version differs from the candidate ($vc -> $vf)" }
 }
 
 # [mfr-mods] lines of a server's harness results: "server <id> <mod> <version> <file>" or "server <id> <mod> absent"
@@ -572,6 +727,11 @@ try {
     $facts['release jar sha256'] = $actual
   }
   Add-Result 'R-release' $(if ($ok) { 'PASS' } else { 'FAIL' }) "build/release: $($files -join ', ')"
+  if ($CandidateJar) {
+    if (-not $ok) { Add-Result 'F-version' 'FAIL' 'no release jar from V1' }
+    elseif (-not (Test-Path $CandidateJar)) { Add-Result 'F-version' 'FAIL' "candidate jar not found: $CandidateJar" }
+    else { Compare-WithCandidate (Resolve-Path $CandidateJar).Path (Join-Path $rel $jar[0]) }
+  }
 
   # ------------------------------------------------------------ R-repro
   if ($ok) {
@@ -607,8 +767,8 @@ try {
   # Built after the release files were copied out (build/release is not touched). Also fetches Create 6.0.8 into
   # build/ponder-libs for P-coexist.
   $env:JAVA_HOME = $JavaHome
-  Write-Log 'building the jar without Ponder (-Pbundle_ponder=false) and fetching Create for the coexistence server'
-  $rc = Invoke-Logged 'cmd.exe' '/c gradlew.bat --no-daemon --console=plain -Pbundle_ponder=false jar verifyReleaseJar fetchPonderLibs' $clone 'P-unbundled-build.log'
+  Write-Log 'building the jar without Ponder (-Pbundle_ponder=false) and fetching Create and the optional mods for their servers'
+  $rc = Invoke-Logged 'cmd.exe' '/c gradlew.bat --no-daemon --console=plain -Pbundle_ponder=false jar verifyReleaseJar fetchPonderLibs fetchOptionalMods' $clone 'P-unbundled-build.log'
   $env:JAVA_HOME = $oldJavaHome
   $unbundledLine = @(Select-String -Path (Join-Path $out 'P-unbundled-build.log') -Pattern '\[mfr\] verifyReleaseJar: OK \(.*without bundled libraries\)' | Select-Object -First 1)
   $unbundledJar = $null
@@ -639,6 +799,14 @@ try {
     foreach ($id in $ponderIds) { Add-Result $id 'SKIP' 'no release jar from V1' }
   } else {
     Invoke-PonderRuntime $relJar $unbundledJar $createJar
+  }
+  $v5Ids = 'V5-farmersdelight', 'V5-lso', 'V5-bettercombat', 'V5-jei', 'V5-all'
+  if (-not $AcceptMinecraftEula) {
+    foreach ($id in $v5Ids) { Add-Result $id 'SKIP' 'run with -AcceptMinecraftEula to include the optional-mod servers' }
+  } elseif (-not $relJar) {
+    foreach ($id in $v5Ids) { Add-Result $id 'SKIP' 'no release jar from V1' }
+  } else {
+    Invoke-OptionalMods $relJar
   }
   if ($ExtraForgeVersions.Count -gt 0) {
     if (-not $AcceptMinecraftEula) { foreach ($fv in $ExtraForgeVersions) { Add-Result "R-forge-$fv" 'SKIP' 'run with -AcceptMinecraftEula' } }

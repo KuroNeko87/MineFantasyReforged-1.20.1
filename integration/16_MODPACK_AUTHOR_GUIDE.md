@@ -47,7 +47,9 @@ Not supported (06). It loads and doesn't crash; MineFantasy ships no data for it
 
 ## Ponder
 
-Not supported yet (08; milestone RP). Nothing to configure.
+Built in (08): Ponder and Flywheel come inside MineFantasy's jar, so there is nothing to install. Client config
+`[compat] ponder` (on) shows or hides MineFantasy's scenes; nothing else changes. A pack that already contains Create
+or another Ponder mod needs nothing extra: Forge loads one Ponder and one Flywheel that every mod accepts.
 
 ## Scripting (KubeJS, CraftTweaker)
 

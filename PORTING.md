@@ -4,11 +4,13 @@ Unofficial port of [MineFantasy Reforged](https://github.com/TeamMFR/MineFantasy
 Minecraft 1.20.1 / Forge 47. GPL-3.0, same as the original. Original authors: AnonymousProductions (MineFantasy 2),
 TeamMFR (Reforged). Mod id stays `minefantasyreforged`, Java package stays `minefantasy.mfr`.
 
-Same workflow as the Metallurgy port: each milestone ships as `MFR-1.20.1-M<n>.zip` plus a status entry below.
+This file records every porting decision and difference from 1.12.2. The milestone entries further down are a
+chronological log: a "Not yet" in an early milestone is often done in a later one (search for the feature). What is
+still missing is listed in `integration/18_KNOWN_LIMITATIONS.md` and `docs/ISSUE_REGISTER.md`; the release work after
+R1 is recorded in `docs/` (status, decisions, issues, tests and audits).
 
 ## Build / run
-- Java 17 JDK. `gradle.properties` points `org.gradle.java.home` at the JDK bundled in the Metallurgy folder; change it
-  if you move things around.
+- JDK 17 in `JAVA_HOME` (Gradle detects or downloads no other JDK). See [CONTRIBUTING.md](CONTRIBUTING.md).
 - `gradlew runClient` starts a dev client; `gradlew build` puts the jar in `build/libs/`.
 
 ## Assets

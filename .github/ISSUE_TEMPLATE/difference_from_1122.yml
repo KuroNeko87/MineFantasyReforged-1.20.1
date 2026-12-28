@@ -1,0 +1,26 @@
+name: Difference from 1.12.2
+description: Something works differently from MineFantasy Reforged 1.12.2 (0.3.9).
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Many differences are deliberate: please check [PORTING.md](https://github.com/KuroNeko87/MineFantasyReforged-1.20.1/blob/main/PORTING.md) first.
+  - type: input
+    id: version
+    attributes:
+      label: MineFantasy Reforged 1.20.1 version
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: How it worked in 1.12.2
+      description: If you can, link the 1.12.2 source or describe how to see it in game.
+    validations:
+      required: true
+  - type: textarea
+    id: port
+    attributes:
+      label: How it works in the 1.20.1 port
+    validations:
+      required: true

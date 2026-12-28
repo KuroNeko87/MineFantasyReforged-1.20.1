@@ -80,6 +80,9 @@ zip and both checksum files. Publishing them needs the maintainer's approval.
 - Run 20261228-121008 (commit 5d24fd8b07, harness fix only): every check passed, V10 48 checks with no server exceptions, `R-bloomery` passed, R-repro byte-identical. The Forge-range checks were not repeated: the fix touches only server A's probe, which they do not run.
 - Manual client check (CS-install, 2026-12-28): clean Forge 47.3.0 instance with only the candidate jar; new world, research book, stone forge lit, its Ponder scene, rejoin: all passed.
 
+Correction (R8, 2026-12-28): the release checklist's line "every mandatory acceptance criterion of R0 met" was ticked
+at closure in error. Criteria 4 and 5 (optional mods) were not yet verified; R8 adds those checks (R8-01, D-R8-01).
+
 SHA-256 of the candidate files (run 20261228-121008):
 ```
 1b037d4c5d18d9d229890ed803e0790b7d9b7aef31767772f3299106fdc886be  minefantasyreforged-1.20.1-1.0.0-rc.1.jar

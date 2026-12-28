@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.20.1-1.0.0-rc.1 (Minecraft 1.20.1, Forge 47.1.32+)
+## 1.20.1-1.0.0 (Minecraft 1.20.1, Forge 47.1.32+)
 
-First release candidate. Versions now carry the Minecraft version (`1.20.1-1.0.0-rc.1`); the jar is named
-`minefantasyreforged-1.20.1-1.0.0-rc.1.jar`. **Back up your worlds.**
+First stable release of the port. It is the verified release candidate `1.20.1-1.0.0-rc.1` (not published) with only
+its version changed. Versions now carry the Minecraft version; the jar is named `minefantasyreforged-1.20.1-1.0.0.jar`.
+**Back up your worlds.**
 
 ### Fixed
 - Skill XP follows 1.12.2 again: at most one level per grant, the rest stays in the bar (also below zero), and

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/KuroNeko87/MineFantasyReforged-1.20.1/security/advisories/new
+    about: Please report security problems privately (SECURITY.md).
+  - name: The original MineFantasy Reforged for Minecraft 1.12.2
+    url: https://github.com/TeamMFR/MineFantasyReforged
+    about: Problems with the 1.12.2 mod itself belong there. Problems with this 1.20.1 port belong here.

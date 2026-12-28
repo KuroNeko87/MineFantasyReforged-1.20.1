@@ -7,11 +7,13 @@ stamina, dragons and minotaurs.
 
 **This port is not made, endorsed or supported by TeamMFR.** Please report problems with it here, not to TeamMFR.
 
-Status: release candidate `1.20.1-1.0.0-rc.1`, for testing before the first stable release. Back up your worlds.
+Status: `1.20.1-1.0.0`, the first stable release of the port. Back up your worlds before adding it to an existing one.
 
 ## Installation
 - Minecraft 1.20.1, Forge 47.1.32 or newer (built with 47.3.0; tested on 47.1.32, 47.3.0 and 47.4.32), Java 17.
-- Put the MineFantasy Reforged jar into the `mods` folder of the client **and** of the server.
+- Download the jar from the [Releases](https://github.com/KuroNeko87/MineFantasyReforged-1.20.1/releases) page and put
+  it into the `mods` folder of the client **and** of the server. Each release includes `SHA256SUMS` and `SHA512SUMS`
+  files to check the download.
 - No other mod is required. Ponder and its library Flywheel, which show the in-game scenes, come inside the jar.
 
 ## Optional integrations
@@ -26,10 +28,17 @@ Each one activates only when its mod is installed; details and limitations are i
 | Epic Fight | **not supported** (what happens if it is installed: [integration/06](integration/06_EPIC_FIGHT_INTEGRATION.md)) |
 | Ponder | built in: 23 animated scenes for MineFantasy's stations and processes. Hold W over an item to watch them. Ponder comes inside MineFantasy's jar, so nothing extra is needed, and it works next to Create and other Ponder mods. Client setting `[compat] ponder` ([integration/08](integration/08_PONDER_INTEGRATION.md)) |
 
+Known limitations of the port and its integrations: [integration/18](integration/18_KNOWN_LIMITATIONS.md).
+
 ## Datapacks
 Recipes, smithing data, armour weights, crafting tools, damage types and materials can all be added, changed or
 disabled with datapacks: [docs/DATAPACKS.md](docs/DATAPACKS.md). Each release includes an example datapack
 (`...-example-datapack.zip`), which is not active unless you install it.
+
+## Reporting problems
+Please report problems with this port in this repository's [issues](https://github.com/KuroNeko87/MineFantasyReforged-1.20.1/issues),
+not to TeamMFR. How to report and how to build and test: [CONTRIBUTING.md](CONTRIBUTING.md); security problems:
+[SECURITY.md](SECURITY.md).
 
 ## Credits
 - MineFantasy and MineFantasy 2 by AnonymousProductions.

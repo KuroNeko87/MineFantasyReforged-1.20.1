@@ -88,6 +88,8 @@ public final class ClientHarness {
 	private static final Deque<Step> STEPS = new ArrayDeque<>();
 	private static Step current;
 	private static int ticksInStep;
+	/** JEI runtimes handed out before the singleplayer world was created (J-jei waits for a newer one) */
+	private static int jeiGenerationAtCreate;
 	private static int totalTicks;
 	private static boolean built;
 	private static boolean finished;
@@ -279,6 +281,7 @@ public final class ClientHarness {
 
 		// ---- singleplayer: the client's own definitions again, nothing left from either server
 		add("sp-create", 20, () -> {
+			jeiGenerationAtCreate = net.minecraftforge.fml.ModList.get().isLoaded("jei") ? HarnessJei.generation() : 0;
 			if (mc().screen == null || mc().level != null)
 				mc().setScreen(new TitleScreen());
 			String name = "mfr_harness_sp_" + System.currentTimeMillis();
@@ -312,6 +315,25 @@ public final class ClientHarness {
 			}
 			StringBuilder summary = new StringBuilder();
 			HarnessLog.check("ponder-scenes", HarnessPonder.check(summary), summary.toString());
+			return true;
+		});
+		// R8 (J-jei): JEI shows every MineFantasy recipe of this world. Waits for the JEI runtime of this world (one
+		// handed out after the world was created) and for the counts to settle, at most 60 seconds, then checks
+		add("jei-recipes", 20 * 60 + 5, () -> {
+			if (!net.minecraftforge.fml.ModList.get().isLoaded("jei"))
+			{
+				HarnessLog.check("jei-recipes", List.of("JEI is not loaded on the development client"), "");
+				return true;
+			}
+			if (ticksInStep < 20 * 60 && !(HarnessJei.ready() && HarnessJei.generation() > jeiGenerationAtCreate && HarnessJei.settled()))
+				return false;
+			StringBuilder summary = new StringBuilder();
+			List<String> problems = new ArrayList<>();
+			if (HarnessJei.generation() <= jeiGenerationAtCreate)
+				problems.add("JEI did not start for the singleplayer world within 60 seconds");
+			else
+				problems.addAll(HarnessJei.check(summary));
+			HarnessLog.check("jei-recipes", problems, summary.toString());
 			return true;
 		});
 		add("sp-leave", 20 * 30, () -> {

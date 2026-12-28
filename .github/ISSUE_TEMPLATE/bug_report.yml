@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in the 1.20.1 port does not work, crashes or looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please check [the known limitations](https://github.com/KuroNeko87/MineFantasyReforged-1.20.1/blob/main/integration/18_KNOWN_LIMITATIONS.md) first.
+  - type: input
+    id: version
+    attributes:
+      label: MineFantasy Reforged version
+      description: The jar name, for example minefantasyreforged-1.20.1-1.0.0.jar
+    validations:
+      required: true
+  - type: input
+    id: forge
+    attributes:
+      label: Forge version
+      placeholder: "47.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Dedicated server
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: The other mods installed (or the modpack and its version). "None" if MineFantasy is the only one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened
+      description: What you did, what happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: A link to `logs/latest.log` and any crash report (for example on a paste site), or attach the files.

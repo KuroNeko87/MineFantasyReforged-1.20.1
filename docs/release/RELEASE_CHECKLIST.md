@@ -19,7 +19,8 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 - [ ] Afterwards: the read-only audit of the published repository reports 0 findings.
 
 ## Candidate 1.20.1-1.0.0-rc.1 (R7)
-- [x] Every mandatory acceptance criterion of R0 met (or the candidate is not built).
+- [ ] Every mandatory acceptance criterion of R0 met (or the candidate is not built). *Withdrawn in R8: criteria 4
+      and 5 (optional mods on a release-jar server, integration checks) were not verified (R8-01).*
 - [x] Ponder (RP, closed D-RP-03): every scene in `integration/15_PONDER_COVERAGE_MATRIX.md` present or its exclusion documented;
       compatibility configurations PC-1…12 pass on the production jar; the jar embeds exactly Ponder and Flywheel
       through Jar-in-Jar (verified ranges, no development libraries, no duplicates, no shaded classes), with their
@@ -38,10 +39,11 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
       smelts; one with a block above it refuses to light, and goes out when the sky is covered while it burns
       (the GameTest world gives its test positions no sky light, D-R4-21).
 - [x] Release notes (draft: `docs/release/RELEASE_NOTES.md`; public docs reviewed again in R8), known limitations, installation, integration and datapack documentation current.
-- [ ] Further candidates: increment N (`rc.2`, …) for any change after a candidate.
+- [x] Further candidates: none; rc.1 is the last candidate (D-R8-05).
 
 ## Final 1.20.1-1.0.0 (R9, needs approval)
-- [ ] `mod_version=1.20.1-1.0.0`; F-version: only version strings differ from the last candidate.
+- [x] `mod_version=1.20.1-1.0.0` (D-R8-05).
+- [ ] F-version: only version strings differ from the last candidate (consolidated run, `-CandidateJar`).
 - [ ] `build/release`: jar, sources jar, SHA256SUMS, SHA512SUMS; archived with the run.
 - [ ] Privacy audit of the repository: 0 findings.
 - [ ] **KuroNeko87**: push `main`; tag `v1.20.1-1.0.0`; GitHub release with the jar, sources jar, both checksum files

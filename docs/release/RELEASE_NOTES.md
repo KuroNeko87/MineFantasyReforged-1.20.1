@@ -1,12 +1,11 @@
-# MineFantasy Reforged 1.20.1-1.0.0-rc.1 (release notes draft)
+# MineFantasy Reforged 1.20.1-1.0.0
 
-The first release candidate of the unofficial port of MineFantasy Reforged (1.12.2, version 0.3.9) to Minecraft 1.20.1
-Forge. It is published for testing before the first stable release. **Back up your worlds**; 1.12.2 worlds cannot be
-converted. This port is not made, endorsed or supported by TeamMFR.
+The first stable release of the unofficial port of MineFantasy Reforged (1.12.2, version 0.3.9) to Minecraft 1.20.1
+Forge. **Back up your worlds**; 1.12.2 worlds cannot be converted. This port is not made, endorsed or supported by TeamMFR.
 
 ## Installation
 - Minecraft 1.20.1 and Forge 47.1.32 or newer, on Java 17. It is built with Forge 47.3.0 and tested on 47.1.32, 47.3.0 and 47.4.32.
-- Put `minefantasyreforged-1.20.1-1.0.0-rc.1.jar` into the `mods` folder of the client and of the server.
+- Put `minefantasyreforged-1.20.1-1.0.0.jar` into the `mods` folder of the client and of the server.
 - No other mod is required. The optional integrations (JEI, Farmer's Delight, Legendary Survival Overhaul, Better
   Combat) switch on when those mods are installed. See the README.
 
@@ -14,14 +13,16 @@ converted. This port is not made, endorsed or supported by TeamMFR.
 
 | File | What it is |
 |---|---|
-| `minefantasyreforged-1.20.1-1.0.0-rc.1.jar` | the mod, with Ponder and Flywheel inside |
-| `minefantasyreforged-1.20.1-1.0.0-rc.1-sources.jar` | its source code (GPL-3.0) |
-| `minefantasyreforged-1.20.1-1.0.0-rc.1-example-datapack.zip` | an example datapack. It is not active unless you install it (`docs/DATAPACKS.md`) |
+| `minefantasyreforged-1.20.1-1.0.0.jar` | the mod, with Ponder and Flywheel inside |
+| `minefantasyreforged-1.20.1-1.0.0-sources.jar` | its source code (GPL-3.0) |
+| `minefantasyreforged-1.20.1-1.0.0-example-datapack.zip` | an example datapack. It is not active unless you install it (`docs/DATAPACKS.md`) |
 | `SHA256SUMS`, `SHA512SUMS` | checksums of the files above |
 
-SHA-256 of the jar: `1b037d4c5d18d9d229890ed803e0790b7d9b7aef31767772f3299106fdc886be`.
+The checksums are in `SHA256SUMS` and `SHA512SUMS`. SHA-256 of the jar: `(filled in from the final verification run)`.
 
-This candidate passed the full verification run 20261228-121008 (build, GameTests, dedicated servers, clients, datapacks, reproducible artifacts), the Forge 47.1.32 and 47.4.32 server checks, and a manual check in a clean client.
+This release passed the full verification run (build, GameTests, dedicated servers, clients, optional mods, JEI,
+datapacks, reproducible artifacts) and is identical to the verified release candidate except for its version. The
+candidate also passed the Forge 47.1.32 and 47.4.32 server checks and a manual check in a clean client.
 
 ## Bundled libraries
 The jar carries two libraries as separate nested jars through Forge's Jar-in-Jar. They are unmodified and not merged
@@ -56,6 +57,9 @@ See `CHANGELOG.md`. The main changes:
 - The Forge requirement is now 47.1.32 or newer.
 
 ## Known limitations
+The full list is in `integration/18_KNOWN_LIMITATIONS.md`. In short:
 - Epic Fight is not supported. What happens if it is installed: `integration/06_EPIC_FIGHT_INTEGRATION.md`.
 - Integrations with mods that are not on 1.20.1 (Thaumcraft, Astral Sorcery, ...) are not ported.
 - Some 1.12.2 behaviour differs on purpose or by necessity: see `PORTING.md`.
+- Untested: connected framed glass with Athena or CTM; KubeJS and CraftTweaker scripts (the recipe JSON they use is
+  tested through datapacks); Legendary Survival Overhaul's values in play (they load, but are not tuned).

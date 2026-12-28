@@ -479,6 +479,32 @@ dependencies {
     ponderInspect 'maven.modrinth:create:8amzvn9x'              // Create 6.0.8 for 1.20.1
     ponderInspect 'maven.modrinth:mekanism-ponders:y80nODh8'    // Mekanism: Ponders 1.0.4
 }
+// V5 (R8): the optional mods MineFantasy supports, as the production jars players install (the dev_* versions above),
+// into build/optional-mods for the release-jar servers of the verification script. Never part of a build or release.
+configurations {
+    optionalInspect { transitive = false }
+}
+dependencies {
+    ['farmersdelight': 'farmers-delight', 'lso': 'legendary-survival-overhaul', 'bettercombat': 'better-combat',
+     'playeranimator': 'playeranimator', 'clothconfig': 'cloth-config'].each { prop, slug ->
+        def ver = project.findProperty("dev_${prop}")
+        if (ver) {
+            optionalInspect "maven.modrinth:${slug}:${ver}"
+        }
+    }
+    optionalInspect "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+}
+tasks.register('fetchOptionalMods', Copy) {
+    description = 'V5 helper: copies the supported optional mods (production jars) to build/optional-mods.'
+    def inspect = configurations.optionalInspect
+    from inspect
+    into layout.buildDirectory.dir('optional-mods')
+    doLast {
+        def lines = inspect.resolvedConfiguration.resolvedArtifacts.collect { "${it.moduleVersion.id} ${it.file.name}" }
+        layout.buildDirectory.file('optional-mods/versions.txt').get().asFile.text = lines.sort().join('\n') + '\n'
+        logger.lifecycle("[mfr] fetchOptionalMods: ${lines.size()} jars in build/optional-mods")
+    }
+}
 tasks.register('fetchPonderLibs', Copy) {
     description = 'RP.1 helper: copies Ponder, Flywheel, Create and Mekanism: Ponders jars to build/ponder-libs.'
     def inspect = configurations.ponderInspect

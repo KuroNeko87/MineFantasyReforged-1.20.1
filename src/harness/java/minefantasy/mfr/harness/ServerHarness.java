@@ -58,6 +58,8 @@ public final class ServerHarness {
 		// R7: bloomery lighting under open sky and under cover, in the ordinary overworld (server A only)
 		if ("a".equals(SERVER_ID))
 			HarnessBloomery.start(event.getServer());
+		// R8 (V5): optional-mod integrations on every server (installed: their data inside the other mod; absent: off)
+		HarnessCompat.start(event.getServer(), SERVER_ID);
 	}
 
 	/** Highest priority: before the mod's own login handler sends the player data */

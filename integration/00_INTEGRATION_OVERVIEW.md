@@ -3,7 +3,8 @@
 Status: living document; updated every milestone
 
 MineFantasy Reforged integrates with four optional mods: JEI, Farmer's Delight, Legendary Survival Overhaul and Better
-Combat (Epic Fight dropped in I6, see 06; Ponder planned for milestone RP, see 08). **None of them is required**: MineFantasy runs on its own,
+Combat (Epic Fight dropped in I6, see 06). Ponder scenes are built in: Ponder and Flywheel come inside MineFantasy's jar
+(milestone RP, see 08). **None of the four is required**: MineFantasy runs on its own,
 client and dedicated server, with any subset installed. JEI in particular is compiled against as an API only and
 declared `mandatory=false` in `mods.toml`. (NEI never existed for 1.20.1; JEI is its successor.)
 
@@ -19,7 +20,7 @@ The plan, findings and approved decisions are in [`../docs/INTEGRATION_ROADMAP.m
 | I4 | Legendary Survival Overhaul | built; no crash reported after the version-range fix (user, 2026-12-02) |
 | I5 | Better Combat | built and tested (user, 2026-12-02) |
 | I6 | Epic Fight | dropped (2026-12-02): one combat mod, Better Combat; see 06 |
-| I7 | Ponder | approved: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07); milestone RP; not supported yet (see 08) |
+| I7 | Ponder | supported: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07); milestone RP closed 2026-12-28 (D-RP-03, see 08) |
 | M9 | Metallurgy 4: Reforged materials (data only) | built (M9a–M9c) |
 | I8 | Progression audit, matrices, final audit | done (2026-12-02), see 19; `tools/audit_integration.py` |
 
@@ -41,8 +42,11 @@ blockstate. D9 no extra survival temperature effect from carrying hot metal. D10
 ## Config
 
 Common `[compat]`: `farmersDelight`, `farmersDelightProgression` (off), `betterCombat`. (Legendary
-Survival Overhaul support is data only and has no switch.) Client `[compat]`: `jei`, `jeiHideLockedRecipes` (off), `jeiRecipeTransfer`. (The `ponder` switch was removed in R1:
-Ponder is not supported yet; RP adds its own switch.) All default on and only matter when that mod is installed. Changes need a restart.
+Survival Overhaul support is data only and has no switch.) Client `[compat]`: `jei`, `jeiHideLockedRecipes` (off), `jeiRecipeTransfer`, `ponder` (MineFantasy's scenes; Ponder
+comes with MineFantasy). All default on except where marked and only matter when that mod is installed. Changes need a restart.
+
+Release verification of the integrations (the release jar with each mod and with all of them, and JEI's recipe
+counts) is in `docs/TEST_MATRIX.md` (V5, J-jei).
 
 ## Git checkpoints (D7)
 

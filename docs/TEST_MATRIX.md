@@ -33,23 +33,23 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | R-release | `releaseArtifacts`: jar, sources jar, example datapack zip (R6), SHA256SUMS and SHA512SUMS | Athenaeum R-release | ✅ |
 | R-repro | two clean builds give identical SHA-256 sums (reproducible archives) | Athenaeum D-A59 | ✅ |
 | S-license | `licenseHeaderCheck`: every main source carries the attribution header | Athenaeum licence check | ✅ |
-| F-version | final jar differs from the last candidate only in version strings | Athenaeum F-version/F-diff | ⏳ R9 |
+| F-version | final jar differs from the last candidate only in version strings (`-CandidateJar`) | Athenaeum F-version/F-diff | ⏳ consolidated R8/R9 run (D-R8-05) |
 | F-publish | published jar downloaded again; checksum equals the validated artifact | D-R1-15 | ⏳ R9 |
 
 ### Runtime (device, verification script, R4 unless noted)
 | ID | Check | Reference | Status |
 |---|---|---|---|
-| V2 | GameTests (`src/gametest`, never in the jar) | Pyrotech 279 GameTests | ⏳ R4 |
-| V3 | the **release jar** on two Forge dedicated servers (installed from maven.minecraftforge.net into `verification\cache`, `-ForgeVersion` selectable for the Forge range), with the verification harness mod; start without mod-loading errors | Athenaeum V3 | ⏳ R4 (written; needs `-AcceptMinecraftEula`) |
-| V4 | development client reaches the title screen (harness check `client-start`); joining worlds is covered by V10 | Athenaeum V4 | ⏳ R4 (written) |
-| V5 | each optional mod alone and all together, server and client (JEI, Farmer's Delight, LSO, Better Combat + libraries; Epic Fight installed: no crash) | Athenaeum CS-optional | ⏳ R4 |
-| V10 | scripted client (`src/harness`, mod `mfr_testharness`, never released) against both release-jar servers, then a new singleplayer world: login/respawn/dimension syncs; thread probes for the 5 client-bound packets; `/reload` through `/datapack disable/enable` (forge fuel, armour weight); packet floods (off-hand removal with vanilla hand swaps, research, dodges) and a disconnect during one, checked by item counts, stamina, research and server-log exceptions; two server material sets (steel 7.25 / 3.5, bronze disabled on B) and the client's own set afterwards; since R5 (R4-10) client and server slots compared with item data, without a resend, after the flood, after single removals with a partly filled and a full inventory, and after reconnecting; every check required, every server exception unexpected; R5-01 with a real datapack: an override of a built-in armour weight from a different file id, a same-id replacement of the coal forge fuel, both gone after `/datapack disable` and back after enable, checked on client and server, plus the conflict diagnostic in server A's log; R6: the release's example datapack zip on server B, checked on server and client after joining and after `/reload` (a recipe per type, same-id recipe override and removal, the data maps, the material; client and server example recipes compared). Details: `audits/R4_NETWORK_AUDIT.md` §5 | Athenaeum V10 | ✅ 2026-12-27 (R5: 40 checks, run 20261227-203245) |
-| V11 | screenshots of every MineFantasy screen and the JEI categories | Athenaeum V11, Pyrotech J-jei | ⏳ R4 |
-| J-jei | JEI categories registered with expected recipe counts; locked-research display | Pyrotech J-jei | ⏳ R4 |
+| V2 | GameTests (`src/gametest`, never in the jar) | Pyrotech 279 GameTests | ✅ run 20261228-121008 (84 of 84 required) |
+| V3 | the **release jar** on two Forge dedicated servers (installed from maven.minecraftforge.net into `verification\cache`, `-ForgeVersion` selectable for the Forge range), with the verification harness mod; start without mod-loading errors | Athenaeum V3 | ✅ run 20261228-121008 |
+| V4 | development client reaches the title screen (harness check `client-start`); joining worlds is covered by V10 | Athenaeum V4 | ✅ run 20261228-121008 |
+| V5 | each optional mod alone and all together, server and client (JEI, Farmer's Delight, LSO, Better Combat + libraries; Epic Fight installed: no crash) | Athenaeum CS-optional | ⏳ R8 (`V5-*`: release jar with each optional mod and with all of them, `HarnessCompat`) |
+| V10 | scripted client (`src/harness`, mod `mfr_testharness`, never released) against both release-jar servers, then a new singleplayer world: login/respawn/dimension syncs; thread probes for the 5 client-bound packets; `/reload` through `/datapack disable/enable` (forge fuel, armour weight); packet floods (off-hand removal with vanilla hand swaps, research, dodges) and a disconnect during one, checked by item counts, stamina, research and server-log exceptions; two server material sets (steel 7.25 / 3.5, bronze disabled on B) and the client's own set afterwards; since R5 (R4-10) client and server slots compared with item data, without a resend, after the flood, after single removals with a partly filled and a full inventory, and after reconnecting; every check required, every server exception unexpected; R5-01 with a real datapack: an override of a built-in armour weight from a different file id, a same-id replacement of the coal forge fuel, both gone after `/datapack disable` and back after enable, checked on client and server, plus the conflict diagnostic in server A's log; R6: the release's example datapack zip on server B, checked on server and client after joining and after `/reload` (a recipe per type, same-id recipe override and removal, the data maps, the material; client and server example recipes compared). Details: `audits/R4_NETWORK_AUDIT.md` §5 | Athenaeum V10 | ✅ run 20261228-121008 (48 checks) |
+| V11 | screenshots of every MineFantasy screen and the JEI categories | Athenaeum V11, Pyrotech J-jei | not automated (R8-02): screens checked by hand during development, in the CS-install client check and the RP visual review |
+| J-jei | JEI categories registered with expected recipe counts; locked-research display | Pyrotech J-jei | ⏳ R8 (in the V10 client: every MineFantasy category shows every loaded recipe, `HarnessJei`) |
 | CS-install | production jar on a clean server from the official Forge installer (V3), and in a clean client instance (short manual check after the release-candidate run, `audits/R7_AUDIT.md` §4) | Athenaeum CS-install / production client check | ✅ R7 (V3 in run 20261228-121008; client check 2026-12-28) |
 | R-bloomery | server A, ordinary overworld: a bloomery under open sky lights and smelts, one with a block above refuses, one covered while burning goes out (`HarnessBloomery`) | RC item (D-R4-21) | ✅ run 20261228-121008 (RC-01 fixed) |
 | R-forge-* | the release jar on Forge 47.1.32 and 47.4.32 dedicated servers (starts, no errors, Ponder and Flywheel in range) and refused on 47.1.30 (`-ExtraForgeVersions`) | D-R4-04, D-R4-11 | ✅ run 20261228-095104 |
-| P-perf | tick-time baseline on a test world (optional, informational) | Athenaeum P-perf | ⏳ R4 (optional) |
+| P-perf | tick-time baseline on a test world (optional, informational) | Athenaeum P-perf | optional, not planned for 1.0.0 |
 
 ### GameTests by MineFantasy system (R4)
 `src/gametest`, run by `gradlew runGameTestServer` (V2). Expected values from the 1.12.2 source (D-R4-05). Since R5
@@ -168,10 +168,10 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 ### Claims (each documented claim backed by a check or labelled untested)
 | ID | Claim | Status |
 |---|---|---|
-| C-integrations | README and `integration/` statements for JEI, Farmer's Delight, LSO, Better Combat | ⏳ V5, J-jei |
-| C-ctm | connected framed glass with Athena or CTM (R1-01) | ⏳ R4 or labelled untested |
-| C-scripting | KubeJS/CraftTweaker through recipe JSON (R1-01) | ⏳ R6 or labelled untested |
-| C-ponder | until RP: Ponder not supported and nothing advertises it; after RP: every scene in the coverage matrix exists, the bundled libraries and their licences are documented | ✅ until RP (R1) |
+| C-integrations | README and `integration/` statements for JEI, Farmer's Delight, LSO, Better Combat | ⏳ R8 (V5, J-jei) |
+| C-ctm | connected framed glass with Athena or CTM (R1-01) | labelled untested (`integration/18`, R8) |
+| C-scripting | KubeJS/CraftTweaker through recipe JSON (R1-01) | labelled untested (`integration/18`, `integration/16`; the recipe JSON is tested through datapacks, R6) |
+| C-ponder | until RP: Ponder not supported and nothing advertises it; after RP: every scene in the coverage matrix exists, the bundled libraries and their licences are documented | ✅ RP: 23 scenes, bundled libraries and licences documented (D-RP-03) |
 
 ## Results log
 | Date | Milestone | Environment | Check | Result | Evidence |
@@ -191,3 +191,7 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 | 2026-12-27 | R5 consolidated (2) | maintainer's machine, verification 20261227-203245 (HEAD c74c603493) | every check passes (V10: 40 checks incl. all R5-01 real-datapack checks on client and server and the conflict diagnostic) except V2 1 required failure | **classified** (R5_AUDIT §7): test defect in `externalToolAtWorkstation` (recipe selection could pick a recipe whose research the test player could not hold); 81 of 82 GameTests passed; targeted GameTest rerun requested | `verification\\20261227-203245` |
 | 2026-12-27 | R5 GameTest rerun | maintainer's machine, `gradlew runGameTestServer` after the `externalToolAtWorkstation` fix (only test code changed since run 20261227-203245) | V2: all 82 required tests passed | **R5 closed**: every mandatory check passes across run 20261227-203245 (all checks but that test) and this rerun | console output |
 | 2026-12-27 | R6 checkpoint | maintainer's machine, verification 20261227-210916 (HEAD b8ec7e3b8c) | every check passes: V1, R-release (with the example datapack zip), R-repro, V2 84 of 84, V3, V4, V10 46 checks (example datapack from the release zip on server B, server and client, after joining and after `/reload`) | **R6 closed** (D-R6-02) | `verification\\20261227-210916` |
+| 2026-12-28 | RP checkpoint | maintainer's machine, verification 20261228-010800 | every check passes, with P-floor, P-unbundled, P-server-bundled, P-scenes (23 played), P-coexist (Create 6.0.8), P-server-noponder, P-client-noponder; S-inventory WARN (port.csv, committed after) | **pass**; visual review all OK | RP_AUDIT, RP_VISUAL_REVIEW |
+| 2026-12-28 | R7 candidate | maintainer's machine, verification 20261228-095104 (HEAD c70f1ad2df) | every check passes except R-bloomery and V10 (RC-01, harness defect); R-forge-47.1.30 refused, R-forge-47.1.32 and 47.4.32 clean | **fail, classified** (RC-01) | R7_AUDIT §5 |
+| 2026-12-28 | R7 candidate | maintainer's machine, verification 20261228-121008 (HEAD 5d24fd8b07) | every check passes (V10 48 checks, R-bloomery) | **pass** | R7_AUDIT §5 |
+| 2026-12-28 | R7 candidate | maintainer, clean Forge 47.3.0 client instance with only the rc.1 jar | CS-install client half: new world, research book, stone forge lit, its Ponder scene, rejoin | **pass** | R7_AUDIT §5 |
