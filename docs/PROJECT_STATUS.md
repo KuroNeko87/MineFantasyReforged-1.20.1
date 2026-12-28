@@ -1,6 +1,6 @@
 # Project status
 
-**Current state (2026-12-28): RP closed (D-RP-03): Ponder is supported, with 23 scenes, bundled through Jar-in-Jar. R7 prepared: version `1.20.1-1.0.0-rc.1`, Forge `[47.1.32,)` (D-R7-01), the release-candidate run requested.** All approved findings fixed
+**Current state (2026-12-28): RP closed (D-RP-03): Ponder is supported, with 23 scenes, bundled through Jar-in-Jar. R7 closed (D-R7-02): candidate `1.20.1-1.0.0-rc.1`, Forge `[47.1.32,)` (D-R7-01), verified in run 20261228-121008 and a manual client check; not published. Next: R8.** All approved findings fixed
 and verified; R4-07 and R4-08 documented as intentional differences; no expected failures remain
 (`audits/R5_AUDIT.md`). Datapack override policy: `DATAPACKS.md`.
 
@@ -14,7 +14,7 @@ and verified; R4-07 and R4-08 documented as intentional differences; no expected
 | R5 | approved remediation: R3-01…04, MFR-024, material sync (MFR-025), R4-01, R4-03 (disconnect check), R4-04, R4-09, R4-10, R5-01; Forge range at release | ✅ closed (D-R5-07; `audits/R5_AUDIT.md`) |
 | R6 | datapack support: tests for every recipe type, documentation, example datapack tested against the production jar | ✅ closed (D-R6-02; `audits/R6_AUDIT.md`) |
 | RP | Ponder: native integration, Ponder and Flywheel bundled through Jar-in-Jar (D-R2-07, plan approved D-R2-09); scenes per coverage matrix, checked against the post-R5 gameplay; compatibility PC-1…12; functional scene checks PF-1…7 | ✅ closed 2026-12-28 (D-RP-03): Jar-in-Jar build and release-jar checks; 23 scenes; automated checks passed in run 20261228-010800; visual review all OK (`audits/RP_AUDIT.md`, `audits/RP_VISUAL_REVIEW.md`) |
-| R7 | release candidate `1.20.1-1.0.0-rc.1` | 🔨 prepared (`audits/R7_AUDIT.md`): version and file names, Forge range from the API floor, bloomery sky check, Forge-range servers in the script; release-candidate run requested |
+| R7 | release candidate `1.20.1-1.0.0-rc.1` | ✅ closed 2026-12-28 (D-R7-02): run 20261228-121008 all passed, Forge 47.1.32/47.4.32 clean and 47.1.30 refused, manual client check passed; candidate unpublished (`audits/R7_AUDIT.md` §5) |
 | R8 | public documentation and repository: install, integrations, datapacks, known limitations, contributing, security, issue templates; CI evaluation | ⏳ |
 | R9 | final `1.20.1-1.0.0` and publication (needs approval) | ⏳ |
 

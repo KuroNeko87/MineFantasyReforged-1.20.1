@@ -74,3 +74,15 @@ installed with the official Forge installer.
 
 **The candidate files.** They are archived from the run's `build/release`: the jar, the sources jar, the example datapack
 zip and both checksum files. Publishing them needs the maintainer's approval.
+
+## 5. Results (R7 closed, D-R7-02)
+- Run 20261228-095104 (commit c70f1ad2df): everything passed except `R-bloomery` and V10 (one failure, RC-01, a harness defect). `R-forge-47.1.30` refused as required; `R-forge-47.1.32` and `R-forge-47.4.32` started cleanly with Ponder 1.0.92 and Flywheel 1.0.6.
+- Run 20261228-121008 (commit 5d24fd8b07, harness fix only): every check passed, V10 48 checks with no server exceptions, `R-bloomery` passed, R-repro byte-identical. The Forge-range checks were not repeated: the fix touches only server A's probe, which they do not run.
+- Manual client check (CS-install, 2026-12-28): clean Forge 47.3.0 instance with only the candidate jar; new world, research book, stone forge lit, its Ponder scene, rejoin: all passed.
+
+SHA-256 of the candidate files (run 20261228-121008):
+```
+1b037d4c5d18d9d229890ed803e0790b7d9b7aef31767772f3299106fdc886be  minefantasyreforged-1.20.1-1.0.0-rc.1.jar
+5a6b5d2e1428125412b63dba29316dfb55ac0941687c4a5503410211ecddfe55  minefantasyreforged-1.20.1-1.0.0-rc.1-sources.jar
+3ad35d4d85e02770ad61d9d23b7e8c3309a7ab0cd86d41bf18abe29ccc9d99f8  minefantasyreforged-1.20.1-1.0.0-rc.1-example-datapack.zip
+```
