@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7), **RP.4 checks written, awaiting the RP checkpoint run** (§8). Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
@@ -169,3 +169,34 @@ spanner when striking, so the scene could not show it truthfully.
 **Tooling.**
 - Schematic block entity data now supports nested compounds and byte values (the iron bar pile).
 - Preflight check P resolves `blockOnly`, fully qualified classes, helper chains (`cake` calls `foodBlock`), classes outside `block/`, and `PipeBlock` properties.
+
+## 8. RP.4: regression checks in the verification script
+`tools/verify/verify-mfr.ps1` gains the following P checks (mapping in `docs/TEST_MATRIX.md`):
+
+| Check | How |
+|---|---|
+| P-floor | V1's build reports `checkPonderApiFloor` (compat.ponder compiled against Ponder 1.0.65) |
+| P-unbundled | `gradlew -Pbundle_ponder=false jar verifyReleaseJar fetchPonderLibs` in the clone. The jar passes the release check "without bundled libraries" and is kept in `verification/<stamp>/unbundled/`. The same call fetches Create 6.0.8 |
+| P-server-bundled | Server A's harness lists its mods (`[mfr-mods]` lines: version and jar) and must run the Ponder pinned in `gradle.properties` |
+| P-scenes | The scripted client, in its singleplayer world (`HarnessPonder`), checks the items listed below this table |
+| P-coexist | Server C: the release jar and Create 6.0.8. It must start without loading errors or exceptions and list Create, one Ponder at the pinned version and a Flywheel |
+| P-server-noponder | Server D: the unbundled jar alone. No Ponder, no Flywheel, no errors |
+| P-client-noponder | `runClient -PmfrHarnessMode=start -Pbundle_ponder=false -Pdev_ponder=false`. The client reaches the title screen, Ponder is not loaded and the integration reports itself inactive |
+
+What P-scenes checks:
+- MineFantasy's storyboards are registered, one schematic each, `SCENE_COUNT` in all.
+- Every schematic is present and readable. Its palette blocks exist, with valid properties and values.
+- Every scene compiles and plays to its end, ticked without the UI, without throwing.
+- Every header and first text resolves from the language file.
+
+Servers C and D use ports 25613 and 25614, checked free first. They run with the harness mod (mod list only), are stopped
+after 20 seconds of running, and their logs are scanned like servers A and B.
+
+Harness changes:
+- `ServerHarness` logs the mod list at start.
+- `ClientHarness` adds the `ponder-scenes` step in singleplayer and the `start` mode.
+- New class `HarnessPonder`, client only, loaded only when Ponder is present.
+- `build.gradle` passes `mfrHarnessMode` to the client run.
+
+Then one checkpoint run; after it passes, the consolidated visual review (PF-5, PF-6, the look of all 23 scenes,
+PC-6 with JEI).

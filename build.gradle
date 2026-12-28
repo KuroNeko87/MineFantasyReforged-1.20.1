@@ -67,6 +67,8 @@ minecraft {
                 property 'mfr.harness.role', 'client'
                 property 'mfr.harness.out', project.property('mfrHarnessOut').toString()
                 property 'mfr.harness.servers', (project.findProperty('mfrHarnessServers') ?: 'localhost:25611,localhost:25612').toString()
+                // full: servers and a world; start: only the title screen (the client built without Ponder, RP.4)
+                property 'mfr.harness.mode', (project.findProperty('mfrHarnessMode') ?: 'full').toString()
                 mods {
                     mfr_testharness {
                         source sourceSets.harness

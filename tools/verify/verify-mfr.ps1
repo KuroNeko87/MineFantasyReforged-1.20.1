@@ -26,7 +26,15 @@
                checked free first), the client in the temporary clone (run\harness-client, its own options, saves
                and logs; nothing under %APPDATA%\.minecraft or any launcher instance is read or written). Every
                process started is stopped at the end, also after a failure; logs and crash reports are kept.
-  Later milestones add integrations (V5) and datapacks (D-*).
+    P-*        Ponder (RP.4, docs/TEST_MATRIX.md PC-/PF-): P-floor (compat.ponder compiles against the lowest Ponder the
+               range accepts, from V1), P-unbundled (PC-12: `-Pbundle_ponder=false` jar passes verifyReleaseJar),
+               and with -AcceptMinecraftEula: P-server-bundled (PC-1/PC-7: server A runs the Ponder pinned in
+               gradle.properties from MineFantasy's jar), P-scenes (PF-1/2/4: in the client's singleplayer world every
+               storyboard is registered, its schematic valid and the scene plays to its end), P-coexist (PC-2/PC-10:
+               a third server with Create 6.0.8 next to the release jar selects one Ponder, the pinned one, and one
+               Flywheel), P-server-noponder and P-client-noponder (PC-12: the unbundled jar on a fourth server, and
+               a client started without Ponder, run without errors). Ports 25613/25614, checked free first.
+  Later milestones add integrations (V5).
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
     powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 [-JavaHome <JDK 17>] [-KeepClone]
@@ -253,6 +261,142 @@ function Invoke-Multiplayer($relJar) {
   }
 }
 
+# [mfr-mods] lines of a server's harness results: "server <id> <mod> <version> <file>" or "server <id> <mod> absent"
+function Get-ModLines([string] $resultsPath) {
+  $mods = @{}
+  if (Test-Path $resultsPath) {
+    foreach ($line in @(Get-Content $resultsPath)) {
+      if ($line -match '\[mfr-mods\] server \S+ (\S+) (.+)$') { $mods[$Matches[1]] = $Matches[2].Trim() }
+    }
+  }
+  return $mods
+}
+# Ponder runtime checks (RP.4): server A's mod list, the client's scene probe, then servers C (release jar + Create)
+# and D (the unbundled jar alone), then a client started without Ponder
+function Invoke-PonderRuntime($relJar, $unbundledJar, $createJar) {
+  $java = Join-Path $JavaHome 'bin\java.exe'
+  # P-server-bundled (PC-1/PC-7): server A runs MineFantasy's own Ponder, the pinned version
+  $modsA = Get-ModLines (Join-Path $out 'server-a\harness-results.txt')
+  if ($modsA.Count -eq 0) { Add-Result 'P-server-bundled' 'FAIL' 'no [mfr-mods] lines from server A (did V3 run?)' }
+  else {
+    $ponderA = "$($modsA['ponder'])"
+    $facts['server A ponder'] = $ponderA; $facts['server A flywheel'] = "$($modsA['flywheel'])"
+    Add-Result 'P-server-bundled' $(if ($ponderA -like "$ponderPin *") { 'PASS' } else { 'FAIL' }) "server A: ponder $ponderA (pinned $ponderPin), flywheel $($modsA['flywheel'])"
+  }
+  # P-scenes (PF-1/2/4): the client probe in its singleplayer world (V10-results.txt)
+  $v10 = Join-Path $out 'V10-results.txt'
+  $scenePass = @(Select-String -Path $v10 -Pattern '\[mfr-net\] PASS ponder-scenes ' -ErrorAction SilentlyContinue)
+  $sceneFail = @(Select-String -Path $v10 -Pattern '\[mfr-net\] FAIL ponder-scenes' -ErrorAction SilentlyContinue)
+  if ($scenePass.Count -gt 0 -and $sceneFail.Count -eq 0) { Add-Result 'P-scenes' 'PASS' ($scenePass[0].Line -replace '^.*PASS ponder-scenes ', '') }
+  elseif ($sceneFail.Count -gt 0) { Add-Result 'P-scenes' 'FAIL' "$($sceneFail.Count) problem(s), first: $($sceneFail[0].Line -replace '^.*FAIL ponder-scenes: ', '') (V10-results.txt)" }
+  else { Add-Result 'P-scenes' 'FAIL' 'the client did not report ponder-scenes (V10-results.txt)' }
+
+  $env:JAVA_HOME = $JavaHome
+  try {
+    $harnessJar = Get-ChildItem (Join-Path $clone 'build\harness') -Filter '*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+    $mcForge = "1.20.1-$ForgeVersion"
+    $cache = Join-Path $repo "verification\cache\forge-$mcForge-server"
+    $argsFile = "libraries\net\minecraftforge\forge\$mcForge\win_args.txt"
+    $defs = @()
+    if ($createJar) { $defs += @{ Id = 'c'; Port = 25613; Mods = @($relJar.FullName, $createJar.FullName) } }
+    else { Add-Result 'P-coexist' 'FAIL' 'Create 6.0.8 was not fetched into build/ponder-libs (P-unbundled-build.log)' }
+    if ($unbundledJar) { $defs += @{ Id = 'd'; Port = 25614; Mods = @($unbundledJar.FullName) } }
+    else { Add-Result 'P-server-noponder' 'SKIP' 'no unbundled jar (P-unbundled)' }
+    if (-not $harnessJar -or -not (Test-Path (Join-Path $cache $argsFile))) {
+      foreach ($d in $defs) { Add-Result $(if ($d.Id -eq 'c') { 'P-coexist' } else { 'P-server-noponder' }) 'FAIL' 'no harness jar or Forge server install (see V3)' }
+      $defs = @()
+    }
+    $busy = @($defs | Where-Object { -not (Test-PortFree $_.Port) } | ForEach-Object { $_.Port })
+    if ($busy.Count -gt 0) {
+      foreach ($d in $defs) { Add-Result $(if ($d.Id -eq 'c') { 'P-coexist' } else { 'P-server-noponder' }) 'FAIL' "test ports in use: $($busy -join ', ')" }
+      $defs = @()
+    }
+    $procs = @{}
+    foreach ($d in $defs) {
+      $dir = Join-Path $out "server-$($d.Id)"
+      New-Item -ItemType Directory -Force -Path (Join-Path $dir 'mods') | Out-Null
+      New-Item -ItemType Junction -Path (Join-Path $dir 'libraries') -Target (Join-Path $cache 'libraries') | Out-Null
+      foreach ($m in $d.Mods) { Copy-Item $m (Join-Path $dir 'mods') }
+      Copy-Item $harnessJar.FullName (Join-Path $dir 'mods')
+      Write-Utf8 (Join-Path $dir 'eula.txt') "eula=true`n"
+      Write-Utf8 (Join-Path $dir 'server.properties') ("server-port=$($d.Port)`nonline-mode=false`nenforce-secure-profile=false`nlevel-name=world`n" +
+        "spawn-protection=0`nview-distance=4`nsimulation-distance=4`ndifficulty=peaceful`nspawn-monsters=false`nmax-players=2`n" +
+        "motd=MFR verification server $($d.Id)`nsync-chunk-writes=false`n")
+      $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=$($d.Id) `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
+      $procs[$d.Id] = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
+        -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+      $script:spawned.Add($procs[$d.Id])
+    }
+    if ($defs.Count -gt 0) {
+      Write-Log 'waiting for the Ponder servers (C: release jar + Create, D: the jar without Ponder)'
+      $deadline = (Get-Date).AddMinutes(6); $ready = @{}
+      while ((Get-Date) -lt $deadline -and $ready.Count -lt $defs.Count) {
+        Start-Sleep -Seconds 3
+        foreach ($d in $defs) {
+          $log = Join-Path $out "server-$($d.Id)\logs\latest.log"
+          if (-not $ready.ContainsKey($d.Id) -and (Test-Path $log) -and (Select-String -Path $log -Pattern 'Done \(' -Quiet)) { $ready[$d.Id] = $true }
+        }
+        if (@($defs | Where-Object { $procs[$_.Id].HasExited -and -not $ready.ContainsKey($_.Id) }).Count -eq $defs.Count - $ready.Count -and $ready.Count -lt $defs.Count) { break }
+      }
+      Start-Sleep -Seconds 20   # let them tick for a while
+      foreach ($p in $procs.Values) { Stop-Tree $p }
+      Start-Sleep -Seconds 3
+      foreach ($d in $defs) {
+        $id = $(if ($d.Id -eq 'c') { 'P-coexist' } else { 'P-server-noponder' })
+        $log = Join-Path $out "server-$($d.Id)\logs\latest.log"
+        $mods = Get-ModLines (Join-Path $out "server-$($d.Id)\harness-results.txt")
+        foreach ($k in $mods.Keys) { $facts["server $($d.Id.ToUpper()) $k"] = $mods[$k] }
+        $why = @()
+        if (-not $ready.ContainsKey($d.Id)) { $why += "server $($d.Id) did not start (server-$($d.Id)\logs, stdout.log)" }
+        elseif (Select-String -Path $log -Pattern 'Missing or unsupported mandatory dependencies|ModLoadingException|Failed to load' -Quiet) { $why += 'mod loading errors in latest.log' }
+        $ex = Get-LogExceptions $log
+        if ($ready.ContainsKey($d.Id) -and $ex.Unexpected.Count -gt 0) { $why += "$($ex.Unexpected.Count) server exception(s), first: $($ex.Unexpected[0])" }
+        if ($ready.ContainsKey($d.Id)) {
+          if ("$($mods['minefantasyreforged'])" -in @('', 'absent')) { $why += 'MineFantasy not in the mod list' }
+          if ($d.Id -eq 'c') {
+            if ("$($mods['create'])" -in @('', 'absent')) { $why += 'Create not in the mod list' }
+            if ("$($mods['ponder'])" -notlike "$ponderPin *") { $why += "ponder $($mods['ponder']), expected the pinned $ponderPin (the highest version every range allows)" }
+            if ("$($mods['flywheel'])" -in @('', 'absent')) { $why += 'no Flywheel in the mod list' }
+          } else {
+            if ("$($mods['ponder'])" -ne 'absent') { $why += "ponder $($mods['ponder']) loaded on the server without it" }
+            if ("$($mods['flywheel'])" -ne 'absent') { $why += "flywheel $($mods['flywheel']) loaded on the server without it" }
+          }
+        }
+        if ($why.Count -gt 0) { Add-Result $id 'FAIL' (($why -join '; ') + " (server-$($d.Id))") }
+        elseif ($d.Id -eq 'c') { Add-Result $id 'PASS' "release jar + Create $($mods['create']): one Ponder, $($mods['ponder']); Flywheel $($mods['flywheel']); no errors" }
+        else { Add-Result $id 'PASS' 'the jar without Ponder ran on a dedicated server: no Ponder or Flywheel, no errors' }
+      }
+    }
+
+    # P-client-noponder (PC-12): the development client built and started without Ponder, title screen only
+    $noPonder = Join-Path $out 'P-client-noponder-results.txt'
+    Write-Log 'starting a client without Ponder (a game window opens briefly; leave it alone until it closes)'
+    $clientArgs = "/c gradlew.bat --no-daemon --console=plain runClient `"-PmfrHarnessOut=$noPonder`" -PmfrHarnessMode=start -Pbundle_ponder=false -Pdev_ponder=false -Pdev_farmersdelight= -Pdev_lso= -Pdev_bettercombat="
+    $client = Start-Process -FilePath 'cmd.exe' -ArgumentList $clientArgs -WorkingDirectory $clone -PassThru -NoNewWindow `
+      -RedirectStandardOutput (Join-Path $out 'P-client-noponder.log') -RedirectStandardError (Join-Path $out 'P-client-noponder.log.err')
+    $script:spawned.Add($client)
+    if (-not $client.WaitForExit(15 * 60 * 1000)) { Write-Log 'client without Ponder still running after 15 minutes: stopping it' 'Yellow'; Stop-Tree $client }
+    foreach ($sub in 'logs', 'crash-reports') {
+      $src = Join-Path $clone "run\harness-client\$sub"
+      if (Test-Path $src) { Copy-Item -Recurse -Force $src (Join-Path $out "client-noponder-$sub") }
+    }
+    $lines = @(if (Test-Path $noPonder) { Get-Content $noPonder } else { @() })
+    $started = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS client-start ' }).Count -gt 0
+    $absent = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS client-no-ponder ' }).Count -gt 0
+    $fails = @($lines | Where-Object { $_ -match '\[mfr-net\] FAIL ' })
+    if ($started -and $absent -and $fails.Count -eq 0) { Add-Result 'P-client-noponder' 'PASS' 'client without Ponder reached the title screen; no Ponder, integration inactive' }
+    else {
+      $why = @()
+      if (-not $started) { $why += 'no title screen' }
+      if ($fails.Count -gt 0) { $why += "$($fails.Count) failure(s), first: $($fails[0])" }
+      elseif (-not $absent) { $why += 'no client-no-ponder result' }
+      Add-Result 'P-client-noponder' 'FAIL' (($why -join '; ') + ' (P-client-noponder.log, P-client-noponder-results.txt)')
+    }
+  } finally {
+    $env:JAVA_HOME = $oldJavaHome
+  }
+}
+
 $gitExe = (Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 $pyExe = (Get-Command python -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
 $clone = Join-Path ([IO.Path]::GetTempPath()) "mfr-verify-$stamp"
@@ -300,6 +444,12 @@ try {
   $headerLine = @(Select-String -Path (Join-Path $out 'V1-build.log') -Pattern '\[mfr\] licenseHeaderCheck: OK' | Select-Object -First 1)
   if ($rc -ne 0) { Add-Result 'V1' 'FAIL' "gradle exit $rc (V1-build.log, V1-build.log.err)"; throw 'stop' }
   Add-Result 'V1' 'PASS' "clean build of $($head.Substring(0, 10)); verifyReleaseJar: $(if ($verifyLine) { 'OK' } else { 'not reported' }); licenseHeaderCheck: $(if ($headerLine) { 'OK' } else { 'not reported' })"
+  if ($verifyLine) { $facts['release jar check'] = ($verifyLine[0].Line -replace '^.*\[mfr\] ', '') }
+  # P-floor: the build compiled compat.ponder against the lowest Ponder version the declared range accepts
+  $floorLine = @(Select-String -Path (Join-Path $out 'V1-build.log') -Pattern '\[mfr\] checkPonderApiFloor: ' | Select-Object -First 1)
+  Add-Result 'P-floor' $(if ($floorLine) { 'PASS' } else { 'FAIL' }) $(if ($floorLine) { $floorLine[0].Line -replace '^.*\[mfr\] ', '' } else { 'checkPonderApiFloor not reported in V1-build.log' })
+  $ponderPin = ((Select-String -Path (Join-Path $clone 'gradle.properties') -Pattern '^ponder_version=(.+)$' | Select-Object -First 1).Matches[0].Groups[1].Value).Trim()
+  $facts['Ponder pinned (gradle.properties)'] = $ponderPin
 
   # ------------------------------------------------------------ R-release
   $rel = Join-Path $clone 'build\release'
@@ -350,6 +500,26 @@ try {
     Add-Result 'V2' 'PASS' "$($summary.Trim()); $($passes.Count) passed, no expected failures"
   }
 
+  # ------------------------------------------------------------ P-unbundled (PC-12): the jar without Ponder and Flywheel
+  # Built after the release files were copied out (build/release is not touched). Also fetches Create 6.0.8 into
+  # build/ponder-libs for P-coexist.
+  $env:JAVA_HOME = $JavaHome
+  Write-Log 'building the jar without Ponder (-Pbundle_ponder=false) and fetching Create for the coexistence server'
+  $rc = Invoke-Logged 'cmd.exe' '/c gradlew.bat --no-daemon --console=plain -Pbundle_ponder=false jar verifyReleaseJar fetchPonderLibs' $clone 'P-unbundled-build.log'
+  $env:JAVA_HOME = $oldJavaHome
+  $unbundledLine = @(Select-String -Path (Join-Path $out 'P-unbundled-build.log') -Pattern '\[mfr\] verifyReleaseJar: OK \(.*without bundled libraries\)' | Select-Object -First 1)
+  $unbundledJar = $null
+  if ($rc -eq 0 -and $unbundledLine) {
+    $built = Get-ChildItem (Join-Path $clone 'build\libs') -Filter '*.jar' | Where-Object { $_.Name -notmatch '-(sources|slim)\.jar$' } | Select-Object -First 1
+    if ($built) {
+      New-Item -ItemType Directory -Force -Path (Join-Path $out 'unbundled') | Out-Null
+      Copy-Item $built.FullName (Join-Path $out 'unbundled')
+      $unbundledJar = Get-Item (Join-Path $out "unbundled\$($built.Name)")
+    }
+  }
+  Add-Result 'P-unbundled' $(if ($unbundledJar) { 'PASS' } else { 'FAIL' }) $(if ($unbundledJar) { "$($unbundledJar.Name): " + ($unbundledLine[0].Line -replace '^.*\[mfr\] ', '') } else { "gradle exit $rc, or no verifyReleaseJar OK line for the unbundled jar (P-unbundled-build.log)" })
+  $createJar = Get-ChildItem (Join-Path $clone 'build\ponder-libs') -Filter 'create-*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+
   # ------------------------------------------------------------ V3 / V4 / V10 release-jar servers and the scripted client
   $relJar = Get-ChildItem -Path $rel -Filter '*.jar' -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch 'sources' } | Select-Object -First 1
   if (-not $AcceptMinecraftEula) {
@@ -358,6 +528,14 @@ try {
     foreach ($id in 'V3', 'V4', 'V10') { Add-Result $id 'SKIP' 'no release jar from V1' }
   } else {
     Invoke-Multiplayer $relJar
+  }
+  $ponderIds = 'P-server-bundled', 'P-scenes', 'P-coexist', 'P-server-noponder', 'P-client-noponder'
+  if (-not $AcceptMinecraftEula) {
+    foreach ($id in $ponderIds) { Add-Result $id 'SKIP' 'run with -AcceptMinecraftEula to include the Ponder server and client checks' }
+  } elseif (-not $relJar) {
+    foreach ($id in $ponderIds) { Add-Result $id 'SKIP' 'no release jar from V1' }
+  } else {
+    Invoke-PonderRuntime $relJar $unbundledJar $createJar
   }
 
   # ------------------------------------------------------------ S-boundary

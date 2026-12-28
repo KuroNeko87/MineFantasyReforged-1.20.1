@@ -50,6 +50,11 @@ public final class ServerHarness {
 	public static void started(ServerStartedEvent event)
 	{
 		HarnessLog.info("server " + SERVER_ID + " started");
+		// RP.4: which MineFantasy, Ponder, Flywheel and Create this server runs, and from which jar (Jar-in-Jar selection)
+		for (String id : java.util.List.of("minefantasyreforged", "ponder", "flywheel", "create"))
+			HarnessLog.line("[mfr-mods] server " + SERVER_ID + " " + id + " " + net.minecraftforge.fml.ModList.get().getModContainerById(id)
+					.map(c -> c.getModInfo().getVersion() + " " + c.getModInfo().getOwningFile().getFile().getFileName())
+					.orElse("absent"));
 	}
 
 	/** Highest priority: before the mod's own login handler sends the player data */

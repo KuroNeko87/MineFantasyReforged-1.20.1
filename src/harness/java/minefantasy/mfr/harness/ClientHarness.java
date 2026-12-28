@@ -180,6 +180,8 @@ public final class ClientHarness {
 
 	private static void build()
 	{
+		// -Dmfr.harness.mode=start (RP.4, PC-12): a client built without Ponder only has to start; no servers, no world
+		boolean startOnly = "start".equals(System.getProperty("mfr.harness.mode"));
 		add("title", 20 * 60 * 5, () -> {
 			if (mc().screen != null && mc().screen.getClass().getSimpleName().contains("Onboarding"))
 				mc().setScreen(new TitleScreen(true));
@@ -190,6 +192,19 @@ public final class ClientHarness {
 			HarnessLog.check("client-start", List.of(), "title screen reached, steel hardness " + baselineSteel);
 			return true;
 		});
+		if (startOnly)
+		{
+			add("no-ponder", 5, () -> {
+				List<String> problems = new ArrayList<>();
+				if (net.minecraftforge.fml.ModList.get().isLoaded("ponder"))
+					problems.add("Ponder is loaded, but this client was started without it");
+				if (minefantasy.mfr.compat.common.Compat.Mod.PONDER.isActive())
+					problems.add("the Ponder integration reports itself active");
+				HarnessLog.check("client-no-ponder", problems, "MineFantasy started without Ponder");
+				return true;
+			});
+			return;
+		}
 
 		// ---- server A
 		connect("a", serverA);
@@ -286,6 +301,17 @@ public final class ClientHarness {
 				if (hasResearch(seed))
 					problems.add(seed + " present in a new singleplayer world");
 			HarnessLog.check("singleplayer-defaults", problems, "client definitions restored, steel " + baselineSteel);
+			return true;
+		});
+		// RP.4: MineFantasy's Ponder scenes registered, schematics valid, every scene played to its end (in a world)
+		add("ponder-scenes", 5, () -> {
+			if (!net.minecraftforge.fml.ModList.get().isLoaded("ponder"))
+			{
+				HarnessLog.check("ponder-scenes", List.of("Ponder is not loaded on the development client"), "");
+				return true;
+			}
+			StringBuilder summary = new StringBuilder();
+			HarnessLog.check("ponder-scenes", HarnessPonder.check(summary), summary.toString());
 			return true;
 		});
 		add("sp-leave", 20 * 30, () -> {

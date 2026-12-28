@@ -114,6 +114,18 @@ duplicate classes, no duplicate Ponder registrations, no class-loading errors, n
 | PC-11 | incompatible version (a test jar requiring a Ponder outside MineFantasy's range) | Forge stops with a clear dependency message naming both mods; documented in the known limitations |
 | PC-12 | `-Pbundle_ponder=false` build, alone | MineFantasy works without Ponder; no scenes; no errors (the isolation still holds) |
 
+Automated by `tools/verify/verify-mfr.ps1` since RP.4 (with `-AcceptMinecraftEula`):
+- **PC-1 and PC-7:** `P-server-bundled`. Server A's mod list shows the pinned Ponder from MineFantasy's jar. The V3 servers run the production jar.
+- **PC-1 on the client:** `P-scenes`.
+- **PC-2 and PC-10:** `P-coexist`. A server with Create 6.0.8 and the production jar selects one Ponder, the pinned 1.0.92 (higher than Create's 1.0.91), and one Flywheel.
+- **PC-8:** V10. The scripted development client joins the production-jar servers.
+- **PC-12:** `P-unbundled` (build and jar check), `P-server-noponder` (dedicated server) and `P-client-noponder` (client).
+- **Isolation:** `S-boundary` (no Ponder, Catnip or Flywheel class outside `compat/ponder`).
+
+Done in the manual visual session or by range analysis (`audits/RP_AUDIT.md` §1):
+- PC-3 to PC-5 need the other mods' own dependencies. Their Jar-in-Jar ranges are verified to intersect.
+- PC-6, PC-9 and PC-11.
+
 ### Ponder scene function (RP, D-R2-09)
 Automated where possible (GameTest or client log markers), visual checks in one consolidated manual session.
 
@@ -126,6 +138,13 @@ Automated where possible (GameTest or client log markers), visual checks in one 
 | PF-5 | navigation: scene tags, previous/next, linked scenes, opening from the item (hold key) |
 | PF-6 | resource reload (F3+T) keeps scenes and texts working |
 | PF-7 | every scene's steps agree with the final mechanics (tools, tiers, research, heat), reviewed against R3/R5 results |
+
+Automated since RP.4:
+- **PF-1:** `P-scenes`. In the scripted client's singleplayer world every storyboard is registered and compiled, and is played tick by tick to its end.
+- **PF-2 and PF-3:** offline preflight check P (layouts generated from `tools/ponder_schematics.py`, blocks and properties checked against the block classes), and at run time in `P-scenes` (every palette block exists, every property and value is valid).
+- **PF-4:** preflight check P (every text in `en_us.json` word for word) and `P-scenes` (header and first text resolve).
+- **PF-7:** sources recorded per scene in `audits/RP_AUDIT.md` §6–7.
+- **Visual session:** PF-5, PF-6 and the look of every scene.
 
 ### Datapacks (mandatory, D-R1-13; R6)
 For every recipe type — alloy, anvil, big furnace, blast furnace, bloomery, carpenter, kitchen bench, quern, roast,
