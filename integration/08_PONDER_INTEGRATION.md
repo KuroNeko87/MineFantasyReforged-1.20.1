@@ -8,7 +8,8 @@ RP before the first release candidate. In progress: the build bundles Ponder and
 Architecture (decided):
 - Every player gets the scenes, without Create or any other mod. Create itself is never bundled or required.
 - Ponder and Flywheel travel as separate nested jars (Forge Jar-in-Jar), never merged into MineFantasy's classes. When
-  Create or another mod brings its own copy, Forge loads one copy: the highest version allowed by every mod.
+  Create or another mod brings its own copy, Forge loads one copy that every mod's range allows (not necessarily the
+  newest: with Create 6.0.8 it keeps Create's Flywheel 1.0.5, which works, RP-01).
 - Registration through Ponder's own plugin mechanism from client setup; all Ponder code in the client-only package
   `compat.ponder`. Crafting, research, equipment, combat and progression never depend on Ponder.
 - A build without the bundled libraries stays possible (`-Pbundle_ponder=false`).

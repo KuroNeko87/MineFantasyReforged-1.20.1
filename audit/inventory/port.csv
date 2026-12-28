@@ -314,6 +314,7 @@ config,miningModifier,MFRConfig.java
 config,mythicOreMessage,MFRConfig.java
 config,overheat,MFRConfig.java
 config,parrySpeed,MFRConfig.java
+config,ponder,CompatConfig.java
 config,preventFurnaceCeramic,MFRConfig.java
 config,preventFurnaceFood,MFRConfig.java
 config,ratingModifier,MFRConfig.java

@@ -31,8 +31,8 @@
                and with -AcceptMinecraftEula: P-server-bundled (PC-1/PC-7: server A runs the Ponder pinned in
                gradle.properties from MineFantasy's jar), P-scenes (PF-1/2/4: in the client's singleplayer world every
                storyboard is registered, its schematic valid and the scene plays to its end), P-coexist (PC-2/PC-10:
-               a third server with Create 6.0.8 next to the release jar selects one Ponder, the pinned one, and one
-               Flywheel), P-server-noponder and P-client-noponder (PC-12: the unbundled jar on a fourth server, and
+               a third server with Create 6.0.8 next to the release jar loads one Ponder and one Flywheel, both
+               inside MineFantasy's ranges), P-server-noponder and P-client-noponder (PC-12: the unbundled jar on a fourth server, and
                a client started without Ponder, run without errors). Ports 25613/25614, checked free first.
   Later milestones add integrations (V5).
 
@@ -271,6 +271,14 @@ function Get-ModLines([string] $resultsPath) {
   }
   return $mods
 }
+# "<version> <file>" from a [mfr-mods] line inside a Maven range "[low,high)": numeric parts compared, a qualifier ignored
+function Test-InRange([string] $modLine, [string] $range) {
+  if (-not $modLine -or $modLine -eq 'absent' -or $range -notmatch '^\[([\d.]+),([\d.]+)\)$') { return $false }
+  $low = $Matches[1]; $high = $Matches[2]
+  $ver = ($modLine -split ' ')[0] -replace '[-+].*$', ''
+  try { $v = [version]$ver; $l = [version]$low; $h = [version]$high } catch { return $false }
+  return ($v -ge $l -and $v -lt $h)
+}
 # Ponder runtime checks (RP.4): server A's mod list, the client's scene probe, then servers C (release jar + Create)
 # and D (the unbundled jar alone), then a client started without Ponder
 function Invoke-PonderRuntime($relJar, $unbundledJar, $createJar) {
@@ -355,15 +363,16 @@ function Invoke-PonderRuntime($relJar, $unbundledJar, $createJar) {
           if ("$($mods['minefantasyreforged'])" -in @('', 'absent')) { $why += 'MineFantasy not in the mod list' }
           if ($d.Id -eq 'c') {
             if ("$($mods['create'])" -in @('', 'absent')) { $why += 'Create not in the mod list' }
-            if ("$($mods['ponder'])" -notlike "$ponderPin *") { $why += "ponder $($mods['ponder']), expected the pinned $ponderPin (the highest version every range allows)" }
-            if ("$($mods['flywheel'])" -in @('', 'absent')) { $why += 'no Flywheel in the mod list' }
+            # one Ponder inside MineFantasy's range (ponder_version_range); which copy Forge picks is its choice (RP-01)
+            if (-not (Test-InRange "$($mods['ponder'])" $ponderRange)) { $why += "ponder $($mods['ponder']), outside MineFantasy's range $ponderRange" }
+            if (-not (Test-InRange "$($mods['flywheel'])" $flywheelRange)) { $why += "flywheel $($mods['flywheel']), outside MineFantasy's range $flywheelRange" }
           } else {
             if ("$($mods['ponder'])" -ne 'absent') { $why += "ponder $($mods['ponder']) loaded on the server without it" }
             if ("$($mods['flywheel'])" -ne 'absent') { $why += "flywheel $($mods['flywheel']) loaded on the server without it" }
           }
         }
         if ($why.Count -gt 0) { Add-Result $id 'FAIL' (($why -join '; ') + " (server-$($d.Id))") }
-        elseif ($d.Id -eq 'c') { Add-Result $id 'PASS' "release jar + Create $($mods['create']): one Ponder, $($mods['ponder']); Flywheel $($mods['flywheel']); no errors" }
+        elseif ($d.Id -eq 'c') { Add-Result $id 'PASS' "release jar + Create $($mods['create']): one Ponder, $($mods['ponder']); one Flywheel, $($mods['flywheel']); both inside MineFantasy's ranges; no errors" }
         else { Add-Result $id 'PASS' 'the jar without Ponder ran on a dedicated server: no Ponder or Flywheel, no errors' }
       }
     }
@@ -450,6 +459,8 @@ try {
   Add-Result 'P-floor' $(if ($floorLine) { 'PASS' } else { 'FAIL' }) $(if ($floorLine) { $floorLine[0].Line -replace '^.*\[mfr\] ', '' } else { 'checkPonderApiFloor not reported in V1-build.log' })
   $ponderPin = ((Select-String -Path (Join-Path $clone 'gradle.properties') -Pattern '^ponder_version=(.+)$' | Select-Object -First 1).Matches[0].Groups[1].Value).Trim()
   $facts['Ponder pinned (gradle.properties)'] = $ponderPin
+  $ponderRange = ((Select-String -Path (Join-Path $clone 'gradle.properties') -Pattern '^ponder_version_range=(.+)$' | Select-Object -First 1).Matches[0].Groups[1].Value).Trim()
+  $flywheelRange = ((Select-String -Path (Join-Path $clone 'gradle.properties') -Pattern '^flywheel_version_range=(.+)$' | Select-Object -First 1).Matches[0].Groups[1].Value).Trim()
 
   # ------------------------------------------------------------ R-release
   $rel = Join-Path $clone 'build\release'

@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7), **RP.4 checks written, awaiting the RP checkpoint run** (§8). Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7), **RP.4 automated checks passed** (run 20261228-010800, §9); **the consolidated visual review is next** (`RP_VISUAL_REVIEW.md`). Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
@@ -31,8 +31,10 @@ Ranges of the mods that embed them (R2-04):
 | Create 6.0.8 | 1.0.91, `[1.0.91,)` | 1.0.5, `[1.0,2.0)` | its jar's `metadata.json` (read, `fetchPonderLibs`); `mods.toml`: ponder `[0.8,)` both sides, flywheel `[1.0.0,2.0)` client, forge `[47.1.3,)` |
 | Mekanism: Ponders 1.0.4 | 1.0.92, `[1.0.65,)` | 1.0.6-285, `[1.0.0,2.0)` | its jar's `metadata.json` (read, `fetchPonderLibs`) |
 
-Every range intersects with MineFantasy's (§2): Forge selects Ponder 1.0.92 and Flywheel 1.0.6, or 1.0.6-285 when
-Mekanism: Ponders is installed (the highest copy every range allows). Create's own copy (Ponder 1.0.91, Flywheel 1.0.5) is the older one in both cases. R2-04 is answered from the jars; runtime coexistence follows in RP.4.
+Every range intersects with MineFantasy's (§2), so Forge can always load one Ponder and one Flywheel that every mod
+accepts. Which copy it picks is Forge's choice, not necessarily the newest. In the RP checkpoint run with Create 6.0.8 it
+loaded MineFantasy's Ponder 1.0.92 but Create's Flywheel 1.0.5 (§9, RP-01). R2-04 is answered from the jars and verified
+at run time (`P-coexist`).
 
 ## 2. Ranges and bundled versions (D-RP-01)
 - **Bundled:** Ponder 1.0.92 and Flywheel 1.0.6 (the newest Ponder, the newest Flywheel release).
@@ -179,7 +181,7 @@ spanner when striking, so the scene could not show it truthfully.
 | P-unbundled | `gradlew -Pbundle_ponder=false jar verifyReleaseJar fetchPonderLibs` in the clone. The jar passes the release check "without bundled libraries" and is kept in `verification/<stamp>/unbundled/`. The same call fetches Create 6.0.8 |
 | P-server-bundled | Server A's harness lists its mods (`[mfr-mods]` lines: version and jar) and must run the Ponder pinned in `gradle.properties` |
 | P-scenes | The scripted client, in its singleplayer world (`HarnessPonder`), checks the items listed below this table |
-| P-coexist | Server C: the release jar and Create 6.0.8. It must start without loading errors or exceptions and list Create, one Ponder at the pinned version and a Flywheel |
+| P-coexist | Server C: the release jar and Create 6.0.8. It must start without loading errors or exceptions and list Create, one Ponder and one Flywheel, each inside MineFantasy's range |
 | P-server-noponder | Server D: the unbundled jar alone. No Ponder, no Flywheel, no errors |
 | P-client-noponder | `runClient -PmfrHarnessMode=start -Pbundle_ponder=false -Pdev_ponder=false`. The client reaches the title screen, Ponder is not loaded and the integration reports itself inactive |
 
@@ -200,3 +202,36 @@ Harness changes:
 
 Then one checkpoint run; after it passes, the consolidated visual review (PF-5, PF-6, the look of all 23 scenes,
 PC-6 with JEI).
+
+## 9. RP checkpoint run 20261228-010800
+HEAD `ef448342a5`. Every check passed:
+- **Build and release:** V0, S-assets, S-integration, S-preflight, V1, R-release and R-repro.
+- **Game:** V2 (84/84 GameTests), V3, V4 and V10 (47 checks, no server exceptions).
+- **Ponder:** P-floor, P-unbundled, P-server-bundled, P-scenes, P-coexist, P-server-noponder, P-client-noponder and S-boundary.
+- **One warning:** S-inventory warned that `port.csv` gained one line, the `[compat] ponder` config entry. The regenerated file was committed afterwards.
+
+Facts from the run:
+
+| Configuration | MineFantasy | Ponder | Flywheel | Create |
+|---|---|---|---|---|
+| Server A (release jar) | 1.0.0-beta.1 | 1.0.92, MineFantasy's | 1.0.6, MineFantasy's | — |
+| Server C (release jar + Create 6.0.8) | 1.0.0-beta.1 | 1.0.92, MineFantasy's | **1.0.5, Create's** | 6.0.8 |
+| Server D (jar built without Ponder) | 1.0.0-beta.1 | absent | absent | — |
+| Development client | scenes: 23 storyboards, 72 item registrations, 23 played to the end | | | |
+| Client built without Ponder | title screen reached, integration inactive | absent | absent | — |
+
+The release-jar check confirmed: `bundles Ponder 1.0.92 and Flywheel 1.0.6`. Release jar sha256 `fbc3f43d…5a9c`.
+
+**RP-01 (finding, no defect).** With Create 6.0.8, Forge's Jar-in-Jar selection kept Create's Flywheel 1.0.5, not
+MineFantasy's newer 1.0.6, while it took MineFantasy's newer Ponder 1.0.92. Both choices are inside every mod's range, and
+Ponder 1.0.92 itself declares Flywheel `[1.0.0,2.0)`. The server ran without errors, so the combination is a valid one.
+
+The documents had said Forge loads "the highest version every mod allows". They now say it loads one copy inside every
+range. P-coexist no longer expects the pinned versions, only versions inside MineFantasy's ranges (`Test-InRange`).
+This only relaxes the expectation of a check that already passed, so no rerun is needed. The R7 run exercises it again.
+
+The visual review includes MineFantasy's scenes with Create installed, so they are also seen rendering with Flywheel 1.0.5.
+
+**After the run: the cogwork suit appears.** The `cogwork` scene used to remove the three suit blocks and show nothing in
+their place. It now places a `CogworkEntity` where `CogworkBlock.tryBuild` would. No text changed. The scene compiles and
+passes the offline checks; the visual review checks it in Ponder's UI, and P-scenes plays it again in the R7 run.

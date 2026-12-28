@@ -102,7 +102,7 @@ duplicate classes, no duplicate Ponder registrations, no class-loading errors, n
 | ID | Configuration | Expected |
 |---|---|---|
 | PC-1 | MineFantasy alone (bundled Ponder + Flywheel, no Create) | scenes registered and shown; Ponder and Flywheel loaded from MineFantasy's jar |
-| PC-2 | MineFantasy + Create 6.0.x | one Ponder and one Flywheel (the highest version inside every range); MineFantasy and Create scenes both shown |
+| PC-2 | MineFantasy + Create 6.0.x | one Ponder and one Flywheel, each inside every mod's range; MineFantasy and Create scenes both shown |
 | PC-3 | MineFantasy + Mekanism: Ponders (+ Mekanism) | one Ponder, one Flywheel; both mods' scenes |
 | PC-4 | MineFantasy + Overgeared: Ponder (+ Overgeared) | one Ponder, one Flywheel; both mods' scenes |
 | PC-5 | MineFantasy + several Ponder-carrying mods together (Create, Mekanism: Ponders, Overgeared: Ponder) | as PC-2; no conflicts |
@@ -117,7 +117,7 @@ duplicate classes, no duplicate Ponder registrations, no class-loading errors, n
 Automated by `tools/verify/verify-mfr.ps1` since RP.4 (with `-AcceptMinecraftEula`):
 - **PC-1 and PC-7:** `P-server-bundled`. Server A's mod list shows the pinned Ponder from MineFantasy's jar. The V3 servers run the production jar.
 - **PC-1 on the client:** `P-scenes`.
-- **PC-2 and PC-10:** `P-coexist`. A server with Create 6.0.8 and the production jar selects one Ponder, the pinned 1.0.92 (higher than Create's 1.0.91), and one Flywheel.
+- **PC-2 and PC-10:** `P-coexist`. A server with Create 6.0.8 and the production jar loads one Ponder and one Flywheel, each inside MineFantasy's range. Run 20261228-010800: MineFantasy's Ponder 1.0.92 (over Create's 1.0.91) and Create's Flywheel 1.0.5 (over MineFantasy's 1.0.6), RP-01.
 - **PC-8:** V10. The scripted development client joins the production-jar servers.
 - **PC-12:** `P-unbundled` (build and jar check), `P-server-noponder` (dedicated server) and `P-client-noponder` (client).
 - **Isolation:** `S-boundary` (no Ponder, Catnip or Flywheel class outside `compat/ponder`).

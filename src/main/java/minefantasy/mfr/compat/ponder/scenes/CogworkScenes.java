@@ -7,6 +7,7 @@
 
 package minefantasy.mfr.compat.ponder.scenes;
 
+import minefantasy.mfr.cogwork.CogworkEntity;
 import minefantasy.mfr.init.MFRItems;
 import minefantasy.mfr.material.MaterialHelper;
 import net.createmod.catnip.math.Pointing;
@@ -59,6 +60,14 @@ public final class CogworkScenes {
 		scene.world().setBlock(util.grid().at(2, 1, 2), Blocks.AIR.defaultBlockState(), true);
 		scene.world().setBlock(chest, Blocks.AIR.defaultBlockState(), true);
 		scene.world().setBlock(util.grid().at(2, 3, 2), Blocks.AIR.defaultBlockState(), true);
+		// the suit itself, where CogworkBlock.tryBuild puts it: standing on the floor under the holder
+		scene.world().createEntity(level -> {
+			CogworkEntity suit = new CogworkEntity(level);
+			suit.moveTo(chest.getX() + 0.5D, chest.getY() - 0.95D, chest.getZ() + 0.5D, 180F, 0F);
+			suit.setYHeadRot(180F);
+			suit.setYBodyRot(180F);
+			return suit;
+		});
 		scene.overlay().showText(80)
 				.text("Hit the chest with a spanner, and the three blocks become a suit")
 				.attachKeyFrame()

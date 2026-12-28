@@ -29,7 +29,7 @@ description='''${mod_description}'''
 
 # Ponder shows MineFantasy's scenes (integration/08_PONDER_INTEGRATION.md). It and its client library Flywheel are
 # bundled in this jar (Jar-in-Jar), so nothing has to be installed. The range is what MineFantasy accepts when another
-# mod brings its own copy; Forge then loads the highest version every mod allows.
+# mod brings its own copy; Forge then loads one copy that every mod's range allows.
 [[dependencies.${mod_id}]]
     modId="ponder"
     mandatory=${ponder_mandatory}
