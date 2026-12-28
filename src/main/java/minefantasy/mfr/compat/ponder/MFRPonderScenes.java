@@ -7,11 +7,16 @@
 
 package minefantasy.mfr.compat.ponder;
 
+import minefantasy.mfr.compat.ponder.scenes.CogworkScenes;
+import minefantasy.mfr.compat.ponder.scenes.FoodScenes;
+import minefantasy.mfr.compat.ponder.scenes.FurnaceScenes;
 import minefantasy.mfr.compat.ponder.scenes.HeatingScenes;
 import minefantasy.mfr.compat.ponder.scenes.PrimitiveScenes;
 import minefantasy.mfr.compat.ponder.scenes.ResearchScenes;
 import minefantasy.mfr.compat.ponder.scenes.SmeltingScenes;
 import minefantasy.mfr.compat.ponder.scenes.SmithingScenes;
+import minefantasy.mfr.compat.ponder.scenes.StorageScenes;
+import minefantasy.mfr.compat.ponder.scenes.WorkshopScenes;
 import minefantasy.mfr.init.MFRBlocks;
 import minefantasy.mfr.init.MFRItems;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -28,7 +33,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class MFRPonderScenes {
 
 	/** Number of storyboards registered below (logged at startup, checked by tools/preflight.py) */
-	public static final int SCENE_COUNT = 10;
+	public static final int SCENE_COUNT = 23;
 
 	private MFRPonderScenes() {}
 
@@ -62,5 +67,46 @@ public final class MFRPonderScenes {
 				.addStoryBoard("crucible", SmeltingScenes::crucible);
 		helper.forComponents(MFRBlocks.BLAST_HEATER.get().asItem(), MFRBlocks.BLAST_CHAMBER.get().asItem())
 				.addStoryBoard("blast_furnace", SmeltingScenes::blastFurnace);
+
+		// P2: furnaces and smoke
+		helper.forComponents(MFRBlocks.FURNACE_HEATER.get().asItem(), MFRBlocks.FURNACE_STONE.get().asItem())
+				.addStoryBoard("big_furnace", FurnaceScenes::bigFurnace);
+		helper.forComponents(MFRBlocks.CHIMNEY_STONE_THIN.get().asItem(), MFRBlocks.CHIMNEY_STONE_WIDE.get().asItem(),
+						MFRBlocks.CHIMNEY_STONE_EXTRACTOR_WIDE.get().asItem(), MFRBlocks.CHIMNEY_PIPE_THIN.get().asItem())
+				.addStoryBoard("chimneys", FurnaceScenes::chimneys);
+		// P2: crafting stations
+		helper.forComponents(MFRBlocks.CARPENTER_BENCH.get().asItem())
+				.addStoryBoard("carpenter", WorkshopScenes::carpenter);
+		helper.forComponents(MFRBlocks.TANNER.get().asItem(), MFRBlocks.TANNER_REFINED.get().asItem(), MFRBlocks.TANNER_METAL.get().asItem(),
+						MFRItems.HIDE_SMALL.get(), MFRItems.HIDE_MEDIUM.get(), MFRItems.HIDE_LARGE.get())
+				.addStoryBoard("tanning", WorkshopScenes::tanning);
+		helper.forComponents(MFRBlocks.REPAIR_KIT_BASIC.get().asItem(), MFRBlocks.REPAIR_KIT_ADVANCED.get().asItem(), MFRBlocks.REPAIR_KIT_ORNATE.get().asItem())
+				.addStoryBoard("repair_kit", WorkshopScenes::repairKit);
+		// P2: food
+		helper.forComponents(MFRBlocks.STOVE.get().asItem(), MFRBlocks.OVEN.get().asItem())
+				.addStoryBoard("cooking", FoodScenes::cooking);
+		helper.forComponents(MFRBlocks.KITCHEN_BENCH_GRANITE.get().asItem(), MFRBlocks.KITCHEN_BENCH_ANDESITE.get().asItem(),
+						MFRBlocks.KITCHEN_BENCH_DIORITE.get().asItem(), MFRItems.WASH_CLOTH_WOOL.get(), MFRBlocks.CAKE_VANILLA.get().asItem(),
+						MFRBlocks.CAKE_CARROT.get().asItem(), MFRBlocks.CAKE_CHOCOLATE.get().asItem(), MFRBlocks.CAKE_BF.get().asItem(),
+						MFRBlocks.PIE_MEAT.get().asItem(), MFRBlocks.PIE_APPLE.get().asItem(), MFRBlocks.PIE_BERRY.get().asItem(),
+						MFRBlocks.PIE_SHEPARDS.get().asItem(), MFRBlocks.CHEESE_WHEEL.get().asItem())
+				.addStoryBoard("kitchen_bench", FoodScenes::kitchenBench);
+		helper.forComponents(MFRBlocks.QUERN.get().asItem())
+				.addStoryBoard("quern", FoodScenes::quern);
+		// P3: other workstations
+		helper.forComponents(MFRBlocks.SALVAGE_BASIC.get().asItem())
+				.addStoryBoard("salvage", WorkshopScenes::salvage);
+		helper.forComponents(MFRBlocks.CROSSBOW_BENCH.get().asItem())
+				.addStoryBoard("crossbow_bench", WorkshopScenes::crossbowBench);
+		helper.forComponents(MFRBlocks.BOMB_BENCH.get().asItem(), MFRBlocks.BOMB_PRESS.get().asItem())
+				.addStoryBoard("bomb_bench", WorkshopScenes::bombBench);
+		// P3: storage, cogwork
+		helper.forComponents(MFRBlocks.RACK_WOOD.get().asItem(), MFRBlocks.CRATE_BASIC.get().asItem(), MFRBlocks.FOOD_BOX_BASIC.get().asItem(),
+						MFRBlocks.AMMO_BOX_BASIC.get().asItem(), MFRItems.PERSISTENT_COMPONENT_FLAG.get())
+				.addStoryBoard("storage", StorageScenes::storage);
+		helper.forComponents(MFRBlocks.FRAME_BLOCK.get().asItem(), MFRBlocks.BLOCK_COGWORK_LEGS.get().asItem(),
+						MFRBlocks.BLOCK_COGWORK_CHESTPLATE.get().asItem(), MFRBlocks.BLOCK_COGWORK_HELM.get().asItem(),
+						MFRItems.COGWORK_PULLEY.get(), MFRItems.COGWORK_ARMOUR.get())
+				.addStoryBoard("cogwork", CogworkScenes::cogwork);
 	}
 }

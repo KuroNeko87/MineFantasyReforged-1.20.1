@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 written** (§6); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
@@ -130,3 +130,42 @@ than about 160 characters.
 - Schematic blocks can carry block entity data (the trough's water and wood).
 - Preflight check P resolves blocks registered through helper methods and knows horizontal `facing`.
 - A wrong property value is reported; tested with `facing=up` on the bellows.
+
+## 7. RP.3: the P2 and P3 scenes
+13 new storyboards, 23 in all:
+- `big_furnace`, `chimneys` (FurnaceScenes)
+- `carpenter`, `tanning`, `repair_kit`, `salvage`, `crossbow_bench`, `bomb_bench` (WorkshopScenes)
+- `cooking`, `kitchen_bench`, `quern` (FoodScenes)
+- `storage` (StorageScenes)
+- `cogwork` (CogworkScenes)
+
+There are 137 scene texts, none longer than 160 characters. Every area of the matrix now has its scene, or a written reason
+(tools, modular equipment). The plan's estimate was 25 to 35 scenes. Where one scene explains several blocks of the same
+kind, it covers them together: the stove and oven; the kitchen bench with the food blocks; racks, piles and boxes.
+
+**Sources (PF-7).**
+- **Big furnace:** `BigFurnaceBlockEntity` (`structureExists`, four slots, no food, bellows to 1.5x on the heater).
+- **Chimneys:** `ChimneyBlock`/`ChimneyBlockEntity`/`ChimneyPipeBlock` and `Smoke`. Capacities are 5, 10 and 15. Extractor absorption reaches one block beside or above the source. Smoke clouds count as sickness. An overfull chimney may explode.
+- **Carpenter:** `CarpenterBlock`/`CarpenterBlockEntity`.
+- **Tanning:** `TanningRackBlockEntity`. Tool and tier per recipe. The shabby rack breaks in 1 of 10 finishes. The lever gives a 100 stroke once a second.
+- **Repair kits:** `RepairKitBlock` and its registrations. Mending: 0.25 / 1 / 1. Success: 0.05 / 0.2 / 0.25. Enchanted items: ornate only, 0.5.
+- **Salvage:** `SalvageBlock`.
+- **Crossbow bench and bomb bench:** `CrossbowBenchBlockEntity`; `BombBenchBlockEntity` and `BombPressBlockEntity`.
+- **Cooking:**
+  - Stove and oven: `RoastBlockEntity`, with recipe temperature windows and the `overheat` and `stoveCooksBasics` defaults.
+  - Firepit heat: 100 to 200 degrees (`FirepitBlockEntity`).
+  - Kitchen bench: `KitchenBenchBlockEntity`.
+  - Food blocks: `FoodBlock` and its knife transformations.
+  - Quern: `QuernBlock`/`QuernBlockEntity`; every quern recipe takes a clay pot.
+- **Storage:** `RackBlockEntity`, `ComponentPlacement` and `StorageBoxBlock.Type`.
+- **Cogwork:**
+  - Frame holder: `FrameBlock.isStation` (three frames) and the pulley.
+  - Suit: `CogworkBlock.tryBuild`.
+  - Riding and plating: `CogworkEntity.interact` (refined fuel, 16 bolts, the spanner removes plating).
+
+One claim was dropped while writing: sticky bombs from a held slime ball. The check reads the main hand, which holds the
+spanner when striking, so the scene could not show it truthfully.
+
+**Tooling.**
+- Schematic block entity data now supports nested compounds and byte values (the iron bar pile).
+- Preflight check P resolves `blockOnly`, fully qualified classes, helper chains (`cake` calls `foodBlock`), classes outside `block/`, and `PipeBlock` properties.

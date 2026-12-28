@@ -11,8 +11,8 @@ same block lists always give the same bytes. Standard library only.
 
 Scene layout rules (Ponder's conventions): layer y=0 is the base plate (scene.showBasePlate() shows it), the scene's
 blocks stand on it from y=1. A block is ("namespace:id", {property: value}); properties not given keep the block's
-defaults, as when the structure is placed. A third element, a dict of int or string values, is the block entity data
-(e.g. a trough's water: {"fill": 32}). tools/preflight.py check P compares the files with these lists and checks the
+defaults, as when the structure is placed. A third element is the block entity data: a dict of ints, strings, nested
+dicts and byte(n) values (e.g. a trough's water: {"fill": 32}). tools/preflight.py check P compares the files with these lists and checks the
 block ids and properties against the blocks.
 """
 import gzip
@@ -26,6 +26,10 @@ OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "minefantasyrefor
 DATA_VERSION = 3465  # Minecraft 1.20.1
 PLATE = ("minecraft:snow_block", {})
 MF = "minefantasyreforged:"
+
+
+class byte(int):
+    """A TAG_Byte value in block entity data (item counts)"""
 
 
 def plate(size_x, size_z):
@@ -52,6 +56,12 @@ def forge(block="forge_stone", **props):
 
 
 FIREBRICK = (MF + "firebricks", {})
+
+
+def frame(**connected):
+    """A cogwork frame strut, joined on the sides given (north, east, south, west, up, down)"""
+    return (MF + "frame_block", {side: "true" if connected.get(side) else "false"
+                                 for side in ("north", "east", "south", "west", "up", "down")})
 
 
 # Scene name -> layout. The name is the storyboard name in MFRPonderScenes (and the schematic file name).
@@ -114,11 +124,107 @@ SCENES = {
         (1, 4, 2): FIREBRICK, (3, 4, 2): FIREBRICK, (2, 4, 1): FIREBRICK, (2, 4, 3): FIREBRICK,
         (2, 5, 2): (MF + "chimney_stone_wide", {}),
     }),
+    # --- RP.3 (P2/P3) ---
+    # a heater with a stone furnace on top, both walled in firebrick at the sides and back, firebrick on top, front open
+    "big_furnace": scene((5, 4, 5), {
+        (2, 1, 2): (MF + "furnace_heater", {"facing": "south", "burning": "false"}),
+        (1, 1, 2): FIREBRICK, (3, 1, 2): FIREBRICK, (2, 1, 1): FIREBRICK,
+        (2, 2, 2): (MF + "furnace_stone", {"facing": "south", "burning": "false"}),
+        (1, 2, 2): FIREBRICK, (3, 2, 2): FIREBRICK, (2, 2, 1): FIREBRICK,
+        (2, 3, 2): FIREBRICK,
+    }),
+    # a lit forge, an extractor chimney beside it, wide chimneys above, a pipe joining from the side
+    "chimneys": scene((5, 4, 5), {
+        (1, 1, 2): forge(lit="true", heat="2"),
+        (2, 1, 2): (MF + "chimney_stone_extractor_wide", {}),
+        (2, 2, 2): (MF + "chimney_stone_wide", {}),
+        (2, 3, 2): (MF + "chimney_stone_wide", {}),
+        (3, 2, 2): (MF + "chimney_pipe_thin", {"north": "false", "east": "true", "south": "false", "west": "true",
+                                              "up": "false", "down": "false"}),
+        (4, 2, 2): (MF + "chimney_pipe_thin", {"north": "false", "east": "false", "south": "false", "west": "true",
+                                              "up": "false", "down": "false"}),
+    }),
+    "carpenter": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "carpenter_bench", {"facing": "north"}),
+    }),
+    # the shabby, refined and advanced (metal) tanning racks
+    "tanning": scene((5, 2, 5), {
+        (1, 1, 2): (MF + "tanner", {"facing": "north"}),
+        (2, 1, 2): (MF + "tanner_refined", {"facing": "north"}),
+        (3, 1, 2): (MF + "tanner_metal", {"facing": "north"}),
+    }),
+    # left: a stove on a lit forge; right: an oven on a burning firepit
+    "cooking": scene((7, 3, 5), {
+        (1, 1, 2): forge(lit="true", heat="1"),
+        (1, 2, 2): (MF + "stove", {"facing": "north"}),
+        (5, 1, 2): (MF + "firepit", {"burning": "true", "planks": "true", "under": "true"}),
+        (5, 2, 2): (MF + "oven", {"facing": "north"}),
+    }),
+    # a kitchen bench and a vanilla cake
+    "kitchen_bench": scene((5, 2, 5), {
+        (1, 1, 2): (MF + "kitchen_bench_granite", {"facing": "north"}),
+        (3, 1, 2): (MF + "cake_vanilla", {"bites": "0"}),
+    }),
+    "quern": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "quern", {}),
+    }),
+    # the basic, advanced and ornate repair kits
+    "repair_kit": scene((5, 2, 5), {
+        (1, 1, 2): (MF + "repair_kit_basic", {"facing": "north"}),
+        (2, 1, 2): (MF + "repair_kit_advanced", {"facing": "north"}),
+        (3, 1, 2): (MF + "repair_kit_ornate", {"facing": "north"}),
+    }),
+    "salvage": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "salvage_basic", {}),
+    }),
+    "crossbow_bench": scene((5, 2, 5), {
+        (2, 1, 2): (MF + "crossbow_bench", {"facing": "north"}),
+    }),
+    # a bomb crafting table with a bomb press on it
+    "bomb_bench": scene((5, 3, 5), {
+        (2, 1, 2): (MF + "bomb_bench", {"facing": "north"}),
+        (2, 2, 2): (MF + "bomb_press", {"facing": "north"}),
+    }),
+    # a wall with a tool rack on it, a pile of iron bars, a crate
+    "storage": scene((5, 3, 5), {
+        (1, 1, 1): ("minecraft:stone_bricks", {}), (1, 2, 1): ("minecraft:stone_bricks", {}),
+        (1, 2, 2): (MF + "rack_wood", {"facing": "south"}, {"material": "oak_wood"}),
+        (3, 1, 2): (MF + "component", {"facing": "north", "persist": "false"},
+                    {"type": "bar", "tex": "bar", "item": {"id": MF + "bar", "Count": byte(16),
+                                                           "tag": {"mf_custom_materials": {"main_material": "iron"}}}}),
+        (3, 1, 0): (MF + "crate_basic", {"facing": "south"}, {"material": "oak_wood"}),
+    }),
+    # cogwork legs, chest and helmet stacked under a frame holder on a gantry of frames
+    "cogwork": scene((5, 5, 5), {
+        (2, 1, 2): (MF + "block_cogwork_legs", {"facing": "south"}),
+        (2, 2, 2): (MF + "block_cogwork_chestplate", {"facing": "south"}),
+        (2, 3, 2): (MF + "block_cogwork_helm", {"facing": "south"}),
+        (2, 4, 2): (MF + "cogwork_holder", {}),
+        (1, 4, 2): frame(east=True, down=True), (3, 4, 2): frame(west=True, down=True), (2, 4, 1): frame(south=True),
+        (1, 1, 2): frame(up=True, down=True), (1, 2, 2): frame(up=True, down=True), (1, 3, 2): frame(up=True, down=True),
+        (3, 1, 2): frame(up=True, down=True), (3, 2, 2): frame(up=True, down=True), (3, 3, 2): frame(up=True, down=True),
+    }),
 }
 
 
 # ---------------------------------------------------------------------------------------------------- NBT writer
-TAG_END, TAG_INT, TAG_STRING, TAG_LIST, TAG_COMPOUND = 0, 3, 8, 9, 10
+TAG_END, TAG_BYTE, TAG_INT, TAG_STRING, TAG_LIST, TAG_COMPOUND = 0, 1, 3, 8, 9, 10
+
+
+
+def _data(value):
+    """Block entity data value -> (tag, payload value)"""
+    if isinstance(value, byte):
+        return TAG_BYTE, int(value)
+    if isinstance(value, bool):
+        return TAG_BYTE, int(value)
+    if isinstance(value, int):
+        return TAG_INT, value
+    if isinstance(value, str):
+        return TAG_STRING, value
+    if isinstance(value, dict):
+        return TAG_COMPOUND, {k: _data(v) for k, v in sorted(value.items())}
+    raise ValueError(f"unsupported block entity value {value!r}")
 
 
 def _string(s):
@@ -127,6 +233,8 @@ def _string(s):
 
 
 def _payload(tag, value):
+    if tag == TAG_BYTE:
+        return struct.pack(">b", value)
     if tag == TAG_INT:
         return struct.pack(">i", value)
     if tag == TAG_STRING:
@@ -162,8 +270,7 @@ def structure_nbt(layout):
             palette.append(entry)
         entry = {"pos": ints(*pos), "state": (TAG_INT, keyed[key])}
         if nbt:
-            entry["nbt"] = (TAG_COMPOUND, {k: (TAG_INT, v) if isinstance(v, int) else (TAG_STRING, v)
-                                           for k, v in sorted(nbt.items())})
+            entry["nbt"] = _data(nbt)
         blocks.append(entry)
     root = {
         "DataVersion": (TAG_INT, DATA_VERSION),

@@ -266,24 +266,31 @@ if os.path.isdir(ponder_java):
     blocks_src = read(os.path.join(JAVA, "init", "MFRBlocks.java"))
 
     HORIZONTAL = {"north", "south", "east", "west"}
+    class_files = {os.path.basename(f)[:-5]: f for f in glob.glob(os.path.join(JAVA, "**", "*.java"), recursive=True)}
 
     def block_class(block_id):
-        m = re.search(rf'register(?:WithItem)?\("{block_id}",\s*\(\)\s*->\s*new\s+(\w+)\(', blocks_src)
+        m = re.search(rf'(?:register|registerWithItem|blockOnly)\("{block_id}",\s*\(\)\s*->\s*new\s+([\w.]+)\(', blocks_src)
         if m:
-            return m.group(1)
+            return m.group(1).split(".")[-1]
         helper = re.search(rf'=\s*(\w+)\("{block_id}"', blocks_src)  # registered through a helper: anvil("...", ...)
-        if helper:
-            body = re.search(rf"private static RegistryObject<\w+> {helper.group(1)}\([^)]*\)\s*\{{(.*?)\n\t\}}", blocks_src, re.S)
-            m = re.search(r"new\s+(\w+)\(", body.group(1)) if body else None
-            return m.group(1) if m else None
+        name = helper.group(1) if helper else None
+        for _ in range(4):  # helpers may call helpers: cake(...) -> foodBlock(...)
+            body = re.search(rf"private static RegistryObject<\w+> {name}\([^)]*\)\s*\{{(.*?)\n\t\}}", blocks_src, re.S) if name else None
+            if not body:
+                return None
+            m = re.search(r"new\s+([\w.]+)\(", body.group(1))
+            if m:
+                return m.group(1).split(".")[-1]
+            call = re.search(r"return\s+(\w+)\(", body.group(1))
+            name = call.group(1) if call else None
         return None
 
     def declared_properties(block_id):
         cls = block_class(block_id)
         props, found = {}, cls is not None
         while cls:
-            path = os.path.join(JAVA, "block", cls + ".java")
-            if not os.path.exists(path):
+            path = class_files.get(cls)
+            if not path:
                 break
             src = read(path)
             for kind, pname, rest in re.findall(r'(Boolean|Integer|Enum|Direction)Property\.create\("([a-z_]+)"([^;]*)', src):
@@ -297,6 +304,8 @@ if os.path.isdir(ponder_java):
                     props["facing"] = HORIZONTAL
                 elif const.endswith("FACING"):
                     props["facing"] = None
+            for const in re.findall(r"PipeBlock\.(NORTH|EAST|SOUTH|WEST|UP|DOWN)\b", src):
+                props[const.lower()] = {"true", "false"}
             if "HorizontalDirectionalBlock.FACING" in src:
                 props["facing"] = HORIZONTAL
             sup = re.search(rf"class {cls}\b[^{{]*\bextends\s+(\w+)", src)

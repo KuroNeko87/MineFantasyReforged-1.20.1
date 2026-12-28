@@ -1,6 +1,6 @@
 # Ponder coverage matrix
 
-Status: **in progress (milestone RP).** RP.2 written: all P1 scenes exist (10 storyboards); P2/P3 follow in RP.3. Ponder is listed as supported once the RP
+Status: **in progress (milestone RP).** RP.2 and RP.3 written: every area has its scenes (23 storyboards); playback and the visual review follow in RP.4. Ponder is listed as supported once the RP
 checkpoint has passed.
 
 Every functional system has a scene, or a written reason why it doesn't need one. Scenes show the physical process;
@@ -25,15 +25,15 @@ copies them into `en_us.json`. `tools/preflight.py` check P verifies all of it.
 | Blacksmithing loop | `bloomery`: ore and carbon, lit under open sky, the bloom hammered into hot bars, then forge → anvil → trough (each step has its own scene) | bloomery | P1 | ✅ written (RP.2) |
 | Crucible and alloys | `crucible`: heat from below, ratios, pouring into an ingot mould, the fireclay crucible's firebrick walls | stone and fireclay crucibles, ingot mould | P1 | ✅ written (RP.2) |
 | Blast furnace | `blast_furnace`: heater and chamber layout, carbon and input, blast fuel, a result per chamber each minute, the fire burst, smoke and chimney | blast heater, blast chamber | P1 | ✅ written (RP.2) |
-| Furnaces | big furnace: heater under the furnace, fuel, smelting | furnace heater, big furnace | P2 | RP.3 |
-| Multiblocks and smoke | chimney shapes and smoke extraction | chimneys | P2 | RP.3 |
-| Carpentry | carpenter bench, tool and tier needs | carpenter bench | P2 | RP.3 |
-| Leatherworking and tanning | hide on the tanning rack (three tiers), tool use | tanning racks | P2 | RP.3 |
-| Cooking | stove, oven, firepit, kitchen bench, quern; placed cakes and pies | stove, oven, kitchen benches, quern | P2 | RP.3 |
-| Repair | repair kits on damaged gear | repair kits | P2 | RP.3 |
-| Workstations | salvage bench, crossbow bench, bomb bench and press | those benches | P3 | RP.3 |
-| Storage | racks, component piles, the persistent flag | racks, piles | P3 | RP.3 |
-| Cogwork armour | holder, assembly, fuel | cogwork holder | P3 | RP.3 |
+| Furnaces | `big_furnace`: heater fuel, four items at once, no food, the walls, front and firebrick top, bellows | furnace heater, furnace | P2 | ✅ written (RP.3) |
+| Multiblocks and smoke | `chimneys`: indoor smoke and sickness, extractor beside or above, capacities, venting at the top, pipes, overfull chimneys | all chimneys, smoke pipe | P2 | ✅ written (RP.3) |
+| Carpentry | `carpenter`: opening, the 4x4 grid, the recipe's tool or bare hand on the top, side slots, free space above | carpenter bench | P2 | ✅ written (RP.3) |
+| Leatherworking and tanning | `tanning`: hanging a hide, knife or shears, tool tier, the shabby rack breaking, the advanced rack's lever | three racks, hides | P2 | ✅ written (RP.3) |
+| Cooking | `cooking` (stove and oven on a forge or firepit, heat ranges, burning), `kitchen_bench` (dirt and the wash cloth; cakes, pies and cheese cut with a knife), `quern` (pots, quarter turns) | stove, oven, kitchen benches, cakes, pies, cheese, wash cloth, quern | P2 | ✅ written (RP.3) |
+| Repair | `repair_kit`: tries, amounts mended, kits used up, enchanted items | three repair kits | P2 | ✅ written (RP.3) |
+| Workstations | `salvage`, `crossbow_bench`, `bomb_bench` (with the press) | those benches | P3 | ✅ written (RP.3) |
+| Storage | `storage`: tool rack hooks and long weapons, piles and the persistent flag, crate, provisions and ammunition boxes | rack, boxes, persistent flag | P3 | ✅ written (RP.3) |
+| Cogwork armour | `cogwork`: frame holder, assembly with a spanner, refined fuel, bolting plating on and off | frame, suit blocks, pulley, plating | P3 | ✅ written (RP.3) |
 | Tools | no scene: tool use is shown inside the anvil, carpentry and tanning scenes | — | — | reason recorded |
 | Modular equipment | no scene: material composition is an item property, shown by JEI's material subtypes and the tooltips | — | — | reason recorded |
 
