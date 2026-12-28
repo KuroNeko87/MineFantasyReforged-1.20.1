@@ -96,6 +96,10 @@ Mekanism: Ponders is installed (the highest copy every range allows). Create's o
   floor check. Change: one remapped Ponder dependency (`implementation`, or `compileOnly` with `dev_ponder=false`),
   non-transitive; the floor check compiles against the published 1.0.65 jar as is.
 
+- Second build: compilation and `checkPonderApiFloor` (Ponder 1.0.65) passed. `verifyReleaseJar` rejected an extra
+  nested jar, `flywheel-forge-1.20.1-1.0.0-215.jar`: the `jarJar` entries were transitive, so Ponder's POM dependency
+  was nested as well. Both entries are now non-transitive.
+
 ## 5. Open in RP.1
 - A successful build on the maintainer's machine (`build` with `checkPonderApiFloor` and `verifyReleaseJar`). The
   embedding mods' metadata is read (§1).
