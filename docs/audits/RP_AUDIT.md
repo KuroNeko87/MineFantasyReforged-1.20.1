@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 implemented, awaiting its build on the maintainer's machine** (§4). Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4); runtime checks follow in the RP.4 checkpoint. Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
@@ -100,8 +100,11 @@ Mekanism: Ponders is installed (the highest copy every range allows). Create's o
   nested jar, `flywheel-forge-1.20.1-1.0.0-215.jar`: the `jarJar` entries were transitive, so Ponder's POM dependency
   was nested as well. Both entries are now non-transitive.
 
-## 5. Open in RP.1
-- A successful build on the maintainer's machine (`build` with `checkPonderApiFloor` and `verifyReleaseJar`). The
-  embedding mods' metadata is read (§1).
-- Runtime checks (scene plays, `-Pbundle_ponder=false`, server without client classes, coexistence PC-1…12) belong to
-  the RP.4 checkpoint run, as planned.
+- Third build (2026-12-28): `BUILD SUCCESSFUL`. `checkPonderApiFloor`: compat.ponder compiles against Ponder 1.0.65;
+  `licenseHeaderCheck` OK; `verifyReleaseJar` OK (the release jar bundles Ponder 1.0.92 and Flywheel 1.0.6, with exactly
+  those two entries in `metadata.json`, the licences, and the `mods.toml` dependencies). **RP.1 is complete.**
+
+## 5. Next
+- RP.2: the P1 scenes (`integration/15_PONDER_COVERAGE_MATRIX.md`).
+- Runtime checks (the scene plays, the `-Pbundle_ponder=false` build, a server without client classes, coexistence
+  PC-1…12) belong to the RP.4 checkpoint run, as planned.
