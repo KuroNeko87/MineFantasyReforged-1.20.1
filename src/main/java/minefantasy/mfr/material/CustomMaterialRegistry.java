@@ -56,8 +56,9 @@ import java.util.stream.Stream;
  * <ol>
  *     <li>{@code config/minefantasyreforged/custom/materials/<modid>/<type>.json}</li>
  *     <li>on a server, datapacks: {@code data/<namespace>/minefantasyreforged/materials/*.json}, with the same content
- *     as a type file ({@code {"metal_material": [...], "wood_material": [...]}}, any of the type keys), files in id
- *     order; a higher datapack replaces a file with the same id</li>
+ *     as a type file ({@code {"metal_material": [...], "wood_material": [...]}}, any of the type keys); between
+ *     datapack files the shared override policy applies (higher datapack, then later resource id;
+ *     {@link minefantasy.mfr.data.DataPrecedence})</li>
  *     <li>{@code assets/minefantasyreforged/materials/<modid>/<type>.json} inside every mod jar (the built-in set)</li>
  * </ol>
  * A {@code <modid>} folder is only read when that mod is loaded, so materials for other mods can ship here safely.
@@ -277,43 +278,74 @@ public final class CustomMaterialRegistry {
 		event.addListener(new Loader(event.getConditionContext()));
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		private final ICondition.IContext context;
 
 		Loader(ICondition.IContext context)
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/" + ASSET_DIR);
+			super(MineFantasyReforged.MOD_ID + "/" + ASSET_DIR);
 			this.context = context;
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
 			Builder builder = new Builder(true);
 			loadFrom(builder, CONFIG_DIR, "config");
-			files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
-				if (!file.getValue().isJsonObject())
-				{
-					MineFantasyReforged.LOG.error("Skipping material file {}: not a JSON object", file.getKey());
-					return;
-				}
-				JsonObject json = file.getValue().getAsJsonObject();
-				for (String key : json.keySet())
-				{
-					if (key.equals("mod"))
-						continue;   // informational in the jar files too
-					CustomMaterialType type = typeByName(key);
-					if (type == null || type == CustomMaterialType.NONE || !json.get(key).isJsonArray())
-						MineFantasyReforged.LOG.error("Material file {}: \"{}\" is not a material type list", file.getKey(), key);
-					else
-						addAll(builder, json.getAsJsonArray(key), type, context, file.getKey().toString());
-				}
-			});
+			for (CustomMaterial material : datapackMaterials(files, context, true).values())
+				builder.add(material);
 			readJars(builder);
 			install(builder.build());
-			MineFantasyReforged.LOG.info("Server material table: {} materials ({} from datapacks)", active.byName().size(), files.size());
+			MineFantasyReforged.LOG.info("Server material table: {} materials ({} datapack files)", active.byName().size(), files.size());
 		}
+	}
+
+	/**
+	 * Datapack materials by name, files in precedence order: a material defined by several files comes from the higher
+	 * datapack, or with equal priority the later resource id (R5-01, DataPrecedence); conflicts are reported. The
+	 * config folder still comes before and the jars after all datapacks.
+	 */
+	public static Map<String, CustomMaterial> datapackMaterials(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files,
+			ICondition.IContext context, boolean report)
+	{
+		minefantasy.mfr.data.DataPrecedence.Keyed<String, CustomMaterial> keyed = new minefantasy.mfr.data.DataPrecedence.Keyed<>("materials", name -> name);
+		for (minefantasy.mfr.data.DataPrecedence.SourcedJson file : files)
+		{
+			if (!file.json().isJsonObject())
+			{
+				MineFantasyReforged.LOG.error("Skipping material file {}: not a JSON object", file.source());
+				continue;
+			}
+			JsonObject json = file.json().getAsJsonObject();
+			for (String key : json.keySet())
+			{
+				if (key.equals("mod"))
+					continue;   // informational in the jar files too
+				CustomMaterialType type = typeByName(key);
+				if (type == null || type == CustomMaterialType.NONE || !json.get(key).isJsonArray())
+				{
+					MineFantasyReforged.LOG.error("Material file {}: \"{}\" is not a material type list", file.source(), key);
+					continue;
+				}
+				for (JsonElement element : json.getAsJsonArray(key))
+				{
+					try
+					{
+						JsonObject entry = GsonHelper.convertToJsonObject(element, type.getName() + " entry");
+						if (!CraftingHelper.processConditions(entry, "conditions", context))
+							continue;
+						CustomMaterial material = parse(entry, type);
+						keyed.put(material.getName(), material, file.source());
+					}
+					catch (Exception e)
+					{
+						MineFantasyReforged.LOG.error("Skipping a material in {}: {}", file.source(), e.getMessage());
+					}
+				}
+			}
+		}
+		return keyed.build(report);
 	}
 
 	private static CustomMaterialType typeByName(String name)

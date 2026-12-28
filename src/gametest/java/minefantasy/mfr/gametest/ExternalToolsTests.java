@@ -38,7 +38,8 @@ import java.util.concurrent.CompletableFuture;
  * R3-01 data maps (D-R4-02 schema, D-R4-09 resolution) with the fixtures in data/mfr_gametest/minefantasyreforged:
  * gt_exact_oak_log (knife 0 1.25), gt_tag_logs (#minecraft:logs: saw 1 2.0), z_tag_logs_that_burn
  * (#minecraft:logs_that_burn: spanner 3 4.0), a_blaze_rod (hammer 1 1.0) and z_blaze_rod (mallet 2 3.0),
- * gt_missing_and_invalid (absent mod, absent item, feather: brush 0 0.5), and malformed files (unknown tool, negative
+ * gt_missing_and_invalid (absent mod, absent item, feather: brush 0 0.5), gt_echo_shard_hammer (hammer 2 3.0, for the
+ * carpenter: MineFantasy has no mallet carpenter recipes), and malformed files (unknown tool, negative
  * efficiency, not an object, all-zero ratio) that must be skipped; damage_ratios gt_snowball_entity, gt_tag_entities
  * (#minecraft:arrows) and gt_endermite (creature).
  */
@@ -124,11 +125,11 @@ public final class ExternalToolsTests {
 			java.lang.reflect.Field raw = CarpenterBlockEntity.class.getDeclaredField("progress");
 			lastHit.setAccessible(true);
 			raw.setAccessible(true);
-			ItemStack rod = new ItemStack(Items.BLAZE_ROD);   // mapped: mallet, tier 2, efficiency 3.0
+			ItemStack shard = new ItemStack(Items.ECHO_SHARD);   // gt_echo_shard_hammer: hammer, tier 2, efficiency 3.0
 			CarpenterRecipe recipe = null;
 			for (CarpenterRecipe candidate : helper.getLevel().getRecipeManager().getAllRecipesFor(MFRRecipes.CARPENTER.get()))
 			{
-				if (candidate.getTool() != Tool.MALLET || candidate.getToolTier() > 2 || candidate.getBenchTier() > CarpenterBlockEntity.TIER
+				if (candidate.getTool() != Tool.HAMMER || candidate.getToolTier() > 2 || candidate.getBenchTier() > CarpenterBlockEntity.TIER
 						|| candidate.getTime() <= 6F)
 					continue;
 				if (StationTestsAccess.fill(bench, candidate))
@@ -143,15 +144,15 @@ public final class ExternalToolsTests {
 				StationTestsAccess.clear(bench);
 			}
 			if (recipe == null)
-				throw new NoSuchFieldException("no carpenter recipe for a mallet of tier 2 or less could be laid out");
+				throw new NoSuchFieldException("no carpenter recipe for a hammer of tier 2 or less could be laid out");
 			what = recipe.getId().toString();
 			if (!recipe.getResearch().isEmpty())
 				minefantasy.mfr.knowledge.PlayerData.get(player).addResearch(recipe.getResearch());
-			player.setItemInHand(InteractionHand.MAIN_HAND, rod);
+			player.setItemInHand(InteractionHand.MAIN_HAND, shard);
 			lastHit.setLong(bench, -100L);
 			bench.tryCraft(player);
 			if (!Gt.near(raw.getFloat(bench), 3.0F))
-				problems.add("a blaze rod mapped as mallet (efficiency 3.0) added " + raw.getFloat(bench) + " progress");
+				problems.add("an echo shard mapped as hammer (efficiency 3.0) added " + raw.getFloat(bench) + " progress");
 		}
 		catch (ReflectiveOperationException e)
 		{
@@ -165,7 +166,7 @@ public final class ExternalToolsTests {
 		Gt.check(helper, "externalToolAtWorkstation", problems, what);
 	}
 
-	/** /reload rebuilds the tool maps and the material table (MFR-025) with identical results */
+	/** /reload rebuilds the tool maps, the R5-01 data maps and the material table (MFR-025) with identical results */
 	@GameTest(template = "empty", timeoutTicks = 600)
 	public static void dataStableAcrossReload(GameTestHelper helper)
 	{
@@ -202,6 +203,16 @@ public final class ExternalToolsTests {
 					.append(ToolHelper.getCrafterEfficiency(stack)).append(' ');
 		}
 		out.append("debug_stick ratio ").append(Arrays.toString(ArmourCalculator.getRatioForWeapon(null, new ItemStack(Items.DEBUG_STICK))));
+		// R5-01 data maps
+		out.append(" armour ").append(minefantasy.mfr.armour.ArmourWeights.get(new ItemStack(Items.IRON_HORSE_ARMOR)))
+				.append(minefantasy.mfr.armour.ArmourWeights.get(new ItemStack(Items.TURTLE_HELMET)));
+		out.append(" fuels ").append(minefantasy.mfr.heating.SmithingData.getFuels().size()).append(' ')
+				.append(java.util.Optional.ofNullable(minefantasy.mfr.heating.SmithingData.getFuel(new ItemStack(Items.DRIED_KELP)))
+						.map(f -> f.duration() + "/" + f.temperature()).orElse("none"));
+		out.append(" heatables ").append(minefantasy.mfr.heating.SmithingData.getHeatables().size())
+				.append(" carbon ").append(minefantasy.mfr.heating.SmithingData.getCarbon().size())
+				.append(" blast ").append(minefantasy.mfr.heating.SmithingData.getBlastFuels().size());
+		out.append(" drops ").append(minefantasy.mfr.tool.RandomDrops.getEntries().stream().map(e -> e.drop().getItem() + "@" + e.chance()).toList());
 		out.append(" materials ");
 		for (minefantasy.mfr.material.CustomMaterial material : minefantasy.mfr.material.CustomMaterialRegistry.getValues())
 			out.append(MaterialSyncTests.describe(material)).append(';');

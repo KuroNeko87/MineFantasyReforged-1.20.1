@@ -64,8 +64,10 @@ for n in re.findall(r'TYPES\.register\("([a-z0-9_]+)"', src):
     add("recipe_type", f"{MODID}:{n}", "MFRRecipes")
 for n in re.findall(r'SERIALIZERS\.register\("([a-z0-9_]+)"', src):
     add("recipe_serializer", f"{MODID}:{n}", "MFRRecipes")
-for n in re.findall(r'messageBuilder\((\w+)\.class', java("network/MFRNetwork.java")):
-    add("packet", n, "MFRNetwork")
+# nested messages are registered by their qualified name (e.g. minefantasy.mfr.heating.SmithingData.SyncPacket)
+for n in re.findall(r'messageBuilder\(([\w.]+)\.class', java("network/MFRNetwork.java")):
+    parts = n.split(".")
+    add("packet", ".".join(parts[-2:]) if parts[-1][:1].isupper() and len(parts) > 1 and parts[-2][:1].isupper() else parts[-1], "MFRNetwork")
 for dirpath, _, files in os.walk(os.path.join(JAVA, "config")):
     for f in sorted(files):
         for n in re.findall(r'\.define\w*\(\s*"([A-Za-z0-9_]+)"', read(os.path.join(dirpath, f))):

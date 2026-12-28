@@ -58,9 +58,10 @@ import java.util.function.Supplier;
  * </pre>
  * MineFantasy's own tools and weapons keep their own properties; these maps apply to everything else. No files ship.
  *
- * Resolution for one item or entity type: an exact id beats a tag; among entries of equal specificity the file whose id
- * sorts last wins, with one warning naming the competing files. A file in a higher datapack with the same id replaces
- * the lower one (vanilla behaviour). Results are rebuilt on every reload and when tags change. Diagnostics: malformed
+ * Resolution for one item or entity type: an exact id beats a tag; among entries of equal specificity the policy of
+ * {@link minefantasy.mfr.data.DataPrecedence} applies (higher datapack, then later resource id; a same-id file in a
+ * higher datapack replaces the lower one). Conflicts are reported by the server after each load. Results are rebuilt
+ * on every reload and when tags change. Diagnostics: malformed
  * files are skipped with an error naming the file and field; ids from mods that aren't installed are skipped at debug
  * level; ids that an installed mod doesn't have are warned about. Clients receive the definitions on join and after
  * every reload, and resolve them against their (synced) tags the same way.
@@ -71,7 +72,7 @@ public final class ExternalTools {
 	public record ToolEntry(Tool tool, int tier, float efficiency) {}
 
 	/** One parsed file: its id, the ids and tags it lists, and its values (a ToolEntry or a float[3] ratio) */
-	public record Definition(ResourceLocation file, List<ResourceLocation> items, List<ResourceLocation> itemTags,
+	public record Definition(minefantasy.mfr.data.DataPrecedence.Source source, List<ResourceLocation> items, List<ResourceLocation> itemTags,
 			List<ResourceLocation> entities, List<ResourceLocation> entityTags, @Nullable ToolEntry tool, @Nullable float[] ratio) {}
 
 	private static final Gson GSON = new GsonBuilder().create();
@@ -80,7 +81,6 @@ public final class ExternalTools {
 	private static final Map<Item, Optional<ToolEntry>> TOOL_CACHE = new ConcurrentHashMap<>();
 	private static final Map<Item, Optional<float[]>> ITEM_RATIO_CACHE = new ConcurrentHashMap<>();
 	private static final Map<EntityType<?>, Optional<float[]>> ENTITY_RATIO_CACHE = new ConcurrentHashMap<>();
-	private static final Set<String> WARNED = ConcurrentHashMap.newKeySet();
 	/** Bumped whenever the definitions change (JEI's tool lists check it) */
 	private static volatile int version;
 
@@ -95,7 +95,7 @@ public final class ExternalTools {
 	{
 		if (stack.isEmpty() || tools.isEmpty())
 			return null;
-		return TOOL_CACHE.computeIfAbsent(stack.getItem(), item -> Optional.ofNullable(resolveItem(tools, stack, "crafter_tools")).map(Definition::tool))
+		return TOOL_CACHE.computeIfAbsent(stack.getItem(), item -> Optional.ofNullable(resolveItem(tools, stack.getItem(), null)).map(Definition::tool))
 				.orElse(null);
 	}
 
@@ -105,7 +105,7 @@ public final class ExternalTools {
 	{
 		if (stack.isEmpty() || ratios.isEmpty())
 			return null;
-		return ITEM_RATIO_CACHE.computeIfAbsent(stack.getItem(), item -> Optional.ofNullable(resolveItem(ratios, stack, "damage_ratios")).map(Definition::ratio))
+		return ITEM_RATIO_CACHE.computeIfAbsent(stack.getItem(), item -> Optional.ofNullable(resolveItem(ratios, stack.getItem(), null)).map(Definition::ratio))
 				.map(float[]::clone).orElse(null);
 	}
 
@@ -115,7 +115,7 @@ public final class ExternalTools {
 	{
 		if (entity == null || ratios.isEmpty())
 			return null;
-		return ENTITY_RATIO_CACHE.computeIfAbsent(entity.getType(), type -> Optional.ofNullable(resolveEntity(ratios, entity)).map(Definition::ratio))
+		return ENTITY_RATIO_CACHE.computeIfAbsent(entity.getType(), type -> Optional.ofNullable(resolveEntity(ratios, type, null)).map(Definition::ratio))
 				.map(float[]::clone).orElse(null);
 	}
 
@@ -124,11 +124,16 @@ public final class ExternalTools {
 		return version;
 	}
 
-	/** Exact id first; then tags; among equals the file id that sorts last, with one warning naming the competitors */
+	/**
+	 * Exact id first, then tags; among equals the higher datapack, then the later resource id (DataPrecedence). With
+	 * {@code report} set, a conflict is reported (only from the server's load-time scan, never from a lookup).
+	 */
 	@Nullable
-	private static Definition resolveItem(List<Definition> definitions, ItemStack stack, String kind)
+	private static Definition resolveItem(List<Definition> definitions, Item item, @Nullable String report)
 	{
-		ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+		ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+		@SuppressWarnings("deprecation")
+		var holder = item.builtInRegistryHolder();
 		List<Definition> exact = new ArrayList<>();
 		List<Definition> tagged = new ArrayList<>();
 		for (Definition definition : definitions)
@@ -137,19 +142,19 @@ public final class ExternalTools {
 				exact.add(definition);
 			else
 				for (ResourceLocation tag : definition.itemTags())
-					if (stack.is(TagKey.create(Registries.ITEM, tag)))
+					if (holder.is(TagKey.create(Registries.ITEM, tag)))
 					{
 						tagged.add(definition);
 						break;
 					}
 		}
-		return pick(exact.isEmpty() ? tagged : exact, kind, String.valueOf(id));
+		return pick(exact, tagged, report, String.valueOf(id));
 	}
 
 	@Nullable
-	private static Definition resolveEntity(List<Definition> definitions, Entity entity)
+	private static Definition resolveEntity(List<Definition> definitions, EntityType<?> type, @Nullable String report)
 	{
-		ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+		ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
 		List<Definition> exact = new ArrayList<>();
 		List<Definition> tagged = new ArrayList<>();
 		for (Definition definition : definitions)
@@ -158,33 +163,57 @@ public final class ExternalTools {
 				exact.add(definition);
 			else
 				for (ResourceLocation tag : definition.entityTags())
-					if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag)))
+					if (type.is(TagKey.create(Registries.ENTITY_TYPE, tag)))
 					{
 						tagged.add(definition);
 						break;
 					}
 		}
-		return pick(exact.isEmpty() ? tagged : exact, "damage_ratios", String.valueOf(id));
+		return pick(exact, tagged, report, "entity " + id);
 	}
 
 	@Nullable
-	private static Definition pick(List<Definition> candidates, String kind, String target)
+	private static Definition pick(List<Definition> exact, List<Definition> tagged, @Nullable String report, String target)
 	{
-		if (candidates.isEmpty())
+		List<Definition> tier = exact.isEmpty() ? tagged : exact;
+		if (tier.isEmpty())
 			return null;
-		Definition winner = candidates.get(0);
-		for (Definition candidate : candidates)
-			if (candidate.file().compareTo(winner.file()) > 0)
-				winner = candidate;
-		if (candidates.size() > 1 && WARNED.add(kind + "|" + target))
+		Definition winner = minefantasy.mfr.data.DataPrecedence.best(tier, Definition::source);
+		if (report != null)
 		{
-			List<String> files = new ArrayList<>();
-			for (Definition candidate : candidates)
-				files.add(candidate.file().toString());
-			MineFantasyReforged.LOG.warn("{}: {} is listed by several files of equal precedence {}; using {} (the id that sorts last)",
-					kind, target, files, winner.file());
+			List<Definition> all = new ArrayList<>(exact);
+			all.addAll(tagged);
+			String reason = null;
+			if (!exact.isEmpty() && !tagged.isEmpty())
+				reason = "exact id beats tag" + (exact.size() > 1 ? "; among the exact ids: "
+						+ minefantasy.mfr.data.DataPrecedence.reason(winner.source(), runnerUp(exact, winner).source()) : "");
+			minefantasy.mfr.data.DataPrecedence.reportIfConflict(report, target, all, Definition::source, winner, reason);
 		}
 		return winner;
+	}
+
+	private static Definition runnerUp(List<Definition> candidates, Definition winner)
+	{
+		Definition best = null;
+		for (Definition candidate : candidates)
+			if (candidate != winner && (best == null || candidate.source().beats(best.source())))
+				best = candidate;
+		return best == null ? winner : best;
+	}
+
+	/** The server's conflict report once tags are bound after a (re)load: every item and entity type several files cover */
+	private static void reportConflicts()
+	{
+		if (!tools.isEmpty())
+			for (Item item : ForgeRegistries.ITEMS)
+				resolveItem(tools, item, "crafter_tools");
+		if (!ratios.isEmpty())
+		{
+			for (Item item : ForgeRegistries.ITEMS)
+				resolveItem(ratios, item, "damage_ratios");
+			for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES)
+				resolveEntity(ratios, type, "damage_ratios");
+		}
 	}
 
 	private static void install(List<Definition> newTools, List<Definition> newRatios)
@@ -199,15 +228,16 @@ public final class ExternalTools {
 		TOOL_CACHE.clear();
 		ITEM_RATIO_CACHE.clear();
 		ENTITY_RATIO_CACHE.clear();
-		WARNED.clear();
 		version++;
 	}
 
-	/** Tags decide what a "#tag" entry covers: recompute after every tag change, on either side */
+	/** Tags decide what a "#tag" entry covers: recompute after every tag change, on either side; report on the server */
 	@SubscribeEvent
 	public static void onTagsUpdated(TagsUpdatedEvent event)
 	{
 		clearCaches();
+		if (event.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
+			reportConflicts();
 	}
 
 	// ---------------------------------------------------------------------------------------------------------------
@@ -220,34 +250,35 @@ public final class ExternalTools {
 		event.addListener(new Loader("damage_ratios", false));
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		private final String kind;
 		private final boolean isTools;
 
 		Loader(String kind, boolean isTools)
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/" + kind);
+			super(MineFantasyReforged.MOD_ID + "/" + kind);
 			this.kind = kind;
 			this.isTools = isTools;
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
 			List<Definition> loaded = new ArrayList<>();
-			files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(file -> {
+			for (minefantasy.mfr.data.DataPrecedence.SourcedJson file : files)
+			{
 				try
 				{
-					Definition definition = parse(file.getKey(), GsonHelper.convertToJsonObject(file.getValue(), "file"), isTools);
+					Definition definition = parse(file.source(), GsonHelper.convertToJsonObject(file.json(), "file"), isTools);
 					if (definition != null)
 						loaded.add(definition);
 				}
 				catch (JsonParseException | IllegalArgumentException e)
 				{
-					MineFantasyReforged.LOG.error("Skipping {} file {}: {}", kind, file.getKey(), e.getMessage());
+					MineFantasyReforged.LOG.error("Skipping {} file {}: {}", kind, file.source(), e.getMessage());
 				}
-			});
+			}
 			if (isTools)
 				install(loaded, ratios);
 			else
@@ -256,17 +287,25 @@ public final class ExternalTools {
 		}
 	}
 
+	/** Resolution over given definitions, without caching or reporting (for the GameTests) */
+	@Nullable
+	public static ToolEntry resolveTool(List<Definition> definitions, Item item)
+	{
+		Definition definition = resolveItem(definitions, item, null);
+		return definition == null ? null : definition.tool();
+	}
+
 	/** @return the definition, or null when nothing in it refers to installed content */
 	@Nullable
-	static Definition parse(ResourceLocation file, JsonObject json, boolean isTools)
+	public static Definition parse(minefantasy.mfr.data.DataPrecedence.Source file, JsonObject json, boolean isTools)
 	{
 		List<ResourceLocation> items = new ArrayList<>();
 		List<ResourceLocation> itemTags = new ArrayList<>();
-		readIds(file, json, "items", items, itemTags, true, !isTools);
+		readIds(file.id(), json, "items", items, itemTags, true, !isTools);
 		List<ResourceLocation> entities = new ArrayList<>();
 		List<ResourceLocation> entityTags = new ArrayList<>();
 		if (!isTools)
-			readIds(file, json, "entities", entities, entityTags, false, true);
+			readIds(file.id(), json, "entities", entities, entityTags, false, true);
 		if (isTools)
 		{
 			String toolName = GsonHelper.getAsString(json, "tool");
@@ -376,7 +415,7 @@ public final class ExternalTools {
 			buf.writeVarInt(definitions.size());
 			for (Definition definition : definitions)
 			{
-				buf.writeResourceLocation(definition.file());
+				definition.source().write(buf);
 				for (List<ResourceLocation> list : List.of(definition.items(), definition.itemTags(), definition.entities(), definition.entityTags()))
 					buf.writeCollection(list, FriendlyByteBuf::writeResourceLocation);
 				buf.writeBoolean(definition.tool() != null);
@@ -398,7 +437,7 @@ public final class ExternalTools {
 			List<Definition> definitions = new ArrayList<>();
 			for (int i = 0; i < size; i++)
 			{
-				ResourceLocation file = buf.readResourceLocation();
+				minefantasy.mfr.data.DataPrecedence.Source file = minefantasy.mfr.data.DataPrecedence.Source.read(buf);
 				List<ResourceLocation> items = buf.readList(FriendlyByteBuf::readResourceLocation);
 				List<ResourceLocation> itemTags = buf.readList(FriendlyByteBuf::readResourceLocation);
 				List<ResourceLocation> entities = buf.readList(FriendlyByteBuf::readResourceLocation);

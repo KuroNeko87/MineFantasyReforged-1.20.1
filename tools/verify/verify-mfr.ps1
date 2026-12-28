@@ -160,7 +160,12 @@ function Invoke-Multiplayer($relJar) {
         $pack = Join-Path $dir 'world\datapacks\mfr_harness_reload'
         Write-Utf8 (Join-Path $pack 'pack.mcmeta') '{"pack": {"pack_format": 15, "description": "MFR verification: reload probe"}}'
         Write-Utf8 (Join-Path $pack 'data\mfr_harness\minefantasyreforged\forge_fuels\kelp.json') '{"ingredient": {"item": "minecraft:dried_kelp_block"}, "duration": 123, "temperature": 456, "lights": false}'
+        # armour weights: an item no other file lists (horse), and an override of a built-in entry from a file with a
+        # different id (turtle helmet; the mod's vanilla.json says medium 12): the higher datapack must win (R5-01)
+        Write-Utf8 (Join-Path $pack 'data\mfr_harness\minefantasyreforged\armour_weights\horse.json') '{"entries": [{"item": "minecraft:leather_horse_armor", "weight": 9.0, "class": "heavy"}]}'
         Write-Utf8 (Join-Path $pack 'data\mfr_harness\minefantasyreforged\armour_weights\turtle.json') '{"entries": [{"item": "minecraft:turtle_helmet", "weight": 9.0, "class": "heavy"}]}'
+        # same-id replacement of the built-in coal forge fuel (Minecraft's own datapack rule)
+        Write-Utf8 (Join-Path $pack 'data\minefantasyreforged\minefantasyreforged\forge_fuels\coal.json') '{"ingredient": {"item": "minecraft:coal"}, "duration": 777, "temperature": 888, "lights": false}'
       }
       $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=$($d.Id) `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
       $procs[$d.Id] = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
@@ -220,11 +225,15 @@ function Invoke-Multiplayer($relJar) {
     $done = @($lines | Where-Object { $_ -match '\[mfr-net\] DONE' }).Count -gt 0
     $facts['V10 checks passed'] = $v.Pass.Count
     $stale = $v.Pending.Count + $v.PendingPass.Count
-    if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0 -or $stale -gt 0) {
+    # R5-01: server A reports the turtle-helmet conflict at load, with the winner and the reason
+    $diag = @(Select-String -Path (Join-Path $out 'server-a\logs\latest.log') -Pattern 'armour_weights: minecraft:turtle_helmet is defined by .* wins: higher-priority datapack' -ErrorAction SilentlyContinue)
+    $facts['V10 conflict diagnostics on server A (turtle helmet)'] = $diag.Count
+    if (-not $done -or $v.Fail.Count -gt 0 -or $unexpected.Count -gt 0 -or $stale -gt 0 -or $diag.Count -eq 0) {
       $why = @()
       if (-not $done) { $why += 'scenario did not finish' }
       if ($v.Fail.Count -gt 0) { $why += "$($v.Fail.Count) failed check(s)" }
       if ($stale -gt 0) { $why += "$stale check(s) still reported as R5-PENDING" }
+      if ($diag.Count -eq 0) { $why += 'no conflict diagnostic for the turtle helmet in server A''s log (R5-01)' }
       if ($unexpected.Count -gt 0) { $why += "$($unexpected.Count) unexpected server exception(s), first: $($unexpected[0])" }
       Add-Result 'V10' 'FAIL' (($why -join '; ') + ' (V10-results.txt, server-a/b\logs)')
     } else {

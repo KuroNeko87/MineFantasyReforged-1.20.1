@@ -74,8 +74,9 @@ import java.util.function.BooleanSupplier;
  * of each client tick, after the client has run its queued tasks, which is what the thread probes rely on.
  *
  * Server A and B carry deliberately different material sets: A overrides steel's hardness to 7.25; B overrides it to
- * 3.5 and disables bronze. Server A also has the datapack "mfr_harness_reload" (a forge fuel for dried kelp blocks and
- * an armour weight for the turtle shell), switched off and on again with /datapack.
+ * 3.5 and disables bronze. Server A also has the datapack "mfr_harness_reload" (a forge fuel for dried kelp blocks,
+ * armour weights for leather horse armour and, overriding a built-in entry, the turtle helmet, and a same-id
+ * replacement of the coal forge fuel), switched off and on again with /datapack.
  */
 public final class ClientHarness {
 
@@ -466,9 +467,9 @@ public final class ClientHarness {
 	{
 		add("reload-initial", 5, () -> {
 			HarnessLog.check("reload-initial", kelpFuel() ? List.of() : List.of("forge fuel from the server's datapack missing on the client"), "datapack fuel synced on join");
-			HarnessLog.check("armour-weights-initial", turtleHeavy() ? List.of() : List.of("armour weight from the server's datapack missing on the client"), "armour weight synced on login");
 			return true;
 		});
+		awaitOverrides("overrides-initial", true);
 		command("reload-disable", "datapack disable \"file/mfr_harness_reload\"");
 		add("reload-disabled", 600, () -> {
 			if (kelpFuel())
@@ -476,14 +477,15 @@ public final class ClientHarness {
 			HarnessLog.check("reload-disable", List.of(), "fuel removed on the client after /datapack disable");
 			return true;
 		});
+		awaitOverrides("overrides-disable", false);
 		command("reload-enable", "datapack enable \"file/mfr_harness_reload\"");
 		add("reload-enabled", 600, () -> {
 			if (!kelpFuel())
 				return false;
 			HarnessLog.check("reload-enable", List.of(), "fuel back on the client after /datapack enable");
-			HarnessLog.check("armour-weights-reload", turtleHeavy() ? List.of() : List.of("armour weight not resynced after the reload"), "armour weight resynced after the reload");
 			return true;
 		});
+		awaitOverrides("overrides-reload", true);
 	}
 
 	private static boolean kelpFuel()
@@ -492,13 +494,23 @@ public final class ClientHarness {
 		return fuel != null && fuel.duration() == 123F && fuel.temperature() == 456;
 	}
 
-	private static boolean turtleHeavy()
+	/**
+	 * Waits up to 100 ticks for the client to show the expected state (the packets may be handled a tick apart), then
+	 * checks it here and asks the server to check its own state, so a sync fault and a server-side value differ.
+	 */
+	private static void awaitOverrides(String id, boolean present)
 	{
-		ArmourWeights.Entry entry = ArmourWeights.get(new ItemStack(Items.TURTLE_HELMET));
-		return entry != null && entry.weightClass() == ArmourDesign.WeightClass.HEAVY;
+		String expected = present ? "present" : "absent";
+		add(id, 120, () -> {
+			String state = HarnessProbes.overrideState();
+			if (!state.equals(expected) && ticksInStep < 100)
+				return false;
+			HarnessLog.check(id, state.equals(expected) ? List.of() : List.of("client shows " + state + ", expected " + expected),
+					"client: datapack overrides " + expected);
+			mc().player.connection.sendCommand("mfrharness expect " + id + " overrides " + expected);
+			return true;
+		});
 	}
-
-	// ---- packet floods ------------------------------------------------------------------------------------------------
 
 	/**
 	 * Off-hand removals interleaved with vanilla hand swaps, research purchases and dodges for 60 ticks. Consistency

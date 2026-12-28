@@ -33,8 +33,8 @@ import java.util.List;
 /**
  * MFR-025: the server's material table (config, datapacks, jars) and its sync to clients. Fixtures in
  * data/mfr_gametest/minefantasyreforged/materials: gt_materials.json defines gt_testium (hardness 4.5, colour 0x0A141E)
- * and a nameless entry that must be skipped; z_gt_materials.json defines gt_testium again (hardness 9) and must lose
- * (first definition wins, files in id order). The client side (two servers, disconnect, singleplayer) is checked by the
+ * and a nameless entry that must be skipped; z_gt_materials.json defines gt_testium again (hardness 9, colour 0xC80000)
+ * and wins (R5-01: equal datapack priority, later resource id). The client side (two servers, disconnect, singleplayer) is checked by the
  * harness (V10 materials-server-a / -b, singleplayer-defaults).
  */
 @GameTestHolder(MineFantasyReforged.MOD_ID)
@@ -52,9 +52,10 @@ public final class MaterialSyncTests {
 			problems.add("datapack material gt_testium not loaded");
 		else
 		{
-			if (testium.getHardness() != 4.5F)
-				problems.add("gt_testium hardness " + testium.getHardness() + ": gt_materials.json (4.5) must win over z_gt_materials.json (9)");
-			if (testium.getColour() != 0x0A141E || testium.getMeltingPoint() != 1234 || testium.getRarity() != MFRRarity.UNCOMMON
+			// R5-01 policy: same datapack priority, the later resource id (z_gt_materials) wins
+			if (testium.getHardness() != 9F)
+				problems.add("gt_testium hardness " + testium.getHardness() + ": z_gt_materials.json (9) must win over gt_materials.json (4.5)");
+			if (testium.getColour() != 0xC80000 || testium.getMeltingPoint() != 1234 || testium.getRarity() != MFRRarity.UNCOMMON
 					|| testium.getType() != CustomMaterialType.METAL_MATERIAL || testium.getArmourProtection(0) != 1.1F)
 				problems.add("gt_testium fields not as defined: " + describe(testium));
 			if (!CustomMaterialRegistry.getList(CustomMaterialType.METAL_MATERIAL).contains(testium))

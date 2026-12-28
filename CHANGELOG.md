@@ -20,6 +20,8 @@
 - Datapack data maps `minefantasyreforged/crafter_tools` (other mods' items as crafting tools) and
   `minefantasyreforged/damage_ratios` (damage types of other weapons, projectiles and creatures).
 - Materials can be added or changed by datapacks (`minefantasyreforged/materials`).
+- A defined datapack override order for all MineFantasy data: higher datapacks win, then the later resource id;
+  competing definitions are reported in the server log (`docs/DATAPACKS.md`).
 
 ### Changed
 - The build uses the JDK 17 in `JAVA_HOME` and no longer points at a machine-specific JDK folder.

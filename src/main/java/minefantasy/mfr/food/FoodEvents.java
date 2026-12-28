@@ -101,37 +101,46 @@ public final class FoodEvents {
 		event.addListener(new Loader());
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	/** Files in precedence order; a later file's entry for the same item wins (R5-01, DataPrecedence) */
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		Loader()
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/food_stats");
+			super(MineFantasyReforged.MOD_ID + "/food_stats");
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(java.util.List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
-			Map<Item, FoodStats> loaded = new HashMap<>();
-			files.forEach((id, element) -> {
-				try
-				{
-					for (JsonElement entryElement : GsonHelper.getAsJsonArray(GsonHelper.convertToJsonObject(element, "food stats"), "entries"))
-					{
-						JsonObject entry = GsonHelper.convertToJsonObject(entryElement, "entry");
-						ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(entry, "item"));
-						if (!ForgeRegistries.ITEMS.containsKey(itemId))
-							continue;
-						loaded.put(ForgeRegistries.ITEMS.getValue(itemId), FoodStats.of(GsonHelper.getAsInt(entry, "tier", 1),
-								GsonHelper.getAsFloat(entry, "sugar", 0F), GsonHelper.getAsFloat(entry, "carbs", 0F),
-								GsonHelper.getAsFloat(entry, "fats", 0F), 1F));
-					}
-				}
-				catch (RuntimeException e)
-				{
-					MineFantasyReforged.LOG.error("Couldn't load food stats {}: {}", id, e.getMessage());
-				}
-			});
-			customStats = loaded;
+			customStats = parse(files, true);
 		}
+	}
+
+	/** Builds the food stat map from files in precedence order (also used by the GameTests) */
+	public static Map<Item, FoodStats> parse(java.util.List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files, boolean report)
+	{
+		minefantasy.mfr.data.DataPrecedence.Keyed<Item, FoodStats> loaded = new minefantasy.mfr.data.DataPrecedence.Keyed<>("food_stats",
+				item -> String.valueOf(ForgeRegistries.ITEMS.getKey(item)));
+		for (minefantasy.mfr.data.DataPrecedence.SourcedJson file : files)
+		{
+			try
+			{
+				for (JsonElement entryElement : GsonHelper.getAsJsonArray(GsonHelper.convertToJsonObject(file.json(), "food stats"), "entries"))
+				{
+					JsonObject entry = GsonHelper.convertToJsonObject(entryElement, "entry");
+					ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(entry, "item"));
+					if (!ForgeRegistries.ITEMS.containsKey(itemId))
+						continue;
+					loaded.put(ForgeRegistries.ITEMS.getValue(itemId), FoodStats.of(GsonHelper.getAsInt(entry, "tier", 1),
+							GsonHelper.getAsFloat(entry, "sugar", 0F), GsonHelper.getAsFloat(entry, "carbs", 0F),
+							GsonHelper.getAsFloat(entry, "fats", 0F), 1F), file.source());
+				}
+			}
+			catch (RuntimeException e)
+			{
+				MineFantasyReforged.LOG.error("Couldn't load food stats {}: {}", file.source(), e.getMessage());
+			}
+		}
+		return loaded.build(report);
 	}
 }

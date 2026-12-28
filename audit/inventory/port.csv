@@ -849,11 +849,15 @@ menu,minefantasyreforged:forge,MFRMenus
 menu,minefantasyreforged:kitchen_bench,MFRMenus
 menu,minefantasyreforged:quern,MFRMenus
 menu,minefantasyreforged:research_bench,MFRMenus
+packet,ArmourWeights.SyncPacket,MFRNetwork
 packet,BalancePacket,MFRNetwork
+packet,CustomMaterialRegistry.SyncPacket,MFRNetwork
 packet,DodgePacket,MFRNetwork
+packet,ExternalTools.SyncPacket,MFRNetwork
 packet,LevelUpPacket,MFRNetwork
 packet,RemoveOffhandPacket,MFRNetwork
 packet,ResearchPurchasePacket,MFRNetwork
+packet,SmithingData.SyncPacket,MFRNetwork
 packet,StaminaSyncPacket,MFRNetwork
 packet,SyncPlayerDataPacket,MFRNetwork
 placed_feature,minefantasyreforged:ancient_altar,worldgen/placed_feature
@@ -887,7 +891,7 @@ recipe_count,minefantasyreforged:carpenter,144
 recipe_count,minefantasyreforged:kitchen_bench,41
 recipe_count,minefantasyreforged:quern,10
 recipe_count,minefantasyreforged:roast,30
-recipe_count,minefantasyreforged:salvage,458
+recipe_count,minefantasyreforged:salvage,459
 recipe_count,minefantasyreforged:special,94
 recipe_count,minefantasyreforged:syringe,1
 recipe_count,minefantasyreforged:tanner,4

@@ -50,7 +50,7 @@ public final class RandomDrops {
 
 	public enum Tool { HANDPICK, TROW }
 
-	private record Entry(Tool tool, @Nullable TagKey<Block> tag, @Nullable Block block, ItemStack drop, float chance, int harvestLevel,
+	public record Entry(Tool tool, @Nullable TagKey<Block> tag, @Nullable Block block, ItemStack drop, float chance, int harvestLevel,
 			int minY, int maxY, boolean silkDisable, String research) {
 
 		boolean matches(BlockState state)
@@ -89,40 +89,58 @@ public final class RandomDrops {
 		return found;
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	/**
+	 * Random drops add up: every matching entry rolls, so files don't compete (R5-01). They are read in precedence
+	 * order so the rolls happen in a fixed order; a datapack replaces a built-in drop by reusing its resource id (a
+	 * chance of 0 turns it off).
+	 */
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		Loader()
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/random_drops");
+			super(MineFantasyReforged.MOD_ID + "/random_drops");
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
-			List<Entry> loaded = new ArrayList<>();
-			files.forEach((id, element) -> {
-				try
-				{
-					JsonObject json = GsonHelper.convertToJsonObject(element, "random drop");
-					Tool tool = Tool.valueOf(GsonHelper.getAsString(json, "tool").toUpperCase(java.util.Locale.ROOT));
-					String block = GsonHelper.getAsString(json, "block");
-					TagKey<Block> tag = null;
-					Block single = null;
-					if (block.startsWith("#"))
-						tag = TagKey.create(Registries.BLOCK, new ResourceLocation(block.substring(1)));
-					else
-						single = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(block));
-					loaded.add(new Entry(tool, tag, single, CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "drop"), true),
-							GsonHelper.getAsFloat(json, "chance"), GsonHelper.getAsInt(json, "harvest_level", -1),
-							GsonHelper.getAsInt(json, "min_y", Integer.MIN_VALUE), GsonHelper.getAsInt(json, "max_y", Integer.MAX_VALUE),
-							GsonHelper.getAsBoolean(json, "silk_disable", false), GsonHelper.getAsString(json, "research", "")));
-				}
-				catch (RuntimeException e)
-				{
-					MineFantasyReforged.LOG.error("Skipping random drop {}: {}", id, e.getMessage());
-				}
-			});
-			entries = List.copyOf(loaded);
+			entries = parse(files);
 		}
+	}
+
+	/** The loaded entries, in roll order (for the GameTests) */
+	public static List<Entry> getEntries()
+	{
+		return entries;
+	}
+
+	/** All entries of the files, in the files' precedence order (also used by the GameTests) */
+	public static List<Entry> parse(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
+	{
+		List<Entry> loaded = new ArrayList<>();
+		for (minefantasy.mfr.data.DataPrecedence.SourcedJson file : files)
+		{
+			try
+			{
+				JsonObject json = GsonHelper.convertToJsonObject(file.json(), "random drop");
+				Tool tool = Tool.valueOf(GsonHelper.getAsString(json, "tool").toUpperCase(java.util.Locale.ROOT));
+				String block = GsonHelper.getAsString(json, "block");
+				TagKey<Block> tag = null;
+				Block single = null;
+				if (block.startsWith("#"))
+					tag = TagKey.create(Registries.BLOCK, new ResourceLocation(block.substring(1)));
+				else
+					single = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(block));
+				loaded.add(new Entry(tool, tag, single, CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "drop"), true),
+						GsonHelper.getAsFloat(json, "chance"), GsonHelper.getAsInt(json, "harvest_level", -1),
+						GsonHelper.getAsInt(json, "min_y", Integer.MIN_VALUE), GsonHelper.getAsInt(json, "max_y", Integer.MAX_VALUE),
+						GsonHelper.getAsBoolean(json, "silk_disable", false), GsonHelper.getAsString(json, "research", "")));
+			}
+			catch (RuntimeException e)
+			{
+				MineFantasyReforged.LOG.error("Skipping random drop {}: {}", file.source(), e.getMessage());
+			}
+		}
+		return List.copyOf(loaded);
 	}
 }

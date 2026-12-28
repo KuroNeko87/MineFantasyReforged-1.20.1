@@ -49,6 +49,7 @@ import java.util.function.Supplier;
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = MineFantasyReforged.MOD_ID)
+@SuppressWarnings("unchecked")
 public final class SmithingData {
 
 	private static final Gson GSON = new GsonBuilder().create();
@@ -207,52 +208,111 @@ public final class SmithingData {
 		return fuels;
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	/**
+	 * Each file is one entry and a lookup takes the first entry that matches, so the entries are kept in descending
+	 * precedence: an item matched by several files gets the one from the higher datapack, or with equal priority the
+	 * later resource id (R5-01, DataPrecedence). The client receives the lists in that order.
+	 */
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		private final String kind;
 
 		Loader(String kind)
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/" + kind);
+			super(MineFantasyReforged.MOD_ID + "/" + kind);
 			this.kind = kind;
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
-			List<ForgeFuel> newFuels = new ArrayList<>();
-			List<HeatableEntry> newHeatables = new ArrayList<>();
-			List<Carbon> newCarbon = new ArrayList<>();
-			List<BlastFuel> newBlastFuels = new ArrayList<>();
-			files.forEach((id, element) -> {
-				try
-				{
-					JsonObject json = GsonHelper.convertToJsonObject(element, kind);
-					Ingredient ingredient = Ingredient.fromJson(json.get("ingredient"));
-					if (kind.equals("forge_fuels"))
-						newFuels.add(new ForgeFuel(ingredient, GsonHelper.getAsFloat(json, "duration"),
-								GsonHelper.getAsInt(json, "temperature"), GsonHelper.getAsBoolean(json, "lights", false),
-								GsonHelper.getAsBoolean(json, "refined", false)));
-					else if (kind.equals("blast_fuels"))
-						newBlastFuels.add(new BlastFuel(ingredient, GsonHelper.getAsInt(json, "burn_time")));
-					else if (kind.equals("carbon"))
-						newCarbon.add(new Carbon(ingredient, GsonHelper.getAsInt(json, "uses", 1)));
-					else
-						newHeatables.add(new HeatableEntry(ingredient, GsonHelper.getAsBoolean(json, "from_material", false),
-								GsonHelper.getAsInt(json, "workable", 0), GsonHelper.getAsInt(json, "unstable", 0)));
-				}
-				catch (RuntimeException e)
-				{
-					MineFantasyReforged.LOG.error("Skipping {} {}: {}", kind, id, e.getMessage());
-				}
-			});
+			Parsed parsed = parse(kind, files);
+			SOURCES.put(kind, parsed.sources());
 			switch (kind)
 			{
-				case "forge_fuels" -> fuels = List.copyOf(newFuels);
-				case "carbon" -> carbon = List.copyOf(newCarbon);
-				case "blast_fuels" -> blastFuels = List.copyOf(newBlastFuels);
-				default -> heatables = List.copyOf(newHeatables);
+				case "forge_fuels" -> fuels = (List<ForgeFuel>) parsed.entries();
+				case "carbon" -> carbon = (List<Carbon>) parsed.entries();
+				case "blast_fuels" -> blastFuels = (List<BlastFuel>) parsed.entries();
+				default -> heatables = (List<HeatableEntry>) parsed.entries();
 			}
 		}
+	}
+
+	/** Entries in descending precedence with their sources (parallel lists) */
+	public record Parsed(List<?> entries, List<minefantasy.mfr.data.DataPrecedence.Source> sources) {}
+
+	/** Server side: where each entry of each kind came from, for the conflict report after tags are loaded */
+	private static final Map<String, List<minefantasy.mfr.data.DataPrecedence.Source>> SOURCES = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** Parses files given in ascending precedence into entries in descending precedence (also used by the GameTests) */
+	public static Parsed parse(String kind, List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
+	{
+		List<Object> entries = new ArrayList<>();
+		List<minefantasy.mfr.data.DataPrecedence.Source> sources = new ArrayList<>();
+		for (int i = files.size() - 1; i >= 0; i--)
+		{
+			minefantasy.mfr.data.DataPrecedence.SourcedJson file = files.get(i);
+			try
+			{
+				JsonObject json = GsonHelper.convertToJsonObject(file.json(), kind);
+				Ingredient ingredient = Ingredient.fromJson(json.get("ingredient"));
+				Object entry = switch (kind)
+				{
+					case "forge_fuels" -> new ForgeFuel(ingredient, GsonHelper.getAsFloat(json, "duration"),
+							GsonHelper.getAsInt(json, "temperature"), GsonHelper.getAsBoolean(json, "lights", false),
+							GsonHelper.getAsBoolean(json, "refined", false));
+					case "blast_fuels" -> new BlastFuel(ingredient, GsonHelper.getAsInt(json, "burn_time"));
+					case "carbon" -> new Carbon(ingredient, GsonHelper.getAsInt(json, "uses", 1));
+					default -> new HeatableEntry(ingredient, GsonHelper.getAsBoolean(json, "from_material", false),
+							GsonHelper.getAsInt(json, "workable", 0), GsonHelper.getAsInt(json, "unstable", 0));
+				};
+				entries.add(entry);
+				sources.add(file.source());
+			}
+			catch (RuntimeException e)
+			{
+				MineFantasyReforged.LOG.error("Skipping {} {}: {}", kind, file.source(), e.getMessage());
+			}
+		}
+		return new Parsed(List.copyOf(entries), List.copyOf(sources));
+	}
+
+	private static Ingredient ingredientOf(Object entry)
+	{
+		if (entry instanceof ForgeFuel fuel)
+			return fuel.ingredient();
+		if (entry instanceof BlastFuel fuel)
+			return fuel.ingredient();
+		if (entry instanceof Carbon c)
+			return c.ingredient();
+		return ((HeatableEntry) entry).ingredient();
+	}
+
+	/**
+	 * Conflict report once tags are bound after a server (re)load: every item matched by entries from more than one
+	 * file, with the winner (the first match) and why. Not on clients, and never during play.
+	 */
+	@SubscribeEvent
+	public static void reportConflicts(net.minecraftforge.event.TagsUpdatedEvent event)
+	{
+		if (event.getUpdateCause() != net.minecraftforge.event.TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD)
+			return;
+		Map<String, List<?>> lists = Map.of("forge_fuels", fuels, "heatables", heatables, "carbon", carbon, "blast_fuels", blastFuels);
+		lists.forEach((kind, entries) -> {
+			List<minefantasy.mfr.data.DataPrecedence.Source> sources = SOURCES.get(kind);
+			if (sources == null || sources.size() != entries.size())
+				return;
+			for (net.minecraft.world.item.Item item : net.minecraftforge.registries.ForgeRegistries.ITEMS)
+			{
+				ItemStack stack = new ItemStack(item);
+				List<Integer> matches = new ArrayList<>();
+				for (int i = 0; i < entries.size(); i++)
+					if (ingredientOf(entries.get(i)).test(stack))
+						matches.add(i);
+				if (matches.size() > 1)
+					minefantasy.mfr.data.DataPrecedence.reportIfConflict(kind,
+							String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item)), matches, sources::get, matches.get(0), null);
+			}
+		});
 	}
 }

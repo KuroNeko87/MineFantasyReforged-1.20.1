@@ -83,6 +83,7 @@ public final class ServerHarness {
 						.then(Commands.literal("research").then(Commands.argument("name", StringArgumentType.word())
 								.executes(ServerHarness::expectResearch)))
 						.then(Commands.literal("stamina").executes(ServerHarness::expectStamina))
+						.then(Commands.literal("overrides").then(Commands.argument("state", StringArgumentType.word()).executes(ServerHarness::expectOverrides)))
 						.then(Commands.literal("slots").then(Commands.argument("client", StringArgumentType.word())
 								.executes(ServerHarness::expectSlots))))));
 	}
@@ -203,6 +204,19 @@ public final class ServerHarness {
 		if (!client.equals(slotHash(server)))
 			problems.add("client slot hash " + client + " differs; server slots [" + server + "] (the client's list is in its log)");
 		HarnessLog.check(SERVER_ID + "-" + id, problems, "client and server slots agree: " + server);
+		return 1;
+	}
+
+	/** The server's own view of the harness datapack's overrides (see HarnessProbes.overrideState) */
+	private static int expectOverrides(CommandContext<CommandSourceStack> context)
+	{
+		String id = StringArgumentType.getString(context, "id");
+		String expected = StringArgumentType.getString(context, "state");
+		String state = HarnessProbes.overrideState();
+		List<String> problems = new ArrayList<>();
+		if (!state.equals(expected))
+			problems.add("server has " + state + ", expected " + expected);
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "server: datapack overrides " + expected);
 		return 1;
 	}
 

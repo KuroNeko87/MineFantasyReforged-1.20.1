@@ -30,6 +30,43 @@ the harness. The verification script reports any optional or pending result as a
 test servers' logs as unexpected (the R4-03 race classification left with the withdrawn finding). The forced inventory
 resend is gone from the harness flow: client and server must agree through normal sync.
 
+## 5. Consolidated run 20261227-195426 (HEAD a1bb3c6973)
+Passed: V0, S-assets, S-integration, S-preflight, V1, R-release, R-repro, V3, V4, S-boundary. V2: 76 of 77 required
+GameTests passed. V10: every check passed except the two armour-weight checks; no server exceptions.
+
+| Failure | Classification | Root cause | Correction |
+|---|---|---|---|
+| V2 `externalToolAtWorkstation`: "no carpenter recipe for a mallet of tier 2 or less" | test defect | MineFantasy has no carpenter recipes that use a mallet; the test picked the fixture's mallet mapping | fixture `gt_echo_shard_hammer` (hammer, tier 2, efficiency 3) and a hammer recipe |
+| V10 `armour-weights-initial`, `armour-weights-reload` | test defect (exposes R5-01) | the harness datapack mapped the turtle helmet, which the mod's own `armour_weights/vanilla.json` also lists; the loader walks files in hash order, so `minefantasyreforged:vanilla` (bucket 7) overwrote `mfr_harness:turtle` (bucket 3) on the server, and the client faithfully showed the server's medium entry | fixture moved to leather horse armour (listed by no other file); the client check now waits for the packet and the server reports its own entry, so a sync failure and a server-side value can be told apart; a disable check was added |
+| S-inventory WARN | test tooling | `port.csv` was not regenerated after R5 (salvage recipe count +1); the inventory also missed nested packet classes | inventory counts nested messages (11 packets); `port.csv` regenerated |
+
+Every R5 correction's tests passed on the device: R4-01 (7), R4-04 (3), R4-09, MFR-024, R3-02, R3-03 GameTest, R4-03,
+R4-10 (GameTests, and in V10 client/server slot agreement after the flood, partial and full inventories and reconnect,
+without a resend), R4-07, R4-08, R3-01 resolution and reload, MFR-025 (GameTests; V10 server A, server B with bronze
+disabled and no carry-over, singleplayer defaults).
+
+New finding **R5-01** (issue register): overlapping data-map entries resolve in hash order. Approved for R5 with a
+defined override policy (D-R5-06); see §6.
+
+## 6. R5-01: datapack override policy (D-R5-06)
+**API investigation.** The resource manager given to reload listeners lists its packs lowest first (`listPacks`), and
+every resource names its pack (`Resource.sourcePackId`); Minecraft already resolves same-id replacement (each id comes
+from the highest pack that has it). So the full policy is implementable without architectural change; the fallback
+(resource-id order only) was not needed. Limitation: Forge puts all mods' data into one pack (`mod_resources`), so
+between mods only the resource id decides.
+
+**Implementation.** `data/DataPrecedence`: `Source` (id, pack, rank; ascending order = rank, then full id text),
+`read` (files with sources, lowest first), a `Listener` base for reload listeners, `Keyed` maps (later file wins;
+within one file a later entry, as before), `best`, and one conflict-report format. Used by armour weights, food stats,
+the four smithing maps (entries kept in descending precedence, so the first-match lookups need no change; conflicts
+reported once tags are bound after a server load), random drops (additive, ordered), crafter_tools/damage_ratios
+(exact id beats tag, then the policy; lookup-time warnings removed, report after load; sources sent to clients so
+they resolve identically) and datapack materials (the D-R5-01 "first file wins" order replaced). No shipped files
+overlap; `builtInDefinitionsUnchanged` checks every built-in entry is in effect as shipped.
+
+**Documentation.** `docs/DATAPACKS.md` (start of the R6 datapack documentation): folders, combination rules,
+precedence, diagnostics, examples.
+
 ## 4. Open after the run
 Bloomery ignition under open sky (unobstructed and obstructed) stays an RC verification item; the Forge version range
 is decided with the production jar and bundled Ponder (R7).

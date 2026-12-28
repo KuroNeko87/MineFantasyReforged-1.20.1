@@ -28,6 +28,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
@@ -110,39 +111,47 @@ public final class ArmourWeights {
 		return entries.get(stack.getItem());
 	}
 
-	private static final class Loader extends SimpleJsonResourceReloadListener {
+	/** Files in precedence order; a later file's entry for the same item wins (R5-01, DataPrecedence) */
+	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
 		Loader()
 		{
-			super(GSON, MineFantasyReforged.MOD_ID + "/armour_weights");
+			super(MineFantasyReforged.MOD_ID + "/armour_weights");
 		}
 
 		@Override
-		protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler)
+		protected void apply(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files)
 		{
-			Map<Item, Entry> loaded = new HashMap<>();
-			files.forEach((id, element) -> {
-				try
-				{
-					JsonObject json = GsonHelper.convertToJsonObject(element, "armour weights");
-					for (JsonElement entryElement : GsonHelper.getAsJsonArray(json, "entries"))
-					{
-						JsonObject entry = GsonHelper.convertToJsonObject(entryElement, "entry");
-						ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(entry, "item"));
-						Item item = ForgeRegistries.ITEMS.getValue(itemId);
-						if (item == null || !ForgeRegistries.ITEMS.containsKey(itemId))
-							continue;
-						loaded.put(item, new Entry(GsonHelper.getAsFloat(entry, "weight"),
-								ArmourDesign.WeightClass.byName(GsonHelper.getAsString(entry, "class", "medium")),
-								GsonHelper.getAsBoolean(entry, "slows", true)));
-					}
-				}
-				catch (RuntimeException e)
-				{
-					MineFantasyReforged.LOG.error("Couldn't load armour weights {}: {}", id, e.getMessage());
-				}
-			});
-			entries = loaded;
+			entries = parse(files, true);
 		}
+	}
+
+	/** Builds the weight map from files in precedence order (also used by the GameTests) */
+	public static Map<Item, Entry> parse(List<minefantasy.mfr.data.DataPrecedence.SourcedJson> files, boolean report)
+	{
+		minefantasy.mfr.data.DataPrecedence.Keyed<Item, Entry> loaded = new minefantasy.mfr.data.DataPrecedence.Keyed<>("armour_weights",
+				item -> String.valueOf(ForgeRegistries.ITEMS.getKey(item)));
+		for (minefantasy.mfr.data.DataPrecedence.SourcedJson file : files)
+		{
+			try
+			{
+				JsonObject json = GsonHelper.convertToJsonObject(file.json(), "armour weights");
+				for (JsonElement entryElement : GsonHelper.getAsJsonArray(json, "entries"))
+				{
+					JsonObject entry = GsonHelper.convertToJsonObject(entryElement, "entry");
+					ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(entry, "item"));
+					if (!ForgeRegistries.ITEMS.containsKey(itemId))
+						continue;
+					loaded.put(ForgeRegistries.ITEMS.getValue(itemId), new Entry(GsonHelper.getAsFloat(entry, "weight"),
+							ArmourDesign.WeightClass.byName(GsonHelper.getAsString(entry, "class", "medium")),
+							GsonHelper.getAsBoolean(entry, "slows", true)), file.source());
+				}
+			}
+			catch (RuntimeException e)
+			{
+				MineFantasyReforged.LOG.error("Couldn't load armour weights {}: {}", file.source(), e.getMessage());
+			}
+		}
+		return loaded.build(report);
 	}
 }
