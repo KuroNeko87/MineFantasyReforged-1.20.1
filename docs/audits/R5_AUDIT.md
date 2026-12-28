@@ -67,6 +67,19 @@ overlap; `builtInDefinitionsUnchanged` checks every built-in entry is in effect 
 **Documentation.** `docs/DATAPACKS.md` (start of the R6 datapack documentation): folders, combination rules,
 precedence, diagnostics, examples.
 
+## 7. Consolidated run 20261227-203245 (HEAD c74c603493)
+All checks pass except one GameTest: V0, S-*, V1, R-release, R-repro, V3, V4, V10 (40 checks: every R5 correction,
+R5-01 with a real datapack — different-id override, same-id replacement, disable and enable, on client and server —
+and the turtle-helmet conflict diagnostic in server A's log; no server exceptions), S-boundary; V2 81 of 82.
+
+| Failure | Classification | Root cause | Correction |
+|---|---|---|---|
+| `externalToolAtWorkstation`: "added 0.0 progress" | test defect | The click was refused, which the carpenter does only for a wrong tool, unknown research or a tier shortfall. The mapped item resolves to a tier-2 hammer (the R3-01 tests pass), so the refusal came from the recipe choice: the test took recipes in recipe-manager order and only added the recipe's research, but a pre-unlocked research entry counts only once its parent is known (`ResearchLogic.hasUnlocked`), and the bench matches the first recipe that fits the grid, which need not be the one the test picked. | recipes without research first; the bench's matched recipe must be the chosen one; the bench's own research is added and `knowsCraft` must hold before the click; failure messages name the recipe, the tool type and the output |
+
+The R5-01 diagnostics also appear as designed on the GameTest server for the deliberate fixture conflicts (one line per
+entry per load). In the development environment Forge names the mods' shared pack `main`; in production it is
+`mod_resources` (seen in V10).
+
 ## 4. Open after the run
 Bloomery ignition under open sky (unobstructed and obstructed) stays an RC verification item; the Forge version range
 is decided with the production jar and bundled Ponder (R7).

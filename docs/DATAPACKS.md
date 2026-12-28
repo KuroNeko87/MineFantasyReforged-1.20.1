@@ -73,5 +73,5 @@ entries change.
 **A mod shipping defaults that a modpack can still override**: ship them in your mod's own namespace; a world
 datapack wins over every mod (rule 2), and between mods the later id wins (rule 3).
 
-Limitation: the priority of a datapack is the position the resource manager reports. All mods share one pack, so
-between mods only the resource id decides.
+Limitation: the priority of a datapack is the position the resource manager reports. All mods share one pack
+(`mod_resources`; `main` in a development environment), so between mods only the resource id decides.

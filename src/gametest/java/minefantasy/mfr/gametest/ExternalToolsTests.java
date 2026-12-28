@@ -123,11 +123,17 @@ public final class ExternalToolsTests {
 				throw new NoSuchFieldException("no carpenter block entity");
 			java.lang.reflect.Field lastHit = CarpenterBlockEntity.class.getDeclaredField("lastHit");
 			java.lang.reflect.Field raw = CarpenterBlockEntity.class.getDeclaredField("progress");
+			java.lang.reflect.Field craftField = CarpenterBlockEntity.class.getDeclaredField("craft");
 			lastHit.setAccessible(true);
 			raw.setAccessible(true);
+			craftField.setAccessible(true);
 			ItemStack shard = new ItemStack(Items.ECHO_SHARD);   // gt_echo_shard_hammer: hammer, tier 2, efficiency 3.0
 			CarpenterRecipe recipe = null;
-			for (CarpenterRecipe candidate : helper.getLevel().getRecipeManager().getAllRecipesFor(MFRRecipes.CARPENTER.get()))
+			// recipes without research first (a pre-unlocked entry counts only once its parent is known, so adding the
+			// entry alone isn't always enough); the research is checked below either way
+			List<CarpenterRecipe> candidates = new ArrayList<>(helper.getLevel().getRecipeManager().getAllRecipesFor(MFRRecipes.CARPENTER.get()));
+			candidates.sort((a, b) -> Boolean.compare(!a.getResearch().isEmpty(), !b.getResearch().isEmpty()));
+			for (CarpenterRecipe candidate : candidates)
 			{
 				if (candidate.getTool() != Tool.HAMMER || candidate.getToolTier() > 2 || candidate.getBenchTier() > CarpenterBlockEntity.TIER
 						|| candidate.getTime() <= 6F)
@@ -135,7 +141,13 @@ public final class ExternalToolsTests {
 				if (StationTestsAccess.fill(bench, candidate))
 				{
 					bench.updateCraftingData();
-					if (bench.canCraft())
+					// the bench matches the first recipe that fits the grid: it must be this one, with a hammer, and
+					// need more than one stroke (craft time, possibly scaled by the material, above the efficiency 3)
+					minefantasy.mfr.recipe.GridRecipe.Craft craft = (minefantasy.mfr.recipe.GridRecipe.Craft) craftField.get(bench);
+					if (craft != null && !craft.research().isEmpty())
+						minefantasy.mfr.knowledge.PlayerData.get(player).addResearch(craft.research());
+					if (bench.canCraft() && craft != null && craft.recipe() == candidate && craft.time() > 6 && craft.toolTier() <= 2
+							&& bench.knowsCraft(player))
 					{
 						recipe = candidate;
 						break;
@@ -146,13 +158,17 @@ public final class ExternalToolsTests {
 			if (recipe == null)
 				throw new NoSuchFieldException("no carpenter recipe for a hammer of tier 2 or less could be laid out");
 			what = recipe.getId().toString();
-			if (!recipe.getResearch().isEmpty())
-				minefantasy.mfr.knowledge.PlayerData.get(player).addResearch(recipe.getResearch());
+			String research = ((minefantasy.mfr.recipe.GridRecipe.Craft) craftField.get(bench)).research();
+			if (!research.isEmpty())
+				minefantasy.mfr.knowledge.PlayerData.get(player).addResearch(research);
 			player.setItemInHand(InteractionHand.MAIN_HAND, shard);
+			if (!bench.knowsCraft(player))
+				problems.add("test setup: the player does not know the research \"" + research + "\" of " + what);
 			lastHit.setLong(bench, -100L);
 			bench.tryCraft(player);
 			if (!Gt.near(raw.getFloat(bench), 3.0F))
-				problems.add("an echo shard mapped as hammer (efficiency 3.0) added " + raw.getFloat(bench) + " progress");
+				problems.add("an echo shard mapped as hammer (efficiency 3.0) added " + raw.getFloat(bench) + " progress on " + what
+						+ " (tool type " + ToolHelper.getToolType(shard) + ", output " + bench.getInventory().getStackInSlot(CarpenterBlockEntity.OUTPUT) + ")");
 		}
 		catch (ReflectiveOperationException e)
 		{
