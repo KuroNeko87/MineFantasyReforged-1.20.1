@@ -130,10 +130,13 @@ dependencies {
     }
     // Ponder: compiled against by compat.ponder only (tools/audit_classes.py B1). Flywheel is Ponder's client
     // library; MineFantasy never calls it, so it is only on the runtime classpath (dev_ponder=false: neither).
-    compileOnly fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
+    // One deobfuscated Ponder dependency only (ForgeGradle keeps one remapped copy per module), not transitive: its
+    // POM names an old Flywheel build at runtime scope; the pinned Flywheel is declared here instead.
     if (project.findProperty('dev_ponder') != 'false') {
-        runtimeOnly fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")
-        runtimeOnly fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
+        implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")) { transitive = false }
+        runtimeOnly(fg.deobf("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")) { transitive = false }
+    } else {
+        compileOnly(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}")) { transitive = false }
     }
     if (bundlePonder) {
         // nested jars: the range is what MineFantasy accepts from other mods' copies, the pin is the copy it ships
@@ -429,10 +432,12 @@ tasks.register('releaseArtifacts') {
 
 // Ponder range floor: compat.ponder is compiled a second time against the lowest Ponder version mods.toml and the
 // Jar-in-Jar metadata accept (ponder_floor_version, the lower bound of ponder_version_range), so the range never
-// claims a version the code doesn't link against. Part of `check`.
+// claims a version the code doesn't link against. Part of `check`. The floor jar is used as published (SRG names, not
+// deobfuscated): a second remapped copy of the same module would clash with the pinned one in ForgeGradle, and
+// compile-only linking needs only Ponder's own names (unobfuscated) and Minecraft's class names (the same in SRG).
 configurations { ponderFloor { transitive = false } }
 dependencies {
-    ponderFloor fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_floor_version}")
+    ponderFloor "net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_floor_version}"
 }
 def checkPonderApiFloor = tasks.register('checkPonderApiFloor', JavaCompile) {
     group = 'verification'

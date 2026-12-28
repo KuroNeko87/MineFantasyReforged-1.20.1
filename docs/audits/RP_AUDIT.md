@@ -28,11 +28,11 @@ Ranges of the mods that embed them (R2-04):
 | Mod | Ponder it bundles, range | Flywheel it bundles, range | Source |
 |---|---|---|---|
 | Overgeared: Ponder 1.0.0 | 1.0.92, `[1.0.92,)` | 1.0.6-beta-265, `[1.0,2.0)` | its jar's `META-INF/jarjar/metadata.json` (read) |
-| Create 6.0.8 | 1.0.91 (fixed version, so `[1.0.91,)`) | 1.0.6-beta-266, strictly `[1.0,2.0)` | build script; `mods.toml`: ponder `[0.8,)` both sides, flywheel `[1.0.0,2.0)` client. Jar metadata to be read (§4) |
-| Mekanism: Ponders 1.0.4 | 1.0.92, `[1.0.65,)` | 1.0.6-278, `[1.0.0,2.0)` | build script and `gradle.properties`. Jar metadata to be read (§4) |
+| Create 6.0.8 | 1.0.91, `[1.0.91,)` | 1.0.5, `[1.0,2.0)` | its jar's `metadata.json` (read, `fetchPonderLibs`); `mods.toml`: ponder `[0.8,)` both sides, flywheel `[1.0.0,2.0)` client, forge `[47.1.3,)` |
+| Mekanism: Ponders 1.0.4 | 1.0.92, `[1.0.65,)` | 1.0.6-285, `[1.0.0,2.0)` | its jar's `metadata.json` (read, `fetchPonderLibs`) |
 
-Every range intersects with MineFantasy's (§2), and in each case Forge selects Ponder 1.0.92 and Flywheel 1.0.6 or
-newer. Create's bundled Flywheel (beta-266) is older than MineFantasy's (1.0.6), and Forge takes the newer one, which Create accepts.
+Every range intersects with MineFantasy's (§2): Forge selects Ponder 1.0.92 and Flywheel 1.0.6, or 1.0.6-285 when
+Mekanism: Ponders is installed (the highest copy every range allows). Create's own copy (Ponder 1.0.91, Flywheel 1.0.5) is the older one in both cases. R2-04 is answered from the jars; runtime coexistence follows in RP.4.
 
 ## 2. Ranges and bundled versions (D-RP-01)
 - **Bundled:** Ponder 1.0.92 and Flywheel 1.0.6 (the newest Ponder, the newest Flywheel release).
@@ -88,10 +88,16 @@ newer. Create's bundled Flywheel (beta-266) is older than MineFantasy's (1.0.6),
   heat steps 2–3 following the temperature; bar or hunk put in by right-click, heating while lit and cooling when
   out; tongs on the top face take hot metal out; using a lit forge without Blacksmith Attire sets the player on fire.
 
-## 4. Open in RP.1
-- Build on the maintainer's machine (not a verification run): `gradlew.bat --no-daemon --continue fetchPonderLibs build`
-  to resolve the pinned and floor versions, compile against 1.0.65 (`checkPonderApiFloor`) and run
-  `verifyReleaseJar` on the bundled jar. Then read Create's and Mekanism: Ponders' jar metadata from
-  `build/ponder-libs`, which closes R2-04.
+## 4. First build on the maintainer's machine
+- `fetchPonderLibs` succeeded (5 jars). `compileJava` failed: ForgeGradle found no remapped
+  `Ponder-Forge-1.20.1:1.0.92_mapped_official_1.20.1`. The published POM is clean (one runtime dependency, Flywheel
+  1.0.0-215). The build differed from the working pattern (Mekanism: Ponders) in two ways: two separate remapped
+  declarations of Ponder 1.0.92 (compile and runtime), and a third remapped copy of the same module at 1.0.65 for the
+  floor check. Change: one remapped Ponder dependency (`implementation`, or `compileOnly` with `dev_ponder=false`),
+  non-transitive; the floor check compiles against the published 1.0.65 jar as is.
+
+## 5. Open in RP.1
+- A successful build on the maintainer's machine (`build` with `checkPonderApiFloor` and `verifyReleaseJar`). The
+  embedding mods' metadata is read (§1).
 - Runtime checks (scene plays, `-Pbundle_ponder=false`, server without client classes, coexistence PC-1…12) belong to
   the RP.4 checkpoint run, as planned.

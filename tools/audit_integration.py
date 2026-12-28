@@ -66,8 +66,10 @@ gradle = open(os.path.join(ROOT, "build.gradle"), encoding="utf-8").read()
 bundle_lines = [line.strip() for line in gradle.splitlines() if re.search(r"^\s*(jarJar|shadow|implementation|api)\b", line)
                 and "net.minecraftforge:forge" not in line]
 allowed = ("jarJar.enable()", "jarJar(group: 'net.createmod.ponder'", "jarJar(group: 'dev.engine-room.flywheel'")
+# Ponder on the development classpath (compile + dev client); classpath only, never jar contents (verifyReleaseJar)
+dev_classpath = ('implementation(fg.deobf("net.createmod.ponder:',)
 check("no bundled mods besides Ponder and Flywheel (Jar-in-Jar only)",
-      [line for line in bundle_lines if not line.startswith(allowed)]
+      [line for line in bundle_lines if not line.startswith(allowed + dev_classpath)]
       + [f"missing: {a}" for a in allowed if not any(line.startswith(a) for line in bundle_lines)]
       + (["shadow plugin in build.gradle"] if re.search(r"shadow", gradle, re.I) else []))
 
