@@ -1,6 +1,6 @@
 # RP visual review (the last RP step)
 
-Status: **open.** This is a single manual session in which the maintainer looks at every scene. The automated checks
+Status: **done, all OK** (2026-12-28). This is a single manual session in which the maintainer looks at every scene. The automated checks
 (run 20261228-010800, `RP_AUDIT.md` §9) already proved several things: every scene is registered, every layout matches
 real blocks and properties, every scene plays to its end without errors, and every text exists. This session covers
 what only a person can judge: how the scenes look and read, navigation (PF-5), resource reload (PF-6), the language
@@ -67,5 +67,6 @@ For each scene, check:
 | Log | Look through `logs/latest.log` for errors or warnings mentioning ponder, flywheel or minefantasyreforged. | |
 
 ## Result
-To be filled in after the session: either "all OK", or the list of notes. Each note becomes a fix in RP. Afterwards,
-the README lists Ponder as supported and RP closes (D-RP-02).
+2026-12-28: the maintainer reports **all OK**. Every scene and every cross-scene check passed with the jar built after
+the cogwork change, including the Create 6.0.8 check (Create's Flywheel 1.0.5, RP-01). There are no notes and no fixes.
+The README lists Ponder as supported, and RP is closed (D-RP-03).

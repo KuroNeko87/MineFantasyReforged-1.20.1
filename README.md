@@ -12,7 +12,7 @@ Status: in development towards the first release candidate (`1.20.1-1.0.0-rc.1`)
 ## Installation
 - Minecraft 1.20.1, Forge 47.3.0 or newer (the version it is built and tested with), Java 17.
 - Put the MineFantasy Reforged jar into the `mods` folder of the client **and** of the server.
-- No other mod is required.
+- No other mod is required. Ponder and its library Flywheel, which show the in-game scenes, come inside the jar.
 
 ## Optional integrations
 Each one activates only when its mod is installed; details and limitations are in [integration/](integration/).
@@ -24,7 +24,7 @@ Each one activates only when its mod is installed; details and limitations are i
 | Legendary Survival Overhaul | temperature data for MineFantasy blocks, armour and food |
 | Better Combat | weapon animations and ranges for MineFantasy weapons |
 | Epic Fight | **not supported** (what happens if it is installed: [integration/06](integration/06_EPIC_FIGHT_INTEGRATION.md)) |
-| Ponder | **not supported yet** (planned: in-game tutorials, Ponder included with MineFantasy: [integration/08](integration/08_PONDER_INTEGRATION.md)) |
+| Ponder | built in: 23 animated scenes for MineFantasy's stations and processes. Hold W over an item to watch them. Ponder comes inside MineFantasy's jar, so nothing extra is needed, and it works next to Create and other Ponder mods. Client setting `[compat] ponder` ([integration/08](integration/08_PONDER_INTEGRATION.md)) |
 
 ## Datapacks
 Recipes, smithing data, armour weights, crafting tools, damage types and materials can all be added, changed or

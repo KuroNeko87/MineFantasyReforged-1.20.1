@@ -1,6 +1,6 @@
 # RP audit: Ponder, bundled through Jar-in-Jar
 
-Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7), **RP.4 automated checks passed** (run 20261228-010800, §9); **the consolidated visual review is next** (`RP_VISUAL_REVIEW.md`). Architecture and requirements: D-R2-07, D-R2-09,
+Date: 2026-12-27. Status: **RP.1 complete** (§4), **RP.2 and RP.3 written** (§6, §7), **RP.4 automated checks passed** (run 20261228-010800, §9); **visual review all OK** (`RP_VISUAL_REVIEW.md`). **RP closed** (D-RP-03). Architecture and requirements: D-R2-07, D-R2-09,
 `PONDER_FEASIBILITY.md` §5 and §7; open finding R2-04 (coexistence ranges).
 
 ## 1. RP.1 step 1: libraries
