@@ -18,7 +18,7 @@ Forge. **Back up your worlds**; 1.12.2 worlds cannot be converted. This port is 
 | `minefantasyreforged-1.20.1-1.0.0-example-datapack.zip` | an example datapack. It is not active unless you install it (`docs/DATAPACKS.md`) |
 | `SHA256SUMS`, `SHA512SUMS` | checksums of the files above |
 
-The checksums are in `SHA256SUMS` and `SHA512SUMS`. SHA-256 of the jar: `(filled in from the final verification run)`.
+The checksums are in `SHA256SUMS` and `SHA512SUMS`. SHA-256 of the jar: `aafbcc2cbb7dc118db4674481b4c22c1c458ebe451530a339d3014d3c0878a5c`.
 
 This release passed the full verification run (build, GameTests, dedicated servers, clients, optional mods, JEI,
 datapacks, reproducible artifacts) and is identical to the verified release candidate except for its version. The

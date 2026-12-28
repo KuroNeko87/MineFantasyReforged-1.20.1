@@ -1,6 +1,6 @@
 # R8 audit: public repository and documentation
 
-Status: prepared 2026-12-28 under the scope freeze (D-R8-04); one consolidated run requested (D-R8-05).
+Status: closed 2026-12-28 (D-R8-06), under the scope freeze (D-R8-04).
 
 ## 1. Acceptance gap found (R8-01)
 Before the final release, the R0 acceptance criteria (`R0_ASSESSMENT.md` §6) were checked against the test matrix.
@@ -90,3 +90,17 @@ compares the jar with the validated rc.1 jar (F-version):
 powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 -AcceptMinecraftEula -CandidateJar verification\20261228-121008\minefantasyreforged-1.20.1-1.0.0-rc.1.jar
 ```
 Everything must pass. Then the public audit, and R9 waits only for the maintainer's authorization.
+
+## 7. Results
+- Run 20261228-130715 (commit c91741afdd, version 1.20.1-1.0.0, `-CandidateJar` rc.1): every check passed except V2.
+  - F-version: 5140 entries; only the version differs from rc.1.
+  - V5: all five servers passed. Farmer's Delight: knives in both tags with its own, knife actions on all 4 knives,
+    no replacement recipes (progression off). LSO: blocks 12/12, items 73/73, consumables 2/2, thirst 5/5, damage
+    sources 6/6. Better Combat: attributes for 41/41 weapons. Without each mod, its integration stays off.
+  - J-jei: 15 categories, 998 recipes, each count equal to the loaded recipes.
+  - V2: 1 of 84 GameTests failed (RC-02). Forge's file watcher reloaded the common config while
+    `blastFurnaceOutputWithoutCrucible` had switched hardcore ingots off. Test defect; fixed in the GameTest sources.
+- RC-02 check (commit 6140aa0, clean clone): GameTests 84 of 84, with the watch removed and no reload of the config.
+  The release files rebuilt from that commit are byte-identical to run 20261228-130715's (`fc`: no differences).
+
+The release files of run 20261228-130715 are the 1.20.1-1.0.0 files. SHA-256 of the jar: `aafbcc2cbb7dc118db4674481b4c22c1c458ebe451530a339d3014d3c0878a5c`.
