@@ -34,7 +34,7 @@ Status: ✅ passed (latest run in the log) · ⏳ planned (milestone) · ❌ fai
 | R-repro | two clean builds give identical SHA-256 sums (reproducible archives) | Athenaeum D-A59 | ✅ |
 | S-license | `licenseHeaderCheck`: every main source carries the attribution header | Athenaeum licence check | ✅ |
 | F-version | final jar differs from the last candidate only in version strings (`-CandidateJar`) | Athenaeum F-version/F-diff | ✅ run 20261228-130715 (5140 entries, version only) |
-| F-publish | published jar downloaded again; checksum equals the validated artifact | D-R1-15 | ⏳ R9 |
+| F-publish | published jar downloaded again; checksum equals the validated artifact | D-R1-15 | ✅ 2026-12-28: the published jar's SHA-256 equals run 20261228-130715's |
 
 ### Runtime (device, verification script, R4 unless noted)
 | ID | Check | Reference | Status |
@@ -197,3 +197,4 @@ salvage, special, syringe, tanner, timber, transformation — and the data maps,
 | 2026-12-28 | R7 candidate | maintainer, clean Forge 47.3.0 client instance with only the rc.1 jar | CS-install client half: new world, research book, stone forge lit, its Ponder scene, rejoin | **pass** | R7_AUDIT §5 |
 | 2026-12-28 | R8/R9 consolidated | maintainer's machine, verification 20261228-130715 (HEAD c91741afdd, version 1.20.1-1.0.0) | every check passes (F-version, V5-* five servers, J-jei, V10 55 checks, P-*) except V2: 1 GameTest (RC-02, config file watcher race in the test) | **fail, classified** (RC-02) | R8_AUDIT §6 |
 | 2026-12-28 | RC-02 targeted | clean clone of 6140aa0 | GameTests 84 of 84 (watch removed, no config reload); `releaseArtifacts` SHA256SUMS identical to run 20261228-130715 | **pass** | R8_AUDIT §6 |
+| 2026-12-28 | R9 publication | GitHub release v1.20.1-1.0.0 | public audit 0 findings before the tag; published jar downloaded, SHA-256 `aafbcc2c…78a5c` equals the validated artifact | **pass** | DECISION_LOG D-R9-01 |

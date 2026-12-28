@@ -45,7 +45,7 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 - [x] `mod_version=1.20.1-1.0.0` (D-R8-05).
 - [x] F-version: only version strings differ from the last candidate (run 20261228-130715, 5140 entries).
 - [x] `build/release`: jar, sources jar, example datapack, SHA256SUMS, SHA512SUMS; archived in `verification/20261228-130715` and rebuilt byte-identically from the RC-02 commit.
-- [ ] Privacy audit of the repository: 0 findings.
-- [ ] **KuroNeko87**: push `main`; tag `v1.20.1-1.0.0`; GitHub release with the jar, sources jar, both checksum files
-      and the release notes.
-- [ ] Published jar downloaded again; SHA-256 equals the validated artifact (F-publish).
+- [x] Privacy audit of the repository: 0 findings (published `main` at c4f311c, 34 commits).
+- [x] **KuroNeko87**: push `main`; tag `v1.20.1-1.0.0`; GitHub release with the jar, sources jar, example datapack,
+      both checksum files and the release notes (2026-12-28).
+- [x] Published jar downloaded again; SHA-256 equals the validated artifact (F-publish, `aafbcc2c…78a5c`).
