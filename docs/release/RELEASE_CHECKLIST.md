@@ -28,7 +28,8 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 - [ ] Release documentation lists the bundled Ponder and Flywheel versions, the supported ranges, their licence
       notices and the compatibility results (PC-1…12). Only the bundled jar is published; the unbundled
       `-Pbundle_ponder=false` build is tested (PC-12) and documented as an advanced option.
-- [ ] `mod_version=1.20.1-1.0.0-rc.1`; `archivesName` = mod id (R1-05); CHANGELOG section.
+- [x] `mod_version=1.20.1-1.0.0-rc.1`; `archivesName` = mod id (R1-05); CHANGELOG section.
+- [x] Forge range from the API floor (`[47.1.32,)`, D-R7-01); the run tests 47.1.32, 47.3.0, 47.4.32 and the refusal on 47.1.30.
 - [ ] Full verification run (`tools/verify/verify-mfr.ps1`): offline checks, clean build, GameTests, server,
       client, integrations, datapacks, release artifacts built twice and byte-identical.
 - [ ] Production jar on a clean server from the official Forge installer and in a clean client instance
@@ -36,7 +37,7 @@ Items marked **KuroNeko87** are the maintainer's actions; nothing is pushed, tag
 - [ ] In an ordinary world (part of the run above, not a separate session): a bloomery under open sky lights and
       smelts; one with a block above it refuses to light, and goes out when the sky is covered while it burns
       (the GameTest world gives its test positions no sky light, D-R4-21).
-- [ ] Release notes, known limitations, installation, integration and datapack documentation current.
+- [ ] Release notes (draft: `docs/release/RELEASE_NOTES.md`), known limitations, installation, integration and datapack documentation current.
 - [ ] Further candidates: increment N (`rc.2`, …) for any change after a candidate.
 
 ## Final 1.20.1-1.0.0 (R9, needs approval)

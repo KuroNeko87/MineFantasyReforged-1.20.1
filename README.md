@@ -7,10 +7,10 @@ stamina, dragons and minotaurs.
 
 **This port is not made, endorsed or supported by TeamMFR.** Please report problems with it here, not to TeamMFR.
 
-Status: in development towards the first release candidate (`1.20.1-1.0.0-rc.1`). There is no stable release yet.
+Status: release candidate `1.20.1-1.0.0-rc.1`, for testing before the first stable release. Back up your worlds.
 
 ## Installation
-- Minecraft 1.20.1, Forge 47.3.0 or newer (the version it is built and tested with), Java 17.
+- Minecraft 1.20.1, Forge 47.1.32 or newer (built with 47.3.0; tested on 47.1.32, 47.3.0 and 47.4.32), Java 17.
 - Put the MineFantasy Reforged jar into the `mods` folder of the client **and** of the server.
 - No other mod is required. Ponder and its library Flywheel, which show the in-game scenes, come inside the jar.
 

@@ -8,7 +8,8 @@ version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = "minefantasyreforged-${minecraft_version}"
+    // the mod id only: the version (1.20.1-1.0.0-...) already names Minecraft (D-R1-04, R1-05)
+    archivesName = mod_id
 }
 
 // Ponder and Flywheel travel inside the release jar through Forge's Jar-in-Jar (RP; integration/08_PONDER_INTEGRATION.md).

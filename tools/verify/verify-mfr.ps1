@@ -34,6 +34,10 @@
                a third server with Create 6.0.8 next to the release jar loads one Ponder and one Flywheel, both
                inside MineFantasy's ranges), P-server-noponder and P-client-noponder (PC-12: the unbundled jar on a fourth server, and
                a client started without Ponder, run without errors). Ports 25613/25614, checked free first.
+    R-bloomery (R7) server A, ordinary overworld: a bloomery under open sky lights and smelts, one with a block above
+               refuses to light, one covered while burning goes out.
+    R-forge-*  (R7, -ExtraForgeVersions 47.1.32,47.4.32,...) the release jar on further Forge 47 dedicated servers
+               (port 25615); a version below the floor of forge_version_range must be refused.
   Later milestones add integrations (V5).
 
   Usage (from the repository folder; commit first: V1 builds the committed state):
@@ -44,9 +48,14 @@ param(
   [string] $JavaHome = (Join-Path $PSScriptRoot '..\..\..\jdk-17-dev'),
   [switch] $KeepClone,
   [switch] $AcceptMinecraftEula,
-  [string] $ForgeVersion = '47.3.0'
+  [string] $ForgeVersion = '47.3.0',
+  # R7 (D-R4-04/D-R4-11): further Forge 47 versions to start the release jar on (server A setup without the client).
+  # A version below the floor of forge_version_range must be refused by Forge's dependency check instead.
+  [string[]] $ExtraForgeVersions = @()
 )
 $ErrorActionPreference = 'Stop'
+# "-ExtraForgeVersions 47.1.32,47.4.32" arrives as one string through powershell -File: split it
+$ExtraForgeVersions = @($ExtraForgeVersions | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $out = Join-Path $repo "verification\$stamp"
@@ -255,6 +264,89 @@ function Invoke-Multiplayer($relJar) {
       Add-Result 'V10' 'FAIL' (($why -join '; ') + ' (V10-results.txt, server-a/b\logs)')
     } else {
       Add-Result 'V10' 'PASS' "$($v.Pass.Count) checks passed, no server exceptions"
+    }
+    # R7: the bloomery on server A, under open sky and under cover (also counted in V10)
+    $bloomPass = @($lines | Where-Object { $_ -match '\[mfr-net\] PASS bloomery-sky ' })
+    $bloomFail = @($lines | Where-Object { $_ -match '\[mfr-net\] FAIL bloomery-sky' })
+    if ($bloomPass.Count -gt 0 -and $bloomFail.Count -eq 0) { Add-Result 'R-bloomery' 'PASS' ($bloomPass[0] -replace '^.*PASS bloomery-sky ', '') }
+    elseif ($bloomFail.Count -gt 0) { Add-Result 'R-bloomery' 'FAIL' "$($bloomFail.Count) problem(s), first: $($bloomFail[0] -replace '^.*FAIL bloomery-sky: ', '') (server-a\harness-results.txt)" }
+    else { Add-Result 'R-bloomery' 'FAIL' 'server A did not report bloomery-sky (server-a\harness-results.txt)' }
+  } finally {
+    $env:JAVA_HOME = $oldJavaHome
+  }
+}
+
+# R7 Forge range (D-R4-04/D-R4-11): the release jar with the harness on a dedicated server of each extra Forge version,
+# one at a time on port 25615. At or above the floor of forge_version_range: starts, no loading errors or exceptions,
+# MineFantasy and its Ponder and Flywheel loaded inside their ranges. Below the floor: Forge refuses it.
+function Invoke-ForgeRange($relJar) {
+  $java = Join-Path $JavaHome 'bin\java.exe'
+  $harnessJar = Get-ChildItem (Join-Path $clone 'build\harness') -Filter '*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
+  $forgeRange = ((Select-String -Path (Join-Path $clone 'gradle.properties') -Pattern '^forge_version_range=(.+)$' | Select-Object -First 1).Matches[0].Groups[1].Value).Trim()
+  $floor = $(if ($forgeRange -match '^\[([\d.]+),') { [version]$Matches[1] } else { $null })
+  $facts['Forge range (gradle.properties)'] = $forgeRange
+  $env:JAVA_HOME = $JavaHome
+  try {
+    foreach ($fv in $ExtraForgeVersions) {
+      $id = "R-forge-$fv"
+      $below = $floor -and ([version]$fv -lt $floor)
+      if (-not $harnessJar) { Add-Result $id 'FAIL' 'no harness jar (see V3)'; continue }
+      if (-not (Test-PortFree 25615)) { Add-Result $id 'FAIL' 'port 25615 in use'; continue }
+      $mcForge = "1.20.1-$fv"
+      $cache = Join-Path $repo "verification\cache\forge-$mcForge-server"
+      $argsFile = "libraries\net\minecraftforge\forge\$mcForge\win_args.txt"
+      if (-not (Test-Path (Join-Path $cache $argsFile))) {
+        New-Item -ItemType Directory -Force -Path $cache | Out-Null
+        $installer = Join-Path $cache "forge-$mcForge-installer.jar"
+        Write-Log "downloading the Forge $mcForge installer (once; kept in verification\cache)"
+        try { Invoke-WebRequest -UseBasicParsing -Uri "https://maven.minecraftforge.net/net/minecraftforge/forge/$mcForge/forge-$mcForge-installer.jar" -OutFile $installer }
+        catch { Add-Result $id 'FAIL' "Forge $mcForge installer download failed: $($_.Exception.Message)"; continue }
+        $null = Invoke-Logged $java "-jar `"$installer`" --installServer `"$cache`"" $cache "$id-install.log"
+      }
+      if (-not (Test-Path (Join-Path $cache $argsFile))) { Add-Result $id 'FAIL' "Forge $mcForge server install failed ($id-install.log)"; continue }
+      $dir = Join-Path $out "server-forge-$fv"
+      New-Item -ItemType Directory -Force -Path (Join-Path $dir 'mods') | Out-Null
+      New-Item -ItemType Junction -Path (Join-Path $dir 'libraries') -Target (Join-Path $cache 'libraries') | Out-Null
+      Copy-Item $relJar.FullName (Join-Path $dir 'mods')
+      Copy-Item $harnessJar.FullName (Join-Path $dir 'mods')
+      Write-Utf8 (Join-Path $dir 'eula.txt') "eula=true`n"
+      Write-Utf8 (Join-Path $dir 'server.properties') ("server-port=25615`nonline-mode=false`nenforce-secure-profile=false`nlevel-name=world`n" +
+        "spawn-protection=0`nview-distance=4`nsimulation-distance=4`ndifficulty=peaceful`nspawn-monsters=false`nmax-players=2`n" +
+        "motd=MFR verification Forge $fv`nsync-chunk-writes=false`n")
+      $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=forge-$fv `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
+      Write-Log "starting the release jar on Forge $fv$(if ($below) { ' (below the floor: expected to be refused)' })"
+      $proc = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
+        -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
+      $script:spawned.Add($proc)
+      $log = Join-Path $dir 'logs\latest.log'
+      $deadline = (Get-Date).AddMinutes(6); $ready = $false
+      while ((Get-Date) -lt $deadline -and -not $proc.HasExited) {
+        Start-Sleep -Seconds 3
+        if ((Test-Path $log) -and (Select-String -Path $log -Pattern 'Done \(' -Quiet)) { $ready = $true; break }
+      }
+      if ($ready) { Start-Sleep -Seconds 20 }
+      Stop-Tree $proc
+      Start-Sleep -Seconds 3
+      $refused = (Test-Path $log) -and (Select-String -Path $log -Pattern 'Missing or unsupported mandatory dependencies' -Quiet)
+      if ($below) {
+        if (-not $ready -and $refused) { Add-Result $id 'PASS' "Forge $fv is below the floor of $forgeRange and refused the jar (missing or unsupported mandatory dependencies)" }
+        else { Add-Result $id 'FAIL' "Forge $fv is below the floor of $forgeRange but $(if ($ready) { 'the server started' } else { 'no dependency refusal is logged' }) (server-forge-$fv)" }
+        continue
+      }
+      $mods = Get-ModLines (Join-Path $dir 'harness-results.txt')
+      foreach ($k in $mods.Keys) { $facts["Forge $fv $k"] = $mods[$k] }
+      $why = @()
+      if (-not $ready) { $why += "the server did not start (server-forge-$fv\logs, stdout.log)" }
+      else {
+        if ($refused -or (Select-String -Path $log -Pattern 'ModLoadingException|Failed to load' -Quiet)) { $why += 'mod loading errors in latest.log' }
+        $ex = Get-LogExceptions $log
+        if ($ex.Unexpected.Count -gt 0) { $why += "$($ex.Unexpected.Count) server exception(s), first: $($ex.Unexpected[0])" }
+        if ("$($mods['minefantasyreforged'])" -in @('', 'absent')) { $why += 'MineFantasy not in the mod list' }
+        if (-not (Test-InRange "$($mods['ponder'])" $ponderRange)) { $why += "ponder $($mods['ponder']) outside $ponderRange" }
+        if (-not (Test-InRange "$($mods['flywheel'])" $flywheelRange)) { $why += "flywheel $($mods['flywheel']) outside $flywheelRange" }
+      }
+      if ($why.Count -gt 0) { Add-Result $id 'FAIL' (($why -join '; ') + " (server-forge-$fv)") }
+      else { Add-Result $id 'PASS' "release jar on Forge $fv`: started, MineFantasy $($mods['minefantasyreforged'] -replace ' .*$', ''), Ponder $($mods['ponder'] -replace ' .*$', ''), Flywheel $($mods['flywheel'] -replace ' .*$', ''); no errors" }
     }
   } finally {
     $env:JAVA_HOME = $oldJavaHome
@@ -547,6 +639,11 @@ try {
     foreach ($id in $ponderIds) { Add-Result $id 'SKIP' 'no release jar from V1' }
   } else {
     Invoke-PonderRuntime $relJar $unbundledJar $createJar
+  }
+  if ($ExtraForgeVersions.Count -gt 0) {
+    if (-not $AcceptMinecraftEula) { foreach ($fv in $ExtraForgeVersions) { Add-Result "R-forge-$fv" 'SKIP' 'run with -AcceptMinecraftEula' } }
+    elseif (-not $relJar) { foreach ($fv in $ExtraForgeVersions) { Add-Result "R-forge-$fv" 'SKIP' 'no release jar from V1' } }
+    else { Invoke-ForgeRange $relJar }
   }
 
   # ------------------------------------------------------------ S-boundary

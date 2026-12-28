@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased (towards 1.20.1-1.0.0-rc.1)
+## 1.20.1-1.0.0-rc.1 (Minecraft 1.20.1, Forge 47.1.32+)
+
+First release candidate. Versions now carry the Minecraft version (`1.20.1-1.0.0-rc.1`); the jar is named
+`minefantasyreforged-1.20.1-1.0.0-rc.1.jar`. **Back up your worlds.**
 
 ### Fixed
 - Skill XP follows 1.12.2 again: at most one level per grant, the rest stays in the bar (also below zero), and
@@ -26,11 +29,15 @@
   documentation (`docs/DATAPACKS.md`).
 - A defined datapack override order for all MineFantasy data: higher datapacks win, then the later resource id;
   competing definitions are reported in the server log (`docs/DATAPACKS.md`).
+- **Ponder scenes**: 23 animated scenes explain MineFantasy's stations and processes. Hold W over an item to watch them.
+  Ponder 1.0.92 and its library Flywheel 1.0.6 come inside the jar (Forge Jar-in-Jar, both MIT licensed), so no
+  extra download is needed. They work next to Create and other mods that bring their own copy. Client setting
+  `[compat] ponder` turns the scenes off.
 
 ### Changed
 - The build uses the JDK 17 in `JAVA_HOME` and no longer points at a machine-specific JDK folder.
-- Ponder is listed as not supported: the unused client `[compat] ponder` switch and the optional `ponder` entry in
-  `mods.toml` are gone (no scenes ever existed).
+- Forge 47.1.32 or newer is required (was: any Forge 47). It is the oldest build with every Forge API the mod
+  uses; the jar is tested on 47.1.32, 47.3.0 and 47.4.32.
 - Build: reproducible jars, a sources jar, a release-jar check, a licence-header check and checksummed release
   files (`gradlew releaseArtifacts`).
 - Project records moved under `docs/` (post-port audit, integration roadmap; new status, decision log, issue register

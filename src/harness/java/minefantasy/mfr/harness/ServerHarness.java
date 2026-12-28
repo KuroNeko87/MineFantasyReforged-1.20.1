@@ -55,6 +55,9 @@ public final class ServerHarness {
 			HarnessLog.line("[mfr-mods] server " + SERVER_ID + " " + id + " " + net.minecraftforge.fml.ModList.get().getModContainerById(id)
 					.map(c -> c.getModInfo().getVersion() + " " + c.getModInfo().getOwningFile().getFile().getFileName())
 					.orElse("absent"));
+		// R7: bloomery lighting under open sky and under cover, in the ordinary overworld (server A only)
+		if ("a".equals(SERVER_ID))
+			HarnessBloomery.start(event.getServer());
 	}
 
 	/** Highest priority: before the mod's own login handler sends the player data */
