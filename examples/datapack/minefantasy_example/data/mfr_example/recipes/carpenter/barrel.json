@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "PSP",
+    "P P",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "result": {
+    "item": "minecraft:barrel"
+  },
+  "tool": "saw",
+  "tool_tier": 0,
+  "carpenter_tier": -1,
+  "time": 20,
+  "sound": "minefantasyreforged:block.sawcarpenter",
+  "research": "carpenter",
+  "skill": "construction",
+  "skill_xp": 2,
+  "vanilla_xp": 0.3
+}

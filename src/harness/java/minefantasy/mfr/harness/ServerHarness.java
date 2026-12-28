@@ -83,6 +83,8 @@ public final class ServerHarness {
 						.then(Commands.literal("research").then(Commands.argument("name", StringArgumentType.word())
 								.executes(ServerHarness::expectResearch)))
 						.then(Commands.literal("stamina").executes(ServerHarness::expectStamina))
+						.then(Commands.literal("example").executes(ServerHarness::expectExample))
+						.then(Commands.literal("example-recipes").then(Commands.argument("client", StringArgumentType.word()).executes(ServerHarness::expectExampleRecipes)))
 						.then(Commands.literal("overrides").then(Commands.argument("state", StringArgumentType.word()).executes(ServerHarness::expectOverrides)))
 						.then(Commands.literal("slots").then(Commands.argument("client", StringArgumentType.word())
 								.executes(ServerHarness::expectSlots))))));
@@ -217,6 +219,28 @@ public final class ServerHarness {
 		if (!state.equals(expected))
 			problems.add("server has " + state + ", expected " + expected);
 		HarnessLog.check(SERVER_ID + "-" + id, problems, "server: datapack overrides " + expected);
+		return 1;
+	}
+
+	/** R6: the example datapack as the server sees it (HarnessProbes.examplePack, with the server-only data) */
+	private static int expectExample(CommandContext<CommandSourceStack> context)
+	{
+		String id = StringArgumentType.getString(context, "id");
+		List<String> problems = HarnessProbes.examplePack(context.getSource().getServer().getRecipeManager(), true);
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "server: example datapack in effect");
+		return 1;
+	}
+
+	/** R6: the client's example recipes (as a hash) equal the server's */
+	private static int expectExampleRecipes(CommandContext<CommandSourceStack> context)
+	{
+		String id = StringArgumentType.getString(context, "id");
+		String client = StringArgumentType.getString(context, "client");
+		String server = HarnessProbes.exampleRecipeHash(context.getSource().getServer().getRecipeManager());
+		List<String> problems = new ArrayList<>();
+		if (!client.equals(server))
+			problems.add("client example recipes " + client + ", server " + server);
+		HarnessLog.check(SERVER_ID + "-" + id, problems, "client and server have the same example recipes (" + server + ")");
 		return 1;
 	}
 

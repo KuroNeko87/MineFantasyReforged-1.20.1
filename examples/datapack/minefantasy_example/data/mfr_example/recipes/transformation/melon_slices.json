@@ -1,0 +1,17 @@
+{
+  "type": "minefantasyreforged:transformation",
+  "tool": "knife",
+  "input": {
+    "item": "minecraft:melon"
+  },
+  "result": "minecraft:air",
+  "drop": {
+    "item": "minecraft:melon_slice",
+    "count": 9
+  },
+  "max_progress": 3,
+  "sound": "minecraft:block.wood.hit",
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

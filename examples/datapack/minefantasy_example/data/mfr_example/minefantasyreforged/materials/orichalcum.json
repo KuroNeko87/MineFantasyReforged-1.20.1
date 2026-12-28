@@ -1,0 +1,35 @@
+{
+  "metal_material": [
+    {
+      "name": "orichalcum",
+      "materialIngredient": {
+        "tag": "forge:ingots/orichalcum"
+      },
+      "properties": {
+        "tier": 2,
+        "durability": 2.5,
+        "flexibility": 1.1,
+        "sharpness": 2.0,
+        "hardness": 2.6,
+        "resistance": 40,
+        "density": 2.8,
+        "melting_point": 1300,
+        "rarity": "UNCOMMON",
+        "enchantability": 18,
+        "craft_tier": 2,
+        "craft_time_modifier": 6.0,
+        "unbreakable": false
+      },
+      "armour_stats": {
+        "cutting": 1.0,
+        "blunt": 1.1,
+        "piercing": 0.9
+      },
+      "color": {
+        "red": 214,
+        "green": 158,
+        "blue": 66
+      }
+    }
+  ]
+}

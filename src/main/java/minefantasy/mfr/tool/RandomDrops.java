@@ -53,7 +53,7 @@ public final class RandomDrops {
 	public record Entry(Tool tool, @Nullable TagKey<Block> tag, @Nullable Block block, ItemStack drop, float chance, int harvestLevel,
 			int minY, int maxY, boolean silkDisable, String research) {
 
-		boolean matches(BlockState state)
+		public boolean matches(BlockState state)
 		{
 			return tag != null ? state.is(tag) : state.is(block);
 		}
@@ -67,7 +67,7 @@ public final class RandomDrops {
 	@SubscribeEvent
 	public static void addReloadListener(AddReloadListenerEvent event)
 	{
-		event.addListener(new Loader());
+		event.addListener(new Loader(event.getConditionContext()));
 	}
 
 	public static List<ItemStack> roll(Tool tool, Player player, BlockState state, int harvestLevel, int fortune, boolean silk, int y,
@@ -96,9 +96,9 @@ public final class RandomDrops {
 	 */
 	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
-		Loader()
+		Loader(net.minecraftforge.common.crafting.conditions.ICondition.IContext context)
 		{
-			super(MineFantasyReforged.MOD_ID + "/random_drops");
+			super(MineFantasyReforged.MOD_ID + "/random_drops", context);
 		}
 
 		@Override

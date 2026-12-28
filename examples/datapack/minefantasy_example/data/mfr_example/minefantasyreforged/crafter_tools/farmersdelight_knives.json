@@ -1,0 +1,10 @@
+{
+  "items": [
+    "farmersdelight:flint_knife",
+    "farmersdelight:iron_knife",
+    "farmersdelight:golden_knife"
+  ],
+  "tool": "knife",
+  "tier": 1,
+  "efficiency": 1.5
+}

@@ -246,8 +246,8 @@ public final class ExternalTools {
 	@SubscribeEvent
 	public static void addReloadListeners(AddReloadListenerEvent event)
 	{
-		event.addListener(new Loader("crafter_tools", true));
-		event.addListener(new Loader("damage_ratios", false));
+		event.addListener(new Loader("crafter_tools", true, event.getConditionContext()));
+		event.addListener(new Loader("damage_ratios", false, event.getConditionContext()));
 	}
 
 	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
@@ -255,9 +255,9 @@ public final class ExternalTools {
 		private final String kind;
 		private final boolean isTools;
 
-		Loader(String kind, boolean isTools)
+		Loader(String kind, boolean isTools, net.minecraftforge.common.crafting.conditions.ICondition.IContext context)
 		{
-			super(MineFantasyReforged.MOD_ID + "/" + kind);
+			super(MineFantasyReforged.MOD_ID + "/" + kind, context);
 			this.kind = kind;
 			this.isTools = isTools;
 		}

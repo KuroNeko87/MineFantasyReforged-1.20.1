@@ -54,7 +54,7 @@ public final class ArmourWeights {
 	@SubscribeEvent
 	public static void addReloadListener(AddReloadListenerEvent event)
 	{
-		event.addListener(new Loader());
+		event.addListener(new Loader(event.getConditionContext()));
 	}
 
 	/**
@@ -114,9 +114,9 @@ public final class ArmourWeights {
 	/** Files in precedence order; a later file's entry for the same item wins (R5-01, DataPrecedence) */
 	private static final class Loader extends minefantasy.mfr.data.DataPrecedence.Listener {
 
-		Loader()
+		Loader(net.minecraftforge.common.crafting.conditions.ICondition.IContext context)
 		{
-			super(MineFantasyReforged.MOD_ID + "/armour_weights");
+			super(MineFantasyReforged.MOD_ID + "/armour_weights", context);
 		}
 
 		@Override

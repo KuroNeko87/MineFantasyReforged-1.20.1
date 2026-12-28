@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:bloomery",
+  "ingredient": {
+    "tag": "forge:storage_blocks/raw_copper"
+  },
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"copper\"}}",
+    "count": 9
+  },
+  "research": "smelt_copper",
+  "skill": "artisanry",
+  "skill_xp": 9,
+  "vanilla_xp": 0.9
+}

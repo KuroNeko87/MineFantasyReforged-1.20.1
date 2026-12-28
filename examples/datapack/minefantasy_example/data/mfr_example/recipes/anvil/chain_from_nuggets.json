@@ -1,0 +1,23 @@
+{
+  "type": "minefantasyreforged:anvil",
+  "pattern": [
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "forge:nuggets/iron"
+    }
+  },
+  "result": {
+    "item": "minecraft:chain"
+  },
+  "tool": "hammer",
+  "tool_tier": -1,
+  "anvil_tier": 1,
+  "time": 6,
+  "hot_output": false,
+  "research": "smelt_iron",
+  "skill": "artisanry",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

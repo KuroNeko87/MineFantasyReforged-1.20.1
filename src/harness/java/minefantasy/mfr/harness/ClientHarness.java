@@ -255,6 +255,10 @@ public final class ClientHarness {
 			HarnessLog.check("materials-server-b", problems, "server B's material table on the client, nothing kept from A");
 			return true;
 		});
+		awaitExample("example-initial");
+		command("example-reload", "reload");
+		wait("example-reload-settle", 100);
+		awaitExample("example-reload");
 		command("b-stop", "stop");
 		add("b-left", 600, () -> mc().level == null);
 
@@ -492,6 +496,23 @@ public final class ClientHarness {
 	{
 		SmithingData.ForgeFuel fuel = SmithingData.getFuel(new ItemStack(Items.DRIED_KELP_BLOCK));
 		return fuel != null && fuel.duration() == 123F && fuel.temperature() == 456;
+	}
+
+	/**
+	 * R6: the example datapack installed on server B (from the release zip): waits up to 100 ticks for the client to
+	 * show it, checks the client, then has the server check itself and compare its example recipes with the client's.
+	 */
+	private static void awaitExample(String id)
+	{
+		add(id, 120, () -> {
+			List<String> problems = HarnessProbes.examplePack(mc().level.getRecipeManager(), false);
+			if (!problems.isEmpty() && ticksInStep < 100)
+				return false;
+			HarnessLog.check(id, problems, "client: example datapack in effect (recipes as JEI sees them, synced data maps, material)");
+			mc().player.connection.sendCommand("mfrharness expect " + id + " example");
+			mc().player.connection.sendCommand("mfrharness expect " + id + "-recipes example-recipes " + HarnessProbes.exampleRecipeHash(mc().level.getRecipeManager()));
+			return true;
+		});
 	}
 
 	/**

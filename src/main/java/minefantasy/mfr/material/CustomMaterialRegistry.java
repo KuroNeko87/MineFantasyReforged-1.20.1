@@ -284,7 +284,7 @@ public final class CustomMaterialRegistry {
 
 		Loader(ICondition.IContext context)
 		{
-			super(MineFantasyReforged.MOD_ID + "/" + ASSET_DIR);
+			super(MineFantasyReforged.MOD_ID + "/" + ASSET_DIR, context);
 			this.context = context;
 		}
 

@@ -1,0 +1,29 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "minefantasyreforged:carpenter",
+  "pattern": [
+    "SPS",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "farmersdelight:cutting_board"
+  },
+  "tool": "saw",
+  "time": 10,
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

@@ -1,0 +1,8 @@
+{
+  "items": [
+    "#forge:tools/knives"
+  ],
+  "tool": "knife",
+  "tier": 0,
+  "efficiency": 1.0
+}

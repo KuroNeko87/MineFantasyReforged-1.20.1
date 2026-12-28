@@ -1,7 +1,7 @@
 # R5 audit: approved remediation
 
-Date: 2026-12-27. Status: **implemented, offline checks pass; the consolidated post-remediation verification run is
-pending.** Nothing below is marked as verified at runtime until that run.
+Date: 2026-12-27. Status: **closed** (D-R5-07). Every mandatory check passed: run 20261227-203245 (all checks except one
+test defect) and the GameTest rerun after its fix (all 82 required tests).
 
 ## 1. Corrections
 | Finding | Change | Regression tests |
@@ -80,6 +80,11 @@ The R5-01 diagnostics also appear as designed on the GameTest server for the del
 entry per load). In the development environment Forge names the mods' shared pack `main`; in production it is
 `mod_resources` (seen in V10).
 
-## 4. Open after the run
+## 8. Closure
+GameTest rerun (2026-12-27 20:47, only test code changed since run 20261227-203245): all 82 required tests passed,
+`externalToolAtWorkstation` on `carpenter/bellows`. No expected failures, no optional tests, no server exceptions in V10.
+R5 is closed; next is R6.
+
+## 4. Open after R5
 Bloomery ignition under open sky (unobstructed and obstructed) stays an RC verification item; the Forge version range
 is decided with the production jar and bundled Ponder (R7).

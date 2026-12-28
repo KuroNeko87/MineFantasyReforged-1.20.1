@@ -1,0 +1,21 @@
+{
+  "type": "minefantasyreforged:roast",
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "result": {
+    "item": "minecraft:dried_kelp"
+  },
+  "oven": false,
+  "min_temperature": 100,
+  "max_temperature": 400,
+  "cook_time": 10,
+  "can_burn": true,
+  "burn_time": 60,
+  "burnt": {
+    "item": "minefantasyreforged:burnt_food"
+  },
+  "skill": "provisioning",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

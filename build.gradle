@@ -268,14 +268,29 @@ def licenseHeaderCheck = tasks.register('licenseHeaderCheck') {
 }
 tasks.named('check') { dependsOn licenseHeaderCheck }
 
+// The example datapack (docs/DATAPACKS.md): demonstration content kept out of the mod's own resources, distributed
+// as its own zip next to the jar. The GameTests read the same files (as plain resources, not as active data).
+def exampleDatapackDir = file('examples/datapack/minefantasy_example')
+tasks.register('exampleDatapackZip', Zip) {
+    description = 'Packs examples/datapack/minefantasy_example as an installable datapack zip.'
+    archiveFileName = "${base.archivesName.get()}-${project.version}-example-datapack.zip".toString()
+    destinationDirectory = layout.buildDirectory.dir('example-datapack')
+    from(exampleDatapackDir)
+    from('LICENSE')
+}
+tasks.named('processGametestResources', ProcessResources) {
+    from(exampleDatapackDir) { into 'mfr_example_pack' }
+}
+
 // Release bundle: the distributable files with SHA-256 and SHA-512 checksums in build/release. The checksums are
 // computed from the files that are distributed (the reobfuscated jar and the sources jar).
 tasks.register('releaseArtifacts') {
     group = 'publishing'
-    description = 'Builds build/release: release jar, sources jar, SHA256SUMS, SHA512SUMS.'
-    dependsOn 'build', 'sourcesJar'
+    description = 'Builds build/release: release jar, sources jar, example datapack, SHA256SUMS, SHA512SUMS.'
+    dependsOn 'build', 'sourcesJar', 'exampleDatapackZip'
     def outDir = layout.buildDirectory.dir('release')
-    def files = [tasks.named('jar', Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile }]
+    def files = [tasks.named('jar', Jar).flatMap { it.archiveFile }, tasks.named('sourcesJar', Jar).flatMap { it.archiveFile },
+                 tasks.named('exampleDatapackZip', Zip).flatMap { it.archiveFile }]
     outputs.dir(outDir)
     doLast {
         def dir = outDir.get().asFile

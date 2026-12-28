@@ -1,0 +1,16 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "entries": [
+    {
+      "item": "farmersdelight:beef_stew",
+      "tier": 3,
+      "carbs": 0.5,
+      "fats": 1.0
+    }
+  ]
+}

@@ -74,10 +74,10 @@ public final class SmithingData {
 	@SubscribeEvent
 	public static void addReloadListeners(AddReloadListenerEvent event)
 	{
-		event.addListener(new Loader("forge_fuels"));
-		event.addListener(new Loader("heatables"));
-		event.addListener(new Loader("carbon"));
-		event.addListener(new Loader("blast_fuels"));
+		event.addListener(new Loader("forge_fuels", event.getConditionContext()));
+		event.addListener(new Loader("heatables", event.getConditionContext()));
+		event.addListener(new Loader("carbon", event.getConditionContext()));
+		event.addListener(new Loader("blast_fuels", event.getConditionContext()));
 	}
 
 	/**
@@ -217,9 +217,9 @@ public final class SmithingData {
 
 		private final String kind;
 
-		Loader(String kind)
+		Loader(String kind, net.minecraftforge.common.crafting.conditions.ICondition.IContext context)
 		{
-			super(MineFantasyReforged.MOD_ID + "/" + kind);
+			super(MineFantasyReforged.MOD_ID + "/" + kind, context);
 			this.kind = kind;
 		}
 

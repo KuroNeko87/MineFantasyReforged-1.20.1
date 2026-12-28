@@ -1,0 +1,8 @@
+{
+  "items": [
+    "#forge:tools/knives"
+  ],
+  "cutting": 3.0,
+  "blunt": 0.0,
+  "piercing": 1.0
+}

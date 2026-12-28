@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "item": "minecraft:turtle_helmet",
+      "weight": 9.0,
+      "class": "heavy"
+    },
+    {
+      "item": "minecraft:leather_horse_armor",
+      "weight": 4.0,
+      "class": "light",
+      "slows": false
+    }
+  ]
+}

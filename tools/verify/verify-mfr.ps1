@@ -8,7 +8,7 @@
                compared with the committed audit/inventory/port.csv
     V1         fresh clone of the COMMITTED HEAD in %TEMP%, `gradlew clean build releaseArtifacts`
                (build runs verifyReleaseJar and licenseHeaderCheck)
-    R-release  build/release has the jar, the sources jar, SHA256SUMS and SHA512SUMS
+    R-release  build/release has the jar, the sources jar, the example datapack zip, SHA256SUMS and SHA512SUMS
     R-repro    `gradlew clean releaseArtifacts` a second time: both SHA256SUMS identical (reproducible archives)
     V2         GameTests on a dedicated test server (`gradlew runGameTestServer`): every test is required and must
                pass (since R5 there are no expected failures; an optional or "R5-PENDING" result is a failure)
@@ -167,6 +167,15 @@ function Invoke-Multiplayer($relJar) {
         # same-id replacement of the built-in coal forge fuel (Minecraft's own datapack rule)
         Write-Utf8 (Join-Path $pack 'data\minefantasyreforged\minefantasyreforged\forge_fuels\coal.json') '{"ingredient": {"item": "minecraft:coal"}, "duration": 777, "temperature": 888, "lights": false}'
       }
+      if ($d.Id -eq 'b') {
+        # R6: the distributable example datapack zip from build/release, installed as a world datapack
+        $exampleZip = Get-ChildItem -Path $rel -Filter '*-example-datapack.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($exampleZip) {
+          New-Item -ItemType Directory -Force -Path (Join-Path $dir 'world\datapacks') | Out-Null
+          Copy-Item $exampleZip.FullName (Join-Path $dir 'world\datapacks')
+          $facts['example datapack on server B'] = $exampleZip.Name
+        }
+      }
       $jvm = "-Xmx2G -Dmfr.harness.role=server -Dmfr.harness.server=$($d.Id) `"-Dmfr.harness.out=$(Join-Path $dir 'harness-results.txt')`" `"@$argsFile`" nogui"
       $procs[$d.Id] = Start-Process -FilePath $java -ArgumentList $jvm -WorkingDirectory $dir -PassThru -NoNewWindow `
         -RedirectStandardOutput (Join-Path $dir 'stdout.log') -RedirectStandardError (Join-Path $dir 'stderr.log')
@@ -297,11 +306,14 @@ try {
   $files = @(Get-ChildItem -Path $rel -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
   $jar = @($files | Where-Object { $_ -match '\.jar$' -and $_ -notmatch '-sources\.jar$' })
   $src = @($files | Where-Object { $_ -match '-sources\.jar$' })
-  $ok = ($jar.Count -eq 1 -and $src.Count -eq 1 -and ($files -contains 'SHA256SUMS') -and ($files -contains 'SHA512SUMS'))
+  $zip = @($files | Where-Object { $_ -match '-example-datapack\.zip$' })
+  $ok = ($jar.Count -eq 1 -and $src.Count -eq 1 -and $zip.Count -eq 1 -and ($files -contains 'SHA256SUMS') -and ($files -contains 'SHA512SUMS'))
   if ($ok) {
     $sums1 = Get-Content (Join-Path $rel 'SHA256SUMS') -Raw
     $actual = (Get-FileHash -Algorithm SHA256 (Join-Path $rel $jar[0])).Hash.ToLowerInvariant()
     if ($sums1 -notmatch [regex]::Escape($actual)) { $ok = $false }
+    $zipHash = (Get-FileHash -Algorithm SHA256 (Join-Path $rel $zip[0])).Hash.ToLowerInvariant()
+    if ($sums1 -notmatch [regex]::Escape($zipHash)) { $ok = $false }
     Copy-Item (Join-Path $rel '*') $out
     $facts['release jar'] = $jar[0]
     $facts['release jar sha256'] = $actual

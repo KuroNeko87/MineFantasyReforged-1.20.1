@@ -1,0 +1,28 @@
+{
+  "type": "minefantasyreforged:alloy",
+  "ratio": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 1
+    }
+  ],
+  "repeat": 3,
+  "crucible_tier": 1,
+  "result": {
+    "item": "minefantasyreforged:bar",
+    "nbt": "{mf_custom_materials:{main_material:\"orichalcum\"}}",
+    "count": 3
+  },
+  "research": "smelt_bronze",
+  "skill": "artisanry",
+  "skill_xp": 2,
+  "vanilla_xp": 0.5
+}

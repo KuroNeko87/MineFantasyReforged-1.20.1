@@ -1,0 +1,15 @@
+{
+  "type": "minefantasyreforged:salvage",
+  "ingredient": {
+    "item": "minecraft:lantern"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 8
+    },
+    {
+      "item": "minecraft:torch"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "tag": "minecraft:planks"
+  },
+  "duration": 150,
+  "temperature": 400,
+  "lights": false
+}

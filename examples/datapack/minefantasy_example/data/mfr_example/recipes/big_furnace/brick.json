@@ -1,0 +1,13 @@
+{
+  "type": "minefantasyreforged:big_furnace",
+  "ingredient": {
+    "item": "minecraft:clay_ball"
+  },
+  "result": {
+    "item": "minecraft:brick"
+  },
+  "tier": 0,
+  "skill": "construction",
+  "skill_xp": 1,
+  "vanilla_xp": 0.1
+}

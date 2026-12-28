@@ -1,0 +1,8 @@
+{
+  "ingredient": {
+    "item": "minecraft:dried_kelp_block"
+  },
+  "duration": 1600,
+  "temperature": 600,
+  "lights": false
+}

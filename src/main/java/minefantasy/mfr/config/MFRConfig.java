@@ -137,7 +137,7 @@ public final class MFRConfig {
 		common.push("materials");
 		DISABLED_MATERIALS = common
 				.comment("Custom materials (metal, wood, leather) that are not loaded, e.g. [\"tin\", \"ebony_wood\"].",
-						"Items made of a disabled material show up as 'Any'. Needs a restart; client and server must match.")
+						"Items made of a disabled material show up as 'Any'. Needs a restart; a server's list applies to the clients that join it.")
 				.defineListAllowEmpty(List.of("disabled"), List::of, o -> o instanceof String);
 		common.pop();
 		common.push("hardcore");

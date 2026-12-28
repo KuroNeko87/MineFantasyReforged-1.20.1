@@ -26,6 +26,11 @@ Each one activates only when its mod is installed; details and limitations are i
 | Epic Fight | **not supported** (what happens if it is installed: [integration/06](integration/06_EPIC_FIGHT_INTEGRATION.md)) |
 | Ponder | **not supported yet** (planned: in-game tutorials, Ponder included with MineFantasy: [integration/08](integration/08_PONDER_INTEGRATION.md)) |
 
+## Datapacks
+Recipes, smithing data, armour weights, crafting tools, damage types and materials can all be added, changed or
+disabled with datapacks: [docs/DATAPACKS.md](docs/DATAPACKS.md). Each release includes an example datapack
+(`...-example-datapack.zip`), which is not active unless you install it.
+
 ## Credits
 - MineFantasy and MineFantasy 2 by AnonymousProductions.
 - MineFantasy Reforged (1.12.2) by ThatPolishKid99, WinDanesz and TeamMFR, with credits to AnonymousProductions, Sirse,

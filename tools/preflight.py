@@ -14,6 +14,9 @@ Checks
   G  global loot modifiers: every listed modifier has its file
   P  Ponder (once compat/ponder exists): every scene's schematic exists, scene texts exist
   N  network: every packet handler hands its work to the game thread (NetworkEvent.Context#enqueueWork)
+  D  example datapack (examples/datapack/minefantasy_example): pack.mcmeta; every recipe and data-map file against
+     the loaders' required fields and valid values; MineFantasy item ids exist; files reusing a built-in id override
+     an existing built-in file; optional-mod content carries a mod-loaded condition
 
 Checks listed in PENDING belong to approved findings fixed in R5: their problems are printed as "pending <finding>"
 and do not fail the run; the entry is removed when the fix lands (then they fail like any other check).
@@ -298,6 +301,105 @@ declared = sum(len(re.findall(r"@GameTest\(", read(p_))) for p_ in glob.glob(os.
 if declared != gt_tests:
     err("T", f"{declared} @GameTest annotations but {gt_tests} test methods matched (check T would miss some)")
 notes.append(f"{gt_tests} GameTests checked for required/optional status")
+
+# ------------------------------------------------------------------------------------------------ D example datapack
+EXAMPLE = os.path.join(ROOT, "examples", "datapack", "minefantasy_example")
+ITEMS = set()
+with open(os.path.join(ROOT, "audit", "inventory", "port.csv"), encoding="utf-8") as fh:
+    for line in fh:
+        parts = line.strip().split(",")
+        if len(parts) >= 2 and parts[0] in ("item", "block"):   # blocks have block items
+            ITEMS.add(parts[1])
+RECIPE_FIELDS = {   # required fields per recipe type, from the serializers
+    "anvil": ("pattern", "key", "result"), "carpenter": ("pattern", "key", "result"), "kitchen_bench": ("pattern", "key", "result"),
+    "alloy": ("result",), "bloomery": ("ingredient", "result"), "big_furnace": ("ingredient", "result"),
+    "blast_furnace": ("ingredient", "result"), "quern": ("ingredient", "result"), "roast": ("ingredient", "result"),
+    "salvage": ("ingredient", "outputs"), "special": ("ingredient", "catalyst", "result"), "tanner": ("ingredient", "result"),
+    "transformation": ("tool",), "timber": (), "syringe": ()}
+MAP_FIELDS = {"armour_weights": ("entries",), "food_stats": ("entries",), "forge_fuels": ("ingredient", "duration", "temperature"),
+              "blast_fuels": ("ingredient", "burn_time"), "carbon": ("ingredient",), "heatables": ("ingredient",),
+              "random_drops": ("tool", "block", "drop", "chance"), "crafter_tools": ("items", "tool", "tier", "efficiency"),
+              "damage_ratios": (), "materials": ()}
+OPTIONAL_MODS = ("farmersdelight",)
+example_files = 0
+
+
+def has_mod_condition(d, mod):
+    return any(c.get("type") == "forge:mod_loaded" and c.get("modid") == mod for c in d.get("conditions", []))
+
+
+if os.path.isdir(EXAMPLE):
+    try:
+        mcmeta = json.loads(read(os.path.join(EXAMPLE, "pack.mcmeta")))
+        if mcmeta.get("pack", {}).get("pack_format") != 15:
+            err("D", "example pack.mcmeta: pack_format must be 15 (Minecraft 1.20.1)")
+    except (OSError, json.JSONDecodeError) as e:
+        err("D", f"example pack.mcmeta unreadable: {e}")
+    for path, d in json_files(os.path.join(EXAMPLE, "data")):
+        example_files += 1
+        rp = os.path.relpath(path, os.path.join(EXAMPLE, "data")).replace("\\", "/")
+        ns, kind_path = rp.split("/", 1)
+        text = json.dumps(d)
+        for m in re.finditer(r'"(%s:[a-z0-9_/]+)"' % MODID, text):
+            rid = m.group(1)
+            if '"item": "%s"' % rid in text or '"%s"' % rid in json.dumps(d.get("items", [])) or '"%s"' % rid in json.dumps(d.get("values", [])):
+                if rid not in ITEMS:
+                    err("D", f"{rel(path)}: {rid} is not a MineFantasy item")
+        for mod in OPTIONAL_MODS:
+            if f'"{mod}:' in text and not has_mod_condition(d, mod) and "/crafter_tools/" not in rp and "/damage_ratios/" not in rp:
+                err("D", f"{rel(path)}: uses {mod} content without a forge:mod_loaded condition")
+        conditions_only = set(d) == {"conditions"}
+        if ns == MODID:
+            # same id as a built-in file: must override or disable something that exists
+            if not os.path.exists(os.path.join(DATA, kind_path)):
+                err("D", f"{rel(path)}: reuses the built-in namespace but {MODID}:{kind_path} does not exist")
+        if conditions_only:
+            continue
+        if kind_path.startswith("recipes/"):
+            t = d.get("type", "")
+            tns, _, tname = t.partition(":")
+            if tns != MODID or tname not in SERIALIZERS:
+                err("D", f"{rel(path)}: not a MineFantasy recipe type: {t}")
+                continue
+            for f in RECIPE_FIELDS.get(tname, ()):
+                if f not in d:
+                    err("D", f"{rel(path)}: missing required field '{f}' for {t}")
+            if "tool" in d and str(d["tool"]).lower() not in TOOLS:
+                err("D", f"{rel(path)}: unknown tool '{d['tool']}'")
+            if "skill" in d and str(d["skill"]).lower() not in SKILLS:
+                err("D", f"{rel(path)}: unknown skill '{d['skill']}'")
+            res = d.get("research", "")
+            if res and res.lower() not in ("none", "tier") and res not in KNOWLEDGE:
+                err("D", f"{rel(path)}: unknown research '{res}' (would count as unlocked)")
+            if tname == "special" and d.get("design", "ornate") not in ("ornate", "dragonforged"):
+                err("D", f"{rel(path)}: unknown design '{d.get('design')}'")
+            if all(k in d for k in GRID_KEYS):
+                used = {c for row in d["pattern"] for c in row if c != " "}
+                if used != set(d["key"]) or len({len(row) for row in d["pattern"]}) != 1:
+                    err("D", f"{rel(path)}: pattern and key don't match")
+        elif kind_path.startswith(MODID + "/"):
+            kind = kind_path.split("/")[1]
+            if kind not in MAP_FIELDS:
+                err("D", f"{rel(path)}: unknown data map folder '{kind}'")
+                continue
+            for f in MAP_FIELDS[kind]:
+                if f not in d:
+                    err("D", f"{rel(path)}: missing required field '{f}' for {kind}")
+            if kind == "crafter_tools" and str(d.get("tool", "")).lower() not in TOOLS - {"hands", "other"}:
+                err("D", f"{rel(path)}: unknown tool '{d.get('tool')}'")
+            if kind == "damage_ratios" and not (d.get("items") or d.get("entities")):
+                err("D", f"{rel(path)}: needs items or entities")
+            if kind == "random_drops" and str(d.get("tool", "")).lower() not in ("handpick", "trow"):
+                err("D", f"{rel(path)}: tool must be handpick or trow")
+            if kind == "armour_weights":
+                for e in d.get("entries", []):
+                    if str(e.get("class", "medium")).lower() not in ("light", "medium", "heavy"):
+                        err("D", f"{rel(path)}: unknown weight class '{e.get('class')}'")
+        elif "/tags/" not in "/" + kind_path:
+            err("D", f"{rel(path)}: neither a recipe, a data map nor a tag")
+    notes.append(f"example datapack: {example_files} data files checked")
+else:
+    err("D", "examples/datapack/minefantasy_example is missing")
 
 # ------------------------------------------------------------------------------------------------ report
 notes.insert(0, f"{recipe_count} recipes, {len(LANG)} lang keys, {len(sounds_json)} sound events, "

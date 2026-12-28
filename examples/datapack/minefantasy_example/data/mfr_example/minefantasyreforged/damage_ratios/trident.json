@@ -1,0 +1,11 @@
+{
+  "items": [
+    "minecraft:trident"
+  ],
+  "entities": [
+    "minecraft:trident"
+  ],
+  "cutting": 0.0,
+  "blunt": 1.0,
+  "piercing": 3.0
+}

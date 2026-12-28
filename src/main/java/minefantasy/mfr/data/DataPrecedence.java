@@ -18,6 +18,8 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.crafting.conditions.ICondition;
 
 import java.io.Reader;
 import java.util.ArrayList;
@@ -79,11 +81,20 @@ public final class DataPrecedence {
 
 	private DataPrecedence() {}
 
+	/** {@link #read(ResourceManager, String, ICondition.IContext)} without tag-dependent conditions */
+	public static List<SourcedJson> read(ResourceManager manager, String directory)
+	{
+		return read(manager, directory, ICondition.IContext.EMPTY);
+	}
+
 	/**
 	 * Every JSON file under {@code directory}, lowest precedence first. Minecraft has already applied same-id
-	 * replacement: each id comes from the highest pack that has it. Unreadable files are reported and skipped.
+	 * replacement: each id comes from the highest pack that has it. Unreadable files are reported and skipped. A file
+	 * whose top-level {@code "conditions"} (Forge conditions, as in recipes: {@code forge:mod_loaded}, {@code forge:not},
+	 * {@code forge:false}, {@code minefantasyreforged:config}, ...) are not met is left out, at debug level: that is how
+	 * a pack disables a built-in file (same id, {@code [{"type": "forge:false"}]}) or ships optional-mod data.
 	 */
-	public static List<SourcedJson> read(ResourceManager manager, String directory)
+	public static List<SourcedJson> read(ResourceManager manager, String directory, ICondition.IContext context)
 	{
 		Map<String, Integer> ranks = new HashMap<>();
 		List<PackResources> packs = manager.listPacks().toList();
@@ -97,7 +108,14 @@ public final class DataPrecedence {
 			String pack = entry.getValue().sourcePackId();
 			try (Reader reader = entry.getValue().openAsReader())
 			{
-				files.add(new SourcedJson(new Source(id, pack, ranks.getOrDefault(pack, -1)), JsonParser.parseReader(reader)));
+				JsonElement json = JsonParser.parseReader(reader);
+				if (json.isJsonObject() && json.getAsJsonObject().has("conditions")
+						&& !CraftingHelper.processConditions(json.getAsJsonObject(), "conditions", context))
+				{
+					MineFantasyReforged.LOG.debug("{} {} from {}: conditions not met, left out", directory, id, pack);
+					continue;
+				}
+				files.add(new SourcedJson(new Source(id, pack, ranks.getOrDefault(pack, -1)), json));
 			}
 			catch (Exception e)
 			{
@@ -112,16 +130,19 @@ public final class DataPrecedence {
 	public abstract static class Listener extends SimplePreparableReloadListener<List<SourcedJson>> {
 
 		private final String directory;
+		private final ICondition.IContext context;
 
-		protected Listener(String directory)
+		/** @param context the reload's condition context (AddReloadListenerEvent#getConditionContext) */
+		protected Listener(String directory, ICondition.IContext context)
 		{
 			this.directory = directory;
+			this.context = context;
 		}
 
 		@Override
 		protected List<SourcedJson> prepare(ResourceManager manager, ProfilerFiller profiler)
 		{
-			return read(manager, directory);
+			return read(manager, directory, context);
 		}
 
 		@Override

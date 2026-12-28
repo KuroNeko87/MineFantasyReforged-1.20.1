@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "item": "minecraft:cooked_beef",
+      "tier": 2,
+      "sugar": 0.0,
+      "carbs": 0.0,
+      "fats": 1.0
+    },
+    {
+      "item": "minecraft:baked_potato",
+      "tier": 1,
+      "carbs": 1.0
+    }
+  ]
+}

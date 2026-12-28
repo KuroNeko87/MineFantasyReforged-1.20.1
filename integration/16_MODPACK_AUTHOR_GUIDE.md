@@ -52,8 +52,9 @@ Not supported yet (08; milestone RP). Nothing to configure.
 ## Scripting (KubeJS, CraftTweaker)
 
 Every MineFantasy recipe type is JSON with a registered serializer, so `event.custom({...})` (KubeJS) and
-`addJsonRecipe` (CraftTweaker) should work, and removal by id works as for any recipe. Not tested yet. The JSON
-formats are easiest to copy from the mod's own files under `data/minefantasyreforged/recipes/`.
+`addJsonRecipe` (CraftTweaker) should work, and removal by id works as for any recipe. The scripting mods themselves
+are not tested; the JSON they would pass is (datapacks, R6). Every recipe format, data map and material field is
+documented in `docs/DATAPACKS.md`, with a tested example datapack in each release.
 
 ## Checking a change
 
