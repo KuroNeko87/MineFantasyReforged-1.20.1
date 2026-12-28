@@ -57,6 +57,10 @@ final class HarnessBloomery {
 		open = base;
 		covered = base.east(4);
 		coveredLater = base.east(8);
+		// a server without players stops ticking block entities after 300 ticks (ServerLevel's empty-time rule)
+		// unless a chunk is forced: keep the probe's chunks forced while it runs (RC-01)
+		for (BlockPos pos : List.of(open, covered, coveredLater))
+			level.setChunkForced(pos.getX() >> 4, pos.getZ() >> 4, true);
 		for (BlockPos pos : List.of(open, covered, coveredLater))
 		{
 			level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
@@ -120,5 +124,7 @@ final class HarnessBloomery {
 		else if (c == null || c.isActive() || c.hasBloom())
 			problems.add("the bloomery covered while burning " + (c == null ? "is gone" : c.isActive() ? "still burns" : "made a bloom anyway"));
 		HarnessLog.check("bloomery-sky", problems, "open sky: lit and smelted; covered: refused; covered while burning: went out");
+		for (BlockPos pos : List.of(open, covered, coveredLater))
+			server.overworld().setChunkForced(pos.getX() >> 4, pos.getZ() >> 4, false);
 	}
 }

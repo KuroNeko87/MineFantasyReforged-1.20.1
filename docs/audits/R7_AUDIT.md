@@ -52,6 +52,12 @@ V10). High above spawn, three bloomeries hold raw iron, one coal and the Iron Sm
 - the one with a stone block above must refuse to light;
 - the one covered one second after lighting must go out without a bloom.
 
+The first candidate run (20261228-095104) failed this check while everything else passed (RC-01). The bloomery under
+open sky lit but had no bloom. The probe starts before any player joins, and Minecraft stops ticking block entities in
+a level that has had no players and no forced chunks for 300 ticks. The bloomery needs 300 ticks of burning from
+tick 40, so it stopped at about tick 300. The probe now forces its chunks while it runs and releases them afterwards.
+The mod itself is unchanged.
+
 ## 4. The release-candidate run
 ```
 powershell -ExecutionPolicy Bypass -File tools\verify\verify-mfr.ps1 -AcceptMinecraftEula -ExtraForgeVersions 47.1.30,47.1.32,47.4.32
